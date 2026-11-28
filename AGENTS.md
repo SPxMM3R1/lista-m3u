@@ -122,7 +122,7 @@ agente debe poder retomar el trabajo solo con lo que está en el repositorio.
 - `docs/respaldos.md`: reglas vigentes de respaldos (TvVoo, `backups.json`, variantes).
 - `docs/historial-operativo.md`, `docs/estado-anterior.md` y `docs/bitacora/`: historia; contexto, no reglas.
 - `VIBEM3U_ID_CONTRACT_EPG_LOGOS.md` (contrato de identidad, EPG y logos).
-- `RESOLVER_RECIPE_CONTRACT.md` y `VAVOO_TVVOO_SOLUCIONES_VIBEM3U.md`.
+- `RESOLVER_RECIPE_CONTRACT.md`; informes viejos en `docs/archivo/`.
 - `LOCAL_CATALOG_EDITOR.md` (editor local y auxiliar).
 - `PRODUCT.md` y `README.md` (descripción vigente del producto).
 

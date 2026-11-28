@@ -73,6 +73,7 @@
 
 ## Pendientes y decisiones abiertas
 
+- **Documentos más cortos (2026-11-28, pedido del usuario: «que sea lo más reducido posible… no un diario de vida»)**: informes de un solo uso movidos a `docs/archivo/`. Falta reescribir `AGENTS.md`, `REGLAS.md` y este `ESTADO.md` sin diario (pasar las decisiones de canal de «Hoy» a `docs/decisiones-por-canal.md`) y bajar los topes de `tests/test_docs_size.py`, como ya se hizo en VibeM3U.
 - **Catálogos de servidores escaneados (2026-10-17)**: 42 servidores del inventario exponen su parrilla Astra (`/playlist.m3u8`, endpoint documentado; sin barrido de puertos) con 5.635 endpoints fuera del catálogo (3.257 nombres nuevos, 2.378 fuentes adicionales). Ejecutado el mismo día: verificación y alta masiva de 4.510 señales en prueba (ver «Hoy»); el resto quedó documentado como sin video/audio o ya presente. Evidencia en `outputs/catalog-scan-20261017/` del chat coordinador.
 - **EPG pendiente (límite de la fuente, no del runner)**:
   - TVN3 (`1437`): solo existe en Zapping, que desde GitHub entrega ~3 h. Buscado el
