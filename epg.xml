@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<tv generator-info-name="lista-m3u updater" source-info-name="EPGShare01, FreeEPG, Zapping, TecnoCentro, fuentes oficiales y relay GitHub" data-description-policy="verified-source-only" data-description-programmes="5733" data-description-channels="97" data-next-refresh-at="2026-11-28T22:55:39+00:00" data-main-continuity-hours="18" data-continuity-policy="real-sources-only-except-rewind" data-epg-scope="m3u.m3u" data-generated-at="2026-11-28T19:56:20+00:00">
+<tv generator-info-name="lista-m3u updater" source-info-name="EPGShare01, FreeEPG, Zapping, TecnoCentro, fuentes oficiales y relay GitHub" data-description-policy="verified-source-only" data-description-programmes="5556" data-description-channels="98" data-next-refresh-at="2026-11-28T23:43:50+00:00" data-main-continuity-hours="18" data-continuity-policy="real-sources-only-except-rewind" data-epg-scope="m3u.m3u" data-generated-at="2026-11-28T20:44:19+00:00">
   <channel id="0104" data-guide="parrilla real" data-guide-source="gatotv">
     <display-name>TVN</display-name>
     <icon src="https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/logos/tvn.png" />
@@ -16,7 +16,7 @@
     <display-name>Canal 13</display-name>
     <icon src="https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/logos/canal13.png" />
   </channel>
-  <channel id="0102" data-guide="parrilla real conservada" data-guide-source="epg-publicada-conservada">
+  <channel id="0102" data-guide="parrilla real" data-guide-source="la-red-oficial">
     <display-name>La Red</display-name>
     <icon src="https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/logos/la-red.png" />
   </channel>
@@ -1577,12 +1577,6 @@
   <programme start="20261129230000 -0300" stop="20261130000000 -0300" channel="1153">
     <title lang="es">Reportajes: CHV Noticias</title>
   </programme>
-  <programme start="20261128103000 -0300" stop="20261128110000 -0300" channel="13Cultura.cl@DPS">
-    <title lang="es">El camino del fuego</title>
-  </programme>
-  <programme start="20261128110000 -0300" stop="20261128113000 -0300" channel="13Cultura.cl@DPS">
-    <title lang="es">Llegó la Navidad con Lore Salinas</title>
-  </programme>
   <programme start="20261128113000 -0300" stop="20261128120000 -0300" channel="13Cultura.cl@DPS">
     <title lang="es">Hacedores de pan</title>
   </programme>
@@ -1872,13 +1866,6 @@
     <title lang="es">Calle 7</title>
     <desc lang="es">Programa de entretención donde un grupo de jóvenes realizaban pruebas lúdicas para ayudar a un televidente</desc>
   </programme>
-  <programme start="20261128100000 -0300" stop="20261128110000 -0300" channel="45">
-    <title lang="es">Numberblocks</title>
-  </programme>
-  <programme start="20261128110000 -0300" stop="20261128113000 -0300" channel="45">
-    <title lang="es">Animales de mi tierra</title>
-    <desc lang="es">Esta serie mezcla imágenes reales y dibujos animados para mostrar la vida de animales característicos de Chile y Sudamérica</desc>
-  </programme>
   <programme start="20261128113000 -0300" stop="20261128120000 -0300" channel="45">
     <title lang="es">Petit</title>
     <desc lang="es">Serie animada protagonizada por Petit, un niño de 5 años muy curioso, divertido y lleno de energía, que no diferencia lo bueno de lo malo</desc>
@@ -2044,26 +2031,6 @@
     <title lang="es">Mi Perro Chocolo</title>
     <desc lang="es">Serie infantil que desde los escenarios naturales chilenos y la musicalidad de las distintas regiones del país, crea un mundo muy cercano a los niños y niñas en edad preescolar</desc>
   </programme>
-  <programme start="20261128100000 -0300" stop="20261128110000 -0300" channel="AlJazeera.qa">
-    <title lang="es">Newshour: The World Now</title>
-    <desc lang="es">Un programa de noticias global en vivo y de ritmo ágil que capta los últimos acontecimientos a medida que se desarrollan.</desc>
-    <date>2026</date>
-    <icon src="https://cdn.sincroguia.tv/storage/2/42.jpg" />
-    <country lang="es">Estado De Catar</country>
-    <rating system="ES">
-      <value>Apta</value>
-    </rating>
-  </programme>
-  <programme start="20261128110000 -0300" stop="20261128113000 -0300" channel="AlJazeera.qa">
-    <title lang="es">News Live</title>
-    <desc lang="es">News Live es un programa informativo continuo de Al Jazeera Media Network que ofrece cobertura de última hora de noticias de todo el mundo. Presentado por periodistas experimentados y respaldado por corresponsales en todos los continentes, ofrece a los espectadores reportajes en directo, entrevistas a expertos y actualizaciones sobre el terreno a medida que se desarrollan los acontecimientos. Desde importantes sucesos políticos y conflictos hasta noticias sobre negocios, clima e historias de interés humano, el programa mantiene a la audiencia informada con una cobertura informativa global precisa, oportuna y exhaustiva.</desc>
-    <date>2026</date>
-    <icon src="https://cdn.sincroguia.tv/storage/9228/news_live.jpeg" />
-    <country lang="es">Estado De Catar</country>
-    <rating system="ES">
-      <value>Apta</value>
-    </rating>
-  </programme>
   <programme start="20261128113000 -0300" stop="20261128120000 -0300" channel="AlJazeera.qa">
     <title lang="es">The Art of Negotiation</title>
     <date>2026</date>
@@ -2183,14 +2150,6 @@
     <rating system="ES">
       <value>Apta</value>
     </rating>
-  </programme>
-  <programme channel="ArirangTV.kr" start="20261128100000 -0300" stop="20261128110000 -0300">
-    <title lang="pl">Performarts Reload</title>
-    <episode-num system="onscreen">E36</episode-num>
-  </programme>
-  <programme channel="ArirangTV.kr" start="20261128110000 -0300" stop="20261128113000 -0300">
-    <title lang="pl">Arirang Special</title>
-    <episode-num system="onscreen">E232</episode-num>
   </programme>
   <programme channel="ArirangTV.kr" start="20261128113000 -0300" stop="20261128114500 -0300">
     <title lang="pl">K-culture Minutes: K-people</title>
@@ -3151,20 +3110,6 @@
   <programme channel="ArirangTV.kr" start="20261203023000 -0300" stop="20261203030000 -0300">
     <title lang="pl">News Generation</title>
     <episode-num system="onscreen">E4</episode-num>
-  </programme>
-  <programme start="20261128103000 -0300" stop="20261128110000 -0300" channel="BBCNews.uk">
-    <title lang="en">AI Decoded</title>
-    <desc lang="en">Join our "AI Decoded" team as we unpack and take a deep dive into the world of artificial intelligence.</desc>
-    <date>2026</date>
-    <icon src="https://metadata-static.plex.tv/8/gracenote/86e66b251875fc748116f9984b8e4c47.jpg" />
-    <episode-num system="onscreen">S2026</episode-num>
-  </programme>
-  <programme start="20261128110000 -0300" stop="20261128113000 -0300" channel="BBCNews.uk">
-    <title lang="en">BBC News</title>
-    <desc lang="en">Twenty-four hours a day, the latest national and international stories as they break.</desc>
-    <date>2026</date>
-    <icon src="https://metadata-static.plex.tv/f/gracenote/f0527239204291325874b6359444b839.jpg" />
-    <episode-num system="onscreen">S2026</episode-num>
   </programme>
   <programme start="20261128113000 -0300" stop="20261128120000 -0300" channel="BBCNews.uk">
     <title lang="en">The Media Show</title>
@@ -4486,12 +4431,6 @@
     <icon src="https://metadata-static.plex.tv/3/gracenote/3873c240ae2c29128ea775314beff4f3.jpg" />
     <episode-num system="onscreen">S2026</episode-num>
   </programme>
-  <programme channel="DAZNF1.es@TvVoo" start="20261128093700 -0300" stop="20261128110000 -0300">
-    <title lang="es">Mundial F1 - GP de Catar: Libres 2</title>
-  </programme>
-  <programme channel="DAZNF1.es@TvVoo" start="20261128110000 -0300" stop="20261128112700 -0300">
-    <title lang="es">Mundial F1 - GP de Catar: Previo Libres 3</title>
-  </programme>
   <programme channel="DAZNF1.es@TvVoo" start="20261128112700 -0300" stop="20261128123900 -0300">
     <title lang="es">Mundial F1 - GP de Catar: Libres 3</title>
   </programme>
@@ -4617,15 +4556,6 @@
   </programme>
   <programme channel="DAZNF1.es@TvVoo" start="20261130190000 -0300" stop="20261130204000 -0300">
     <title lang="es">Mundial F1 - GP de Bélgica: Box, Box</title>
-  </programme>
-  <programme start="20261128101500 -0300" stop="20261128110000 -0300" channel="DW.de">
-    <title lang="es">DocFilm</title>
-    <sub-title lang="es">Hotel Esperanza: De un edificio vacío a un lugar lleno de vida</sub-title>
-    <episode-num system="onscreen">S2026</episode-num>
-  </programme>
-  <programme start="20261128110000 -0300" stop="20261128113000 -0300" channel="DW.de">
-    <title lang="es">Global es</title>
-    <desc lang="es">8.000 millones de personas poblamos la Tierra. Y nunca hemos estado tan conectadas. Cómo abordarlo? Global 3000 se convierte en Global Es, porque ahora más que nunca es necesaria una coexistencia consciente. Cómo enfrentar los urgentes problemas mundiales?</desc>
   </programme>
   <programme start="20261128113000 -0300" stop="20261128120000 -0300" channel="DW.de">
     <title lang="es">Euromaxx - vida y cultura en Europa</title>
@@ -5100,34 +5030,6 @@
   </programme>
   <programme start="20261201023000 -0300" stop="20261201030000 -0300" channel="DW.de">
     <title lang="es">Eco Latinoamérica</title>
-  </programme>
-  <programme channel="DWEnglish.de" start="20261128101500 -0300" stop="20261128110000 -0300">
-    <title lang="fr">Tanja - Diary of a Guerrilla - Part 2</title>
-    <desc lang="fr">2001: Tanja Nijmeijer, a young woman from the Netherlands, went to Colombia as an English teacher. The social inequalities she found there left a deep impression on her. She became radicalized and joined the FARC guerrilla army.</desc>
-    <category lang="fr">Documentaire de société</category>
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/2/5/0/15178052.jpg" />
-  </programme>
-  <programme channel="DWEnglish.de" start="20261128110000 -0300" stop="20261128110200 -0300">
-    <title lang="fr">DW News</title>
-    <desc lang="es">Our deep dive format explains the stories that matter - with clarity, context and journalistic rigor. Each segment goes beyond the headlines to uncover what's driving key developments around the world, featuring sharp analysis, expert voices and exclusive on the ground insights from where events are unfolding.</desc>
-    <category lang="fr">Journal</category>
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/5/0/7/15708705.jpg" />
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/8/9/6/15708698.jpg" />
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/5/9/6/15708695.jpg" />
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/3/8/7/15215783.jpg" />
-  </programme>
-  <programme channel="DWEnglish.de" start="20261128110200 -0300" stop="20261128111500 -0300">
-    <title lang="fr">Best of DW-online Content</title>
-    <sub-title lang="fr">online Content</sub-title>
-    <category lang="fr">Documentaire de société</category>
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/6/7/4/15216476.jpg" />
-  </programme>
-  <programme channel="DWEnglish.de" start="20261128111500 -0300" stop="20261128113000 -0300">
-    <title lang="fr">Reporter DW</title>
-    <category lang="fr">Documentaire de société</category>
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/8/3/8/15215838.jpg" />
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/1/2/8/15215821.jpg" />
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/5/9/7/15215795.jpg" />
   </programme>
   <programme channel="DWEnglish.de" start="20261128113000 -0300" stop="20261128120000 -0300">
     <title lang="fr">The 77 Percent</title>
@@ -6832,15 +6734,6 @@
       <value>TE</value>
     </rating>
   </programme>
-  <programme start="20261128090000 -0300" stop="20261128110000 -0300" channel="ESPN7.co@Direct181">
-    <title lang="es">UEFA Champions League</title>
-    <sub-title lang="es">Paris Saint-Germain (Fra) vs. Roma (Ita), Fecha 5, Parc des Princes</sub-title>
-    <desc lang="es">Vive los partidos de la 72º edición de la UEFA Champions League, la competición internacional de fútbol más prestigiosa a nivel de clubes de Europa.</desc>
-    <date>2026</date>
-    <category lang="es">Fútbol</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/1989235825.jpg" />
-    <episode-num system="onscreen">S2026</episode-num>
-  </programme>
   <programme start="20261128110000 -0300" stop="20261128130000 -0300" channel="ESPN7.co@Direct181">
     <title lang="es">Turkish Super Lig</title>
     <sub-title lang="es">Kocaelispor vs. Fenerbahce, Fecha 12, Turka Arac Muayene Kocaeli Stadyumu</sub-title>
@@ -7289,40 +7182,6 @@
   </programme>
   <programme channel="Eurosport2.es@TvVoo" start="20261130190000 -0300" stop="20261130200000 -0300">
     <title lang="es">Copa del mundo de saltos de esquí M - Ruka: Trampolín largo - Día 2</title>
-  </programme>
-  <programme start="20261128104500 -0300" stop="20261128110000 -0300" channel="France24.fr">
-    <title lang="es">Carrusel de las artes</title>
-    <desc lang="es">¿Cómo ven el mundo los artistas? Cada quince días encontramos cineastas, escritores, fotógrafos, músicos y asistimos a muestras y exposiciones para llevarle toda la vibrante actualidad cultural de París y de.</desc>
-    <credits>
-      <actor>María Carolina Piña</actor>
-    </credits>
-    <date>2019</date>
-    <category lang="es">Arte</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/10495906.jpg" />
-    <country lang="es">Francia</country>
-  </programme>
-  <programme start="20261128110000 -0300" stop="20261128111500 -0300" channel="France24.fr">
-    <title lang="es">Noticias</title>
-    <desc lang="es">Un completo resumen de la actualidad internacional.</desc>
-    <date>2017</date>
-    <category lang="es">Noticiero</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/4787687.jpg" />
-    <country lang="es">Francia</country>
-  </programme>
-  <programme start="20261128111500 -0300" stop="20261128112100 -0300" channel="France24.fr">
-    <title lang="es">Historia</title>
-    <desc lang="es">France 24 vuelve sobre las fechas más grandes de la Historia en América Latina y en el resto del mundo, poniéndolas en perspectiva con la actualidad.</desc>
-    <date>2017</date>
-    <category lang="es">Interés general</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/1992243990.jpg" />
-    <country lang="es">Francia</country>
-  </programme>
-  <programme start="20261128112100 -0300" stop="20261128113000 -0300" channel="France24.fr">
-    <title lang="es">Economía</title>
-    <desc lang="es">Para estar al día en la actualidad económica, los tipos de cambio o los movimientos de la globalización y las grandes y pequeñas empresas.</desc>
-    <date>2008</date>
-    <category lang="es">Noticiero</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/1992216657.jpg" />
   </programme>
   <programme start="20261128113000 -0300" stop="20261128114500 -0300" channel="France24.fr">
     <title lang="es">Noticias</title>
@@ -9767,31 +9626,6 @@
     <category lang="es">Noticiero</category>
     <icon src="http://www.reportv.com.ar/buscador/img/Programas/1992244005.jpg" />
   </programme>
-  <programme start="20261128104500 -0300" stop="20261128110000 -0300" channel="France24.fr@English">
-    <title lang="en">The Reporters Week</title>
-    <desc lang="en">From the four corners of the world the weeks news through the eyes of France 24 reporters with field insight and global perspectives beyond.</desc>
-    <episode-num system="onscreen">0</episode-num>
-  </programme>
-  <programme start="20261128110000 -0300" stop="20261128110900 -0300" channel="France24.fr@English">
-    <title lang="en">News</title>
-    <desc lang="en">An international news bulletin presented live from the newsroom.</desc>
-    <episode-num system="onscreen">0</episode-num>
-  </programme>
-  <programme start="20261128110900 -0300" stop="20261128112500 -0300" channel="France24.fr@English">
-    <title lang="en">Paris des Arts</title>
-    <desc lang="en">A cultural wander through Paris with an artist. Valerie Fayolle builds bridges from one art form to another from one artist to another from France to the rest of the world.</desc>
-    <episode-num system="onscreen">0</episode-num>
-  </programme>
-  <programme start="20261128112500 -0300" stop="20261128113000 -0300" channel="France24.fr@English">
-    <title lang="en">Short Cuts</title>
-    <desc lang="en">Inspiring stories and positive initiatives highlighting the people and projects transforming communities offering fresh perspectives on the forces shaping a better world.</desc>
-    <episode-num system="onscreen">0</episode-num>
-  </programme>
-  <programme start="20261128113000 -0300" stop="20261128113900 -0300" channel="France24.fr@English">
-    <title lang="en">News</title>
-    <desc lang="en">An international news bulletin presented live from the newsroom.</desc>
-    <episode-num system="onscreen">0</episode-num>
-  </programme>
   <programme start="20261128113900 -0300" stop="20261128120000 -0300" channel="France24.fr@English">
     <title lang="en">Revisited</title>
     <desc lang="en">We return to places which have been in the news often a long time ago sometimes recently to see how local people are rebuilding their lives.</desc>
@@ -11086,30 +10920,6 @@
     <title lang="en">Short Cuts</title>
     <desc lang="en">Inspiring stories and positive initiatives highlighting the people and projects transforming communities offering fresh perspectives on the forces shaping a better world.</desc>
     <episode-num system="onscreen">0</episode-num>
-  </programme>
-  <programme channel="IPTVOrg.CNNInternational.us-Europe" start="20261128100000 -0300" stop="20261128110000 -0300">
-    <title lang="en">CNN This Morning Weekend</title>
-    <desc lang="en">Stories from across the world and refreshing conversations with Victor Blackwell.</desc>
-    <credits>
-      <actor>Boris Sanchez</actor>
-      <actor>Amara Walker</actor>
-      <actor>Victor Blackwell</actor>
-    </credits>
-    <date>2026</date>
-    <category lang="en">Series</category>
-    <category lang="en">News</category>
-    <icon src="http://dtil.tmsimg.com/assets/p23278533_b_h8_ac.jpg?w=960&amp;h=540" />
-    <episode-num system="onscreen">E201</episode-num>
-    <premiere lang="en" />
-    <rating system="USA Parental Rating">
-      <value>TVG</value>
-    </rating>
-    <rating system="Régie du cinéma">
-      <value>G</value>
-    </rating>
-    <rating system="Canadian Parental Rating">
-      <value>G</value>
-    </rating>
   </programme>
   <programme channel="IPTVOrg.CNNInternational.us-Europe" start="20261128110000 -0300" stop="20261128120000 -0300">
     <title lang="en">Smerconish</title>
@@ -12875,10 +12685,6 @@
       <value>G</value>
     </rating>
   </programme>
-  <programme start="20261128095000 -0300" stop="20261128114000 -0300" channel="IPTVOrg.ESPNPremium.ar-HD">
-    <title lang="es">Liga Profesional 2026 / Instituto vs. Huracán, Octavos de final, Estadio Pres...</title>
-    <desc lang="es">Vive los partidos del segundo torneo de la 97 edición de la Primera División del fútbol argentino. Serán 30 equipos divididos en 2 zonas. Los mejores 8 de cada una accederán a la instancia final de playoffs.</desc>
-  </programme>
   <programme start="20261128114000 -0300" stop="20261128133000 -0300" channel="IPTVOrg.ESPNPremium.ar-HD">
     <title lang="es">Liga Profesional 2026 / River Plate vs. Lanús, Octavos de final, El Monumental</title>
     <desc lang="es">Vive los partidos del segundo torneo de la 97 edición de la Primera División del fútbol argentino. Serán 30 equipos divididos en 2 zonas. Los mejores 8 de cada una accederán a la instancia final de playoffs.</desc>
@@ -12990,10 +12796,6 @@
   <programme start="20261130075000 -0300" stop="20261130080000 -0300" channel="IPTVOrg.ESPNPremium.ar-HD">
     <title lang="es">Resumen - LPF / Octavos de final</title>
     <desc lang="es">Resumen de la Liga Profesional de Fútbol de Argentina.</desc>
-  </programme>
-  <programme channel="IPTVOrg.Eurosport1.fr-Spain" start="20261128102000 -0300" stop="20261128110000 -0300">
-    <title lang="es">Copa del mundo de combinada nórdica M - Ruka: 10km Gundersen</title>
-    <desc lang="es">La Laponia finlandesa acoge la primera cita de la Copa del mundo de combinada nórdica del 27 al 29 de noviembre. Esta parada en el trampolín de Rukatunturi (HS142) es una de las más exigentes, con tres días de competición en Compact, Gundersen y Salida en masa.</desc>
   </programme>
   <programme channel="IPTVOrg.Eurosport1.fr-Spain" start="20261128110000 -0300" stop="20261128122500 -0300">
     <title lang="es">Copa del mundo de biatlón - Kontiolahti: Relevo mixto</title>
@@ -13129,18 +12931,6 @@
   </programme>
   <programme channel="IPTVOrg.Eurosport1.fr-Spain" start="20261130193000 -0300" stop="20261130203000 -0300">
     <title lang="es">Copa del mundo de esquí alpino M - Copper Mountain: Eslalon gigante - 2ª manga</title>
-  </programme>
-  <programme start="20261128095800 -0300" stop="20261128110100 -0300" channel="IPTVOrg.LoveNature.ca-4K">
-    <title lang="en">Kenya Wildlife Diaries</title>
-    <sub-title lang="en">Vanishing Wilderness</sub-title>
-    <desc lang="en">See how Lewa copes with the growing population and what it means for wildlife.</desc>
-    <date>2020</date>
-    <category lang="en">Explore</category>
-    <icon src="http://d190bhqtoid3b.cloudfront.net/Images/S3/LNENG/HF_A01042180.jpg" />
-    <episode-num system="onscreen">S1 E4</episode-num>
-    <rating system="US">
-      <value>PG</value>
-    </rating>
   </programme>
   <programme start="20261128110100 -0300" stop="20261128120300 -0300" channel="IPTVOrg.LoveNature.ca-4K">
     <title lang="en">Kenya Wildlife Diaries</title>
@@ -14267,10 +14057,6 @@
       <value>PG</value>
     </rating>
   </programme>
-  <programme channel="IPTVOrg.MusicBoxClassic.cz-SD" start="20261128100000 -0300" stop="20261128110000 -0300">
-    <title lang="cs">Timeless Hits</title>
-    <desc lang="cs">Selected classics from 80s, 90s and 2000s in Full HD.</desc>
-  </programme>
   <programme channel="IPTVOrg.MusicBoxClassic.cz-SD" start="20261128110000 -0300" stop="20261128120000 -0300">
     <title lang="cs">Timeless Hits</title>
     <desc lang="cs">Selected classics from 80s, 90s and 2000s in Full HD.</desc>
@@ -14498,10 +14284,6 @@
   <programme channel="IPTVOrg.MusicBoxClassic.cz-SD" start="20261130190000 -0300" stop="20261130200000 -0300">
     <title lang="cs">Timeless Hits</title>
     <desc lang="cs">Selected classics from 80s, 90s and 2000s in Full HD.</desc>
-  </programme>
-  <programme channel="IPTVOrg.MusicBoxHits.cz-SD" start="20261128100000 -0300" stop="20261128110000 -0300">
-    <title lang="cs">Hot New Music</title>
-    <desc lang="cs">Chart-toppers and hottest new releases.</desc>
   </programme>
   <programme channel="IPTVOrg.MusicBoxHits.cz-SD" start="20261128110000 -0300" stop="20261128120000 -0300">
     <title lang="cs">Hot New Music</title>
@@ -15035,26 +14817,6 @@
   <programme start="20261129223000 -0300" stop="20261130000000 -0300" channel="Meganoticias.cl">
     <title lang="es">Megainvestiga</title>
     <desc lang="es">Encuentre aquí todas las noticias de mega investiga en videos, artículos, fotos, virales y las últimas noticias de mega investiga que suceden en Chile.</desc>
-  </programme>
-  <programme start="20261128105500 -0300" stop="20261128110000 -0300" channel="NHKWorldJapan.jp">
-    <title lang="en">Japan Delish 5min.</title>
-    <sub-title lang="en">Bread</sub-title>
-    <desc lang="en">Ever heard of an-pan?! From fruit sandwiches to curry-filled delights, Japanese bread is full of delicious surprises!</desc>
-  </programme>
-  <programme start="20261128110000 -0300" stop="20261128111000 -0300" channel="NHKWorldJapan.jp">
-    <title lang="en">NHK Newsline</title>
-    <desc lang="en">NHK NEWSLINE brings you up to date with the latest from Japan, Asia and around the world. Our team covers breaking news and major developments, with trusted anchors to tie it all together.</desc>
-  </programme>
-  <programme start="20261128111000 -0300" stop="20261128113500 -0300" channel="NHKWorldJapan.jp">
-    <title lang="en">Darwin's Amazing Animals</title>
-    <sub-title lang="en">Quest for the Throne, Part 5 - Lion, Tanzania</sub-title>
-    <desc lang="en">In Part 5 of our series, the Darwin team track 3 male lions on separate paths toward their destinies. Brawls, injury and trust-building are some of the rites of passage in any quest for the throne.</desc>
-    <url>https://www3.nhk.or.jp/nhkworld/en/shows/darwin/</url>
-  </programme>
-  <programme start="20261128113500 -0300" stop="20261128114000 -0300" channel="NHKWorldJapan.jp">
-    <title lang="en">Time-lapse Journey</title>
-    <sub-title lang="en">Kamikochi</sub-title>
-    <desc lang="en">Kamikochi is a beautiful mountainous region in Nagano Prefecture that's 1,500m above sea level. With a mirror-like pond and rime ice, see the frozen beauty of Kamikochi through time-lapse photography.</desc>
   </programme>
   <programme start="20261128114000 -0300" stop="20261128115000 -0300" channel="NHKWorldJapan.jp">
     <title lang="en">U&amp;i</title>
@@ -17875,29 +17637,6 @@
     <desc lang="en">Japan's heavy snow reveals stunning Snow Monsters. Join an exciting mountain adventure where fierce winds create ice formations. Discover the joys of Japan's winter mountains and meet locals.</desc>
     <url>https://www3.nhk.or.jp/nhkworld/en/shows/trekjapan/</url>
   </programme>
-  <programme start="20261128090000 -0300" stop="20261128112700 -0300" channel="PublicDirect.0812ad5e7a912f09fdebd000">
-    <title lang="es">Enemigos Públicos</title>
-    <desc lang="es">(Public Enemies) En los años de 1930 en la ciudad de Chicago, en los Estados Unidos, uno de los más notables asalta bancos, John Dillinger (Johnny Depp) ama tanto su trabajo y esto es lo que lo hace a él sentirse bien.Este delincuente ha huido de la ciudad con ningún tipo de miedo a las represalias que las autoridades tienen hacia él y su banda de delincuentes. Mientras el continua asaltando bancos y huyendo de la justicia con su banda de ladrones, el conoce a Billie Frechette (Marion Cotillard) y termina enamorándose de esta mujer que logra entrar en su corazón frio. Mientras él se enamora y empieza su romance con Billie un agente del FBI Mervin Purvis (Christian Bale) se hace cargo del caso de estos roba bancos y Purvis está obsesionado en capturar a Dillinger a toda costa y no descansará hasta capturarlo a él y su banda.</desc>
-    <credits>
-      <director>Michael Mann</director>
-      <actor>Christian Bale</actor>
-      <actor>Johnny Depp</actor>
-      <actor>James Russo</actor>
-      <composer>Elliot Goldenthal</composer>
-    </credits>
-    <date>2009</date>
-    <category lang="es">Biografía</category>
-    <category lang="es">Crimen</category>
-    <category lang="es">Drama</category>
-    <category lang="es">Película</category>
-    <icon src="https://imagenes.gatotv.com/categorias/peliculas/miniatura/enemigos_publicos.jpg" />
-    <rating system="MX">
-      <value>R</value>
-    </rating>
-    <star-rating system="MX">
-      <value>7.0</value>
-    </star-rating>
-  </programme>
   <programme start="20261128112700 -0300" stop="20261128130000 -0300" channel="PublicDirect.0812ad5e7a912f09fdebd000">
     <title lang="es">¡Súper Agente Hitpig!</title>
     <desc lang="es">Un cerdo cazarrecompensas que atrapa animales fugados enfrenta su mayor reto: un elefante bailarín.</desc>
@@ -18311,35 +18050,6 @@
   <programme start="20261201024800 -0300" stop="20261201044000 -0300" channel="PublicDirect.0812ad5e7a912f09fdebd000">
     <title lang="es">La trampa</title>
     <desc lang="es">Un padre y su hija adolescente asisten a un concierto de pop, donde se dan cuenta de que están en el centro de una trama oscura y siniestra.</desc>
-  </programme>
-  <programme start="20261128104700 -0300" stop="20261128105900 -0300" channel="PublicDirect.11e2d6f2d20ea8500bc4a261">
-    <title lang="es">El maravillosamente extraño mundo de Gumball</title>
-    <sub-title lang="es">El retrato</sub-title>
-    <desc lang="es">Nicole quiere un nuevo retrato familiar en donde se vean las caras sonrientes de todos.</desc>
-    <date>2025</date>
-    <episode-num system="onscreen">E18</episode-num>
-    <rating system="MJColombia">
-      <value>TE</value>
-    </rating>
-  </programme>
-  <programme start="20261128105900 -0300" stop="20261128112600 -0300" channel="PublicDirect.11e2d6f2d20ea8500bc4a261">
-    <title lang="es">Los Colorado</title>
-    <sub-title lang="es">Se busca mamá para bebé jupiteriano</sub-title>
-    <desc lang="es">Chapulín intenta salvar a un bebé jupiteriano que causa estragos en la ciudad, con ayuda del Profesor Inventivo, antes de que el ejército lo ataque. Lina tiene su primer encuentro con Miguel.</desc>
-    <date>2026</date>
-    <episode-num system="onscreen">E8</episode-num>
-    <rating system="MJColombia">
-      <value>TE</value>
-    </rating>
-  </programme>
-  <programme start="20261128112600 -0300" stop="20261128114100 -0300" channel="PublicDirect.11e2d6f2d20ea8500bc4a261">
-    <title lang="es">Big Blue: Aventuras en submarinos</title>
-    <sub-title lang="es">Actriz aprendiz</sub-title>
-    <desc lang="es">Lettie se muestra escéptica sobre entrenar a Lea para un próximo rol, y debe enseñarle todo acerca de ser capitana en un solo día.</desc>
-    <date>2022</date>
-    <rating system="MJColombia">
-      <value>TE</value>
-    </rating>
   </programme>
   <programme start="20261128114100 -0300" stop="20261128115200 -0300" channel="PublicDirect.11e2d6f2d20ea8500bc4a261">
     <title lang="es">Big Blue: Aventuras en submarinos</title>
@@ -19595,13 +19305,6 @@
       <value>TE</value>
     </rating>
   </programme>
-  <programme start="20261128103000 -0300" stop="20261128113000 -0300" channel="PublicDirect.12addda8ba8591c579cdebfa">
-    <title lang="es">Double Play</title>
-    <desc lang="es">Disfrute de los mejores videos musicales.</desc>
-    <date>2024</date>
-    <category lang="es">Musical</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/1992791447.jpg" />
-  </programme>
   <programme start="20261128113000 -0300" stop="20261128120000 -0300" channel="PublicDirect.12addda8ba8591c579cdebfa">
     <title lang="es">Super Beats</title>
     <desc lang="es">Convierte tu hogar en una pista de baile, con las mezclas de los DJs latinoamericanos más talentosos y creativos, a través de este espacio que convierte los éxitos del momento de tus estrellas favoritas en soundtrack de tus fiestas.</desc>
@@ -20077,28 +19780,6 @@
     <date>2000</date>
     <category lang="es">Musical</category>
     <icon src="http://www.reportv.com.ar/buscador/img/Programas/899605.jpg" />
-  </programme>
-  <programme start="20261128101000 -0300" stop="20261128110000 -0300" channel="PublicDirect.1701b6c4abbcc431fb481536">
-    <title lang="es">The Rookie</title>
-    <sub-title lang="es">Posibilidad remota</sub-title>
-    <desc lang="es">En una edad en la que la mayoría de la gente está en el momento culminante de su carrera, Nolan deja de lado su cómoda vida pueblerina y se muda a Los Ángeles para hacer realidad su sueño de ser policía.</desc>
-    <credits>
-      <actor>Nathan Fillion</actor>
-      <actor>Alyssa Diaz</actor>
-      <actor>Eric Winter</actor>
-      <actor>Mercedes Mason</actor>
-      <actor>Afton Williamson</actor>
-      <actor>Mircea Monroe</actor>
-      <actor>Atticus Batacan</actor>
-      <actor>David DeSantos</actor>
-      <actor>Titus Makin</actor>
-      <actor>Melissa O'Neil</actor>
-    </credits>
-    <date>2018</date>
-    <category lang="es">Policial</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/8217003.jpg" />
-    <country lang="es">EE. UU</country>
-    <episode-num system="onscreen">S4 E14</episode-num>
   </programme>
   <programme start="20261128110000 -0300" stop="20261128115000 -0300" channel="PublicDirect.1701b6c4abbcc431fb481536">
     <title lang="es">The Rookie</title>
@@ -21759,16 +21440,6 @@
     <country lang="es">EE. UU</country>
     <episode-num system="onscreen">S1 E9</episode-num>
   </programme>
-  <programme start="20261128100500 -0300" stop="20261128105900 -0300" channel="PublicDirect.1e188ecfa187cff642af518c">
-    <title lang="es">CSI: Miami</title>
-    <sub-title lang="es">Wrecking Crew</sub-title>
-    <desc lang="es">Una grúa choca contra una torre de Miami, poniendo en peligro a Delko y Calleigh, y arruinando la esperanza de Horatio de atrapar a un célebre jefe del crimen.</desc>
-    <date>2008</date>
-    <episode-num system="onscreen">E6</episode-num>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
   <programme start="20261128105900 -0300" stop="20261128115500 -0300" channel="PublicDirect.1e188ecfa187cff642af518c">
     <title lang="es">CSI: Miami</title>
     <sub-title lang="es">Cheating Death</sub-title>
@@ -22419,9 +22090,6 @@
       <value>+14</value>
     </rating>
   </programme>
-  <programme start="20261128095200 -0300" stop="20261128113900 -0300" channel="PublicDirect.2abd3aff445429e27097a124">
-    <title lang="es">Cicada 3301</title>
-  </programme>
   <programme start="20261128113900 -0300" stop="20261128132900 -0300" channel="PublicDirect.2abd3aff445429e27097a124">
     <title lang="es">Audi vs. Lancia</title>
   </programme>
@@ -22797,11 +22465,6 @@
     <rating system="MJColombia">
       <value>+18</value>
     </rating>
-  </programme>
-  <programme start="20261128102400 -0300" stop="20261128111200 -0300" channel="PublicDirect.375a0c2e7f0b6d3d1fb8c5c4">
-    <title lang="es">Mysteries at the Museum</title>
-    <sub-title lang="es">Dorothy Of Dakota, Crop Circles Of the Deep and Tunnel Of Love</sub-title>
-    <episode-num system="onscreen">S17 E4</episode-num>
   </programme>
   <programme start="20261128111200 -0300" stop="20261128120000 -0300" channel="PublicDirect.375a0c2e7f0b6d3d1fb8c5c4">
     <title lang="es">Moonshiners</title>
@@ -23728,14 +23391,6 @@
       <value>+18</value>
     </rating>
   </programme>
-  <programme start="20261128095900 -0300" stop="20261128113100 -0300" channel="PublicDirect.39057ce89326a34e33998e2e">
-    <title lang="es">El código de Dios</title>
-    <desc lang="es">El Códice de Leningrado es el texto completo más antiguo de la Biblia hebrea; ahora, el experto en antigüedades Timothy Smith cree que ha encontrado un código secreto en la escritura, que supuestamente describe eventos históricos.</desc>
-    <date>2018</date>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
   <programme start="20261128113100 -0300" stop="20261128121700 -0300" channel="PublicDirect.39057ce89326a34e33998e2e">
     <title lang="es">Gigantes de los motores</title>
     <sub-title lang="es">Conquistando el mundo</sub-title>
@@ -24330,11 +23985,6 @@
       <value>+14</value>
     </rating>
   </programme>
-  <programme start="20261128102400 -0300" stop="20261128111200 -0300" channel="PublicDirect.3c96353d8e3bf508d2157d81">
-    <title lang="es">Trabajo sucio mundo subterráneo</title>
-    <sub-title lang="es">Eso no es lodo</sub-title>
-    <desc lang="es">T1 -Ep.1: Eso No Es Lodo. En el norte de Jersey, Don se sumerge en una tubería. En el monte Vernon, Ramone y George intentan arreglar un sótano. En Cleveland, Josh intenta romper una sólida formación de arena y grasa antes de que provoque una inundación.</desc>
-  </programme>
   <programme start="20261128111200 -0300" stop="20261128120000 -0300" channel="PublicDirect.3c96353d8e3bf508d2157d81">
     <title lang="es">Pioneros de Polonia</title>
     <desc lang="es">T2 -Ep.6. La región más salvaje de Polonia. Inviernos rigurosos, trabajo bajo presión, condiciones agotadoras. ¿Son las montañas de Bieszczady realmente un lugar mágico?</desc>
@@ -24654,9 +24304,6 @@
   <programme start="20261129193500 -0300" stop="20261129220000 -0300" channel="PublicDirect.42095e66e7aa9b52a50125ae">
     <title lang="es">ESPN 2 Chile</title>
   </programme>
-  <programme channel="PublicDirect.475329883c23116340a88ef6" start="20261128100000 -0300" stop="20261128113000 -0300">
-    <title lang="es">Data Sports (Repetición) 27-11-2026</title>
-  </programme>
   <programme channel="PublicDirect.475329883c23116340a88ef6" start="20261128113000 -0300" stop="20261128130000 -0300">
     <title lang="es">Especial Gala Crack: Nominados (Repetición) 24-11-2026</title>
   </programme>
@@ -24788,15 +24435,6 @@
   </programme>
   <programme channel="PublicDirect.475329883c23116340a88ef6" start="20261130213000 -0300" stop="20261201000000 -0300">
     <title lang="es">Los Angeles Lakers - Houston Rockets 30-11-2026</title>
-  </programme>
-  <programme start="20261128095500 -0300" stop="20261128113500 -0300" channel="PublicDirect.4d0e0db3fdae2beb2450408b">
-    <title lang="es">Malas enseñanzas</title>
-    <desc lang="es">Una profesora grosera, malhablada e irresponsable compite con una modélica colega por la atención de un profesor sustituto guapo y rico.</desc>
-    <date>2011</date>
-    <country lang="es">Estados Unidos</country>
-    <rating system="MJColombia">
-      <value>AGE228</value>
-    </rating>
   </programme>
   <programme start="20261128113500 -0300" stop="20261128130500 -0300" channel="PublicDirect.4d0e0db3fdae2beb2450408b">
     <title lang="es">Ovni</title>
@@ -25287,103 +24925,6 @@
   </programme>
   <programme start="20261202013000 -0300" stop="20261202033000 -0300" channel="PublicDirect.549107ff20f3eafa0f8c9580">
     <title lang="es">La maldición de Rookford</title>
-  </programme>
-  <programme start="20261128103100 -0300" stop="20261128105700 -0300" channel="PublicDirect.5dcc9d45e7f72f13df740d70">
-    <title lang="en">Naruto</title>
-    <sub-title lang="en">Zero Motivation: The Guy With Cloud Envy</sub-title>
-    <desc lang="es">Se suspende la justa de Sasuke y de pronto es el turno de Shikamaru. Él no ha mostrado ningún entusiasmo por luchar, creyendo que es apenas una justa secundaria.</desc>
-    <credits>
-      <director>Hayato Date</director>
-      <director>Rion Kujo</director>
-      <actor>Junko Takeuchi</actor>
-      <actor>Noriaki Sugiyama</actor>
-      <actor>Chie Nakamura</actor>
-    </credits>
-    <date>2003</date>
-    <category lang="en">Series</category>
-    <category lang="en">Anime</category>
-    <category lang="en">Adventure</category>
-    <category lang="en">Martial arts</category>
-    <category lang="en">Action</category>
-    <category lang="en">Comedy</category>
-    <category lang="en">Fantasy</category>
-    <icon src="http://dtil.tmsimg.com/assets/p9162074_b_h8_ab.jpg?w=960&amp;h=540" />
-    <episode-num system="onscreen">S2 E7</episode-num>
-    <previously-shown />
-    <rating system="USA Parental Rating">
-      <value>TVPG</value>
-    </rating>
-    <rating system="Film &amp; Publication Board">
-      <value>10</value>
-    </rating>
-    <rating system="Canadian Parental Rating">
-      <value>PG</value>
-    </rating>
-    <rating system="Freiwillige Selbstkontrolle Fernsehen">
-      <value>12</value>
-    </rating>
-    <rating system="Australian Classification Board">
-      <value>M 15+</value>
-    </rating>
-    <rating system="Freiwillige Selbstkontrolle der Filmwirtschaft">
-      <value>12</value>
-    </rating>
-    <rating system="방송통신심의위원회">
-      <value>12</value>
-    </rating>
-    <rating system="Kijkwijzer">
-      <value>12</value>
-    </rating>
-    <rating system="Departamento de Justiça, Classificação, Títulos e Qualificação">
-      <value>L</value>
-    </rating>
-  </programme>
-  <programme start="20261128105700 -0300" stop="20261128112000 -0300" channel="PublicDirect.5dcc9d45e7f72f13df740d70">
-    <title lang="en">Naruto</title>
-    <sub-title lang="en">Dancing Leaf, Squirming Sand</sub-title>
-    <desc lang="es">La lucha entre Shikamaru y Temari termina y el público es realmente sorprendido con la rendición de Shikamaru; la próxima batalla será entre Sasuke y Gaara, pero nadie puede encontrar a Sasuke, que corre el riesgo de ser descalificado.</desc>
-    <credits>
-      <director>Hayato Date</director>
-      <director>Yoshihisa Matsumoto</director>
-      <actor>Junko Takeuchi</actor>
-      <actor>Noriaki Sugiyama</actor>
-      <actor>Chie Nakamura</actor>
-    </credits>
-    <date>2003</date>
-    <category lang="en">Series</category>
-    <category lang="en">Anime</category>
-    <category lang="en">Adventure</category>
-    <category lang="en">Martial arts</category>
-    <category lang="en">Action</category>
-    <category lang="en">Comedy</category>
-    <category lang="en">Fantasy</category>
-    <icon src="http://dtil.tmsimg.com/assets/p9162074_b_h8_ab.jpg?w=960&amp;h=540" />
-    <episode-num system="onscreen">S2 E8</episode-num>
-    <previously-shown />
-    <rating system="USA Parental Rating">
-      <value>TVPG</value>
-    </rating>
-    <rating system="Canadian Parental Rating">
-      <value>PG</value>
-    </rating>
-    <rating system="Freiwillige Selbstkontrolle Fernsehen">
-      <value>12</value>
-    </rating>
-    <rating system="Australian Classification Board">
-      <value>M 15+</value>
-    </rating>
-    <rating system="Freiwillige Selbstkontrolle der Filmwirtschaft">
-      <value>12</value>
-    </rating>
-    <rating system="방송통신심의위원회">
-      <value>12</value>
-    </rating>
-    <rating system="Kijkwijzer">
-      <value>12</value>
-    </rating>
-    <rating system="Departamento de Justiça, Classificação, Títulos e Qualificação">
-      <value>L</value>
-    </rating>
   </programme>
   <programme start="20261128112000 -0300" stop="20261128114600 -0300" channel="PublicDirect.5dcc9d45e7f72f13df740d70">
     <title lang="en">Naruto</title>
@@ -30586,16 +30127,6 @@
       <value>15</value>
     </rating>
   </programme>
-  <programme start="20261128103600 -0300" stop="20261128113700 -0300" channel="PublicDirect.5fa93eee31589e2105958c0e">
-    <title lang="es">Alerta aeropuerto 3: Perú</title>
-    <sub-title lang="es">Pequeñas víctimas</sub-title>
-    <desc lang="es">Una mujer es detenida con sus dos pequeños hijos al intentar llevar droga al exterior, una joven entra en crisis de llanto, y un joven que estuvo preso por narcotráfico es revisado minuciosamente por los oficiales.</desc>
-    <date>2019</date>
-    <episode-num system="onscreen">E15</episode-num>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
   <programme start="20261128113700 -0300" stop="20261128123900 -0300" channel="PublicDirect.5fa93eee31589e2105958c0e">
     <title lang="es">Gordon Ramsay: Sabores extremos</title>
     <sub-title lang="es">Hawái</sub-title>
@@ -31177,29 +30708,6 @@
     <episode-num system="onscreen">E7</episode-num>
     <rating system="MJColombia">
       <value>+14</value>
-    </rating>
-  </programme>
-  <programme start="20261128104900 -0300" stop="20261128111200 -0300" channel="PublicDirect.611041b791c77e57b0831623">
-    <title lang="nl">Oiled Up And F**k*d After Tennis</title>
-    <desc lang="nl">A demanding Kayley Gunner arrives early for her massage appointment and catches a glimpse of masseur Mike Ox's big d... as he changes. Once she sees how hung he is, there's no way she's leaving without a taste.</desc>
-    <credits>
-      <actor>Mike Ox</actor>
-    </credits>
-    <category lang="nl">Erotiek</category>
-    <category lang="nl">Erotisch</category>
-    <icon src="https://staticqbr-prod-nl.gnp.cloud.ziggogo.tv/image-service/ImagesEPG/EventImages/p34190245_b_v12_ab.jpg?supportsTransparency=false" />
-    <rating>
-      <value>18</value>
-    </rating>
-  </programme>
-  <programme start="20261128111200 -0300" stop="20261128113700 -0300" channel="PublicDirect.611041b791c77e57b0831623">
-    <title lang="nl">Broken Sex Promises</title>
-    <desc lang="nl">Alex Legend is in a compromising position, his girlfriend has forced him into a vow of celibacy. That is what you get when you f... hot women without including your wife.</desc>
-    <category lang="nl">Erotiek</category>
-    <category lang="nl">Erotisch</category>
-    <icon src="https://staticqbr-prod-nl.gnp.cloud.ziggogo.tv/image-service/ImagesEPG/EventImages/p28583521_b_v12_ab.jpg?supportsTransparency=false" />
-    <rating>
-      <value>18</value>
     </rating>
   </programme>
   <programme start="20261128113700 -0300" stop="20261128120000 -0300" channel="PublicDirect.611041b791c77e57b0831623">
@@ -33797,15 +33305,6 @@
       <value>18</value>
     </rating>
   </programme>
-  <programme start="20261128100300 -0300" stop="20261128114200 -0300" channel="PublicDirect.650a768cd537cb17d491e369">
-    <title lang="pt">Queens Of The Stone Age - Zénith Paris 2013</title>
-    <desc lang="pt">Get your fill of riff-oriented heavy rock with this dark and moody performance by Queens of the Stone Age. Best enjoyed with the volume turned up high.</desc>
-    <category lang="pt">Música</category>
-    <icon src="https://mage.stream.nos.pt/mage/v1/Images?sourceUri=http%3A%2F%2Fvip.pam.local.internal%2FPAM.Images%2FStore%2F6c1a87fd9f644cc292ad196f3b46a624&amp;profile=ott_1_452x340&amp;client_id=xe1dgrShwdR1DVOKGmsj8Ut4QLlGyOFI.pt" />
-    <rating system="Imdb">
-      <value>M3</value>
-    </rating>
-  </programme>
   <programme start="20261128114200 -0300" stop="20261128124200 -0300" channel="PublicDirect.650a768cd537cb17d491e369">
     <title lang="pt">The Strokes - Live at Landmark Music Festival</title>
     <desc lang="pt">And as with other hugely successful rock bands, it was the lead singer who was in charge of pumping up the crowd, with Julian Casablancas yelling things like “D.C., let’s rock!” and “What’s up, D.C.?!” The crowd went wild, but to Casablancas, it was clearly a joke.</desc>
@@ -34388,16 +33887,6 @@
     <category lang="es">C.Ficción</category>
     <icon src="http://www.reportv.com.ar/buscador/img/Programas/36675215.jpg" />
     <country lang="es">EE. UU</country>
-  </programme>
-  <programme start="20261128105100 -0300" stop="20261128113900 -0300" channel="PublicDirect.76f85d8e18ca914171dde970">
-    <title lang="es">Supervivencia al desnudo</title>
-    <sub-title lang="es">El monstruo</sub-title>
-    <desc lang="es">Dos personas, un budista de California y un pescador de Oregón, tratan de sobrevivir en el implacable interior de Australia, sin apenas comida y con cocodrilos de agua salada amenazándolos.</desc>
-    <date>2017</date>
-    <episode-num system="onscreen">E7</episode-num>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
   </programme>
   <programme start="20261128113900 -0300" stop="20261128122500 -0300" channel="PublicDirect.76f85d8e18ca914171dde970">
     <title lang="es">Contrabando en la frontera</title>
@@ -35029,15 +34518,6 @@
       <value>+14</value>
     </rating>
   </programme>
-  <programme start="20261128093300 -0300" stop="20261128113500 -0300" channel="PublicDirect.7af273823473ac60f6ed4a64">
-    <title lang="es">Los duros</title>
-    <desc lang="es">Patrick Sauvage, un exsoldado, es contratado para proteger a un excampeón de pesos pesados que tiene varios problemas con un peligroso magnate del mundo del hip hop.</desc>
-    <date>2006</date>
-    <country lang="es">Estados Unidos</country>
-    <rating system="MJColombia">
-      <value>+18</value>
-    </rating>
-  </programme>
   <programme start="20261128113500 -0300" stop="20261128133700 -0300" channel="PublicDirect.7af273823473ac60f6ed4a64">
     <title lang="es">Un hombre diferente</title>
     <desc lang="es">Un agente de la DEA emprende una sangrienta venganza luego de que miembros de un cártel asesinan a su esposa.</desc>
@@ -35305,12 +34785,6 @@
     <rating system="MJColombia">
       <value>+18</value>
     </rating>
-  </programme>
-  <programme start="20261128102100 -0300" stop="20261128110600 -0300" channel="PublicDirect.7e4fe7ff47c91a001130c27b">
-    <title lang="es">Joyas Sobre Ruedas</title>
-    <sub-title lang="es">1968 Corvette</sub-title>
-    <desc lang="es">T13 -Ep.8: 1968 Corvette. Mike y Edd no se ponen de acuerdo: ¿qué es lo que define a un auto deportivo? Mike le lleva a Edd un Corvette de 1968, que para él es el mejor exponente.</desc>
-    <episode-num system="onscreen">S13 E8</episode-num>
   </programme>
   <programme start="20261128110600 -0300" stop="20261128115500 -0300" channel="PublicDirect.7e4fe7ff47c91a001130c27b">
     <title lang="es">Justin y Nick: Supermecánicos</title>
@@ -37090,9 +36564,6 @@
       <value>18</value>
     </rating>
   </programme>
-  <programme start="20261128090000 -0300" stop="20261128110200 -0300" channel="PublicDirect.9b6311dbc0425cf6e545649a">
-    <title lang="es">Luna de Miel en Familia</title>
-  </programme>
   <programme start="20261128110200 -0300" stop="20261128133900 -0300" channel="PublicDirect.9b6311dbc0425cf6e545649a">
     <title lang="es">Mujer Maravilla 1984</title>
     <desc lang="es">Sinopsis no disponible.</desc>
@@ -37235,16 +36706,6 @@
     <star-rating system="MX">
       <value>7.0</value>
     </star-rating>
-  </programme>
-  <programme start="20261128100000 -0300" stop="20261128110000 -0300" channel="PublicDirect.9c28a0d10a09856e98930cdc">
-    <title lang="es">Betty's Call</title>
-    <sub-title lang="es">Von Müttern und Töchtern</sub-title>
-    <desc lang="es">Paula es trasladada al hospital Karlsklinik. Emily y Frank están nerviosos y emocionados, por lo que tratan de que ella se quede lo más cómoda posible. La situación se vuelve complicada para Betty.</desc>
-    <date>2020</date>
-    <episode-num system="onscreen">E13</episode-num>
-    <rating system="MJColombia">
-      <value>+18</value>
-    </rating>
   </programme>
   <programme start="20261128110000 -0300" stop="20261128120000 -0300" channel="PublicDirect.9c28a0d10a09856e98930cdc">
     <title lang="es">Betty's Call</title>
@@ -37717,9 +37178,6 @@
     <rating system="MJColombia">
       <value>AGE227</value>
     </rating>
-  </programme>
-  <programme start="20261128105000 -0300" stop="20261128112000 -0300" channel="PublicDirect.9cd6da14085f95bfe651ca1e">
-    <title lang="es">Bundesliga Preview Show</title>
   </programme>
   <programme start="20261128112000 -0300" stop="20261128132500 -0300" channel="PublicDirect.9cd6da14085f95bfe651ca1e">
     <title lang="es">Hamburgo vs. Bayern de Múnich</title>
@@ -39311,24 +38769,6 @@
     <icon src="http://www.reportv.com.ar/buscador/img/Programas/9204487.jpg" />
     <country lang="es">EE. UU</country>
     <episode-num system="onscreen">S18 E3</episode-num>
-  </programme>
-  <programme start="20261128094700 -0300" stop="20261128111700 -0300" channel="PublicDirect.a4e711feeaae6c78b06460eb">
-    <title lang="en">Huge Loads for Hot MILFs</title>
-    <desc lang="es">Son sexis, ronronean, se acuestan y piden leche. ¿Gatitas? Sí, las mejores y más calientes MILF están bien humectadas esperando por su comida.</desc>
-    <credits>
-      <actor>Richelle Ryan</actor>
-      <actor>Nina Elle</actor>
-      <actor>Taylor Wane</actor>
-    </credits>
-    <date>2015</date>
-    <category lang="en">Movie</category>
-    <category lang="en">Adults only</category>
-    <category lang="en">Erotic</category>
-    <icon src="http://dtil.tmsimg.com/assets/p13331451_b_h8_aa.jpg?w=960&amp;h=540" />
-    <previously-shown />
-    <rating system="Departamento de Justiça, Classificação, Títulos e Qualificação">
-      <value>18</value>
-    </rating>
   </programme>
   <programme start="20261128111700 -0300" stop="20261128124700 -0300" channel="PublicDirect.a4e711feeaae6c78b06460eb">
     <title lang="en">After Class D-Tension!</title>
@@ -42902,16 +42342,6 @@
     <icon src="http://www.reportv.com.ar/buscador/img/Programas/22199430.jpg" />
     <country lang="es">EE. UU</country>
   </programme>
-  <programme start="20261128103000 -0300" stop="20261128112000 -0300" channel="PublicDirect.bf407e29eec656d628dfa2d7">
-    <title lang="es">Chicago Med</title>
-    <sub-title lang="es">Fin del día, puede pasar cualquier cosa</sub-title>
-    <desc lang="es">Scott ayuda a la hija de un jefe de la mafia. Una abuela llega a Med desesperada por salvar a su nieto. Choi lidia con algunas noticias impactantes sobre su padre. Halstead y Taylor cuidan de la compañera de secundaria de Maggie.</desc>
-    <date>2022</date>
-    <episode-num system="onscreen">E20</episode-num>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
   <programme start="20261128112000 -0300" stop="20261128121000 -0300" channel="PublicDirect.bf407e29eec656d628dfa2d7">
     <title lang="es">Chicago Med</title>
     <sub-title lang="es">Mentir no te protege de la verdad</sub-title>
@@ -43601,27 +43031,6 @@
     <rating system="MJColombia">
       <value>+14</value>
     </rating>
-  </programme>
-  <programme start="20261128102400 -0300" stop="20261128111200 -0300" channel="PublicDirect.c4712375281c919db4593df8">
-    <title lang="es">Pioneros de Polonia</title>
-    <sub-title lang="es">Episodio 5</sub-title>
-    <desc lang="es">Esta serie documental sigue a un conjunto de personas que intenta sobrevivir un largo y duro año en las hermosas y salvajes montañas de Bieszczady Siga esta historia de autosuficiencia y superación personal.</desc>
-    <date>2015</date>
-    <category lang="es">Documental</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/9274881.jpg" />
-    <country lang="es">Polonia</country>
-    <episode-num system="onscreen">S1</episode-num>
-  </programme>
-  <programme start="20261128111200 -0300" stop="20261128113600 -0300" channel="PublicDirect.c4712375281c919db4593df8">
-    <title lang="es">Mi casa en la montaña</title>
-    <title lang="xx">De la pradera a la montaña</title>
-    <sub-title lang="es">De la pradera a la monta�a</sub-title>
-    <desc lang="es">En cada episodio, se envía a los propietarios potenciales en un viaje rocoso para visitar tres propiedades inmobiliarias Cada casa cuenta con su propio encanto y desafíos Desde mansiones de troncos hasta pequeñas cabañas.</desc>
-    <date>2014</date>
-    <category lang="es">Reality Show</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/2240782.jpg" />
-    <country lang="es">EE. UU</country>
-    <episode-num system="onscreen">S1 E9</episode-num>
   </programme>
   <programme start="20261128113600 -0300" stop="20261128120000 -0300" channel="PublicDirect.c4712375281c919db4593df8">
     <title lang="es">Tocinolandia</title>
@@ -46170,16 +45579,6 @@
     <icon src="http://www.reportv.com.ar/buscador/img/Programas/6497773.jpg" />
     <country lang="es">EE. UU</country>
   </programme>
-  <programme start="20261128102800 -0300" stop="20261128112000 -0300" channel="PublicDirect.d56376275161ef53614ac137">
-    <title lang="es">Víctimas del amor</title>
-    <sub-title lang="es">Sé mi salvador</sub-title>
-    <desc lang="es">Un hombre mayor seduce a una adolescente. Los dos acuerdan mantener su relación en secreto ante los padres de ella, pero el plan falla cuando queda embarazada.</desc>
-    <date>2019</date>
-    <episode-num system="onscreen">E3</episode-num>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
   <programme start="20261128112000 -0300" stop="20261128121100 -0300" channel="PublicDirect.d56376275161ef53614ac137">
     <title lang="es">Casados con secretos</title>
     <sub-title lang="es">Dos caras</sub-title>
@@ -47337,14 +46736,6 @@
       <value>AGE228</value>
     </rating>
   </programme>
-  <programme start="20261128101500 -0300" stop="20261128110500 -0300" channel="PublicDirect.e221e27dc18d5a97a4054237">
-    <title lang="es">Denominación de origen</title>
-    <desc lang="es">Los jugadores de España relatan presión, críticas y desafíos personales, desde Dani Olmo hasta Marc Cucurella, y cómo superaron la adversidad.</desc>
-    <date>2026</date>
-    <rating system="MJColombia">
-      <value>TE</value>
-    </rating>
-  </programme>
   <programme start="20261128110500 -0300" stop="20261128120500 -0300" channel="PublicDirect.e221e27dc18d5a97a4054237">
     <title lang="es">El comodín de la 1</title>
     <desc lang="es">Concurso de cultura general en el que se enfrentan los concursantes y que cuenta con varios comodines que le harán acumular dinero.</desc>
@@ -48109,16 +47500,6 @@
   <programme start="20261202025000 -0300" stop="20261202043500 -0300" channel="PublicDirect.ed2f1446ddbf0b5ac126fcdf">
     <title lang="es">Mal Ejemplo</title>
   </programme>
-  <programme start="20261128101500 -0300" stop="20261128111000 -0300" channel="PublicDirect.edc3a37181c9a6915fb578c6">
-    <title lang="es">Paisajes por descubrir</title>
-    <sub-title lang="es">Islandia: Hielo</sub-title>
-    <desc lang="es">Islandia es la isla volcánica más grande del mundo. Los treinta volcanes activos de esta ardiente isla generan un tercio de la lava del mundo. Pero si Islandia fue construida por volcanes, fue el hielo el que la esculpió.</desc>
-    <date>2017</date>
-    <episode-num system="onscreen">E2</episode-num>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
   <programme start="20261128111000 -0300" stop="20261128120500 -0300" channel="PublicDirect.edc3a37181c9a6915fb578c6">
     <title lang="es">Paisajes por descubrir</title>
     <sub-title lang="es">Bahía de Fundy</sub-title>
@@ -48760,10 +48141,6 @@
       <value>+14</value>
     </rating>
   </programme>
-  <programme start="20261128091400 -0300" stop="20261128111400 -0300" channel="PublicDirect.ef0023b214fe77f7918ee36f">
-    <title lang="es">Una pareja dispareja</title>
-    <desc lang="es">Félix Vargas, un ginecólogo estructurado, perfeccionista y de sólidos valores, se separa de su esposa y termina viviendo con su hermano Óscar, un periodista deportivo desordenado, mujeriego y egocéntrico.</desc>
-  </programme>
   <programme start="20261128111400 -0300" stop="20261128124900 -0300" channel="PublicDirect.ef0023b214fe77f7918ee36f">
     <title lang="es">Shrek</title>
     <desc lang="es">En el pantano alejado donde vive, el ogro verde y solitario Shrek recibe la visita de una horda de personajes de cuentos de hadas que dicen que sus casas son amenazadas por el diabólico Lord Farquaad. Para empeorar las cosas, Shrek está en la misma situación y, acompañado por un burro fiel, pero que no para de hablar, decide hacerle una propuesta al villano: rescatará a la bella princesa Fiona, que fue prometida a Farquaad. Pero, cuando Shrek y el burro logran rescatarla, queda claro que no solo él está enamorado de ella, sino que Fiona también guarda un gran secreto.</desc>
@@ -48984,13 +48361,6 @@
   <programme start="20261130094000 -0300" stop="20261130112300 -0300" channel="PublicDirect.ef0023b214fe77f7918ee36f">
     <title lang="es">Fuego Con Fuego</title>
     <desc lang="es">Un bombero Josh Duhamel, Transformers cambia de identidad al testificar contra un criminal neonazi Vincent DOnofrio, Hombres de negro. Bajo amenaza, decide acabar con la pandilla, mientras se involucra con un detective Bruce Willis y una policía Ro</desc>
-  </programme>
-  <programme start="20261128090000 -0300" stop="20261128113800 -0300" channel="PublicDirect.fd80dec5e49afad511890000">
-    <title lang="es">Henry y Klauss: Maestros de la Magia</title>
-    <date>2026</date>
-    <rating system="MJColombia">
-      <value>TE</value>
-    </rating>
   </programme>
   <programme start="20261128113800 -0300" stop="20261128145100 -0300" channel="PublicDirect.fd80dec5e49afad511890000">
     <title lang="es">El callejón de las almas perdidas</title>
@@ -49667,13 +49037,6 @@
     <rating system="US">
       <value>TV-PG</value>
     </rating>
-  </programme>
-  <programme start="20261128100200 -0300" stop="20261128112300 -0300" channel="RealWild.us">
-    <title lang="en">The Gentle Bear Man of Emo</title>
-    <desc lang="en">Michael's connection with wild animals on his Emo property helped him heal his soul after a tragic event.</desc>
-    <date>2013</date>
-    <category lang="en">Explore</category>
-    <icon src="https://d11hei8e1dyf6i.cloudfront.net/RWILD/SYNTGBS001EP001.jpg" />
   </programme>
   <programme start="20261128112300 -0300" stop="20261128115500 -0300" channel="RealWild.us">
     <title lang="en">The Tracker’s Diary: Bears Of Katmai</title>
@@ -50601,10 +49964,6 @@
       <value>NR</value>
     </rating>
   </programme>
-  <programme start="20261128080519 -0300" stop="20261128113049 -0300" channel="RedBullChileEspanol.cl">
-    <title lang="es">Red Bull Rampage 2026: Competencia Femenina</title>
-    <desc lang="es">Las mejores riders de MTB freeride del mundo se enfrentan al desierto de Utah, superando enormes descensos, líneas técnicas y algunos de los terrenos más exigentes de Red Bull Rampage.</desc>
-  </programme>
   <programme start="20261128113049 -0300" stop="20261128123138 -0300" channel="RedBullChileEspanol.cl">
     <title lang="es">Fabio Wibmer – Video Game: El detrás de cámaras</title>
     <desc lang="es">Fabio Wibmer y su equipo revelan el proceso detrás de Video Game, una de las producciones de bike más creativas de 2022, filmada durante 70 días y llena de retos técnicos y visuales.</desc>
@@ -50705,14 +50064,55 @@
     <title lang="es">Red Bull Dance Your Style World Final 2026 en Zurich</title>
     <desc lang="es">Los mejores bailarines de todo el mundo se enfrentan en la Final Mundial de Red Bull Dance Your Style 2026, donde el público decide quién se corona campeón del baile urbano.</desc>
   </programme>
-  <programme channel="RedBullWorldEnglish.int" start="20261128100000 -0300" stop="20261128120000 -0300">
-    <title lang="cs">Program Red Bull TV</title>
+  <programme start="20261128113940 -0300" stop="20261128120047 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">Sleeping lion</title>
+    <sub-title lang="en">Reel Rock S9E8</sub-title>
+    <desc lang="en">Big wall climbing legend Chris Sharma introduces his mega new project in Siurana, Spain: the Sleeping Lion.</desc>
   </programme>
-  <programme channel="RedBullWorldEnglish.int" start="20261128120000 -0300" stop="20261128140000 -0300">
-    <title lang="cs">Program Red Bull TV</title>
+  <programme start="20261128120047 -0300" stop="20261128122614 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">ABC of... Skateboarding</title>
+    <sub-title lang="en">ABC of... S1E13</sub-title>
+    <desc lang="en">Take a look at the history of skateboarding, from the pioneers of sidewalk surfing to today's skateboarders.</desc>
   </programme>
-  <programme channel="RedBullWorldEnglish.int" start="20261128140000 -0300" stop="20261128153020 -0300">
-    <title lang="cs">Program Red Bull TV</title>
+  <programme start="20261128122614 -0300" stop="20261128124153 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">Andy Anderson skates in Venice Beach</title>
+    <sub-title lang="en">Skate Tales S4E1</sub-title>
+    <desc lang="en">Madars Apse meets Andy Anderson, the skateboarding phenom for all seasons who made being an outsider cool.</desc>
+  </programme>
+  <programme start="20261128124153 -0300" stop="20261128125740 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">Milton Martinez – street legend born into skating</title>
+    <sub-title lang="en">Skate Tales S4E2</sub-title>
+    <desc lang="en">From skate shop to global fame, Milton Martinez retraces his skateboarding success from where it all began.</desc>
+  </programme>
+  <programme start="20261128125740 -0300" stop="20261128131205 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">Peter Hewitt – the underground legend in San Diego</title>
+    <sub-title lang="en">Skate Tales S4E3</sub-title>
+    <desc lang="en">Peter Hewitt returns to his hometown of San Diego to skate the spots that defined his legendary career.</desc>
+  </programme>
+  <programme start="20261128131205 -0300" stop="20261128132658 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">Evan Mock – NYC skater blending style and stardom</title>
+    <sub-title lang="en">Skate Tales S4E4</sub-title>
+    <desc lang="en">Evan Mock's unique blend of skate style and NYC's A-list charm redefines cool with effortless flair.</desc>
+  </programme>
+  <programme start="20261128132658 -0300" stop="20261128141428 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">Rolling Away</title>
+    <sub-title lang="en">Ryan Sheckler’s skate epic</sub-title>
+    <desc lang="en">Dive into the soul of skateboarding with Ryan Sheckler to discuss the importance of skate videos.</desc>
+  </programme>
+  <programme start="20261128141428 -0300" stop="20261128143734 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">Atita Verghese in Bangalore</title>
+    <sub-title lang="en">Skate Tales S3E6</sub-title>
+    <desc lang="en">Atita Verghese is India’s foremost female skateboarder and an inspiration to millions.</desc>
+  </programme>
+  <programme start="20261128143734 -0300" stop="20261128150955 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">Join the Red Bull Skate team on tour</title>
+    <sub-title lang="en">Red Bull Drop In Tour S1E1</sub-title>
+    <desc lang="en">In this special no-filters look at life on tour, we let you inside the van with the Red Bull Skate team.</desc>
+  </programme>
+  <programme start="20261128150955 -0300" stop="20261128153020 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">Split Lane: Today's Parks 10 Year Anniversary</title>
+    <sub-title lang="en">Reinventing snow and bike courses</sub-title>
+    <desc lang="en">The untold story of Today’s Parks: how visionaries transform snow and bike courses with innovative designs.</desc>
   </programme>
   <programme start="20261128153020 -0300" stop="20261128160657 -0300" channel="RedBullWorldEnglish.int">
     <title lang="en">Veeco: A Volcom Filmmaking Documentary</title>
@@ -50984,11 +50384,6 @@
     <title lang="en">Under Black Flag</title>
     <sub-title lang="en">A retrospective snowboard film – 20 years in the making</sub-title>
     <desc lang="en">Top Pirate Crew snowboard shots explode into an epic, timeless thrill – Gigi Rüf, Elias Elhardt and more.</desc>
-  </programme>
-  <programme start="20261128101500 -0300" stop="20261128111500 -0300" channel="SkySportsF1.uk">
-    <title lang="en">The F1 Show: Qatar</title>
-    <desc lang="en">The F1 Show positions itself at the centre of the Qatar Grand Prix, providing a sneak peek of the paddock and the personalities involved at the heart of the race.</desc>
-    <episode-num system="onscreen">234</episode-num>
   </programme>
   <programme start="20261128111500 -0300" stop="20261128131000 -0300" channel="SkySportsF1.uk">
     <title lang="en">Qatar F1 GP: Practice 3</title>
@@ -51324,11 +50719,6 @@
     <desc lang="en">Highlights from the decisive round of the 2026 Ferrari Challenge, known as the Finali Mondiali - taking place at Circuit de Barcelona-Catalunya.</desc>
     <episode-num system="onscreen">36</episode-num>
   </programme>
-  <programme start="20261128083000 -0300" stop="20261128113000 -0300" channel="SkySportsMainEvent.uk@TvVoo">
-    <title lang="en">Preston NE v Norwich</title>
-    <desc lang="en">Preston North End return to Deepdale after collecting their first away win of the season, a 4-0 win at Cardiff, to take on an in-form Norwich City - who were held by QPR midweek.</desc>
-    <episode-num system="onscreen">43</episode-num>
-  </programme>
   <programme start="20261128113000 -0300" stop="20261128130000 -0300" channel="SkySportsMainEvent.uk@TvVoo">
     <title lang="en">Qatar F1 GP: Practice 3</title>
     <desc lang="en">The third and final F1 practice during Qatar Grand Prix weekend. This season's world champion Kimi Antonelli was the man to beat Friday, setting the pace in both sessions.</desc>
@@ -51538,11 +50928,6 @@
     <title lang="en">Sky Sports News</title>
     <desc lang="en">Round-up of the sports news with live analysis and comments, plus extended interviews with the headline makers.</desc>
     <episode-num system="onscreen">122</episode-num>
-  </programme>
-  <programme start="20261128083000 -0300" stop="20261128113000 -0300" channel="SkySportsMainEventUHD.uk">
-    <title lang="en">Preston NE v Norwich</title>
-    <desc lang="en">Preston North End return to Deepdale after collecting their first away win of the season, a 4-0 win at Cardiff, to take on an in-form Norwich City - who were held by QPR midweek.</desc>
-    <episode-num system="onscreen">43</episode-num>
   </programme>
   <programme start="20261128113000 -0300" stop="20261128130000 -0300" channel="SkySportsMainEventUHD.uk">
     <title lang="en">Qatar F1 GP: Practice 3</title>
@@ -52157,11 +51542,6 @@
     <title lang="en">Premier League Years 2025-2026</title>
     <desc lang="en">Revisit the annals of Premier League history with the 2025-2026 season, a campaign that saw Mikel Arteta's Arsenal end a 22-year wait for top-flight glory.</desc>
     <episode-num system="onscreen">34</episode-num>
-  </programme>
-  <programme start="20261128100000 -0300" stop="20261128110000 -0300" channel="SkySportsTennis.uk">
-    <title lang="en">Best of Serena Williams</title>
-    <desc lang="en">Entering the 2002 Miami Open semi-final 22 matches unbeaten, Venus Williams came unstuck against younger sister Serena - who ended a three-year wait for victory over her sibling.</desc>
-    <episode-num system="onscreen">1</episode-num>
   </programme>
   <programme start="20261128110000 -0300" stop="20261128120000 -0300" channel="SkySportsTennis.uk">
     <title lang="en">Best of Serena Williams</title>
@@ -53385,11 +52765,6 @@
     <sub-title lang="en">An unprecedented look at SailGP and the sport's best athletes</sub-title>
     <desc lang="en">When Brazil replace Martine with Paul, she walks away. But injuries at USA bring her back as their driver, setting up a Geneva showdown with the man who took her seat.</desc>
     <icon src="https://tv.assets.pressassociation.io/0bb077ac-ec69-5765-b89c-7e51599d0a8c.jpg" />
-  </programme>
-  <programme start="20261128104500 -0300" stop="20261128111500 -0300" channel="TNTSports3.uk@TvVoo">
-    <title lang="en">SailGP - Racing On The Edge</title>
-    <desc lang="en">When Brazil replace Martine with Paul, she walks away. But injuries at USA bring her back as their driver, setting up a Geneva showdown with the man who took her seat.</desc>
-    <episode-num system="onscreen">S06E07</episode-num>
   </programme>
   <programme start="20261128111500 -0300" stop="20261128130000 -0300" channel="TNTSports3.uk@TvVoo">
     <title lang="en">Alpine Skiing World Cup</title>
@@ -55334,16 +54709,6 @@
   <programme start="20261201023000 -0300" stop="20261201030000 -0300" channel="TelehitMusica.mx@SD">
     <title lang="es">Playlist Telehit</title>
   </programme>
-  <programme start="20261128104500 -0300" stop="20261128110000 -0300" channel="Vavoo.uk.TNTSPORTS4@TvVoo">
-    <title lang="en">TNT Sports Cricket Reload</title>
-    <desc lang="en">A look back at the third T20 between Australia and England, as Harry Brook's side looked to make their mark at the Gabba.</desc>
-    <episode-num system="onscreen">S25E239</episode-num>
-  </programme>
-  <programme start="20261128110000 -0300" stop="20261128113000 -0300" channel="Vavoo.uk.TNTSPORTS4@TvVoo">
-    <title lang="en">The Rugby Breakdown: Best Of</title>
-    <desc lang="en">A look back at the best of The Rugby Breakdown, featuring exclusive behind-the-scenes access to Gallagher PREM sides and their players.</desc>
-    <episode-num system="onscreen">0</episode-num>
-  </programme>
   <programme start="20261128113000 -0300" stop="20261128121500 -0300" channel="Vavoo.uk.TNTSPORTS4@TvVoo">
     <title lang="en">Bobsleigh: IBSF World Cup</title>
     <desc lang="en">The deciding second run of the two-man bobsleigh at the IBSF World Cup opener in Altenberg, Germany. Can Great Britain finish on the podium?</desc>
@@ -56235,15 +55600,6 @@
       <value>AGE228</value>
     </rating>
   </programme>
-  <programme start="20261128080000 -0300" stop="20261128110000 -0300" channel="XITE80sFlashback.us">
-    <title lang="en">80s Weekend Boost</title>
-    <desc lang="en">Pull up a seat. The rebels, the dreamers and the biggest 80s music videos are all here to kick-start your weekend.</desc>
-    <category lang="en">Music</category>
-    <icon src="https://demp3evtv0qgp.cloudfront.net/epg-triple-image-3-lines-totally-80-s-iconic-music-videos-2.jpg" />
-    <rating system="US">
-      <value>TV-PG</value>
-    </rating>
-  </programme>
   <programme start="20261128110000 -0300" stop="20261128140000 -0300" channel="XITE80sFlashback.us">
     <title lang="en">80s Morning Mixtape</title>
     <desc lang="en">Get up and going with your morning fix of iconic 80s music videos.</desc>
@@ -56942,15 +56298,6 @@
     <desc lang="en">Log on to the classics that defined a generation.</desc>
     <category lang="en">Music</category>
     <icon src="https://demp3evtv0qgp.cloudfront.net/T90BK/horizontal-90s-dial-up-classics.jpeg" />
-    <rating system="US">
-      <value>TV-14</value>
-    </rating>
-  </programme>
-  <programme start="20261128080000 -0300" stop="20261128110000 -0300" channel="XITEHits.nl@Germany">
-    <title lang="en">Rise &amp; Shine Hits</title>
-    <desc lang="en">Struggling to rise and shine? Let these hits get you through the early hours.</desc>
-    <category lang="en">Music</category>
-    <icon src="https://demp3evtv0qgp.cloudfront.net/XITUS/epg-triple-image-2-lines-glo-rise-shine-hits.jpg" />
     <rating system="US">
       <value>TV-14</value>
     </rating>
@@ -58476,11 +57823,6 @@
       <value>TV-14</value>
     </rating>
   </programme>
-  <programme start="20261128083000 -0300" stop="20261128113000 -0300" channel="unitedkingdom|vavoo_SKY%20SPORTS%20MAIN%20EVENT%7Cgroup%3Auk@TvVoo">
-    <title lang="en">Preston NE v Norwich</title>
-    <desc lang="en">Preston North End return to Deepdale after collecting their first away win of the season, a 4-0 win at Cardiff, to take on an in-form Norwich City - who were held by QPR midweek.</desc>
-    <episode-num system="onscreen">43</episode-num>
-  </programme>
   <programme start="20261128113000 -0300" stop="20261128130000 -0300" channel="unitedkingdom|vavoo_SKY%20SPORTS%20MAIN%20EVENT%7Cgroup%3Auk@TvVoo">
     <title lang="en">Qatar F1 GP: Practice 3</title>
     <desc lang="en">The third and final F1 practice during Qatar Grand Prix weekend. This season's world champion Kimi Antonelli was the man to beat Friday, setting the pace in both sessions.</desc>
@@ -58690,11 +58032,6 @@
     <title lang="en">Sky Sports News</title>
     <desc lang="en">Round-up of the sports news with live analysis and comments, plus extended interviews with the headline makers.</desc>
     <episode-num system="onscreen">122</episode-num>
-  </programme>
-  <programme start="20261128104500 -0300" stop="20261128111500 -0300" channel="unitedkingdom|vavoo_TNT%20SPORTS%203%7Cgroup%3Auk@TvVoo">
-    <title lang="en">SailGP - Racing On The Edge</title>
-    <desc lang="en">When Brazil replace Martine with Paul, she walks away. But injuries at USA bring her back as their driver, setting up a Geneva showdown with the man who took her seat.</desc>
-    <episode-num system="onscreen">S06E07</episode-num>
   </programme>
   <programme start="20261128111500 -0300" stop="20261128130000 -0300" channel="unitedkingdom|vavoo_TNT%20SPORTS%203%7Cgroup%3Auk@TvVoo">
     <title lang="en">Alpine Skiing World Cup</title>
@@ -59058,16 +58395,6 @@
     <sub-title lang="en">Action from run one of the giant slalom at Copper Mountain in Colorado</sub-title>
     <desc lang="en">Action from run one of the giant slalom at Copper Mountain in Colorado.</desc>
     <icon src="https://tv.assets.pressassociation.io/69d4b111-cde9-5676-8067-1db9ff5d8bdf.jpg" />
-  </programme>
-  <programme start="20261128104500 -0300" stop="20261128110000 -0300" channel="unitedkingdom|vavoo_TNT%20SPORT%204%7Cgroup%3Auk@TvVoo">
-    <title lang="en">TNT Sports Cricket Reload</title>
-    <desc lang="en">A look back at the third T20 between Australia and England, as Harry Brook's side looked to make their mark at the Gabba.</desc>
-    <episode-num system="onscreen">S25E239</episode-num>
-  </programme>
-  <programme start="20261128110000 -0300" stop="20261128113000 -0300" channel="unitedkingdom|vavoo_TNT%20SPORT%204%7Cgroup%3Auk@TvVoo">
-    <title lang="en">The Rugby Breakdown: Best Of</title>
-    <desc lang="en">A look back at the best of The Rugby Breakdown, featuring exclusive behind-the-scenes access to Gallagher PREM sides and their players.</desc>
-    <episode-num system="onscreen">0</episode-num>
   </programme>
   <programme start="20261128113000 -0300" stop="20261128121500 -0300" channel="unitedkingdom|vavoo_TNT%20SPORT%204%7Cgroup%3Auk@TvVoo">
     <title lang="en">Bobsleigh: IBSF World Cup</title>
@@ -59474,12 +58801,6 @@
     <desc lang="en">Action from Wednesday's fixtures, including Manchester City v Napoli, Sporting Lisbon v Manchester United, and Club Brugge v Liverpool.</desc>
     <icon src="https://tv.assets.pressassociation.io/bd1d003a-f904-57cf-b24c-4d27d72a058b.jpg" />
   </programme>
-  <programme channel="spain|vavoo_DAZN%20F1%7Cgroup%3Aes@TvVoo" start="20261128093700 -0300" stop="20261128110000 -0300">
-    <title lang="es">Mundial F1 - GP de Catar: Libres 2</title>
-  </programme>
-  <programme channel="spain|vavoo_DAZN%20F1%7Cgroup%3Aes@TvVoo" start="20261128110000 -0300" stop="20261128112700 -0300">
-    <title lang="es">Mundial F1 - GP de Catar: Previo Libres 3</title>
-  </programme>
   <programme channel="spain|vavoo_DAZN%20F1%7Cgroup%3Aes@TvVoo" start="20261128112700 -0300" stop="20261128123900 -0300">
     <title lang="es">Mundial F1 - GP de Catar: Libres 3</title>
   </programme>
@@ -59751,4 +59072,4 @@
   <programme channel="spain|vavoo_EUROSPORT%202%7Cgroup%3Aes@TvVoo" start="20261130190000 -0300" stop="20261130200000 -0300">
     <title lang="es">Copa del mundo de saltos de esquí M - Ruka: Trampolín largo - Día 2</title>
   </programme>
-<programme start="20261128160000 -0300" stop="20261128220000 -0300" channel="RewindTV.cl@SD"><title lang="es">Live</title></programme><programme start="20261128220000 -0300" stop="20261129040000 -0300" channel="RewindTV.cl@SD"><title lang="es">Live</title></programme><programme start="20261129040000 -0300" stop="20261129100000 -0300" channel="RewindTV.cl@SD"><title lang="es">Live</title></programme><programme start="20261129100000 -0300" stop="20261129160000 -0300" channel="RewindTV.cl@SD"><title lang="es">Live</title></programme><programme start="20261129160000 -0300" stop="20261129220000 -0300" channel="RewindTV.cl@SD"><title lang="es">Live</title></programme><programme start="20261129220000 -0300" stop="20261129230000 -0300" channel="RewindTV.cl@SD"><title lang="es">Live</title></programme></tv>
+<programme start="20261128170000 -0300" stop="20261128230000 -0300" channel="RewindTV.cl@SD"><title lang="es">Live</title></programme><programme start="20261128230000 -0300" stop="20261129050000 -0300" channel="RewindTV.cl@SD"><title lang="es">Live</title></programme><programme start="20261129050000 -0300" stop="20261129110000 -0300" channel="RewindTV.cl@SD"><title lang="es">Live</title></programme><programme start="20261129110000 -0300" stop="20261129170000 -0300" channel="RewindTV.cl@SD"><title lang="es">Live</title></programme><programme start="20261129170000 -0300" stop="20261129230000 -0300" channel="RewindTV.cl@SD"><title lang="es">Live</title></programme><programme start="20261129230000 -0300" stop="20261130000000 -0300" channel="RewindTV.cl@SD"><title lang="es">Live</title></programme></tv>
