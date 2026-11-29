@@ -8,7 +8,6 @@ class EsMovistarBackupTest(unittest.TestCase):
     """Las cuatro guías españolas que EPGShare ES1 dejó sin futuro."""
 
     BACKUPS = {
-        "AlJazeera.qa": ("es2", "AlJazeera.qa"),
         "DAZNF1.es@TvVoo": ("es2", "DAZNF1.uk"),
         "Vavoo.es.EUROSPORT1@TvVoo": ("es2", "Eurosport1.fr"),
         "Eurosport2.es@TvVoo": ("es2", "Eurosport2.fr"),
@@ -27,6 +26,17 @@ class EsMovistarBackupTest(unittest.TestCase):
                 chain = update_m3u.epg_source_chain(channel_id)
                 self.assertIn(expected, chain)
                 self.assertGreater(chain.index(expected), 0)
+
+
+class AlJazeeraBackupTest(unittest.TestCase):
+    """es2 dejó de publicar Al Jazeera el 2026-11-06 y el canal quedó sin guía (2026-11-28)."""
+
+    def test_falls_back_to_de1(self):
+        expected = ("de", "Al.Jazeera.de")
+        self.assertEqual(expected, update_m3u.EPGSHARE_BACKUP_CHANNELS["AlJazeera.qa"])
+        chain = update_m3u.epg_source_chain("AlJazeera.qa")
+        self.assertEqual(("es", "Al.Jazeera.English.es"), chain[0])
+        self.assertIn(expected, chain)
 
 
 if __name__ == "__main__":

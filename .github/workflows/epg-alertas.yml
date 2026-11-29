@@ -1,10 +1,10 @@
 name: Alertas de fuentes EPG
-# Una vez al día revisa epg/estado.json: si una fuente lleva ALERT_MIN_FAILURES (8) o más
-# fallos seguidos, abre o actualiza la issue «Fuentes EPG caídas» (etiqueta epg-fuentes-caidas).
-# Cuando ya no queda ninguna, la cierra. No toca archivos del repo.
+# Dos veces al día revisa epg/estado.json y epg-pending.json: si una fuente lleva ALERT_MIN_FAILURES (8)
+# o más fallos seguidos o un canal de Lista 1 tiene menos de 6 h de guía, abre o actualiza la issue
+# (etiqueta epg-fuentes-caidas) con la lista de canales de una sola fuente. Si no queda nada, la cierra.
 on:
   schedule:
-    - cron: "0 13 * * *"
+    - cron: "0 1,13 * * *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check --no-input tzdata
       - name: Revisar fuentes
         id: check
         run: python epg_dispatch.py alerts --body alerta.md
@@ -38,8 +39,8 @@ jobs:
             if [ -n "$number" ]; then
               gh issue edit "$number" --body-file alerta.md
             else
-              gh issue create --title "Fuentes EPG caídas" --label "$label" --body-file alerta.md
+              gh issue create --title "Guía EPG: fuentes caídas o canales sin guía" --label "$label" --body-file alerta.md
             fi
           elif [ -n "$number" ]; then
-            gh issue close "$number" --comment "Todas las fuentes EPG volvieron a responder."
+            gh issue close "$number" --comment "Todas las fuentes EPG responden y ningún canal de Lista 1 está sin guía."
           fi

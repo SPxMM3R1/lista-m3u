@@ -803,6 +803,19 @@ EPG_SOURCES = {
     # PlutoTV es la fuente de parrilla real para los canales lineales Pluto
     # usados por MTV. No se generan bloques de continuidad para esos IDs.
     "pluto": "https://i.mjh.nz/PlutoTV/all.xml.gz",
+    # Segundas fuentes comprobadas (2026-11-29): misma parrilla que la principal en las 24 h
+    # comparadas (inicios ±5 min y títulos). Ver EPG_EXTRA_BACKUP_CHANNELS.
+    "tr3": "https://epgshare01.online/epgshare01/epg_ripper_TR3.xml.gz",
+    "kr1": "https://epgshare01.online/epgshare01/epg_ripper_KR1.xml.gz",
+    "gr1": "https://epgshare01.online/epgshare01/epg_ripper_GR1.xml.gz",
+}
+# Guías FAST de i.mjh.nz (parte «fast», cada 2 h: Samsung TV Plus publica ~7 h hacia
+# adelante). Van aparte de EPGShare para que una caída de uno no deje sin guía al otro.
+FAST_EPG_PART = "fast"
+FAST_EPG_SOURCES = {
+    "samsung": "https://i.mjh.nz/SamsungTVPlus/all.xml.gz",
+    "roku": "https://i.mjh.nz/Roku/all.xml.gz",
+    "plex-mjh": "https://i.mjh.nz/Plex/all.xml.gz",
 }
 CANAL13_MAIN_EPG_SOURCE = "canal13-abierto-oficial"
 CANAL13_MAIN_EPG_URL = (
@@ -1286,7 +1299,10 @@ EPGSHARE_BACKUP_CHANNELS: dict[str, tuple[str, str]] = {
     # EPGShare ES1 quedó sin futuro para estas cuatro señales el 2026-10-20.
     # La guía de Movistar/Orange (es2) rellena el tramo posterior con la
     # parrilla española real.
-    "AlJazeera.qa": ("es2", "AlJazeera.qa"),
+    # Al Jazeera (2026-11-29): es2 dejó de publicar este canal el 2026-11-06 y ES1 tuvo
+    # un hueco: el canal quedó sin guía. DE1 coincide con ES1 en 74/74 inicios y 72/74
+    # títulos de las 48 h comparadas.
+    "AlJazeera.qa": ("de", "Al.Jazeera.de"),
     "DAZNF1.es@TvVoo": ("es2", "DAZNF1.uk"),
     "Vavoo.es.EUROSPORT1@TvVoo": ("es2", "Eurosport1.fr"),
     # Eurosport 1 de Lista 1 es la directa desde 2026-11-08; hereda el relleno del TvVoo.
@@ -1310,6 +1326,26 @@ EPGSHARE_BACKUP_CHANNELS: dict[str, tuple[str, str]] = {
 # Lista 2 con guía Claro: su EPGShare anterior rellena lo que Claro no cubra.
 for _l2_id, _l2_backup in load_epg_l2_backups().items():
     EPGSHARE_BACKUP_CHANNELS.setdefault(_l2_id, _l2_backup)
+# Segunda fuente independiente (2026-11-29, pedido «que no vuelva a pasar»: Autentic History
+# y Al Jazeera quedaron sin guía porque su única fuente se cayó). Cada una se comparó con la
+# guía publicada del canal: mismos inicios (±5 min) y títulos en ≥ 90 % de 24 h. Van al final
+# de la cadena, antes de la guía publicada anterior: solo rellenan lo que falte.
+# `epg-overrides.json` puede sumar más con `"backups": [{"source": …, "source_id": …}]`.
+EPG_EXTRA_BACKUP_CHANNELS: dict[str, list[tuple[str, str]]] = {
+    "NHKWorldJapan.jp": [("tr3", "NHK.WORLD-JAPAN.tr")],  # 86/86 inicios y títulos
+    "ArirangTV.kr": [("kr1", "Arirang.World.kr")],  # 45/45
+    "BBCNews.uk": [("gr1", "BBC.News.gr")],  # 44/45 inicios, 42/45 títulos
+    "PublicDirect.fd80dec5e49afad511890000": [("cl", "Canal.Cinecanal.(Chile).cl")],  # 12/12
+    "PublicDirect.4d0e0db3fdae2beb2450408b": [("cl", "Canal.DHE.cl")],  # 13/13
+    "IPTVOrg.LoveNature.ca-4K": [("roku", "479fe0d11f3f5132a3f36b617547da3b")],  # 33/33
+    "XITENuevoLatino.us": [("plex-mjh", "647f8d22a2fc3fadb4721685-6889479e67ddc0ef2cdbf501")],
+    "XITESiempreLatino.us": [("plex-mjh", "647f8d22a2fc3fadb4721685-68800a594033a6a442ad9237")],
+    "XITE80sFlashback.us": [("plex-mjh", "647f8d22a2fc3fadb4721685-688006e7015fe7e375a1a0ac")],
+    "XITE90sThrowback.us": [("plex-mjh", "647f8d22a2fc3fadb4721685-6889430a3b7708975e7c07e3")],
+    "XITERockxMetal.nl": [("plex-mjh", "647f8d22a2fc3fadb4721685-68800806996f1a2fb393a6e5")],
+    "XITEJustChill.nl": [("plex-mjh", "647f8d22a2fc3fadb4721685-6889467267ddc0ef2cdbf4ff")],
+    "StingrayClassica.ca": [("plex-mjh", "647f8d22a2fc3fadb4721685-62d7f68fb19cbf65dc7bef7d")],
+}
 RED_BULL_CHANNEL_LOCALES = {
     RED_BULL_WORLD_ID: "en",
     RED_BULL_CHILE_ID: "es",
@@ -6989,6 +7025,7 @@ def epg_part_names() -> list[str]:
     """Partes que el runner descarga por separado, en orden de construcción."""
     return [
         EPGSHARE_PART,
+        FAST_EPG_PART,
         *(source.name for source in OFFICIAL_EPG_SOURCES),
         RED_BULL_PART,
         ZAPPING_EPG_SOURCE,
@@ -7011,6 +7048,34 @@ def missing_epg_part(name: str) -> EpgPart:
     return EpgPart(errors={name: detail})
 
 
+_XMLTV_STOP = re.compile(rb'stop="(\d{14}) ?([+-]\d{4})?"')
+
+
+def xmltv_latest_stop(document: bytes) -> datetime | None:
+    """Fin del último programa de un XMLTV (None si no trae ninguno)."""
+    latest: datetime | None = None
+    for match in _XMLTV_STOP.finditer(document):
+        try:
+            value = datetime.strptime(
+                match.group(1).decode() + (match.group(2) or b"+0000").decode(), "%Y%m%d%H%M%S%z")
+        except ValueError:
+            continue
+        if latest is None or value > latest:
+            latest = value
+    return latest
+
+
+def stale_feed_error(document: bytes, now: datetime) -> str | None:
+    """Error si un feed llegó pero no trae nada futuro (2026-11-29: es2 respondía bien
+    y su último programa era del 2026-11-06; nadie lo notó y Al Jazeera quedó sin guía)."""
+    latest = xmltv_latest_stop(document)
+    if latest is None:
+        return "sin programas"
+    if latest <= now:
+        return f"sin programas futuros (el último terminó {latest.astimezone(timezone.utc):%Y-%m-%d %H:%M} UTC)"
+    return None
+
+
 def fetch_epgshare_part(channels: list[Channel], expected_ids: set[str]) -> EpgPart:
     headers = {
         "User-Agent": BROWSER_USER_AGENT,
@@ -7027,6 +7092,13 @@ def fetch_epgshare_part(channels: list[Channel], expected_ids: set[str]) -> EpgP
         for target_id, (source_name, _source_id) in EPGSHARE_BACKUP_CHANNELS.items()
         if target_id in expected_ids and source_name in EPG_SOURCES
     )
+    required.update(
+        source_name
+        for target_id, extras in EPG_EXTRA_BACKUP_CHANNELS.items()
+        if target_id in expected_ids
+        for source_name, _source_id in extras
+        if source_name in EPG_SOURCES
+    )
     skipped = sorted(set(EPG_SOURCES) - required)
     if skipped:
         print("Fuentes EPGShare no requeridas por Lista 1: " + ", ".join(skipped))
@@ -7039,7 +7111,46 @@ def fetch_epgshare_part(channels: list[Channel], expected_ids: set[str]) -> EpgP
             )
             if status != 200 or not compressed.startswith(b"\x1f\x8b"):
                 raise ValueError(f"HTTP {status} sin contenido gzip")
-            part.documents[source_name] = gzip.decompress(compressed)
+            document = gzip.decompress(compressed)
+            stale = stale_feed_error(document, datetime.now(timezone.utc))
+            if stale:
+                raise ValueError(stale)
+            part.documents[source_name] = document
+        except Exception as error:
+            part.errors[source_name] = str(error)
+    return part
+
+
+def fast_source_names_for(expected_ids: set[str]) -> list[str]:
+    """Guías FAST que usa algún canal del alcance (en su cadena de fuentes)."""
+    used = {
+        source_name
+        for target_id in expected_ids
+        for source_name, _source_id in epg_source_chain(target_id)
+        if source_name in FAST_EPG_SOURCES
+    }
+    return [name for name in FAST_EPG_SOURCES if name in used]
+
+
+def fetch_fast_part(expected_ids: set[str]) -> EpgPart:
+    """Descarga solo las guías FAST (i.mjh.nz) que algún canal usa."""
+    headers = {
+        "User-Agent": BROWSER_USER_AGENT,
+        "Accept": "application/gzip,application/octet-stream,*/*",
+    }
+    part = EpgPart()
+    for source_name in fast_source_names_for(expected_ids):
+        try:
+            status, compressed, _ = fetch_bytes(
+                FAST_EPG_SOURCES[source_name], headers, timeout=60, limit=16_777_216
+            )
+            if status != 200 or not compressed.startswith(b"\x1f\x8b"):
+                raise ValueError(f"HTTP {status} sin contenido gzip")
+            document = gzip.decompress(compressed)
+            stale = stale_feed_error(document, datetime.now(timezone.utc))
+            if stale:
+                raise ValueError(stale)
+            part.documents[source_name] = document
         except Exception as error:
             part.errors[source_name] = str(error)
     return part
@@ -7051,6 +7162,8 @@ def fetch_epg_part(
     """Descarga una sola parte; una excepción queda como error de esa parte."""
     if name == EPGSHARE_PART:
         return fetch_epgshare_part(channels, expected_ids)
+    if name == FAST_EPG_PART:
+        return fetch_fast_part(expected_ids)
     official = {source.name: source for source in OFFICIAL_EPG_SOURCES}
     if name in official:
         source = official[name]
@@ -7419,6 +7532,7 @@ def epg_source_chain(target_id: str) -> list[tuple[str, str]]:
             chain.append(("pluto", PLUTO_BACKUP_CHANNELS[target_id]))
         if target_id in EPGSHARE_BACKUP_CHANNELS:
             chain.append(EPGSHARE_BACKUP_CHANNELS[target_id])
+        chain.extend(EPG_EXTRA_BACKUP_CHANNELS.get(target_id, ()))
         # La última guía publicada solo rellena lo que ninguna fuente fresca trae.
         chain.append((PUBLISHED_EPG_FALLBACK_SOURCE, target_id))
     unique: list[tuple[str, str]] = []
@@ -8021,7 +8135,7 @@ def apply_epg_overrides(path: Path = EPG_OVERRIDES_PATH) -> dict[str, tuple[str,
     raw_channels = payload.get("channels", payload)
     if not isinstance(raw_channels, dict):
         raise ValueError(f"{path.name}: channels debe ser un objeto por tvg-id")
-    allowed_sources = set(EPG_SOURCES) | {
+    allowed_sources = set(EPG_SOURCES) | set(FAST_EPG_SOURCES) | {
         ZAPPING_EPG_SOURCE,
         "tecnocentro",
         "ukrainian-official",
@@ -8067,6 +8181,19 @@ def apply_epg_overrides(path: Path = EPG_OVERRIDES_PATH) -> dict[str, tuple[str,
             if not source_id.startswith(GATOTV_ID_PREFIX) or len(source_id) <= len(GATOTV_ID_PREFIX):
                 raise ValueError(f"{path.name}: {channel_id} source_id GatoTV inválido: {source_id}")
             GATOTV_CHANNELS[stable_id] = source_id[len(GATOTV_ID_PREFIX):]
+        extra_backups = raw_entry.get("backups")
+        if extra_backups is not None:
+            # Fuentes adicionales comprobadas (2026-11-29): van detrás del «backup».
+            if not isinstance(extra_backups, list):
+                raise ValueError(f"{path.name}: {channel_id} backups debe ser una lista")
+            extras: list[tuple[str, str]] = []
+            for item in extra_backups:
+                if not isinstance(item, dict) or not item.get("source") or not item.get("source_id"):
+                    raise ValueError(f"{path.name}: {channel_id} backups requiere source y source_id")
+                if str(item["source"]) not in allowed_sources:
+                    raise ValueError(f"{path.name}: {channel_id} fuente de respaldo desconocida: {item['source']}")
+                extras.append((str(item["source"]), str(item["source_id"])))
+            EPG_EXTRA_BACKUP_CHANNELS[stable_id] = extras
         backup = raw_entry.get("backup")
         if isinstance(backup, dict) and backup.get("source") and backup.get("source_id"):
             if backup["source"] == CLARO_GUIDE_PART:
@@ -8656,10 +8783,30 @@ def epg_part_for_source(source_name: str) -> str | None:
         return source_name
     if source_name in EPG_SOURCES:
         return EPGSHARE_PART
+    if source_name in FAST_EPG_SOURCES:
+        return FAST_EPG_PART
     if source_name in {ZAPPING_EPG_SOURCE, TECNOCENTRO_PART, UKRAINIAN_PART, CLARO_SYNOPSIS_PART,
                        CLARO_GUIDE_PART, GATOTV_PART}:
         return source_name
     return None
+
+
+def epg_single_source_channels(channel_ids: Iterable[str]) -> list[tuple[str, str]]:
+    """Canales cuya guía depende de una sola fuente (sin contar la guía publicada anterior).
+
+    Informativo para la alerta diaria (2026-11-29): si esa fuente se cae, el canal se queda
+    sin guía. No incluye los canales sin guía por diseño (RWND, permitidos vacíos).
+    """
+    skip = set(EPG_ALLOWED_EMPTY_IDS) | {EPG_MAIN_LIVE_CHANNEL_ID}
+    rows = []
+    for channel_id in sorted(set(channel_ids) - skip):
+        sources = [name for name, _ in epg_source_chain(channel_id)
+                   if name != PUBLISHED_EPG_FALLBACK_SOURCE]
+        if channel_id in RED_BULL_CHANNEL_LOCALES:
+            sources.insert(0, RED_BULL_PART)
+        if len(set(sources)) == 1:
+            rows.append((channel_id, sources[0]))
+    return rows
 
 
 def epg_channel_parts(channel_id: str) -> set[str]:

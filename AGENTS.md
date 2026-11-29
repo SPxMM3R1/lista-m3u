@@ -39,15 +39,13 @@ agente debe poder retomar el trabajo solo con lo que está en el repositorio.
 - **Resolutores TvVoo por identidad estable (2026-10-15)**: `resolver_attributes_for()` usa primero `tvg-id` en `TVVOO_STREAM_RESOLVER_IDS_BY_TVG_ID`; el título visible nunca debe convertir una fila directa en TvVoo. La búsqueda heredada por nombre solo sirve para IDs `@TvVoo` no cargados desde el catálogo o cuando no hay catálogo en el checkout. Conservar los alias para las identidades estables y mantener la regresión del ESPN directo en `tests/test_targeted_update.py`.
 - Lista 2: filtrar bajas permanentes antes de importar candidatos. Ver `tests/test_iptvorg_exclusions.py`.
 - Para EPG de Claro consultar ambas ventanas descritas en `docs/epg.md`.
+- **Guía con dos fuentes (2026-11-29)**: cada canal de Lista 1 necesita dos fuentes de guía
+  independientes (con una, si cae, queda sin guía). Buscar con `tools/epg_buscar_respaldo.py`;
+  sumar solo si coincide ≥ 90 % (inicios y títulos). Detalle en `docs/epg.md`.
 
 - **TvVoo tras el retiro público (2026-11-06)**: ver `docs/tvvoo.md`. Migrar solo el host retirado con identidad explícita a `tvvoo://channel/...`; el runner acredita identidad, no reproducción. VibeM3U 0.6.59 usa Vavoo directo. Las variantes salen del inventario oficial de GitHub; país ausente conserva su copia anterior. Nunca inferir un feed o una EPG de un alias que entrega otra señal.
 
 ## Límites
-
-- 2026-11-17: Lista 1: renovar fuentes con margen de una hora sobre el objetivo diario.
-
-- 2026-11-17: EPG deportiva española: comprobar el código de señal de Movistar Plus (ver `docs/epg.md`).
-
 
 - No modificar el checkout de VibeM3U desde aquí ni mover archivos entre repositorios. Un commit por repositorio.
 - La identidad pública es `catalogKey` (Highfly) o `countryKey|alias` (TvVoo). `providerResourceId`, `resolverSlug` y las URL HLS son referencias que pueden rotar; nunca usarlas como identidad.
@@ -126,4 +124,3 @@ agente debe poder retomar el trabajo solo con lo que está en el repositorio.
 - `LOCAL_CATALOG_EDITOR.md` (editor local y auxiliar).
 - `PRODUCT.md` y `README.md` (descripción vigente del producto).
 
-- Compatibilidad TvVoo publicada: VibeM3U >=0.6.59/268 admite los seis IDs históricos de `TVVOO_LEGACY_REFERENCE_KEYS` sin alterar la EPG; conservar equivalencia cerrada con `M3uParser.legacyTvVooIdentity`. Runner 42329413083 correcto y APK tag 2e2ed9d publicado. Evidencias/límites en ESTADO.md.

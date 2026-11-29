@@ -26,6 +26,8 @@ DEFAULT_INTERVAL = timedelta(hours=6)
 # Ritmo propio por fuente: Red Bull publica tarjetas cortas y cambia seguido.
 PART_INTERVALS = {
     "red-bull": timedelta(hours=2),
+    # Guías FAST (i.mjh.nz): Samsung TV Plus publica ~7 h hacia adelante.
+    "fast": timedelta(hours=2),
 }
 FIRST_RETRY = timedelta(minutes=30)
 INDEX_PATH = ROOT / "epg" / "indice.json"
@@ -180,10 +182,30 @@ def record(state: dict, planned: list[str], results: dict[str, bool], now: datet
 ALERT_MIN_FAILURES = 8
 
 
+def record_feeds(state: dict, ok: set[str], failed: dict[str, str], now: datetime) -> dict:
+    """Fallos seguidos por feed de EPGShare/FAST (2026-11-29). Una parte puede salir bien
+    aunque uno de sus feeds esté caído o muerto (es2 sin programas futuros por semanas)."""
+    feeds = state.setdefault("feeds", {})
+    for name in sorted(ok | set(failed)):
+        entry = dict(feeds.get(name, {}))
+        entry["lastAttempt"] = stamp(now)
+        if name in ok:
+            entry["lastSuccess"] = stamp(now)
+            entry["failures"] = 0
+            entry.pop("error", None)
+        else:
+            entry["failures"] = int(entry.get("failures", 0)) + 1
+            entry["error"] = failed[name][:200]
+        feeds[name] = entry
+    return state
+
+
 def failing_sources(state: dict, min_failures: int = ALERT_MIN_FAILURES) -> list[dict]:
     """Fuentes con ``min_failures`` o más fallos seguidos, la peor primero."""
     rows = []
-    for part, entry in (state.get("parts") or {}).items():
+    entries = [(part, entry) for part, entry in (state.get("parts") or {}).items()]
+    entries += [(f"feed {name}", entry) for name, entry in (state.get("feeds") or {}).items()]
+    for part, entry in entries:
         failures = int(entry.get("failures", 0))
         if failures >= min_failures:
             rows.append({"part": part, "failures": failures,
@@ -271,11 +293,19 @@ def command_record(args: argparse.Namespace) -> int:
     raw = (args.planned or "").strip()
     planned = json.loads(raw) if raw.startswith("[") else [p.strip() for p in raw.split(",") if p.strip()]
     results = {}
+    feeds_ok: set[str] = set()
+    feeds_failed: dict[str, str] = {}
+    feed_names = set(update_m3u.EPG_SOURCES) | set(update_m3u.FAST_EPG_SOURCES)
     for part in planned:
         loaded = update_m3u.read_epg_part(args.parts_dir, part) if args.parts_dir else None
         results[part] = bool(loaded and (loaded.documents or loaded.red_bull_schedules))
+        if loaded and part in {update_m3u.EPGSHARE_PART, update_m3u.FAST_EPG_PART}:
+            feeds_ok |= set(loaded.documents) & feed_names
+            feeds_failed.update({name: error for name, error in loaded.errors.items()
+                                 if name in feed_names})
     now = now_utc()
     state = record(load_state(), planned, results, now)
+    state = record_feeds(state, feeds_ok, feeds_failed, now)
     # Avisos sobre la guía recién unida: quedan en el estado y en el log de la corrida.
     skip = set(update_m3u.EPG_ALLOWED_EMPTY_IDS) | {update_m3u.EPG_MAIN_LIVE_CHANNEL_ID}
     notices = build_notices(channel_horizons(load_index(), now, skip))
@@ -300,13 +330,61 @@ def command_record(args: argparse.Namespace) -> int:
     return 0
 
 
+PENDING_PATH = ROOT / "epg-pending.json"
+# Un canal de Lista 1 con menos de estas horas de guía entra a la alerta (2026-11-29).
+ALERT_CHANNEL_HOURS = 6.0
+
+
+def channels_without_guide(pending: dict, hours: float = ALERT_CHANNEL_HOURS) -> list[dict]:
+    """Canales de `epg-pending.json` sin guía o con menos de ``hours`` horas por delante."""
+    rows = []
+    for channel_id, detail in sorted((pending.get("details") or {}).items()):
+        if not isinstance(detail, dict):
+            continue
+        future = float(detail.get("futureHours") or 0.0)
+        if detail.get("kind") == "sin-guia" or future < hours:
+            rows.append({"id": channel_id, "kind": detail.get("kind", ""), "hours": round(future, 1)})
+    return rows
+
+
+def channels_body(rows: list[dict], single: list[tuple[str, str]]) -> str:
+    lines = []
+    if rows:
+        lines += ["", f"Canales de Lista 1 sin guía o con menos de {ALERT_CHANNEL_HOURS:g} h "
+                  "(según `epg-pending.json`). Buscar otra fuente con "
+                  "`python tools/epg_buscar_respaldo.py <tvg-id>` y sumarla a "
+                  "`EPG_EXTRA_BACKUP_CHANNELS` o a `backups` en `epg-overrides.json`.", "",
+                  "| Canal | Estado | Horas de guía |", "|---|---|---|"]
+        lines += [f"| `{row['id']}` | {row['kind']} | {row['hours']} |" for row in rows]
+    if single:
+        lines += ["", "Canales de Lista 1 con una sola fuente (si se cae, se quedan sin guía; "
+                  "sin segunda guía comprobada todavía):", ""]
+        lines += [f"- `{channel_id}` ({source})" for channel_id, source in single]
+    return "\n".join(lines) + ("\n" if lines else "")
+
+
 def command_alerts(args: argparse.Namespace) -> int:
     rows = failing_sources(load_state(), args.min_failures)
-    body = alert_body(rows, args.min_failures)
+    body = alert_body(rows, args.min_failures) if rows else ""
+    try:
+        pending = json.loads(PENDING_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pending = {}
+    missing = channels_without_guide(pending)
+    single: list[tuple[str, str]] = []
+    try:
+        import update_m3u  # noqa: PLC0415 (carga pesada: solo para la lista informativa)
+
+        _, main_ids = update_m3u.epg_scope_order()
+        single = update_m3u.epg_single_source_channels(main_ids)
+    except Exception as error:  # noqa: BLE001 (la alerta sale igual sin esta lista)
+        print(f"AVISO: no se pudo revisar canales con una sola fuente: {error}", file=sys.stderr)
+    if rows or missing:
+        body += channels_body(missing, single)
     if args.body:
         Path(args.body).write_text(body, encoding="utf-8")
-    print(body if rows else "Sin fuentes EPG con fallos seguidos.")
-    write_output("count", str(len(rows)))
+    print(body if body else "Sin fuentes EPG caídas ni canales sin guía.")
+    write_output("count", str(len(rows) + len(missing)))
     return 0
 
 
