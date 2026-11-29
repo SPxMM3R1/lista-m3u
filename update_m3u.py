@@ -1333,6 +1333,10 @@ for _l2_id, _l2_backup in load_epg_l2_backups().items():
 # `epg-overrides.json` puede sumar más con `"backups": [{"source": …, "source_id": …}]`.
 EPG_EXTRA_BACKUP_CHANNELS: dict[str, list[tuple[str, str]]] = {
     "NHKWorldJapan.jp": [("tr3", "NHK.WORLD-JAPAN.tr")],  # 86/86 inicios y títulos
+    # Autentic History (2026-11-29): WhaleTV+ responde 401 desde el 2026-11-23. Samsung TV Plus GB
+    # coincide con dos fotogramas: neandertales a las 02:42 UTC y rally («Legends of Speed») a
+    # las 17:35 UTC. Samsung publica ~7 h hacia adelante (parte «fast», cada 2 h).
+    "AutenticHistory.de": [("samsung", "GB3200005SO")],
     "ArirangTV.kr": [("kr1", "Arirang.World.kr")],  # 45/45
     "BBCNews.uk": [("gr1", "BBC.News.gr")],  # 44/45 inicios, 42/45 títulos
     "PublicDirect.fd80dec5e49afad511890000": [("cl", "Canal.Cinecanal.(Chile).cl")],  # 12/12
