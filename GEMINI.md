@@ -5,7 +5,7 @@ reglas aquí.
 
 1. Lee `AGENTS.md`: cómo trabajar en este repositorio. Es la fuente única y la usan todos los
    agentes (Codex, Claude, Gemini, Copilot y otros).
-2. Lee `ESTADO.md`: cómo está todo hoy, qué está pendiente, las preferencias del usuario y la
-   bitácora histórica.
-3. Al terminar cualquier cambio, actualiza `ESTADO.md` (y `AGENTS.md` si cambió la forma de
-   trabajar) en el mismo commit.
+2. Lee `REGLAS.md` (reglas vigentes) y `ESTADO.md` (cómo está todo hoy, qué está pendiente y
+   las preferencias del usuario).
+3. Al terminar cualquier cambio, actualiza `ESTADO.md` (y `AGENTS.md` o `REGLAS.md` si cambió la
+   forma de trabajar o una regla) en el mismo commit, sin escribir un diario.

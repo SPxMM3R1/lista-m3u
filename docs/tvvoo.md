@@ -58,3 +58,21 @@ El inventario de GitHub no es el catálogo real: Vavoo (`POST https://kool.to/me
 con firma de `/api/app/ping`, como `VavooSessionClient`) tenía el 2026-11-17 Italia y nombres
 distintos (p. ej. «TNT SPORT 1», no «TNT SPORTS 1»). Antes de dar por muerto un alias, buscarlo
 ahí y probarlo en la app con fotograma. Detalle en la bitácora de `ESTADO.md` del 2026-11-17.
+
+## Bloque TvVoo de Lista 2 (apagado; resumen al 2026-11-29)
+
+- Fuera del layout: `tools/build_lista2_tvvoo_block.py` → `data/lista2-tvvoo-bloque.m3u`, pegado al
+  final de Lista 2 por `with_tvvoo_catalog_block`. **Apagado** a pedido del usuario («Elimina todos
+  los vavoo en lista 2 por ahora»): `TVVOO_CATALOG_BLOCK_ENABLED = False` en `update_m3u.py`. Se
+  reactiva con `True`; archivo y herramientas se conservan.
+- Filtros del generador: solo deportes y música (`SPORT_PATTERN`/`MUSIC_PATTERN`) más todo TVE
+  (`TVE_PATTERN`); fuera los países de `EXCLUDED_COUNTRIES` (Rusia, Turquía, Rumania, Polonia,
+  Países Bajos, Bulgaria, Balcanes, Albania), `PERMANENTLY_REMOVED_CHANNEL_NAME_PATTERNS`, los que no
+  abrieron (`contracts/lista2-tvvoo-sin-respuesta-20261117.json`) y los que ya están en Lista 1.
+- La papelera de la app anota estos canales en `data/lista2-tvvoo-papelera.json`; «Pedidos de la
+  app» rehace el bloque. `targeted_update.py` no copia el bloque a los órdenes de Lista 2.
+- No meter el catálogo completo en el layout: con ~8.000 filas la app se quedaba sin memoria.
+- `EXTERNAL_TVVOO_COMPLEMENT_BLOCK_IDS`: 17 filas del complemento con falla repetida que no se
+  publican en Lista 2 (no son tombstone; siguen en `channel-catalog.m3u`).
+- Si Vavoo falla en masa (`mediahubmx-catalog.json` «Internal error»), no es el canal: no mandar a
+  la papelera por eso.
