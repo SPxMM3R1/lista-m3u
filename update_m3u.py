@@ -7072,7 +7072,8 @@ def stale_feed_error(document: bytes, now: datetime) -> str | None:
     if latest is None:
         return "sin programas"
     if latest <= now:
-        return f"sin programas futuros (el último terminó {latest.astimezone(timezone.utc):%Y-%m-%d %H:%M} UTC)"
+        # ASCII: el texto pasa por artefactos y JSON de Actions (las tildes llegaban rotas).
+        return f"sin programas futuros (ultimo fin {latest.astimezone(timezone.utc):%Y-%m-%d %H:%M} UTC)"
     return None
 
 
