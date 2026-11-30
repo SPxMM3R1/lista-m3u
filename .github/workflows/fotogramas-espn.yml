@@ -1,7 +1,7 @@
 name: Fotogramas ESPN (temporal)
 
 # Temporal, solo en la rama claude/project-thread-m0ngp1: saca un fotograma de cada ESPN de
-# Lista 1 para comparar con la guía. No publica nada.
+# Lista 1 para (v2) comparar con la guía. No publica nada.
 on:
   push:
     branches: [claude/project-thread-m0ngp1]
@@ -40,7 +40,7 @@ jobs:
               for k in range(3):
                   t=datetime.datetime.utcnow().strftime("%H%M%S")
                   f=f"fotos/{i}-{re.sub(r'[^A-Za-z0-9]+','_',name)}-{t}Z.jpg"
-                  p=subprocess.run(["ffmpeg","-v","error","-rw_timeout","15000000","-i",url,"-frames:v","1","-q:v","3","-y",f],capture_output=True,text=True,timeout=60)
+                  p=subprocess.run(["ffmpeg","-v","error","-rw_timeout","15000000","-i",url,"-frames:v","1","-vf","scale=800:-2","-q:v","5","-y",f],capture_output=True,text=True,timeout=60)
                   out.append({"file":f,"ok":p.returncode==0,"err":p.stderr[-200:]})
                   subprocess.run(["sleep","40"])
               return {"name":name,"tvg_id":tid,"shots":out}
@@ -48,7 +48,5 @@ jobs:
           json.dump(res,open("fotos/resultado.json","w"),ensure_ascii=False,indent=1)
           print(json.dumps(res,ensure_ascii=False,indent=1))
           PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: fotogramas-espn
-          path: fotos/
+      - name: Volcar al log
+        run: cd fotos && tar czf - *.jpg | base64 -w 0 > b64.txt && echo "BEGINB64" && cat b64.txt && echo && echo "ENDB64"

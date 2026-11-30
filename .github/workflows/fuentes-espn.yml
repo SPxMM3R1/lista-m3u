@@ -1,7 +1,7 @@
 name: Fuentes de guía ESPN (temporal)
 
 # Temporal, solo en la rama claude/project-thread-m0ngp1: baja las parrillas ESPN de
-# EPGShare y Claro para compararlas con la guía publicada. No publica nada.
+# EPGShare y Claro (v2) para compararlas con la guía publicada. No publica nada.
 on:
   push:
     branches: [claude/project-thread-m0ngp1]
@@ -58,7 +58,5 @@ jobs:
           json.dump(res, open("out/fuentes-espn.json", "w"), ensure_ascii=False, indent=0)
           print(json.dumps(res["errors"]), len(res["epgshare"]), len(res["claro"]))
           PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: fuentes-espn
-          path: out/
+      - name: Volcar al log
+        run: cd out && gzip -c fuentes-espn.json | base64 -w 0 > b64.txt && echo "BEGINB64" && cat b64.txt && echo && echo "ENDB64"
