@@ -1,0 +1,54 @@
+name: Fotogramas ESPN (temporal)
+
+# Temporal, solo en la rama claude/project-thread-m0ngp1: saca un fotograma de cada ESPN de
+# Lista 1 para comparar con la guía. No publica nada.
+on:
+  push:
+    branches: [claude/project-thread-m0ngp1]
+    paths: [.github/workflows/fotogramas-espn.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Fotogramas
+        run: |
+          mkdir -p fotos
+          python3 - <<'PY'
+          import re, subprocess, datetime, json
+          from concurrent.futures import ThreadPoolExecutor
+          rows=[]; pend=None
+          for line in open("1.m3u",encoding="utf-8"):
+              line=line.strip()
+              if line.startswith("#EXTINF"): pend=line
+              elif line and not line.startswith("#") and pend:
+                  name=pend.rsplit(",",1)[-1]
+                  if "ESPN" in name.upper():
+                      tid=re.search(r'tvg-id="([^"]*)"',pend).group(1)
+                      rows.append((len(rows),name,tid,line))
+                  pend=None
+          def shot(r):
+              i,name,tid,url=r
+              out=[]
+              for k in range(3):
+                  t=datetime.datetime.utcnow().strftime("%H%M%S")
+                  f=f"fotos/{i}-{re.sub(r'[^A-Za-z0-9]+','_',name)}-{t}Z.jpg"
+                  p=subprocess.run(["ffmpeg","-v","error","-rw_timeout","15000000","-i",url,"-frames:v","1","-q:v","3","-y",f],capture_output=True,text=True,timeout=60)
+                  out.append({"file":f,"ok":p.returncode==0,"err":p.stderr[-200:]})
+                  subprocess.run(["sleep","40"])
+              return {"name":name,"tvg_id":tid,"shots":out}
+          with ThreadPoolExecutor(9) as ex: res=list(ex.map(shot,rows))
+          json.dump(res,open("fotos/resultado.json","w"),ensure_ascii=False,indent=1)
+          print(json.dumps(res,ensure_ascii=False,indent=1))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fotogramas-espn
+          path: fotos/
