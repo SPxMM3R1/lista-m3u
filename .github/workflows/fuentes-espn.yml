@@ -1,0 +1,64 @@
+name: Fuentes de guía ESPN (temporal)
+
+# Temporal, solo en la rama claude/project-thread-m0ngp1: baja las parrillas ESPN de
+# EPGShare y Claro para compararlas con la guía publicada. No publica nada.
+on:
+  push:
+    branches: [claude/project-thread-m0ngp1]
+    paths: [.github/workflows/fuentes-espn.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  fuentes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar parrillas
+        run: |
+          mkdir -p out
+          python3 - <<'PY'
+          import gzip, json, re, urllib.request, xml.etree.ElementTree as ET
+          from datetime import datetime, timedelta, timezone
+          now = datetime.now(timezone.utc)
+          lo, hi = now - timedelta(hours=8), now + timedelta(hours=40)
+          res = {"now": now.isoformat(), "epgshare": {}, "claro": {}, "errors": {}}
+          def p(s): return datetime.strptime(s, "%Y%m%d%H%M%S %z")
+          for feed in ["CO1", "UY1", "CL1", "AR1", "MX1", "PA1", "US2"]:
+              try:
+                  req = urllib.request.Request(f"https://epgshare01.online/epgshare01/epg_ripper_{feed}.xml.gz", headers={"User-Agent": "Mozilla/5.0"})
+                  data = gzip.decompress(urllib.request.urlopen(req, timeout=120).read())
+                  for el in ET.fromstring(data).iter("programme"):
+                      ch = el.get("channel", "")
+                      if "espn" not in ch.lower(): continue
+                      s, e = p(el.get("start")), p(el.get("stop"))
+                      if e < lo or s > hi: continue
+                      res["epgshare"].setdefault(f"{feed}|{ch}", []).append([s.isoformat(), e.isoformat(), el.findtext("title"), el.findtext("sub-title")])
+              except Exception as ex:
+                  res["errors"][feed] = repr(ex)
+          try:
+              from epg_sources import claro
+              key = claro.claro_web_app_key()
+              for region in ["chile", "argentina", "paraguay", "colombia", "uruguay", "ecuador"]:
+                  try:
+                      q = claro.urlencode({"device_id": "web", "device_category": "web", "device_model": "web", "device_type": "web", "device_so": "Chrome", "format": "json", "device_manufacturer": "generic", "authpn": "webclient", "authpt": key, "api_version": "v5.93", "region": region, "date_from": lo.strftime("%Y%m%d%H%M%S"), "date_to": hi.strftime("%Y%m%d%H%M%S"), "quantity": "2000"})
+                      st, body, _ = claro.fetch_bytes(f"{claro.CLARO_EPG_URL}?{q}", {"User-Agent": claro.BROWSER_USER_AGENT, "Accept": "application/json"}, timeout=90, limit=40_000_000)
+                      chans = (json.loads(body).get("response") or {}).get("channels") or []
+                      for c in chans:
+                          nm = str(c.get("name") or c.get("title") or "")
+                          if "espn" not in nm.lower(): continue
+                          ev = [[datetime.fromtimestamp(int(x["unix_begin"]), timezone.utc).isoformat(), datetime.fromtimestamp(int(x["unix_end"]), timezone.utc).isoformat(), x.get("name")] for x in c.get("events") or []]
+                          res["claro"][f"{region}|{c.get('group_id')}|{nm}"] = ev
+                  except Exception as ex:
+                      res["errors"]["claro-" + region] = repr(ex)
+          except Exception as ex:
+              res["errors"]["claro"] = repr(ex)
+          json.dump(res, open("out/fuentes-espn.json", "w"), ensure_ascii=False, indent=0)
+          print(json.dumps(res["errors"]), len(res["epgshare"]), len(res["claro"]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fuentes-espn
+          path: out/
