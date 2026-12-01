@@ -77,14 +77,16 @@ def fetch_autentic_history_epg(
                 break
         if not api_token:
             raise ValueError("Whale TV+ no publico apiToken en sus scripts")
-        api_base = "https://rlaxx.zeasn.tv/livetv/api"
+        # Desde el 2026-11-23 el reproductor web usa la API v2 (`/api/device/v2/...`); la v1
+        # responde 401 aunque el token sea válido.
+        api_base = "https://rlaxx.zeasn.tv/livetv/api/device/v2"
         common_headers = {
             "User-Agent": BROWSER_USER_AGENT,
             "Accept": "application/json,*/*",
             "Origin": "https://watch.whaletvplus.com",
             "Referer": AUTENTIC_HISTORY_PAGE,
         }
-        auth_url = f"{api_base}/v1/auth/access?{urlencode({'uuid': '1', 'apiToken': api_token, 'langCode': 'en'})}"
+        auth_url = f"{api_base}/auth/access?{urlencode({'uuid': '1', 'apiToken': api_token, 'langCode': 'en'})}"
         auth_status, auth_body, _ = fetch_bytes(
             auth_url, common_headers, timeout=45, limit=2_000_000
         )
@@ -98,7 +100,7 @@ def fetch_autentic_history_epg(
         start_ms = int((now - timedelta(hours=6)).timestamp() * 1000)
         end_ms = int((now + timedelta(days=8)).timestamp() * 1000)
         epg_url = (
-            f"{api_base}/device/browser/v1/epg?"
+            f"{api_base}/browser/epg?"
             + urlencode(
                 {
                     "channelIds": AUTENTIC_HISTORY_CHANNEL_ID,
