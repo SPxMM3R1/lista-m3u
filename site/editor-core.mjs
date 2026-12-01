@@ -575,6 +575,26 @@ const LOGO_NOISE_WORDS = new Set([
   "mosca", "color", "dark", "light", "white", "black", "tvvoo",
 ]);
 
+// Logos de canales nacionales (clave de logoNameKey → countryKey TvVoo del canal dueño). La
+// coincidencia por nombre con uno de estos exige el mismo país: «NTV» de Alemania o Turquía no
+// recibe el NTV infantil chileno, ni «TVN» de Polonia el de TVN. Las marcas internacionales
+// (Eurosport, Discovery, DAZN, CNN…) no van aquí: su logo es el mismo en todos los países.
+// Misma tabla que NATIONAL_LOGO_KEYS en tools/assign_channel_logos.py (decisión 2026-11-30).
+export const NATIONAL_LOGO_KEYS = Object.freeze({
+  "13c": "chile", "13cultura": "chile", "13go": "chile", "13kidscl": "chile", "24horas": "chile",
+  canal13: "chile", chv: "chile", chvdeportes: "chile", chvnoticias: "chile", lared: "chile",
+  mega: "chile", meganoticias: "chile", ntv: "chile", rewindv2: "chile", t13: "chile",
+  teletrak: "chile", tvchilecl: "chile", tvn: "chile", tvn3: "chile",
+  m2: "ukraine",
+  sporttv1: "portugal", sporttv2: "portugal", sporttv3: "portugal", sporttv4: "portugal",
+  sporttv5: "portugal", sporttv6: "portugal",
+});
+
+/** País de la fila para comparar con NATIONAL_LOGO_KEYS (countryKey TvVoo; vacío si no tiene). */
+function rowCountryKey(row) {
+  return String(row?.countryKey ?? String(row?.catalogKey ?? "").split("|", 1)[0] ?? "").toLowerCase();
+}
+
 /** Clave de nombre para cruzar un canal con un archivo de logo ("SKY SPORTS F1 FHD" → "skysportsf1"). */
 export function logoNameKey(value) {
   let text = String(value ?? "").trim();
@@ -594,7 +614,7 @@ export function logoNameKey(value) {
 /**
  * Logo sugerido para una fila sin logo. Orden: logo local del catálogo para la misma identidad
  * (catalogKey Highfly o alias TvVoo), después un logo vigente con el mismo nombre y por último
- * uno histórico. Nunca devuelve URLs remotas: solo rutas bajo logos/.
+ * uno histórico. Por nombre, un logo nacional (NATIONAL_LOGO_KEYS) exige el mismo país. Nunca devuelve URLs remotas: solo rutas bajo logos/.
  */
 export function suggestLogo(row, { catalogLogos = {}, logos = [] } = {}) {
   if (!row) return "";
@@ -614,7 +634,11 @@ export function suggestLogo(row, { catalogLogos = {}, logos = [] } = {}) {
   }
   const key = logoNameKey(row.name);
   if (!key) return "";
-  const matches = logos.filter((path) => typeof path === "string" && logoNameKey(path) === key);
+  // Un logo nacional solo vale para su país; las banderas genéricas no son logo de ningún canal.
+  const national = NATIONAL_LOGO_KEYS[key];
+  if (national && (row.provider !== "tvvoo" || rowCountryKey(row) !== national)) return "";
+  const matches = logos.filter((path) => typeof path === "string"
+    && !path.startsWith("logos/tvvoo-paises/") && logoNameKey(path) === key);
   const rank = (path) => (path.startsWith("logos/history/") ? 1 : 0);
   matches.sort((a, b) => rank(a) - rank(b) || a.length - b.length || a.localeCompare(b));
   return matches[0] ?? "";

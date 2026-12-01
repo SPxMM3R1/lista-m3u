@@ -45,7 +45,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   tapa a Claro Paraguay en las horas cercanas.
 - **ESPN, decide el usuario**: la señal emite el feed Norte (cinta MÉX/PAN) y el usuario quiere
   ESPN y ESPN 2 de Chile: habría que buscar otra señal, no cambiar la guía.
-- **Logos**: falta decidir si la coincidencia por nombre exige país. HBO 2, TNT, Space y Brazzers
+- **Logos**: HBO 2, TNT, Space y Brazzers
   tienen en el layout otro archivo de logo que en la M3U (mismo diseño; desde VibeM3U 0.6.84 manda
   el `logoPath` del layout).
 

@@ -5,6 +5,8 @@ Orden, igual que ``suggestLogo`` en ``site/editor-core.mjs``:
 1. logo local del catálogo para la misma identidad (catalogKey Highfly o alias TvVoo);
 2. logo vigente de ``logos/`` con el mismo nombre de canal;
 3. logo histórico de ``logos/history/`` con el mismo nombre;
+   (en 2 y 3 un logo nacional, ``NATIONAL_LOGO_KEYS``, exige el mismo país y las banderas
+   genéricas de ``logos/tvvoo-paises/`` nunca cuentan);
 4. solo TvVoo: el logo que publica TvVoo para ese canal, si viene del repositorio público
    ``tv-logo/tv-logos``. Se copia a ``logos/tvvoo/``; los placeholders generados se descartan.
 
@@ -41,6 +43,18 @@ NOISE_WORDS = {
     "mosca", "color", "dark", "light", "white", "black", "tvvoo",
 }
 USER_AGENT = "lista-m3u-logo-assigner/1.0"
+# Logos de canales nacionales: por nombre solo valen para su país (countryKey TvVoo).
+# Misma tabla que ``NATIONAL_LOGO_KEYS`` en ``site/editor-core.mjs`` (decisión 2026-11-30).
+NATIONAL_LOGO_KEYS = {
+    **dict.fromkeys([
+        "13c", "13cultura", "13go", "13kidscl", "24horas", "canal13", "chv", "chvdeportes",
+        "chvnoticias", "lared", "mega", "meganoticias", "ntv", "rewindv2", "t13", "teletrak",
+        "tvchilecl", "tvn", "tvn3",
+    ], "chile"),
+    "m2": "ukraine",
+    **dict.fromkeys([f"sporttv{n}" for n in range(1, 7)], "portugal"),
+}
+COUNTRY_FLAG_DIR = "logos/tvvoo-paises/"
 
 
 def logo_name_key(value: str) -> str:
@@ -73,7 +87,15 @@ def suggest_logo(row: dict, catalog_logos: dict, logos: list[str]) -> str:
     key = logo_name_key(row.get("name", ""))
     if not key:
         return ""
-    matches = [path for path in logos if logo_name_key(path) == key]
+    national = NATIONAL_LOGO_KEYS.get(key)
+    if national:
+        country = str(row.get("countryKey") or str(row.get("catalogKey", "")).split("|", 1)[0]).lower()
+        if row.get("provider") != "tvvoo" or country != national:
+            return ""
+    matches = [
+        path for path in logos
+        if not path.startswith(COUNTRY_FLAG_DIR) and logo_name_key(path) == key
+    ]
     matches.sort(key=lambda path: (path.startswith("logos/history/"), len(path), path))
     return matches[0] if matches else ""
 

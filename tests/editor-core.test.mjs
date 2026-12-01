@@ -588,6 +588,17 @@ test("suggestLogo usa el logo del catálogo para la identidad y después nombre 
   assert.equal(suggestLogo({ kind: "provider", provider: "tvvoo", catalogKey: "russia|vavoo_X%7Cgroup%3Aru", name: "Canal sin logo" }, { catalogLogos, logos }), "");
 });
 
+test("suggestLogo por nombre: un logo nacional exige el mismo país y las banderas no cuentan", () => {
+  const logos = ["logos/ntv.svg", "logos/tvn.png", "logos/eurosport-1.png", "logos/tvvoo-paises/fr.svg"];
+  const row = (countryKey, name) => ({ kind: "provider", provider: "tvvoo", countryKey, catalogKey: `${countryKey}|vavoo_${name}`, name });
+  assert.equal(suggestLogo(row("germany", "NTV HD"), { logos }), "");
+  assert.equal(suggestLogo(row("poland", "TVN"), { logos }), "");
+  assert.equal(suggestLogo(row("chile", "TVN"), { logos }), "logos/tvn.png");
+  assert.equal(suggestLogo(row("poland", "EUROSPORT 1 HD"), { logos }), "logos/eurosport-1.png");
+  assert.equal(suggestLogo(row("arabia", "FR HD"), { logos }), "");
+  assert.equal(suggestLogo({ kind: "provider", provider: "highfly", catalogKey: "NTV.de", name: "NTV" }, { logos }), "");
+});
+
 test("setRowsState y removeRowsPermanently actúan sobre varias filas a la vez", () => {
   const layout = {
     schemaVersion: 1,

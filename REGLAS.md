@@ -125,6 +125,9 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
    número; los PNG de familia llevan un píxel alfa 4 en las esquinas. MTV: marca de 514×308 px en
    referencia 1280×783 y 36 px al nombre, sin cambiar colores ni formas.
 7. `tools/assign_channel_logos.py` copia logos reales de `tv-logo/tv-logos`, nunca placeholders.
+8. La coincidencia por nombre (`suggestLogo`, `assign_channel_logos.py`) no exige país, salvo los
+   logos de canales nacionales (`NATIONAL_LOGO_KEYS`: chilenos, M2, Sport TV), que solo valen para
+   su país; las banderas de `logos/tvvoo-paises/` nunca cuentan.
 
 ## 6. Publicación automática (Lista M3U)
 
