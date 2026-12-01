@@ -1372,6 +1372,20 @@ EPG_MAIN_MINIMUM_FUTURE = timedelta(hours=12)
 EPG_MAIN_CONTINUITY_BUFFER = EPG_MAIN_MINIMUM_FUTURE + EPG_REFRESH_INTERVAL
 EPG_MAIN_PUBLISHED_COVERAGE = timedelta(hours=24)
 EPG_NON_MAIN_MINIMUM_FUTURE = timedelta(hours=24)
+# Canales cuya única guía real publica menos de 24 h (2026-12-01, pedido del usuario): se
+# exige lo que la fuente entrega, con el mínimo editorial de 12 h. Los dos Red Bull rondan
+# 16-24 h y ninguna otra guía coincide (Roku, Pluto y EPGShare: 0 títulos en 24 h).
+EPG_SOURCE_LIMITED_COVERAGE: dict[str, timedelta] = {
+    "RedBullChileEspanol.cl": EPG_MAIN_MINIMUM_FUTURE,
+    "RedBullWorldEnglish.int": EPG_MAIN_MINIMUM_FUTURE,
+}
+
+
+def epg_required_coverage(channel_id: str, main_ids: set[str] | frozenset[str]) -> timedelta:
+    """Horas de guía por delante que se exigen a un canal antes de marcarlo pendiente."""
+    if channel_id in EPG_SOURCE_LIMITED_COVERAGE:
+        return EPG_SOURCE_LIMITED_COVERAGE[channel_id]
+    return EPG_MAIN_PUBLISHED_COVERAGE if channel_id in main_ids else EPG_NON_MAIN_MINIMUM_FUTURE
 EPG_MAIN_FALLBACK_TITLE = "Programación por confirmar"
 EPG_MAIN_LIVE_CHANNEL_ID = "RewindTV.cl@SD"
 HEALTH_FAILURE_THRESHOLD = 1
@@ -6236,9 +6250,7 @@ def epg_pending_details(
     current = now.astimezone(timezone.utc).replace(microsecond=0)
     details: dict[str, dict] = {}
     for channel_id in sorted(set(pending_ids)):
-        horizon = (
-            EPG_MAIN_PUBLISHED_COVERAGE if channel_id in main_ids else EPG_NON_MAIN_MINIMUM_FUTURE
-        )
+        horizon = epg_required_coverage(channel_id, main_ids)
         stops = []
         for programme in root.findall("programme"):
             if programme.get("channel", "") != channel_id:
@@ -8875,7 +8887,7 @@ def epg_assembled_pending(data: bytes, scope_ids: list[str], main_ids: set[str],
     for channel_id in scope_ids:
         if channel_id in EPG_ALLOWED_EMPTY_IDS or channel_id == EPG_MAIN_LIVE_CHANNEL_ID:
             continue
-        horizon = EPG_MAIN_PUBLISHED_COVERAGE if channel_id in main_ids else EPG_NON_MAIN_MINIMUM_FUTURE
+        horizon = epg_required_coverage(channel_id, main_ids)
         if channel_id in filler_channels or epg_coverage_gaps(
             root, {channel_id}, now=now, minimum_future=horizon
         ):

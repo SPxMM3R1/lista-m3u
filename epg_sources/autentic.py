@@ -4,8 +4,12 @@ Movido desde update_m3u.py sin cambios de lógica."""
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import hmac
 import json
 import re
+import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode, urljoin
@@ -23,7 +27,32 @@ from update_m3u import (
 
 __all__ = [
     "fetch_autentic_history_epg",
+    "whale_authorization",
+    "whale_signing_keys",
 ]
+
+# Desde el 2026-11-23 el reproductor web de Whale TV+ usa la API v2 y firma cada consulta de
+# guía con la cabecera `authorization` = `<accessKey>:<HMAC-SHA1 en base64 de
+# "/livetv" + ruta + milisegundos>:<milisegundos>`. Las dos claves son públicas (vienen en el
+# JavaScript del reproductor); se leen en cada corrida y nunca se guardan en el repositorio.
+WHALE_API_ROOT = "https://rlaxx.zeasn.tv/livetv"
+WHALE_EPG_PATH = "/api/device/v2/browser/epg"
+
+
+def whale_signing_keys(script_text: str) -> tuple[str, str] | None:
+    """(accessKey, secretKey) del reproductor web, o None si el script no las trae."""
+    secret = re.search(r"secretKey\s*:\s*[\"']([0-9a-f]{16,})[\"']", script_text, re.IGNORECASE)
+    access = re.search(r"accessKey\s*:\s*[\"']([0-9a-f]{16,})[\"']", script_text, re.IGNORECASE)
+    if not (secret and access):
+        return None
+    return access.group(1), secret.group(1)
+
+
+def whale_authorization(path: str, access_key: str, secret_key: str, millis: int) -> str:
+    digest = hmac.new(
+        secret_key.encode("utf-8"), f"/livetv{path}{millis}".encode("utf-8"), hashlib.sha1
+    ).digest()
+    return f"{access_key}:{base64.b64encode(digest).decode('ascii')}:{millis}"
 
 
 def fetch_autentic_history_epg(
@@ -51,6 +80,7 @@ def fetch_autentic_history_epg(
             if absolute not in script_urls:
                 script_urls.append(absolute)
         api_token = None
+        signing_keys: tuple[str, str] | None = None
         token_patterns = (
             r"apiToken.{0,160}?[\"']([0-9a-f]{32})[\"']",
             r"apiToken.{0,160}?([0-9a-f]{32})",
@@ -68,23 +98,30 @@ def fetch_autentic_history_epg(
             if script_status != 200:
                 continue
             script_text = decode_web_text(script_body)
-            for pattern in token_patterns:
-                match = re.search(pattern, script_text, re.IGNORECASE | re.DOTALL)
-                if match:
-                    api_token = match.group(1)
-                    break
-            if api_token:
+            if not api_token:
+                for pattern in token_patterns:
+                    match = re.search(pattern, script_text, re.IGNORECASE | re.DOTALL)
+                    if match:
+                        api_token = match.group(1)
+                        break
+            if not signing_keys:
+                signing_keys = whale_signing_keys(script_text)
+            if api_token and signing_keys:
                 break
         if not api_token:
             raise ValueError("Whale TV+ no publico apiToken en sus scripts")
-        api_base = "https://rlaxx.zeasn.tv/livetv/api"
+        if not signing_keys:
+            raise ValueError("Whale TV+ no publico las claves de firma en sus scripts")
+        # Desde el 2026-11-23 el reproductor web usa la API v2 (`/api/device/v2/...`); la v1
+        # responde 401 aunque el token sea válido.
+        api_base = WHALE_API_ROOT + "/api/device/v2"
         common_headers = {
             "User-Agent": BROWSER_USER_AGENT,
             "Accept": "application/json,*/*",
             "Origin": "https://watch.whaletvplus.com",
             "Referer": AUTENTIC_HISTORY_PAGE,
         }
-        auth_url = f"{api_base}/v1/auth/access?{urlencode({'uuid': '1', 'apiToken': api_token, 'langCode': 'en'})}"
+        auth_url = f"{api_base}/auth/access?{urlencode({'uuid': '1', 'apiToken': api_token, 'langCode': 'en'})}"
         auth_status, auth_body, _ = fetch_bytes(
             auth_url, common_headers, timeout=45, limit=2_000_000
         )
@@ -98,7 +135,7 @@ def fetch_autentic_history_epg(
         start_ms = int((now - timedelta(hours=6)).timestamp() * 1000)
         end_ms = int((now + timedelta(days=8)).timestamp() * 1000)
         epg_url = (
-            f"{api_base}/device/browser/v1/epg?"
+            f"{WHALE_API_ROOT}{WHALE_EPG_PATH}?"
             + urlencode(
                 {
                     "channelIds": AUTENTIC_HISTORY_CHANNEL_ID,
@@ -109,6 +146,9 @@ def fetch_autentic_history_epg(
         )
         epg_headers = dict(common_headers)
         epg_headers["token"] = str(session_token)
+        epg_headers["authorization"] = whale_authorization(
+            WHALE_EPG_PATH, *signing_keys, int(time.time() * 1000)
+        )
         epg_status, epg_body, _ = fetch_bytes(
             epg_url, epg_headers, timeout=45, limit=8_000_000
         )
