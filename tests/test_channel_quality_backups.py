@@ -160,7 +160,7 @@ class Espn4PlacementTest(unittest.TestCase):
         # 2026-11-22: reorden aprobado.
         self.assertEqual(24, target["number"])
         self.assertEqual(23, espn3["number"])
-        self.assertEqual("ESPN 4 Sur", target["displayName"])
+        self.assertEqual("ESPN 4", target["displayName"])
         self.assertEqual(target, ordered[ordered.index(espn3) + 1])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
 
@@ -170,7 +170,7 @@ class Espn4PlacementTest(unittest.TestCase):
             target_index = order.index(self.TARGET_ID)
             self.assertEqual(self.ESPN3_ID, order[target_index - 1])
             channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
-            self.assertEqual("ESPN 4 Sur", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
+            self.assertEqual("ESPN 4", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
 if __name__ == "__main__":
