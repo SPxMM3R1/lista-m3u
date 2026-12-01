@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-24",
+  "updated": "2026-12-01",
   "description": "Copias (casi todas de Lista 2) que respaldan a un canal de Lista 1: misma señal, confirmada con captura. Esas copias ya no se publican en Lista 2; la app las prueba en orden si la señal principal falla.",
   "fields": {
     "channels.<clave>": "tvg-id del canal principal en Lista 1 (la identidad estable; el número puede cambiar).",
@@ -387,7 +387,7 @@
       "list": "Lista 1",
       "number": 21,
       "group": "Deportes",
-      "source_name": "ESPN HD [IP 181]",
+      "source_name": "ESPN HD [IP 181.78.197.59]",
       "guide": {
         "source": "claro-guia",
         "source_id": "claro:chile:793457"
@@ -403,28 +403,6 @@
           "group": "Deportes",
           "logo": "logos/lista2/13038c11f312.png",
           "url": "http://190.60.46.228:8888/play/a02b/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:788650"
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 59.94,
-            "kbps": 3584,
-            "ok": true,
-            "interlaced": false
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.101f497805f32d1b12b1553d",
-          "display_name": "ESPN",
-          "source_name": "ESPN HD [IP 181.78.197.59]",
-          "from_list": "Lista 2",
-          "from_number": 173,
-          "group": "Deportes",
-          "logo": "logos/lista2/13038c11f312.png",
-          "url": "http://181.78.197.59:8000/play/a0ff/index.m3u8",
           "guide": {
             "source": "claro-guia",
             "source_id": "claro:colombia:788650"
@@ -550,12 +528,12 @@
         }
       ],
       "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.97,
-        "kbps": 1695,
+        "height": 720,
+        "width": 1280,
+        "fps": 59.94,
+        "kbps": 3584,
         "ok": true,
-        "interlaced": true
+        "interlaced": false
       }
     },
     "PublicDirect.42095e66e7aa9b52a50125ae": {
