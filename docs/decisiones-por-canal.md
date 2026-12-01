@@ -134,7 +134,7 @@
 
 ### Logos
 
-- Discovery Channel: `logos/discovery-channel-color.png` (la «D» blanca con el globo a color).
+- Discovery Channel: `logos/discovery-channel-color.png`, sin `logoOverride` de catálogo en el layout (la «D» blanca con el globo a color).
   Discovery Science conserva su logo anterior.
 - Cinecanal: `logos/cinecanal-c-solo.png` (solo la C en círculo, sin la palabra).
 - HBO: `logos/hbo-blanco-logoworld.png` (blanco; no el rojo `logos/lista2/fdba246778ca.png`).
@@ -149,7 +149,8 @@
 - History `PublicDirect.8da65ba545fa9fd2512f9901`: parrilla de Chile (Zapping `history` + CL1
   `Canal.History.(Chile).cl`), Colombia de respaldo, sin el −10 provisional. History 2 suma Zapping `h2`.
 - TVN `0104`: GatoTV `tvn_chile` con `"primary": true` (la oficial da 404; Zapping erraba).
-- ESPN de Lista 1: Zapping Chile manda en las horas cercanas y `epg-overrides.json` rellena.
+- ESPN de Lista 1: Zapping Chile manda en las horas cercanas y `epg-overrides.json` rellena
+  (salvo ESPN 5, fuera de `ZAPPING_EPG_CHANNELS`: su señal es la de Paraguay/Colombia).
   ESPN 2: CL1 ESPN 2 Chile, Bolivia (AR1) de respaldo. ESPN 3 `WinSports.co@Direct181`: CO1
   `ESPN.3.co`, Claro de respaldo. ESPN 4 `ESPN4.co@Direct181`: Claro Argentina
   `claro:argentina:888068` con `primary` (trae el nombre de cada programa); CO1 `ESPN.4.co` y Zapping
@@ -177,6 +178,10 @@
   La guía oficial, Zapping, Claro y el logo de Mega están amarrados a `0105`: no cambiar su tvg-id.
 - National Geographic: principal `PublicDirect.5fa93eee31589e2105958c0e` (1080p 59,94); los otros
   tres (`f753ad9e`, `8a5d0371`, `956ee9e1`) son respaldos en `backups.json`.
+- ESPN y ESPN 2 tienen que ser la señal de Chile (pedido del usuario). ESPN `ESPN.co@Direct181`
+  conserva tvg-id, guía y número con la URL de su ex respaldo `PublicDirect.101f497805f32d1b12b1553d`
+  (`181.78.197.59:8000/play/a0ff`, F Show Chile) en `stream-overrides.json`; la URL Norte
+  (`181.78.12.119:16123/play/ch16`) no se usa.
 - ESPN 2 de Lista 1: señal 45.173.231.22 (`PublicDirect.42095e66…`) con respaldo `ESPN2.co@Direct181`.
 - ESPN 3: sin `backupTvVoo`; solo sus copias directas de `backups.json`.
 - Eurosport 1: la directa es la principal y la fila TvVoo España queda como `backupTvVoo` con sus
