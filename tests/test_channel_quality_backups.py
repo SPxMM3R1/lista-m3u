@@ -68,7 +68,7 @@ class EspnChilePlacementTest(unittest.TestCase):
         layout = json.loads((ROOT / "data/channel-editor-layout.json").read_text(encoding="utf-8"))
         rows = [row for row in layout["channels"] if row.get("state") == "active"]
         target = next(row for row in rows if row.get("tvgId") == self.TARGET_ID)
-        tnt4 = next(row for row in rows if row.get("kind") == "provider" and row.get("displayName") == "TNT Sports 4")
+        tnt4 = next(row for row in rows if row.get("kind") == "provider" and row.get("displayName") == "TNT Sports 4 Reino Unido")
         ordered = sorted(rows, key=lambda row: row["order"])
         # 2026-10-25: TNT Sports Premium (Chile) quedó en 30 (Lista 1).
         # 2026-11-04: corrido +1 por CNN en Lista 1 (18).
@@ -78,12 +78,13 @@ class EspnChilePlacementTest(unittest.TestCase):
         # 2026-11-23: TNT Sports 4 queda en 39 tras el reorden de Lista 1.
         self.assertEqual(21, target["number"])
         self.assertEqual(39, tnt4["number"])
-        self.assertEqual("ESPN", target["displayName"])
+        # 2026-12-01: coletilla de feed (pedido del usuario).
+        self.assertEqual("ESPN Chile", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
 
         presentation = json.loads((ROOT / "presentation-overrides.json").read_text(encoding="utf-8"))
-        self.assertEqual("ESPN", presentation["names"][self.TARGET_ID])
+        self.assertEqual("ESPN Chile", presentation["names"][self.TARGET_ID])
         for playlist_name in ("1.m3u", "m3u.m3u", "channel-catalog.m3u"):
             order = presentation["orders"][playlist_name]
             target_index = order.index(self.TARGET_ID)
@@ -91,7 +92,7 @@ class EspnChilePlacementTest(unittest.TestCase):
                 # 2026-11-07: el ESPN 2 de Lista 1 pasa a ser la señal 45.173.231.22 (intercambio pedido por el usuario).
                 self.assertEqual("PublicDirect.42095e66e7aa9b52a50125ae", order[target_index + 1])
             channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
-            self.assertEqual("ESPN", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
+            self.assertEqual("ESPN Chile", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
 class Espn2PlacementTest(unittest.TestCase):
@@ -113,7 +114,7 @@ class Espn2PlacementTest(unittest.TestCase):
         # 2026-11-22: reorden aprobado (Deportes abre con ESPN 1–7).
         self.assertEqual(22, target["number"])
         self.assertEqual(21, espn["number"])
-        self.assertEqual("ESPN 2", target["displayName"])
+        self.assertEqual("ESPN 2 Chile", target["displayName"])
         # 2026-10-22: sin respaldos directos (pasaron a Lista 2 como canales independientes).
         self.assertFalse(target.get("backupm3u"))
         # Cada señal se llevó sus respaldos: ESPN2.co@Direct181 sigue con la 45.173.231.22 (ahora en Lista 1)
@@ -132,14 +133,14 @@ class Espn2PlacementTest(unittest.TestCase):
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
 
         presentation = json.loads((ROOT / "presentation-overrides.json").read_text(encoding="utf-8"))
-        self.assertEqual("ESPN 2", presentation["names"][self.TARGET_ID])
+        self.assertEqual("ESPN 2 Chile", presentation["names"][self.TARGET_ID])
         for playlist_name in ("1.m3u", "m3u.m3u", "channel-catalog.m3u"):
             order = presentation["orders"][playlist_name]
             target_index = order.index(self.TARGET_ID)
             if playlist_name != "channel-catalog.m3u":
                 self.assertEqual(self.ESPN_ID, order[target_index - 1])
             channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
-            self.assertEqual("ESPN 2", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
+            self.assertEqual("ESPN 2 Chile", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
 class Espn4PlacementTest(unittest.TestCase):
@@ -159,7 +160,7 @@ class Espn4PlacementTest(unittest.TestCase):
         # 2026-11-22: reorden aprobado.
         self.assertEqual(24, target["number"])
         self.assertEqual(23, espn3["number"])
-        self.assertEqual("ESPN 4", target["displayName"])
+        self.assertEqual("ESPN 4 Sur", target["displayName"])
         self.assertEqual(target, ordered[ordered.index(espn3) + 1])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
 
@@ -169,7 +170,7 @@ class Espn4PlacementTest(unittest.TestCase):
             target_index = order.index(self.TARGET_ID)
             self.assertEqual(self.ESPN3_ID, order[target_index - 1])
             channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
-            self.assertEqual("ESPN 4", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
+            self.assertEqual("ESPN 4 Sur", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
 if __name__ == "__main__":
