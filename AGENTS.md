@@ -64,7 +64,7 @@ agente debe poder retomar el trabajo solo con lo que está en el repositorio.
 - **Nauta y M6Foot retirados por completo (2026-10-29)**: no quedan filas, guías, respaldos, código ni resolutores en la app; `ResolverCatalog` ignora `nauta`/`m6foot` de catálogos viejos. No volver a agregarlos sin pedido nuevo (detalle en `REGLAS.md` §2).
 
 - Tests obligatorios antes de commitear:
-  - `python -m unittest discover -s tests -p "test_*.py"` (447 pruebas, 6 omitidas previstas; incluye contrato, regresiones del editor, exclusiones permanentes de candidatos, EPG visual, RWND y tamaño de `AGENTS.md`/`ESTADO.md`; no fijan números de Lista 2 ni exigen filas activas).
+  - `python -m unittest discover -s tests -p "test_*.py"` (482 pruebas, 7 omitidas previstas; incluye contrato, regresiones del editor, exclusiones permanentes de candidatos, EPG visual, RWND y tamaño de `AGENTS.md`/`ESTADO.md`; no fijan números de Lista 2 ni exigen filas activas).
   - `node --test tests/*.mjs` (63 pruebas; incluye el flujo de pedidos de la app, la fusión de bajas en el editor y la deriva layout → órdenes de `presentation-overrides.json`).
 - Validar el editor local sin tocar el repo: `python scripts/build_site_data.py --output <carpeta temp>` (solo acepta salidas dentro de la carpeta temporal).
 - Commits en español con prefijo: `feat(editor)`, `fix(resolvers)`, `feat(epg)`, `fix(catalogo)`, `chore(...)`.

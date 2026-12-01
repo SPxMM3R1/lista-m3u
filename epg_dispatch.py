@@ -266,9 +266,10 @@ def command_plan(args: argparse.Namespace) -> int:
         skip = set(update_m3u.EPG_ALLOWED_EMPTY_IDS) | {update_m3u.EPG_MAIN_LIVE_CHANNEL_ID}
         horizons = channel_horizons(load_index(), now_utc(), skip)
         # Reservar dos ciclos de despacho para renovar antes del mínimo editorial.
-        target_hours = (update_m3u.EPG_MAIN_PUBLISHED_COVERAGE + 2 * FIRST_RETRY).total_seconds() / 3600
         for channel_id in main_ids & horizons.keys():
             hours = horizons[channel_id]["hours"]
+            required = update_m3u.epg_required_coverage(channel_id, main_ids)
+            target_hours = (required + 2 * FIRST_RETRY).total_seconds() / 3600
             if hours is not None and hours < target_hours:
                 needed |= update_m3u.epg_channel_parts(channel_id)
         notices = build_notices(horizons)
