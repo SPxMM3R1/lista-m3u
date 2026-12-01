@@ -8,7 +8,8 @@ now = dt.datetime.now(dt.timezone.utc)
 st, b, _ = U.fetch_bytes("https://watch.whaletvplus.com/_next/static/chunks/484-ef6b971f7ab6580a.js", {"User-Agent": UA}, timeout=45, limit=12_000_000)
 t = decode_web_text(b)
 i = t.find("/api/device/v2/auth/access")
-print("CTX484", t[max(0, i-1500):i].replace("\n", " "))
+print("CTX484", t[i:i+3000].replace("\n", " "))
+for m in re.finditer(r".{0,200}(Authorization|authorization|AUTHORIZATION).{0,300}", t): print("AUTHCTX", m.group(0)[:500])
 tok = "4ef13b5f3d2744e3b0a569feb8dde298"
 H = {"User-Agent": UA, "Accept": "application/json, text/plain, */*", "Origin": "https://watch.whaletvplus.com", "Referer": "https://watch.whaletvplus.com/"}
 s_ms = int((now - dt.timedelta(hours=6)).timestamp() * 1000); e_ms = int((now + dt.timedelta(days=8)).timestamp() * 1000)
