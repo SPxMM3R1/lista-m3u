@@ -17,12 +17,13 @@
       }
     },
     "ESPN4.co@Direct181": {
-      "source": "co1",
-      "source_id": "ESPN.4.co",
-      "verified": "2026-11-01: pedido del usuario («¿Podrías cambiar todas las de Claro a EPG Share? Porque parece que todas están igual», tras HBO y Adult Swim); EPGShare CO1 ESPN.4.co tiene la misma parrilla que Claro (18 de 21 programas con el mismo título y hora ±3 min); Claro queda de respaldo. Antes: dudoso 2026-10-24: la señal daba tenis y Claro Argentina anunciaba Premier Padel",
+      "source": "claro-guia",
+      "source_id": "claro:argentina:888068",
+      "primary": true,
+      "verified": "2026-12-01: pedido del usuario («La de espn 4 está generica»). CO1 ESPN.4.co y Zapping espn4 daban «ESPN Compact» a secas y de 22:00 a 07:00 (Chile) un bloque «ESPN 4 Sur». Claro Argentina 888068 tiene la misma parrilla que Claro Chile 907833 (20 de 20 programas, misma hora) con el nombre de cada programa; fotogramas del 2026-11-30 21:01 (Chile) con el compacto de MotoGP Valencia, que Claro marca 21:00–22:00. Claro manda (primary); CO1 y Zapping rellenan. Antes: 2026-11-01: pedido del usuario («¿Podrías cambiar todas las de Claro a EPG Share? Porque parece que todas están igual», tras HBO y Adult Swim); EPGShare CO1 ESPN.4.co tiene la misma parrilla que Claro (18 de 21 programas con el mismo título y hora ±3 min); Claro queda de respaldo. Antes: dudoso 2026-10-24: la señal daba tenis y Claro Argentina anunciaba Premier Padel",
       "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:argentina:888068"
+        "source": "co1",
+        "source_id": "ESPN.4.co"
       }
     },
     "PublicDirect.d6cca6d4aa23a69d50439c22": {

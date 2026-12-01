@@ -9,6 +9,7 @@
 
 ## Hoy, en una mirada
 
+- **Guía de ESPN 4 con nombres (2026-11-30, pedido del usuario «La de espn 4 está generica»)**: `ESPN4.co@Direct181` pasa a Claro Argentina `claro:argentina:888068` como principal (`primary`); CO1 `ESPN.4.co` y Zapping `espn4` solo rellenan. Antes salía «ESPN Compact» a secas y de 22:00 a 07:00 un bloque «ESPN 4 Sur». Claro Argentina tiene la misma parrilla que Claro Chile 907833 con el nombre de cada programa; fotograma de las 21:01 con el compacto de MotoGP Valencia, como marca Claro. Revisión del mismo día (fotogramas 20:56 y 21:01): ESPN 3, 6, 7 y Premium Chile calzan. **Pendiente de decisión del usuario**: ESPN 5 (la señal es ESPN 5 de Paraguay/Colombia y Zapping Chile `espn5cl` tapa a Claro Paraguay en las horas cercanas) y ESPN (la señal emite el feed Norte, con cinta MÉX/PAN; el usuario pide que ESPN y ESPN 2 sean Chile, así que habría que buscar otra señal, no cambiar la guía).
 - **Logo de Discovery Channel (2026-11-29, pedido del usuario «El logo de discovery no se ve, busca la versión blanca con color»; aclaró «no era el des sci, era el normal»)**: `logos/discovery-channel-color.png`, la «D» en blanco con el globo a color como la marca de la señal (antes solo la palabra «Discovery», chica). Discovery Science vuelve a su logo anterior. Layout sellado «chat».
 - **Logos de Cinecanal, HBO y Golden (2026-11-30, pedido del usuario «El logo de Cinecanal que sea solo la c, el logo de HBO paso a rojo, restaura el anterior. el logo de Golden dice HD eso es antiguo»)**: 051 Cinecanal usa `logos/cinecanal-c-solo.png` (solo la C en círculo, sin la palabra); 045 HBO vuelve al blanco `logos/hbo-blanco-logoworld.png` (el que ya tenía la M3U; VibeM3U 0.6.84 hizo mandar el `logoPath` del layout, que era el rojo `logos/lista2/fdba246778ca.png`); 058 Golden usa `logos/golden-blanco.png` (círculo con G + «GOLDEN», versión blanca de `logos/catalogue/golden-mx.png`, como sale en pantalla). Layout sellado «chat». Ojo: HBO 2, TNT, Space y Brazzers también tienen en el layout otro logo que en la M3U (mismo diseño, no se tocaron).
 - **Logo de Cinecanal (2026-11-29, reemplazado el 2026-11-30)**: `logos/cinecanal-c.png` (C en círculo con la palabra «CINECANAL»).
@@ -129,6 +130,7 @@
 
 ## Bitácora (más reciente arriba)
 
+- 2026-11-30: revisión de la guía de los 9 ESPN con fotogramas desde Actions; ESPN 4 pasa a Claro Argentina como principal.
 - 2026-11-30: logos de Cinecanal (solo la C), HBO (blanco, como antes de VibeM3U 0.6.84) y Golden (círculo G + GOLDEN, sin «HD»).
 - 2026-11-28: guía con dos fuentes por canal, parte `fast`, feeds muertos como fallo y alerta de canales sin guía (Autentic History y Al Jazeera habían quedado sin guía).
 - **2026-11-24**: «Publicar cambios dirigidos» (commit 87636790) reescribió en `presentation-overrides.json` cinco órdenes TvVoo de Lista 1 con el id `…@TvVoo` en vez de la clave del layout y la prueba de deriva falló. Se regeneraron desde el layout (`buildPresentationOverrides` + `targeted_update.py --mode presentation`, commit ae24dd37); sin cambios de canales ni de EPG.
