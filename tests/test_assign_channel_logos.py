@@ -1,3 +1,4 @@
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -43,6 +44,28 @@ class AssignChannelLogosTest(unittest.TestCase):
         self.assertEqual("logos/history/sky-sports-main-event--88f04817b9.png", suggest(
             {"kind": "provider", "provider": "highfly", "catalogKey": "SkySportsMainEvent.uk",
              "name": "SKY SPORTS MAIN EVENT"}, catalog_logos, logos))
+
+    def test_national_logos_require_same_country(self) -> None:
+        logos = ["logos/ntv.svg", "logos/tvn.png", "logos/eurosport-1.png", "logos/tvvoo-paises/fr.svg"]
+        suggest = assign_channel_logos.suggest_logo
+
+        def row(country: str, name: str) -> dict:
+            return {"kind": "provider", "provider": "tvvoo", "countryKey": country,
+                    "catalogKey": f"{country}|vavoo_{name}", "name": name}
+
+        self.assertEqual("", suggest(row("germany", "NTV HD"), {}, logos))
+        self.assertEqual("", suggest(row("poland", "TVN"), {}, logos))
+        self.assertEqual("logos/tvn.png", suggest(row("chile", "TVN"), {}, logos))
+        self.assertEqual("logos/eurosport-1.png", suggest(row("poland", "EUROSPORT 1 HD"), {}, logos))
+        self.assertEqual("", suggest(row("arabia", "FR HD"), {}, logos))
+        self.assertEqual("", suggest(
+            {"kind": "provider", "provider": "highfly", "catalogKey": "NTV.de", "name": "NTV"}, {}, logos))
+
+    def test_national_logo_table_matches_editor(self) -> None:
+        text = (ROOT / "site" / "editor-core.mjs").read_text(encoding="utf-8")
+        block = re.search(r"NATIONAL_LOGO_KEYS = Object\.freeze\(\{(.*?)\}\);", text, re.S).group(1)
+        editor = dict(re.findall(r'"?([a-z0-9]+)"?: "([a-z]+)"', block))
+        self.assertEqual(assign_channel_logos.NATIONAL_LOGO_KEYS, editor)
 
     def test_catalog_logos_split_local_and_remote_by_alias(self) -> None:
         text = (

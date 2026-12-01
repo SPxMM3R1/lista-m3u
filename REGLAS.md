@@ -164,7 +164,9 @@ enlazados; si algo de aquí contradice un documento antiguo, manda este. Última
    nombre), sin cambiar colores ni formas.
 - El editor sugiere logo a filas sin logo (catálogo → vigente → histórico, por nombre) y
   `tools/assign_channel_logos.py` copia a `logos/tvvoo/` logos reales de `tv-logo/tv-logos`
-  (nunca placeholders). Pendiente de decidir: exigir país en la coincidencia por nombre.
+  (nunca placeholders). La coincidencia por nombre no exige país, salvo para logos de canales
+  nacionales (`NATIONAL_LOGO_KEYS`: chilenos, M2, Sport TV), que solo valen para su país; las
+  banderas de `logos/tvvoo-paises/` nunca cuentan (decisión 2026-11-30).
 
 ## 6. Publicación automática (Lista M3U)
 
