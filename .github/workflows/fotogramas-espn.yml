@@ -51,5 +51,32 @@ jobs:
           print(json.dumps(res,ensure_ascii=False,indent=1))
           PY
           done
+      - name: Candidatos ESPN y ESPN 2 (Chile)
+        run: |
+          mkdir -p cand
+          python3 - <<'PY'
+          import re, subprocess, json
+          from concurrent.futures import ThreadPoolExecutor
+          rows=[]; pend=None; seen=set()
+          for line in open("channel-catalog.m3u",encoding="utf-8"):
+              line=line.strip()
+              if line.startswith("#EXTINF"): pend=line
+              elif line and not line.startswith("#") and pend:
+                  n=pend.rsplit(",",1)[-1]
+                  if re.match(r"(?i)^espn( ?2)?\b(?! ?[3-9])",n) and not re.search(r"(?i)premium|deportes|pa[ií]ses|espa|extra|tvvoo|4k",n) and line.startswith("http") and "/sunshine/" not in line and line not in seen:
+                      seen.add(line); rows.append((len(rows),n,line))
+                  pend=None
+          def shot(r):
+              i,n,u=r
+              f=f"cand/{i:03d}-{re.sub(r'[^A-Za-z0-9]+','_',n)}.jpg"
+              try:
+                  p=subprocess.run(["ffmpeg","-v","error","-rw_timeout","10000000","-i",u,"-frames:v","1","-vf","scale=480:-2","-q:v","6","-y",f],capture_output=True,timeout=40)
+                  ok=p.returncode==0
+              except Exception: ok=False
+              return {"i":i,"name":n,"url":u,"ok":ok}
+          with ThreadPoolExecutor(24) as ex: res=list(ex.map(shot,rows))
+          json.dump(res,open("cand/cand.json","w"),indent=0)
+          print(sum(r["ok"] for r in res),"de",len(res))
+          PY
       - name: Volcar al log
-        run: cd fotos && tar czf - *.jpg | base64 -w 0 > b64.txt && echo "BEGINB64" && cat b64.txt && echo && echo "ENDB64"
+        run: cd fotos && tar czf - *.jpg ../cand | base64 -w 0 > b64.txt && echo "BEGINB64" && cat b64.txt && echo && echo "ENDB64"
