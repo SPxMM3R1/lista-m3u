@@ -51,7 +51,7 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
 
 ## Pruebas y commits
 
-- Antes de commitear: `python -m unittest discover -s tests -p "test_*.py"` (478 pruebas, 7
+- Antes de commitear: `python -m unittest discover -s tests -p "test_*.py"` (482 pruebas, 7
   omitidas) y `node --test tests/*.mjs` (65 pruebas). Las pruebas solo usan la biblioteca estándar
   (el CI no instala PIL ni otras).
 - Validar el editor sin tocar el repo: `python scripts/build_site_data.py --output <carpeta temp>`.

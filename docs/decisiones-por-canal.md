@@ -166,8 +166,8 @@
   `shift_minutes: 60` (medido con fotograma).
 - Red Bull TV World (`RedBullWorldEnglish.int`): API global, relay nzxmltv (10001) y CZ1
   `Red.Bull.TV.cz` de respaldo (la API da 404 desde Actions). Red Bull TV Español: página es_CL.
-- Autentic History: Samsung TV Plus GB `GB3200005SO` (parte `fast`; ~7 h hacia adelante),
-  confirmada con fotograma; WhaleTV+ da 401. Al Jazeera English: ES1 con respaldo DE1.
+- Autentic History: WhaleTV+ por la API v2 firmada (~120 h), con Samsung TV Plus GB
+  `GB3200005SO` de respaldo (parte `fast`, confirmada con fotograma). Al Jazeera English: ES1 con respaldo DE1.
 - Eurosport 1 (directa `IPTVOrg.Eurosport1.fr-Spain`): `es`/`Eurosport.1.es` más relleno `es2`.
 - DAZN F1 y Eurosport 1/2 de España: también la parrilla directa de Movistar Plus.
 

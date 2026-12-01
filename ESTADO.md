@@ -26,19 +26,18 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   Siguen con **una sola fuente** (ninguna guía pública coincide todavía): La Red, Star TVE, ESPN
   Premium ×2, Universal TV, Discovery, ID, Warner, Real Wild, XITE Hits Germany, M1, M2, Music Box
   ×2, Qello, Stingray iConcerts, RedBull TV Español, Venus y Brazzers.
-- Red Bull TV Español y World no llegan a 24 h (sus fuentes no publican más); Autentic History
-  (Samsung TV Plus) publica ~7 h hacia adelante.
+- Red Bull TV Español y World: su fuente publica 16–24 h y se les exigen 12 h
+  (`EPG_SOURCE_LIMITED_COVERAGE`); ninguna otra guía coincide (Roku, Pluto, EPGShare).
+- Autentic History: WhaleTV+ (API v2, ~120 h) con Samsung TV Plus GB de respaldo. La oficial de
+  TVN volvió y se mantiene.
 - `epg-alertas.yml` (01:00 y 13:00 UTC) abre la issue «Fuentes EPG caídas» con feeds caídos,
   canales con menos de 6 h y los de una sola fuente.
 
 ## Pendientes y decisiones abiertas
 
 - **Documentos cortos**: esta reescritura (sin diario) espera la revisión del usuario.
-- **EPG que depende de la fuente**: TVN3 solo existe en Zapping, que desde GitHub entrega ~3 h
-  (`nowplaying`; la guía completa da 403 aun con IP chilena simulada). La Red no transmite de
-  madrugada: puede figurar con «hueco» sin faltar guía. CHV: la oficial no publica los noticieros;
-  más allá de ~30 h puede aparecer un programa estirado. MTV Biggest Pop, Flow Latino y Spankin'
-  New: Pluto publica ~13 h.
+- **EPG que depende de la fuente**: La Red no transmite de madrugada: puede figurar con «hueco»
+  sin faltar guía.
 - es2 (Movistar/Orange en GitHub Pages) está muerto desde el 2026-11-06; sigue configurado para
   DAZN F1 y Eurosport, pero no aporta.
 - **RWND**: falta probar en la TV la URL nueva del reproductor oficial (el usuario pidió no probar).

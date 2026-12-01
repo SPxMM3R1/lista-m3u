@@ -87,19 +87,22 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
   mientras le queden ≥ 12 h (`EPG_BACKUP_ONLY_KEEP_HORIZON`).
 - `shift_minutes` en `epg-overrides.json` (−120..120, ≠ 0) corre solo la fuente principal del
   override; nunca el respaldo ni la guía publicada anterior.
-- Objetivo ≥ 24 h por canal, hasta 8 días; las fuentes de Lista 1 se adelantan al quedar < 25 h.
+- Objetivo ≥ 24 h por canal (12 h para las fuentes cortas de `EPG_SOURCE_LIMITED_COVERAGE`, hoy
+  Red Bull), hasta 8 días; las fuentes de Lista 1 se adelantan al quedar < 25 h.
   Claro limita por inicio consultado: si queda corta, se consulta otra ventana a +18 h.
 - Sinopsis (`donate_epg_descriptions`, `<desc>` ≤ 600 caracteres): se toma de otra fuente del
   mismo canal si se superpone ≥ la mitad y el título coincide (o mismo título a < 3 h); nunca de
   otro día ni inventada. Donantes que no entran a la parrilla: Zapping y Claro Video (`authpt` se
-  lee de clarovideo.com en cada corrida y nunca se guarda).
+  lee de clarovideo.com en cada corrida y nunca se guarda; igual las claves públicas de la API v2
+  de WhaleTV+, que se leen del reproductor).
 - Títulos: mayúsculas de estilo («NEWSHOUR») pasan a «Newshour» si la propia guía escribe la
   palabra normal 3+ veces (`epg_plain_vocabulary`); las siglas reales se respetan
   (`EPG_CAPS_KEEP_ACRONYMS`). Sin prefijos de categoría en el título.
 - Excepciones fijas: **RWND** (`RewindTV.cl@SD`) solo continuidad `Live` en bloques de hasta 6 h
   a la hora en punto, sin fuente, sinopsis ni metadatos, nunca la Rewind TV de EE. UU. **La Red**:
   solo `lared.cl` (pestañas lun..dom = próximos 7 días desde hoy); si falla, se conserva su última
-  parrilla real. **TVN3**: Zapping aunque a veces no calce (decisión del usuario). **France 24 English**: quitar
+  parrilla real. **TVN3**: Zapping aunque a veces no calce (decisión del usuario); la guía completa de Zapping
+  (hoy + mañana) responde desde GitHub. **France 24 English**: quitar
   `(EN)` de los campos visibles solo en esa identidad. **FreeEPG Guatemala** solo para los cinco
   IDs GUA de `epg-overrides.json`.
 - Fuente nueva = adaptador en `epg_sources/` (u `OFFICIAL_EPG_SOURCES` / entrada XMLTV en
