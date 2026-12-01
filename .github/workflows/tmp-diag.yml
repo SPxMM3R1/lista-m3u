@@ -1,0 +1,15 @@
+name: tmp-diag
+on:
+  push:
+    branches: [claude/project-thread-crewhe]
+    paths: [".github/workflows/tmp-diag.yml", "tools/tmpdiag/**"]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install --disable-pip-version-check --no-input tzdata
+      - run: python tools/tmpdiag/diag.py
+      - run: timeout 1200 python tools/epg_buscar_respaldo.py AutenticHistory.de RedBullChileEspanol.cl RedBullWorldEnglish.int 2>&1 | grep -v "^Overrides EPG"
