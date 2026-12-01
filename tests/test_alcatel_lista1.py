@@ -9,27 +9,27 @@ ROOT = Path(__file__).resolve().parents[1]
 
 ALCATEL_LISTA1 = {
     "PublicDirect.a247897d9a490d19fa633661": {
-        "name": "AXN",
+        "name": "AXN Latinoamérica",
         "logo": "logos/catalogue/axnlatinamerica-us.png",
         "trial": False,
     },
     "PublicDirect.39057ce89326a34e33998e2e": {
-        "name": "History Channel 2",
+        "name": "History Channel 2 Latinoamérica",
         "logo": "logos/catalogue/history2latinamerica-us.png",
         "trial": False,
     },
     "PublicDirect.8da65ba545fa9fd2512f9901": {
-        "name": "History Channel",
+        "name": "History Channel Chile",
         "logo": "logos/catalogue/history-channel-lam.png",
         "trial": False,
     },
     "PublicDirect.9c28a0d10a09856e98930cdc": {
-        "name": "Sony Channel",
+        "name": "Sony Channel Colombia",
         "logo": "logos/catalogue/sonychannelandes-us.png",
         "trial": False,
     },
     "PublicDirect.376c74e4d0452f743fd2c811": {
-        "name": "Sony Movies",
+        "name": "Sony Movies Latinoamérica",
         "logo": "logos/catalogue/sonymovieslatinamerica-us.png",
         # 2026-10-21: definitivo para recibir guía (Claro Argentina), a pedido.
         "trial": False,
@@ -40,17 +40,17 @@ ALCATEL_LISTA1 = {
         "trial": False,
     },
     "PublicDirect.12addda8ba8591c579cdebfa": {
-        "name": "Telehit",
+        "name": "Telehit Latinoamérica",
         "logo": "logos/catalogue/telehit-mx.png",
         "trial": False,
     },
     "PublicDirect.bf407e29eec656d628dfa2d7": {
-        "name": "Universal TV",
+        "name": "Universal TV Colombia",
         "logo": "logos/catalogue/universaltvlatinamerica-us.png",
         "trial": False,
     },
     "PublicDirect.1701b6c4abbcc431fb481536": {
-        "name": "USA Network",
+        "name": "USA Network Latinoamérica",
         "logo": "logos/catalogue/usa-network-us.svg",
         "trial": False,
     },
@@ -129,7 +129,8 @@ class AlcatelLista1Test(unittest.TestCase):
         # 2026-11-13: sin números fijos (ESPN Colombia entró como 41 y todo se corrió uno): basta
         # con que Telehit Música vaya justo después de Telehit.
         self.assertEqual(telehit["number"] + 1, telehit_musica["number"])
-        self.assertEqual("Telehit Música", telehit_musica["displayName"])
+        # 2026-12-01: coletilla de feed (pedido del usuario).
+        self.assertEqual("Telehit Música Centroamérica", telehit_musica["displayName"])
         # 2026-10-21: logo blanco «TELEHIT MÚSICA» (el que se usaba hasta el 20-10), a pedido.
         self.assertEqual("logos/telehit-musica-mx.png", telehit_musica["logoPath"])
 

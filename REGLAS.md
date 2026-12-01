@@ -50,6 +50,12 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
 - Categorías con nombre corto de una palabra o frase (Nacionales, Internacional, Cine,
   Documentales, Infantil, Música…), nunca «X, Y y Z». La app arma sus filtros con `group`; la M3U
   se alinea con `info_lines`.
+- **Coletilla de feed**: un canal con más de una versión lleva el país o feed al final del nombre
+  visible, «Nombre País» sin paréntesis (ESPN Chile, ESPN 4 Sur, HBO Latinoamérica). El país sale
+  del nombre, del feed del ID de iptv-org (`-South` = Sur, `-LatAm` = Latinoamérica…) o del país
+  TvVoo, nunca de la IP. Solo cambia `displayName`, `names` y el nombre final de la EXTINF guardada;
+  nunca `tvg-name`, `tvg-id`, URL ni guía. Las señales únicas no llevan coletilla. No usar nombres
+  de `PERMANENTLY_REMOVED_CHANNEL_NAME_PATTERNS` (p. ej. «Turquía»): el runner borraría la fila.
 - Adultos: todo canal del grupo «Adultos» va en `adultos.json` (la app los oculta hasta la clave).
   Comparar señales de adultos solo por huella de fotograma; sin logo seguro quedan sin logo. Nunca
   usar `xc.adultiptv.net/live/...` (credenciales demo en la ruta); las marcas de las listas de foros

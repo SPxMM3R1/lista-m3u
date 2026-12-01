@@ -174,6 +174,9 @@
 
 ### Señales y respaldos
 
+- Sky Sports Main Event (TvVoo), TNT Sports 3 y DAZN F1 no llevan la coletilla de feed en el texto
+  del M3U porque `TVVOO_STREAM_RESOLVER_IDS` los busca por ese nombre (en el layout y `names` sí).
+
 - Mega `0105`: la señal VTR/Claro de siempre; `PublicDirect.f4e53f…` (45.173.231.22) es respaldo.
   La guía oficial, Zapping, Claro y el logo de Mega están amarrados a `0105`: no cambiar su tvg-id.
 - National Geographic: principal `PublicDirect.5fa93eee31589e2105958c0e` (1080p 59,94); los otros
