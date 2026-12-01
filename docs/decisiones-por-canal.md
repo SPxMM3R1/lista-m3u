@@ -9,7 +9,7 @@
 
 ## Excepción editorial puntual
 
-- **History Channel #092: corrección provisional de EPG (2026-11-15)**: `PublicDirect.8da65ba545fa9fd2512f9901` (Lista 1, señal Alcatel) usa `pa1 / Canal.History.(Panamá).pa` con respaldo Claro Colombia. A las 15:48 (Chile) el usuario veía «Gigantes de la industria: Mega marcas» y la EPG aún mostraba «Derrochadores Ancestrales» hasta las 15:55. Se aplica `shift_minutes: -10` solo a la fuente principal: Gigantes pasa a las 15:45. Es **provisional** porque no se comprobó la hora de comienzo con fotogramas; verificar la próxima transición y ajustar o retirar el desplazamiento si no es estable. No cambiar señal, nombre, logo, número, EPG de History 2 ni otras fuentes.
+- *(Reemplazada el 2026-11-21: History usa la parrilla de Chile sin desfase; ver «Movidas desde ESTADO.md».)* **History Channel #092: corrección provisional de EPG (2026-11-15)**: `PublicDirect.8da65ba545fa9fd2512f9901` (Lista 1, señal Alcatel) usa `pa1 / Canal.History.(Panamá).pa` con respaldo Claro Colombia. A las 15:48 (Chile) el usuario veía «Gigantes de la industria: Mega marcas» y la EPG aún mostraba «Derrochadores Ancestrales» hasta las 15:55. Se aplica `shift_minutes: -10` solo a la fuente principal: Gigantes pasa a las 15:45. Es **provisional** porque no se comprobó la hora de comienzo con fotogramas; verificar la próxima transición y ajustar o retirar el desplazamiento si no es estable. No cambiar señal, nombre, logo, número, EPG de History 2 ni otras fuentes.
 
 - **Logo blanco de Studio Universal (2026-10-20)**: las tres filas activas `PublicDirect.8b604de41196cd4fe991d551` (#66, Lista 1), `Nauta.b9df5eea317035bd5bda31cf@Nauta` (#1019, Lista 2) y `PublicDirect.52f6bff32710f7c83abeda34` (#1026, Lista 2) usan la variante local `logos/catalogue/studiouniversallatinamerica-white.png`. Es un recolor exacto del arte oscuro, conservando dimensiones y alfa; la variante oscura original se conserva para el resto del inventario y candidatos no seleccionados. Mantener la comprobación en `tests/test_studio_universal_white_logo.py` y la expectativa Alcatel en `tests/test_alcatel_lista1.py`.
 - **Categoría «Series» (2026-10-21)**: a pedido («Series y ficcion, dejalo solo como Series»), las 4 filas con `group` «Series y ficción» (AXN, Sony Channel, Universal TV, USA Network) pasan a «Series» (layout e `info_lines`).
@@ -125,3 +125,80 @@
 - **480p con copia mejor (2026-10-31, aclaración del usuario)**: «copia en mejor calidad» es en Lista 1 **o** Lista 2. Una copia de Lista 2 en 480p o menos va a la papelera si el mismo canal está en Lista 1 en más resolución (medir ambos; comprobar identidad por fotograma si el nombre difiere). Si Lista 1 está igual o peor, la copia de Lista 2 se queda. Registro `contracts/lista2-480p-con-lista1-20261031.json`.
 - **Lista 2: nada de 540p o menos (2026-10-31, pedido del usuario)**: «Elimina todo lo que sea 480 o 540p, independiente si están con mayor calidad o no». Reemplaza a la regla anterior en Lista 2: una copia medida a 540 líneas o menos no entra ni se queda, tenga o no copia mejor. Se mide la **mayor** variante: leer las `RESOLUTION=` de la lista maestra (ffprobe con `-select_streams v:0` toma solo la primera y, aun sin ese filtro, a veces no abre todas; con eso se dijo por error que Mega, DW o los XITE eran de 540p o menos). Lista 1 no entra en esta regla. Registro `contracts/lista2-540p-o-menos-20261031.json`.
 - **Lista 2 sin Univision, UniMás, Telemundo, Pasiones ni novelas (2026-10-18, reiterado 2026-10-31)**: no se publican en Lista 2. Si se vuelve a recuperar la papelera, excluirlos (el 2026-10-28 volvieron 95 copias por esa vía). Registro `contracts/lista2-univision-telemundo-20261031.json`.
+
+## Movidas desde ESTADO.md (2026-11-29)
+
+> Decisiones de canal que estaban en «Hoy» de `ESTADO.md`, resumidas al reescribirlo sin diario.
+> El texto completo, con mediciones y fotogramas, está en `docs/archivo/ESTADO-hasta-2026-11-29.md`
+> y en el campo `verified` de `epg-overrides.json`.
+
+### Logos
+
+- Discovery Channel: `logos/discovery-channel-color.png`, sin `logoOverride` de catálogo en el layout (la «D» blanca con el globo a color).
+  Discovery Science conserva su logo anterior.
+- Cinecanal: `logos/cinecanal-c-solo.png` (solo la C en círculo, sin la palabra).
+- HBO: `logos/hbo-blanco-logoworld.png` (blanco; no el rojo `logos/lista2/fdba246778ca.png`).
+- Golden: `logos/golden-blanco.png` (círculo con G + «GOLDEN», sin «HD»).
+- AMC: `logos/amc-blanco.png` (el oficial pasado a blanco). Stingray iConcerts:
+  `logos/stingray-iconcerts.png` (no el de Qello).
+
+### Guía (fuente principal → respaldo)
+
+- TNT `PublicDirect.ef0023b214fe77f7918ee36f`: EPGShare PA1 `Canal.TNT.(Panamá).pa`, Claro Colombia
+  de respaldo, sin desfase (Claro iba corrido entre 11 y 17 min según la hora).
+- History `PublicDirect.8da65ba545fa9fd2512f9901`: parrilla de Chile (Zapping `history` + CL1
+  `Canal.History.(Chile).cl`), Colombia de respaldo, sin el −10 provisional. History 2 suma Zapping `h2`.
+- TVN `0104`: GatoTV `tvn_chile` con `"primary": true` (la oficial da 404; Zapping erraba).
+- ESPN de Lista 1: Zapping Chile manda en las horas cercanas y `epg-overrides.json` rellena
+  (salvo ESPN 5, fuera de `ZAPPING_EPG_CHANNELS`: su señal es la de Paraguay/Colombia).
+  ESPN 2: CL1 ESPN 2 Chile, Bolivia (AR1) de respaldo. ESPN 3 `WinSports.co@Direct181`: CO1
+  `ESPN.3.co`, Claro de respaldo. ESPN 4 `ESPN4.co@Direct181`: Claro Argentina
+  `claro:argentina:888068` con `primary` (trae el nombre de cada programa); CO1 `ESPN.4.co` y Zapping
+  `espn4` solo rellenan. ESPN 5 `WinPlusFutbol.co@Direct181`: Claro Paraguay
+  `claro:paraguay:952450`, CO1 de respaldo. Claro Chile no sirve para ESPN (horarios corridos).
+- ESPN Premium (dos, en prueba): Chile GatoTV `espn_premium_chile`; Argentina Claro `888160`.
+- HBO 2 `PublicDirect.0812ad5e7a912f09fdebd000`: MX1 `Canal.HBO.2.Latinoamérica.mx`, UY1 de
+  respaldo. Los demás HBO siguen con GatoTV (GatoTV solo trae sinopsis de algunas películas).
+- Universal TV `PublicDirect.bf407e29eec656d628dfa2d7`: CO1 `Universal.TV.co`; sin Claro Chile
+  793485 ni UY1 (otra señal).
+- Discovery Turbo `PublicDirect.7e4fe7ff47c91a001130c27b`: Claro Colombia 790838, MX1 de respaldo.
+- Europa Europa: AR1, MX1 de respaldo. Music Box Hits/Classic: EPGShare CZ1 (`Music.Box.*.cz`).
+- NTV: Claro Chile 908362 como primaria. Stingray iConcerts: PT1 `Stingray.iConcerts.HD.pt` con
+  `shift_minutes: 60` (medido con fotograma).
+- Red Bull TV World (`RedBullWorldEnglish.int`): API global, relay nzxmltv (10001) y CZ1
+  `Red.Bull.TV.cz` de respaldo (la API da 404 desde Actions). Red Bull TV Español: página es_CL.
+- Autentic History: WhaleTV+ por la API v2 firmada (~120 h), con Samsung TV Plus GB
+  `GB3200005SO` de respaldo (parte `fast`, confirmada con fotograma). Al Jazeera English: ES1 con respaldo DE1.
+- Eurosport 1 (directa `IPTVOrg.Eurosport1.fr-Spain`): `es`/`Eurosport.1.es` más relleno `es2`.
+- DAZN F1 y Eurosport 1/2 de España: también la parrilla directa de Movistar Plus.
+
+### Señales y respaldos
+
+- Sky Sports Main Event (TvVoo), TNT Sports 3 y DAZN F1 no llevan la coletilla de feed en el texto
+  del M3U porque `TVVOO_STREAM_RESOLVER_IDS` los busca por ese nombre (en el layout y `names` sí).
+
+- Mega `0105`: la señal VTR/Claro de siempre; `PublicDirect.f4e53f…` (45.173.231.22) es respaldo.
+  La guía oficial, Zapping, Claro y el logo de Mega están amarrados a `0105`: no cambiar su tvg-id.
+- National Geographic: principal `PublicDirect.5fa93eee31589e2105958c0e` (1080p 59,94); los otros
+  tres (`f753ad9e`, `8a5d0371`, `956ee9e1`) son respaldos en `backups.json`.
+- ESPN y ESPN 2 tienen que ser la señal de Chile (pedido del usuario). ESPN `ESPN.co@Direct181`
+  conserva tvg-id, guía y número con la URL de su ex respaldo `PublicDirect.101f497805f32d1b12b1553d`
+  (`181.78.197.59:8000/play/a0ff`, F Show Chile) en `stream-overrides.json`; la URL Norte
+  (`181.78.12.119:16123/play/ch16`) no se usa.
+- ESPN 2 de Lista 1: señal 45.173.231.22 (`PublicDirect.42095e66…`) con respaldo `ESPN2.co@Direct181`.
+- ESPN 3: sin `backupTvVoo`; solo sus copias directas de `backups.json`.
+- Eurosport 1: la directa es la principal y la fila TvVoo España queda como `backupTvVoo` con sus
+  `backupCountries` (el editor acepta ambos en una fila).
+- Love Nature (español) `PublicDirect.edc3a37181c9a6915fb578c6`, Love Nature 4K
+  `IPTVOrg.LoveNature.ca-4K`, MTV Classic `IPTVOrg.MTVClassic.us-BR`: las señales elegidas.
+- Al Jazeera English: respaldo TvVoo `unitedkingdom|AL JAZEERA` (1080p).
+- RWND: `https://www.rewindmusic.cl/stream/hls/playlist.m3u8`, sin cookies, token ni resolutor. Si
+  Rewind lo retira, pedir el HLS de distribución en `/distribucion`.
+- Lista 2: 16 filas que no abren y no se publican (14 «HBO», Telehit Latino, Band Sports).
+
+### Adultos (Lista 2)
+
+- Las copias de adultos de más resolución que no son la principal de Lista 1 van al final de Lista 2
+  con `group: "Adultos"` y `trial: true` (Brazzers TV, Venus Tv, VENUS RADIO TV, ADULTOS 1–10), junto
+  con las 50 de `cdn.adultiptv.net` y `live.mycamtv.com` (sin logo ni EPG; registro
+  `contracts/adultos-foros-20261025.json`).
