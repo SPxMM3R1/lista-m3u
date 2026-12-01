@@ -1,7 +1,7 @@
 name: Fotogramas ESPN (temporal)
 
 # Temporal, solo en la rama claude/project-thread-m0ngp1: saca un fotograma de cada ESPN de
-# Lista 1 para (v3) comparar con la guía. No publica nada.
+# Lista 1 para (v4: 22:35 y 23:45 Chile) comparar con la guía. No publica nada.
 on:
   push:
     branches: [claude/project-thread-m0ngp1]
@@ -13,7 +13,7 @@ permissions:
 jobs:
   fotos:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
       - name: Instalar ffmpeg
@@ -21,6 +21,8 @@ jobs:
       - name: Fotogramas
         run: |
           mkdir -p fotos
+          for T in 01:35 02:45; do
+          W=$(( $(date -u -d "2026-12-01 $T" +%s) - $(date -u +%s) )); [ $W -gt 0 ] && sleep $W
           python3 - <<'PY'
           import re, subprocess, datetime, json
           from concurrent.futures import ThreadPoolExecutor
@@ -48,5 +50,6 @@ jobs:
           json.dump(res,open("fotos/resultado.json","w"),ensure_ascii=False,indent=1)
           print(json.dumps(res,ensure_ascii=False,indent=1))
           PY
+          done
       - name: Volcar al log
         run: cd fotos && tar czf - *.jpg | base64 -w 0 > b64.txt && echo "BEGINB64" && cat b64.txt && echo && echo "ENDB64"
