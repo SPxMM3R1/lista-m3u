@@ -136,7 +136,9 @@
 
 - Discovery Channel: `logos/discovery-channel-color.png` (la «D» blanca con el globo a color).
   Discovery Science conserva su logo anterior.
-- Cinecanal: `logos/cinecanal-c.png` (C en círculo, blanca).
+- Cinecanal: `logos/cinecanal-c-solo.png` (solo la C en círculo, sin la palabra).
+- HBO: `logos/hbo-blanco-logoworld.png` (blanco; no el rojo `logos/lista2/fdba246778ca.png`).
+- Golden: `logos/golden-blanco.png` (círculo con G + «GOLDEN», sin «HD»).
 - AMC: `logos/amc-blanco.png` (el oficial pasado a blanco). Stingray iConcerts:
   `logos/stingray-iconcerts.png` (no el de Qello).
 
@@ -149,7 +151,9 @@
 - TVN `0104`: GatoTV `tvn_chile` con `"primary": true` (la oficial da 404; Zapping erraba).
 - ESPN de Lista 1: Zapping Chile manda en las horas cercanas y `epg-overrides.json` rellena.
   ESPN 2: CL1 ESPN 2 Chile, Bolivia (AR1) de respaldo. ESPN 3 `WinSports.co@Direct181`: CO1
-  `ESPN.3.co`, Claro de respaldo. ESPN 5 `WinPlusFutbol.co@Direct181`: Claro Paraguay
+  `ESPN.3.co`, Claro de respaldo. ESPN 4 `ESPN4.co@Direct181`: Claro Argentina
+  `claro:argentina:888068` con `primary` (trae el nombre de cada programa); CO1 `ESPN.4.co` y Zapping
+  `espn4` solo rellenan. ESPN 5 `WinPlusFutbol.co@Direct181`: Claro Paraguay
   `claro:paraguay:952450`, CO1 de respaldo. Claro Chile no sirve para ESPN (horarios corridos).
 - ESPN Premium (dos, en prueba): Chile GatoTV `espn_premium_chile`; Argentina Claro `888160`.
 - HBO 2 `PublicDirect.0812ad5e7a912f09fdebd000`: MX1 `Canal.HBO.2.Latinoamérica.mx`, UY1 de
