@@ -134,8 +134,8 @@ enlazados; si algo de aquí contradice un documento antiguo, manda este. Última
   cada fuente, hasta 8 días. Los pendientes se reintentan en cada ciclo de 6 h.
 - **La Red**: solo su guía oficial (`lared.cl`), sin Zapping ni TecnoCentro. Si falla, se
   conserva la última parrilla real. Sus pestañas lun..dom son los próximos 7 días desde hoy.
-- **TVN3**: se usa Zapping aunque a veces no calza (decisión del usuario, 27-09). Desde GitHub
-  Zapping solo entrega su `nowplaying` (~3 h): la guía completa responde 403.
+- **TVN3**: se usa Zapping aunque a veces no calza (decisión del usuario, 27-09). Desde el
+  2026-11-27 la guía completa de Zapping (hoy + mañana) responde desde GitHub: 24-38 h.
 - No asignar EPG por posición, nombre parecido, bitrate ni URL; ante duda, pendiente.
 - La app lee la sinopsis (`<desc>`, máximo 600 caracteres) para el Detalle y la Guía.
 - Las fuentes con adaptador propio viven en `epg_sources/<fuente>.py`; las oficiales se

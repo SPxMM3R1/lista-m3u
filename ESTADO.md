@@ -5,10 +5,11 @@
 > cubre la app). **Al terminar cualquier cambio, actualiza este archivo en el mismo commit**:
 > la sección «Hoy» si cambió el estado y una línea nueva en «Bitácora».
 
-Última actualización: **2026-11-30** (America/Santiago).
+Última actualización: **2026-12-01** (America/Santiago).
 
 ## Hoy, en una mirada
 
+- **Guías cortas (2026-12-01, pedido del usuario «Todas»)**: TVN3, CHV, los MTV de Pluto y el -10 min de History ya no eran pendientes (Zapping entrega hoy + mañana desde GitHub desde el 27-11: TVN3 24-38 h, CHV 54 h con noticieros; los MTV están borrados; History sin desfase desde el 21-11). Autentic History vuelve a WhaleTV+ (API v2 firmada: `authorization` con HMAC-SHA1 de claves públicas que se leen del reproductor en cada corrida; ~120 h); Samsung GB queda de respaldo. Los dos Red Bull exigen 12 h (`EPG_SOURCE_LIMITED_COVERAGE`). La oficial de TVN volvió sola el 30-11: se mantiene.
 - **Guía de ESPN 4 con nombres (2026-11-30, pedido del usuario «La de espn 4 está generica»)**: `ESPN4.co@Direct181` pasa a Claro Argentina `claro:argentina:888068` como principal (`primary`); CO1 `ESPN.4.co` y Zapping `espn4` solo rellenan. Antes salía «ESPN Compact» a secas y de 22:00 a 07:00 un bloque «ESPN 4 Sur». Claro Argentina tiene la misma parrilla que Claro Chile 907833 con el nombre de cada programa; fotograma de las 21:01 con el compacto de MotoGP Valencia, como marca Claro. Revisión del mismo día (fotogramas 20:56 y 21:01): ESPN 3, 6, 7 y Premium Chile calzan. **Pendiente de decisión del usuario**: ESPN 5 (la señal es ESPN 5 de Paraguay/Colombia y Zapping Chile `espn5cl` tapa a Claro Paraguay en las horas cercanas) y ESPN (la señal emite el feed Norte, con cinta MÉX/PAN; el usuario pide que ESPN y ESPN 2 sean Chile, así que habría que buscar otra señal, no cambiar la guía).
 - **Logo de Discovery Channel (2026-11-29, pedido del usuario «El logo de discovery no se ve, busca la versión blanca con color»; aclaró «no era el des sci, era el normal»)**: `logos/discovery-channel-color.png`, la «D» en blanco con el globo a color como la marca de la señal (antes solo la palabra «Discovery», chica). Discovery Science vuelve a su logo anterior. Layout sellado «chat».
 - **Logos de Cinecanal, HBO y Golden (2026-11-30, pedido del usuario «El logo de Cinecanal que sea solo la c, el logo de HBO paso a rojo, restaura el anterior. el logo de Golden dice HD eso es antiguo»)**: 051 Cinecanal usa `logos/cinecanal-c-solo.png` (solo la C en círculo, sin la palabra); 045 HBO vuelve al blanco `logos/hbo-blanco-logoworld.png` (el que ya tenía la M3U; VibeM3U 0.6.84 hizo mandar el `logoPath` del layout, que era el rojo `logos/lista2/fdba246778ca.png`); 058 Golden usa `logos/golden-blanco.png` (círculo con G + «GOLDEN», versión blanca de `logos/catalogue/golden-mx.png`, como sale en pantalla). Layout sellado «chat». Ojo: HBO 2, TNT, Space y Brazzers también tienen en el layout otro logo que en la M3U (mismo diseño, no se tocaron).
@@ -81,19 +82,12 @@
 
 - **Documentos más cortos (2026-11-28, pedido del usuario: «que sea lo más reducido posible… no un diario de vida»)**: informes de un solo uso movidos a `docs/archivo/`. Falta reescribir `AGENTS.md`, `REGLAS.md` y este `ESTADO.md` sin diario (pasar las decisiones de canal de «Hoy» a `docs/decisiones-por-canal.md`) y bajar los topes de `tests/test_docs_size.py`, como ya se hizo en VibeM3U.
 - **Catálogos de servidores escaneados (2026-10-17)**: 42 servidores del inventario exponen su parrilla Astra (`/playlist.m3u8`, endpoint documentado; sin barrido de puertos) con 5.635 endpoints fuera del catálogo (3.257 nombres nuevos, 2.378 fuentes adicionales). Ejecutado el mismo día: verificación y alta masiva de 4.510 señales en prueba (ver «Hoy»); el resto quedó documentado como sin video/audio o ya presente. Evidencia en `outputs/catalog-scan-20261017/` del chat coordinador.
-- **EPG pendiente (límite de la fuente, no del runner)**:
-  - TVN3 (`1437`): solo existe en Zapping, que desde GitHub entrega ~3 h. Buscado el
-    2026-09-30 sin éxito: la página de TVN3 no expone su programación, `estaticos.tvn.cl/epg`
-    no tiene ruta para TVN3 y TecnoCentro solo lista «TVN» y «TVN HD».
+- **EPG con límite de la fuente, no del runner**:
   - La Red (`0102`) puede figurar como `hueco`: tiene más de 160 h, pero no transmite de
     madrugada. No es falta de guía.
-  - MTV Biggest Pop, Flow Latino y Spankin' New: Pluto publica ~13 h y se exigen 24 h.
-- **Zapping bloquea a GitHub (403)**: la guía completa (hoy + mañana) no responde ni con
-  `X-Forwarded-For` chileno ni por su frontal `cl-apig`. El runner usa el endpoint
-  `nowplaying` (anterior, actual y siguientes: ~5 programas). Probado el 2026-09-29.
-- **CHV**: su página oficial no publica los noticieros. La oficial solo rellena detrás de
-  Zapping y TecnoCentro (`EPG_INCOMPLETE_OFFICIAL_IDS`). Más allá de ~30 h todavía puede
-  aparecer un programa estirado sobre el noticiero.
+  - RedBull TV Español y World: su fuente publica 16-24 h; se les exigen 12 h
+    (`EPG_SOURCE_LIMITED_COVERAGE`). Ninguna otra guía coincide (Roku, Pluto, EPGShare: 0
+    títulos en 24 h, 2026-12-01).
 - **Logos**: pendiente de decidir si la coincidencia por nombre exige país (`REGLAS.md` §5).
 - Carpeta `experiments/direct_links_lab/` **del usuario, sin commitear**: no tocarla, no
   incluirla en commits y no usar `git stash -u` (se la llevó una vez el 2026-09-29).
@@ -130,6 +124,7 @@
 
 ## Bitácora (más reciente arriba)
 
+- 2026-12-01: Autentic History con la API v2 de WhaleTV+; Red Bull con 12 h exigidas; pendientes de TVN3, CHV, Pluto e History cerrados.
 - 2026-11-30: revisión de la guía de los 9 ESPN con fotogramas desde Actions; ESPN 4 pasa a Claro Argentina como principal.
 - 2026-11-30: logos de Cinecanal (solo la C), HBO (blanco, como antes de VibeM3U 0.6.84) y Golden (círculo G + GOLDEN, sin «HD»).
 - 2026-11-28: guía con dos fuentes por canal, parte `fast`, feeds muertos como fallo y alerta de canales sin guía (Autentic History y Al Jazeera habían quedado sin guía).
