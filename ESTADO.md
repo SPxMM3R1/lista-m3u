@@ -6,11 +6,11 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 
 ## Listas publicadas
 
-- **Lista 1**: 105 canales publicados (los dos ESPN Premium siguen en prueba: fuera del
+- **Lista 1**: 106 canales publicados (los dos ESPN Premium siguen en prueba: fuera del
   mantenimiento automático, pero con guía). Orden de
   grupos: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música y Adultos al final; dentro de cada grupo, las señales en
-  español primero. Deportes abre con ESPN 1–7, ESPN Premium ×2 y TNT Sports Premium; luego Sky,
+  español primero. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho con logo propio, sin guía todavía), ESPN Premium ×2 y TNT Sports Premium; luego Sky,
   TNT Sports, DAZN F1, Eurosport y Red Bull.
 - **Lista 2**: 207 copias de ESPN recuperadas de la papelera (A–Z con calidad, logo de la familia
   ESPN; no las 83 que son respaldos de Lista 1 ni las TvVoo). Todo lo demás que abría pasó a
