@@ -1189,7 +1189,9 @@ ZAPPING_EPG_CHANNELS = {
     "PublicDirect.42095e66e7aa9b52a50125ae": "espn2",
     "WinSports.co@Direct181": "espn3",
     "ESPN4.co@Direct181": "espn4",
-    "WinPlusFutbol.co@Direct181": "espn5cl",
+    # ESPN 5 sin Zapping Chile (2026-12-01): la señal es ESPN 5 de Paraguay/Colombia (fotogramas
+    # 20:57 y 22:35: Premier Padel y béisbol colombiano mientras Chile daba otra cosa); manda Claro
+    # Paraguay (epg-overrides.json).
     "ESPN7.co@Direct181": "espn6cl",
     "PublicDirect.ac1fca2303c88b6a69359958": "espn7cl",
     # History y History 2 con la parrilla de Chile (2026-11-21, fotograma: «Grandes escapes con
