@@ -10,7 +10,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   mantenimiento automático, pero con guía). Orden de
   grupos: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música y Adultos al final; dentro de cada grupo, las señales en
-  español primero. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho con logo propio, sin guía todavía), ESPN Premium ×2 y TNT Sports Premium; luego Sky,
+  español primero. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho con logo propio y guía EPGShare US2; su evento va como título, regla en `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT Sports Premium; luego Sky,
   TNT Sports, DAZN F1, Eurosport y Red Bull.
 - **Lista 2**: 121 copias de ESPN que abren (A–Z con calidad, logo de la familia ESPN). Las 85
   que no abrieron en dos pruebas desde GitHub (EE. UU.) fueron a la papelera el 2026-12-02

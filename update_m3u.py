@@ -6008,11 +6008,39 @@ def normalize_caps_in_epg_root(root: ET.Element) -> int:
     return changed
 
 
+# Regla propia de canal (2026-12-02, pedido de Roberto): en ESPN 8 The Ocho el feed trae casi
+# todo como «Great American Events» y el evento real va en el subtítulo. La TV solo muestra el
+# título, así que ahí se muestra el evento. Fuera de estos canales no se toca nada.
+EVENT_TITLE_CHANNEL_RULES: dict[str, frozenset[str]] = {
+    "ESPN8TheOcho.us@Cloudfront": frozenset({"Great American Events"}),
+}
+
+
+def promote_event_subtitles(root: ET.Element) -> int:
+    """Para los canales de ``EVENT_TITLE_CHANNEL_RULES``: si el título genérico tiene subtítulo,
+    el subtítulo pasa a ser el título y se quita el subtítulo duplicado. Devuelve cuántos cambió."""
+    changed = 0
+    for programme in root.findall("programme"):
+        generic_titles = EVENT_TITLE_CHANNEL_RULES.get(programme.get("channel") or "")
+        if not generic_titles:
+            continue
+        title = programme.find("title")
+        subtitle = programme.find("sub-title")
+        if (title is None or subtitle is None or not subtitle.text
+                or (title.text or "").strip() not in generic_titles):
+            continue
+        title.text = subtitle.text.strip()
+        programme.remove(subtitle)
+        changed += 1
+    return changed
+
+
 def normalize_styled_caps_in_epg(data: bytes) -> bytes:
     """Aplica ``normalize_caps_in_epg_root`` al unir fragmentos: los fragmentos guardados solo
     se reemplazan al quedarse sin futuro, así el cambio se ve de inmediato en epg.xml."""
     root = ET.fromstring(data)
-    if not normalize_caps_in_epg_root(root):
+    events = promote_event_subtitles(root)
+    if not normalize_caps_in_epg_root(root) and not events:
         return data
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
