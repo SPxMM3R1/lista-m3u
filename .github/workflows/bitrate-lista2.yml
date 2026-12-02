@@ -59,7 +59,7 @@ jobs:
           cat resumen.md
           python - <<'PY'
           import json
-          for r in rows:
+          for r in json.load(open("bitrate-lista2.json", encoding="utf-8")):
               print(f"TB\t{'OK' if r['ok'] else 'NO'}\t{r.get('width')}x{r.get('height')}\t{r.get('fps')}\t{r['tvg_id']}\t{r['name']}")
           PY
       - uses: actions/upload-artifact@v4
