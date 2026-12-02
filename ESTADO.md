@@ -12,9 +12,10 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   Series, Documentales, Infantil, Música y Adultos al final; dentro de cada grupo, las señales en
   español primero. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho con logo propio y guía EPGShare US2; su evento va como título, regla en `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT Sports Premium; luego Sky,
   TNT Sports, DAZN F1, Eurosport y Red Bull.
-- **Lista 2**: 121 copias de ESPN que abren (A–Z con calidad, logo de la familia ESPN). Las 85
-  que no abrieron en dos pruebas desde GitHub (EE. UU.) fueron a la papelera el 2026-12-02
-  (registro `contracts/lista2-espn-no-abren-20261202.json`); desde Chile podrían abrir. El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`).
+- **Lista 2**: copias de ESPN que abren y miden al menos 1280×720 (A–Z con calidad, logo de la
+  familia ESPN). Las que no abrieron en dos pruebas desde GitHub (EE. UU.) fueron a la papelera el
+  2026-12-02 (`contracts/lista2-espn-no-abren-20261202.json`), y las que miden menos de 1280×720 el
+  mismo día (`contracts/lista2-bajo-1280x720-20261202.json`). El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; la instancia pública se
   retiró) y Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (sin él Highfly
   responde «Please reinstall the addon»; Premium se pega en cada TV). Nauta y M6Foot no existen.
