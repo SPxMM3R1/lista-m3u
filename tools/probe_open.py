@@ -71,8 +71,10 @@ def main() -> None:
     parser.add_argument("--ids", help="JSON con una lista de tvg-id: solo esas filas")
     parser.add_argument("--workers", type=int, default=16)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--prefix", default=PREFIX,
+                        help="prefijo de tvg-id a probar; vacío = todas las filas")
     args = parser.parse_args()
-    items = list(entries(Path(args.playlist)))
+    items = list(entries(Path(args.playlist), args.prefix))
     if args.ids:
         wanted = set(json.loads(Path(args.ids).read_text(encoding="utf-8")))
         items = [item for item in items if item[0] in wanted]
