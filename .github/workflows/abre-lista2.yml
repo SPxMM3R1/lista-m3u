@@ -3,6 +3,19 @@ name: Probar si abren candidatos iptv-org (Lista 2)
 # Solo prueba: no cambia el catálogo ni publica nada. Se lanza a mano.
 on:
   workflow_dispatch:
+    inputs:
+      playlist:
+        description: "Lista a probar"
+        default: "m3u-externa.m3u"
+        required: false
+      ids:
+        description: "Ruta a un JSON con tvg-id a probar (vacío = todos)"
+        default: ""
+        required: false
+      prefix:
+        description: "Prefijo de tvg-id (vacío = todas las filas)"
+        default: "IPTVOrg."
+        required: false
 
 permissions:
   contents: read
@@ -23,7 +36,23 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
       - name: Probar canales
-        run: python tools/probe_open.py --shard ${{ matrix.shard }} --shards 20 --out abre-${{ matrix.shard }}.json
+        env:
+          INPUT_PLAYLIST: ${{ inputs.playlist }}
+          INPUT_PREFIX: ${{ inputs.prefix }}
+          INPUT_IDS: ${{ inputs.ids }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          # Las entradas llegan por variables de entorno, nunca dentro del código del shell.
+          ARGS=(--playlist "$INPUT_PLAYLIST" --prefix "$INPUT_PREFIX" --shard "$SHARD" --shards 20 --out "abre-$SHARD.json")
+          if [ -n "$INPUT_IDS" ]; then ARGS+=(--ids "$INPUT_IDS"); fi
+          python tools/probe_open.py "${ARGS[@]}"
+      - name: Listar resultados (sin URLs)
+        run: |
+          SHARD="${{ matrix.shard }}" python - <<'PY'
+          import json, os
+          for r in json.load(open(f"abre-{os.environ['SHARD']}.json", encoding="utf-8")):
+              print(f"RES\t{'OK' if r['ok'] else 'FALLA'}\t{r.get('video_frames',0)}\t{r.get('audio_only',False)}\t{r['tvg_id']}\t{r['name']}")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: abre-${{ matrix.shard }}
