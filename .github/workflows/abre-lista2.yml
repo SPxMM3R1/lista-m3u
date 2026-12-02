@@ -8,6 +8,10 @@ on:
         description: "Lista a probar"
         default: "m3u-externa.m3u"
         required: false
+      ids:
+        description: "Ruta a un JSON con tvg-id a probar (vacío = todos)"
+        default: ""
+        required: false
       prefix:
         description: "Prefijo de tvg-id (vacío = todas las filas)"
         default: "IPTVOrg."
@@ -32,7 +36,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
       - name: Probar canales
-        run: python tools/probe_open.py --playlist "${{ inputs.playlist }}" --prefix "${{ inputs.prefix }}" --shard ${{ matrix.shard }} --shards 20 --out abre-${{ matrix.shard }}.json
+        run: python tools/probe_open.py --playlist "${{ inputs.playlist }}" --prefix "${{ inputs.prefix }}" ${{ inputs.ids && format('--ids {0}', inputs.ids) || '' }} --shard ${{ matrix.shard }} --shards 20 --out abre-${{ matrix.shard }}.json
       - name: Listar resultados (sin URLs)
         run: |
           python - <<'PY'
