@@ -36,12 +36,21 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
       - name: Probar canales
-        run: python tools/probe_open.py --playlist "${{ inputs.playlist }}" --prefix "${{ inputs.prefix }}" ${{ inputs.ids && format('--ids {0}', inputs.ids) || '' }} --shard ${{ matrix.shard }} --shards 20 --out abre-${{ matrix.shard }}.json
+        env:
+          INPUT_PLAYLIST: ${{ inputs.playlist }}
+          INPUT_PREFIX: ${{ inputs.prefix }}
+          INPUT_IDS: ${{ inputs.ids }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          # Las entradas llegan por variables de entorno, nunca dentro del código del shell.
+          ARGS=(--playlist "$INPUT_PLAYLIST" --prefix "$INPUT_PREFIX" --shard "$SHARD" --shards 20 --out "abre-$SHARD.json")
+          if [ -n "$INPUT_IDS" ]; then ARGS+=(--ids "$INPUT_IDS"); fi
+          python tools/probe_open.py "${ARGS[@]}"
       - name: Listar resultados (sin URLs)
         run: |
-          python - <<'PY'
-          import json
-          for r in json.load(open("abre-${{ matrix.shard }}.json", encoding="utf-8")):
+          SHARD="${{ matrix.shard }}" python - <<'PY'
+          import json, os
+          for r in json.load(open(f"abre-{os.environ['SHARD']}.json", encoding="utf-8")):
               print(f"RES\t{'OK' if r['ok'] else 'FALLA'}\t{r.get('video_frames',0)}\t{r.get('audio_only',False)}\t{r['tvg_id']}\t{r['name']}")
           PY
       - uses: actions/upload-artifact@v4
