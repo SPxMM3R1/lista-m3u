@@ -43,6 +43,12 @@ jobs:
               lines.append("primeros 15 programas:")
               for p in sorted(progs, key=lambda p: ts(p.get("start")))[:15]:
                   lines.append(f"  {ts(p.get('start'))} -> {ts(p.get('stop'))}  {p.findtext('title')}")
+          lines.append("programas alrededor de ahora (+-3 h):")
+          for p in sorted(progs, key=lambda p: ts(p.get("start"))):
+              a, b = ts(p.get("start")), ts(p.get("stop"))
+              if b > now - dt.timedelta(hours=3) and a < now + dt.timedelta(hours=3):
+                  lines.append(f"  {a} -> {b}  {p.findtext('title')} | {p.findtext('sub-title') or ''} | {(p.findtext('desc') or '')[:120]}")
+          lines.append(f"ahora (UTC): {now}")
           open("out/espn8-epg.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
           print("\n".join(lines))
           PY
