@@ -46,10 +46,16 @@ jobs:
           open("out/espn8-epg.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
           print("\n".join(lines))
           PY
+      - name: Capturar un fotograma de la señal ESPN 8
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          timeout 120 ffmpeg -hide_banner -loglevel error -y -i https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho.m3u8 -frames:v 1 -q:v 3 out/frame.jpg || echo "sin fotograma"
+          ls -la out/
       - name: Guardar resultado en la rama temporal
         run: |
           git config user.name "tmp-check"
           git config user.email "tmp-check@users.noreply.github.com"
-          git add -f out/espn8-epg.txt
-          git commit -m "tmp: resultado guía ESPN 8 [skip ci]"
+          git add -f out/espn8-epg.txt out/frame.jpg || true
+          git commit -m "tmp: resultado guía y fotograma ESPN 8 [skip ci]"
           git push origin HEAD:tmp/espn8-epg-check
