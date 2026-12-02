@@ -1,0 +1,55 @@
+name: tmp-espn8-epg-check
+on:
+  push:
+    branches: [tmp/espn8-epg-check]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar guía US2 y buscar ESPN 8
+        run: |
+          set -e
+          mkdir -p out
+          curl -sSL -o out/us2.xml.gz https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz
+          python3 - <<'PY'
+          import gzip, xml.etree.ElementTree as ET, datetime as dt, collections
+          ID = "ESPN8.The.Ocho.us2"
+          def ts(s):
+              return dt.datetime.strptime(s[:14], "%Y%m%d%H%M%S").replace(tzinfo=dt.timezone.utc)
+          now = dt.datetime.now(dt.timezone.utc)
+          lines = []
+          with gzip.open("out/us2.xml.gz", "rb") as f:
+              root = ET.parse(f).getroot()
+          chans = [c.get("id") for c in root.findall("channel")]
+          lines.append(f"canales totales: {len(chans)}")
+          lines.append(f"canales con espn: {[c for c in chans if 'espn' in (c or '').lower()]}")
+          progs = [p for p in root.findall("programme") if p.get("channel") == ID]
+          lines.append(f"programas de {ID}: {len(progs)}")
+          if progs:
+              starts = [ts(p.get("start")) for p in progs]
+              stops = [ts(p.get("stop")) for p in progs]
+              fut = [s for s in stops if s > now]
+              lines.append(f"primer inicio: {min(starts)}  ultimo fin: {max(stops)}")
+              lines.append(f"horas futuras: {(max(stops)-now).total_seconds()/3600:.1f}")
+              lines.append(f"programas futuros: {len(fut)}")
+              titles = collections.Counter((p.findtext('title') or '') for p in progs)
+              lines.append("titulos mas frecuentes:")
+              for t, n in titles.most_common(10):
+                  lines.append(f"  {n} x {t}")
+              lines.append("primeros 15 programas:")
+              for p in sorted(progs, key=lambda p: ts(p.get("start")))[:15]:
+                  lines.append(f"  {ts(p.get('start'))} -> {ts(p.get('stop'))}  {p.findtext('title')}")
+          open("out/espn8-epg.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          PY
+      - name: Guardar resultado en la rama temporal
+        run: |
+          git config user.name "tmp-check"
+          git config user.email "tmp-check@users.noreply.github.com"
+          git add -f out/espn8-epg.txt
+          git commit -m "tmp: resultado guía ESPN 8 [skip ci]"
+          git push origin HEAD:tmp/espn8-epg-check
