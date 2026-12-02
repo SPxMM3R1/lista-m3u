@@ -979,6 +979,8 @@ EPG_PROGRAMME_SOURCES = {
     ),
     "AELatinAmerica.us@Panregional": ("cl", "Canal.A&E.(Chile).cl"),
     "DePeliculaLatinAmerica.mx@SD": ("us2", "De.Pelicula.us2"),
+    # 2026-12-02: ESPN 8 The Ocho (EE. UU.) en EPGShare US2; comprobado con fotograma de la señal.
+    "ESPN8TheOcho.us@Cloudfront": ("us2", "ESPN8.The.Ocho.us2"),
     # Nuevas señales internacionales y Pluto descubiertas en IPTV-org.
     # Solo se asocian fuentes XMLTV cuando el ID de origen fue comprobado;
     # las restantes conservan la continuidad técnica explícita.
