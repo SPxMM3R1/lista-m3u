@@ -7,7 +7,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - name: Descargar guía US2 y buscar ESPN 8
@@ -56,12 +56,15 @@ jobs:
         run: |
           set -e
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          timeout 120 ffmpeg -hide_banner -loglevel error -y -i https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho.m3u8 -frames:v 1 -q:v 3 out/frame.jpg || echo "sin fotograma"
+          target=$(date -u -d '2026-12-02 01:20:00' +%s)
+          while [ "$(date -u +%s)" -lt "$target" ]; do sleep 30; done
+          date -u
+          timeout 120 ffmpeg -hide_banner -loglevel error -y -i https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho.m3u8 -frames:v 1 -q:v 3 out/frame2.jpg || echo "sin fotograma"
           ls -la out/
       - name: Guardar resultado en la rama temporal
         run: |
           git config user.name "tmp-check"
           git config user.email "tmp-check@users.noreply.github.com"
-          git add -f out/espn8-epg.txt out/frame.jpg || true
-          git commit -m "tmp: resultado guía y fotograma ESPN 8 [skip ci]"
+          git add -f out/espn8-epg.txt out/frame2.jpg || true
+          git commit -m "tmp: fotograma 2 ESPN 8 [skip ci]"
           git push origin HEAD:tmp/espn8-epg-check
