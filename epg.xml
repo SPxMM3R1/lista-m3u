@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<tv generator-info-name="lista-m3u updater" source-info-name="EPGShare01, FreeEPG, Zapping, TecnoCentro, fuentes oficiales y relay GitHub" data-description-policy="verified-source-only" data-description-programmes="10422" data-description-channels="172" data-next-refresh-at="2026-12-02T03:14:37+00:00" data-main-continuity-hours="18" data-continuity-policy="real-sources-only-except-rewind" data-epg-scope="m3u.m3u" data-generated-at="2026-12-02T00:15:18+00:00">
+<tv generator-info-name="lista-m3u updater" source-info-name="EPGShare01, FreeEPG, Zapping, TecnoCentro, fuentes oficiales y relay GitHub" data-description-policy="verified-source-only" data-description-programmes="10038" data-description-channels="173" data-next-refresh-at="2026-12-02T03:54:11+00:00" data-main-continuity-hours="18" data-continuity-policy="real-sources-only-except-rewind" data-epg-scope="m3u.m3u" data-generated-at="2026-12-02T00:54:54+00:00">
   <channel id="0104" data-guide="parrilla real" data-guide-source="gatotv">
     <display-name>TVN</display-name>
     <icon src="https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/logos/tvn.png" />
@@ -16,7 +16,7 @@
     <display-name>Canal 13</display-name>
     <icon src="https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/logos/canal13.png" />
   </channel>
-  <channel id="0102" data-guide="parrilla real conservada" data-guide-source="epg-publicada-conservada">
+  <channel id="0102" data-guide="parrilla real" data-guide-source="la-red-oficial">
     <display-name>La Red</display-name>
     <icon src="https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/logos/la-red.png" />
   </channel>
@@ -40,7 +40,7 @@
     <display-name>DW Español</display-name>
     <icon src="https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/logos/dw.svg" />
   </channel>
-  <channel id="France24.fr" data-guide="parrilla real" data-guide-source="claro-guia">
+  <channel id="France24.fr" data-guide="parrilla real conservada" data-guide-source="epg-publicada-conservada">
     <display-name>France 24 Español</display-name>
     <icon src="https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/logos/france24.svg" />
   </channel>
@@ -108,7 +108,7 @@
     <display-name>ESPN 7</display-name>
     <icon src="https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/logos/espn-7.png" />
   </channel>
-  <channel id="ESPN8TheOcho.us@Cloudfront" data-guide="pendiente de guia" data-guide-source="pendiente">
+  <channel id="ESPN8TheOcho.us@Cloudfront" data-guide="parrilla real" data-guide-source="us2">
     <display-name>ESPN 8 The Ocho</display-name>
     <icon src="https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/logos/espn-8.png" />
   </channel>
@@ -881,10 +881,6 @@
   <programme start="20261204031500 -0300" stop="20261204050000 -0300" channel="0104">
     <title lang="es">El Medio Día</title>
   </programme>
-  <programme start="20261201150000 -0300" stop="20261201154500 -0300" channel="0105">
-    <title lang="es">La Hora de Jugar</title>
-    <desc lang="es">Mucho gusto, en una alianza con Lotería, preparan un programa donde la consigna es pasarlo bien y ganar suculentos premios.</desc>
-  </programme>
   <programme start="20261201154500 -0300" stop="20261201164500 -0300" channel="0105">
     <title lang="es">Carmen Gloria: Fuerte y Claro</title>
     <desc lang="es">Programa conducido por Carmen Gloria Arroyo, que combinará contingencia, casos reales y análisis de actualidad.</desc>
@@ -1019,9 +1015,6 @@
   <programme start="20261203200000 -0300" stop="20261203211500 -0300" channel="0105">
     <title lang="es">Meganoticias Prime</title>
   </programme>
-  <programme start="20261201130000 -0300" stop="20261201153000 -0300" channel="0106">
-    <title lang="es">Chilevisión noticias tarde</title>
-  </programme>
   <programme start="20261201153000 -0300" stop="20261201173000 -0300" channel="0106">
     <title lang="es">Contigo en directo | Muerte de carabinero en Quilicura y ataques en Lo Prado</title>
   </programme>
@@ -1046,7 +1039,7 @@
     <desc lang="es">Asya descubre la infidelidad de su esposo y emprende un plan de venganza que cambiará su vida.</desc>
   </programme>
   <programme start="20261202023000 -0300" stop="20261202053000 -0300" channel="0106">
-    <title lang="es">Programación trasnoche</title>
+    <title lang="es">Programación Trasnoche</title>
   </programme>
   <programme start="20261202053000 -0300" stop="20261202060000 -0300" channel="0106">
     <title lang="es">Primera página</title>
@@ -1062,7 +1055,7 @@
     <title lang="es">Chilevisión noticias tarde</title>
   </programme>
   <programme start="20261202153000 -0300" stop="20261202173000 -0300" channel="0106">
-    <title lang="es">Contigo en directo</title>
+    <title lang="es">Contigo en Directo</title>
   </programme>
   <programme start="20261202173000 -0300" stop="20261202200000 -0300" channel="0106">
     <title lang="es">Plan perfecto</title>
@@ -1074,21 +1067,36 @@
     <title lang="es">Fiebre de Canto</title>
   </programme>
   <programme start="20261203004500 -0300" stop="20261203013000 -0300" channel="0106">
-    <title lang="es">Fiebre de Canto</title>
+    <title lang="es">El VAR de Fiebre de Canto</title>
   </programme>
-  <programme start="20261203013000 -0300" stop="20261203080000 -0300" channel="0106">
+  <programme start="20261203013000 -0300" stop="20261203023000 -0300" channel="0106">
     <title lang="es">Traicionada</title>
   </programme>
-  <programme start="20261203080000 -0300" stop="20261203153000 -0300" channel="0106">
-    <title lang="es">Contigo en la Mañana</title>
+  <programme start="20261203023000 -0300" stop="20261203053000 -0300" channel="0106">
+    <title lang="es">Programación Trasnoche</title>
   </programme>
-  <programme start="20261203153000 -0300" stop="20261203171500 -0300" channel="0106">
-    <title lang="es">Contigo en Directo</title>
+  <programme start="20261203053000 -0300" stop="20261203060000 -0300" channel="0106">
+    <title lang="es">Primera Página</title>
   </programme>
-  <programme start="20261203171500 -0300" stop="20261203223000 -0300" channel="0106">
-    <title lang="es">Plan Perfecto</title>
+  <programme start="20261203060000 -0300" stop="20261203080000 -0300" channel="0106">
+    <title lang="es">Contigo CHV Noticias A.M.</title>
   </programme>
-  <programme start="20261203223000 -0300" stop="20261204013000 -0300" channel="0106">
+  <programme start="20261203080000 -0300" stop="20261203130000 -0300" channel="0106">
+    <title lang="es">Contigo en la mañana</title>
+  </programme>
+  <programme start="20261203130000 -0300" stop="20261203153000 -0300" channel="0106">
+    <title lang="es">Chilevisión Noticias Tarde</title>
+  </programme>
+  <programme start="20261203153000 -0300" stop="20261203173000 -0300" channel="0106">
+    <title lang="es">Contigo en directo</title>
+  </programme>
+  <programme start="20261203173000 -0300" stop="20261203200000 -0300" channel="0106">
+    <title lang="es">Plan perfecto</title>
+  </programme>
+  <programme start="20261203200000 -0300" stop="20261203224500 -0300" channel="0106">
+    <title lang="es">Chilevisión noticias central</title>
+  </programme>
+  <programme start="20261203224500 -0300" stop="20261204013000 -0300" channel="0106">
     <title lang="es">Club De La Comedia</title>
   </programme>
   <programme start="20261204013000 -0300" stop="20261204080000 -0300" channel="0106">
@@ -1120,15 +1128,6 @@
   </programme>
   <programme start="20261206223000 -0300" stop="20261207003000 -0300" channel="0106">
     <title lang="es">Fiebre de Canto</title>
-  </programme>
-  <programme start="20261201130000 -0300" stop="20261201153000 -0300" channel="0107">
-    <title lang="es">Teletrece</title>
-    <sub-title lang="es">Tarde</sub-title>
-    <desc lang="es">Cuando ya ha terminado la mañana, este informativo presenta las informaciones más importantes que están en desarrollo, con móviles en directo y comentarios que dan más contexto a la jornada.</desc>
-  </programme>
-  <programme start="20261201153000 -0300" stop="20261201154000 -0300" channel="0107">
-    <title lang="es">El tiempo</title>
-    <desc lang="es">Información climatológica de Chile</desc>
   </programme>
   <programme start="20261201154000 -0300" stop="20261201160000 -0300" channel="0107">
     <title lang="es">Vale Todo</title>
@@ -1287,14 +1286,6 @@
     <title lang="es">Vale Todo</title>
     <category lang="es">[]</category>
   </programme>
-  <programme start="20261201130000 -0300" stop="20261201153000 -0300" channel="0124">
-    <title lang="es">Teletrece tarde</title>
-    <desc lang="es">Cuando ya ha terminado la mañana, este informativo presenta las informaciones más importantes que están en desarrollo, con móviles en directo y comentarios que dan más contexto a la jornada.</desc>
-  </programme>
-  <programme start="20261201153000 -0300" stop="20261201154000 -0300" channel="0124">
-    <title lang="es">El tiempo</title>
-    <desc lang="es">Información climatológica de Chile</desc>
-  </programme>
   <programme start="20261201154000 -0300" stop="20261201180000 -0300" channel="0124">
     <title lang="es">En Vivo</title>
     <desc lang="es">Durante la tarde, todas las noticias mas relevantes de la actualidad.</desc>
@@ -1311,11 +1302,11 @@
     <title lang="es">Estamos en Vivo | Crisis en el PDG y tensión aérea con Argentina</title>
     <desc lang="es">Completa revisión de lo que está sucediendo al minuto en las calles de Santiago y en las regiones de Chile. Además, tendrá un invitado en estudio para profundizar sobre algún tema periodístico de interés.</desc>
   </programme>
-  <programme start="20261201200000 -0300" stop="20261201210000 -0300" channel="0124">
-    <title lang="es">Micrófono Abierto</title>
+  <programme start="20261201200000 -0300" stop="20261201210500 -0300" channel="0124">
+    <title lang="es">Micrófono Abierto | Carlos Caszely y Juegos Panamericanos</title>
     <desc lang="es">Programa deportivo en vivo y en directo, donde hablamos de todo el acontecer nacional e internacional deportivo y con entrevistas a destacados personajes de todo ámbito.</desc>
   </programme>
-  <programme start="20261201210000 -0300" stop="20261201223000 -0300" channel="0124">
+  <programme start="20261201210500 -0300" stop="20261201223000 -0300" channel="0124">
     <title lang="es">Teletrece</title>
     <desc lang="es">El informativo central de Canal 13 entrega cada noche una mirada panorámica de la actualidad noticiosa de Chile y el mundo, con notas en profundidad y reportajes que dan cuenta del amplio despliegue informativo.</desc>
   </programme>
@@ -1402,13 +1393,6 @@
   </programme>
   <programme start="20261202234000 -0300" stop="20261203004000 -0300" channel="0124">
     <title lang="es">Micrófono abierto</title>
-  </programme>
-  <programme start="20261201151500 -0300" stop="20261201153000 -0300" channel="0201">
-    <title lang="es">Entrevistas 24</title>
-    <desc lang="es">Espacio en el que conversamos con un invitado especial quien nos habla de la situación política, social, económica de Chile, o de tan variados temas de interés general para el ciudadano común.</desc>
-  </programme>
-  <programme start="20261201153000 -0300" stop="20261201154500 -0300" channel="0201">
-    <title lang="es">Ventana al Mundo</title>
   </programme>
   <programme start="20261201154500 -0300" stop="20261201160000 -0300" channel="0201">
     <title lang="es">Entrevistas 24</title>
@@ -1627,9 +1611,6 @@
   <programme start="20261203200000 -0300" stop="20261203210000 -0300" channel="0201">
     <title lang="es">24 Horas Deportes</title>
   </programme>
-  <programme start="20261201130000 -0300" stop="20261201153000 -0300" channel="1153">
-    <title lang="es">CHV Noticias tarde</title>
-  </programme>
   <programme start="20261201153000 -0300" stop="20261201163000 -0300" channel="1153">
     <title lang="es">A fondo CHV Noticias</title>
   </programme>
@@ -1646,7 +1627,7 @@
     <title lang="es">Deportes en CHV Noticias | Fútbol internacional y biografía de Carlos Caselli</title>
   </programme>
   <programme start="20261201183000 -0300" stop="20261201200000 -0300" channel="1153">
-    <title lang="es">CHV Noticias tarde</title>
+    <title lang="es">CHV Noticias tarde | Renuncia en el Banco Central y carabinero mártir en Lampa</title>
   </programme>
   <programme start="20261201200000 -0300" stop="20261201223000 -0300" channel="1153">
     <title lang="es">CHV Noticias central</title>
@@ -3240,10 +3221,6 @@
     <category lang="de">News</category>
     <country lang="de">Katar</country>
   </programme>
-  <programme channel="ArirangTV.kr" start="20261201150000 -0300" stop="20261201153000 -0300">
-    <title lang="pl">K-culture Dive</title>
-    <episode-num system="onscreen">E2</episode-num>
-  </programme>
   <programme channel="ArirangTV.kr" start="20261201153000 -0300" stop="20261201160000 -0300">
     <title lang="pl">Diplomat's Archive: Hidden Stories</title>
     <episode-num system="onscreen">E72</episode-num>
@@ -4192,10 +4169,6 @@
     <title lang="pl">Arirang Special</title>
     <episode-num system="onscreen">E233</episode-num>
   </programme>
-  <programme start="20261201145543 -0300" stop="20261201155345 -0300" channel="AutenticHistory.de">
-    <title lang="en">The Stolen Childhood - Trauma Third Reich</title>
-    <desc lang="es">In this documentary we hear from witnesses whose childhood in the 3rd Reich could not have been more different</desc>
-  </programme>
   <programme start="20261201155345 -0300" stop="20261201165845 -0300" channel="AutenticHistory.de">
     <title lang="en">The Stolen Childhood - Trauma Third Reich</title>
     <desc lang="es">In this documentary we hear from witnesses whose childhood in the 3rd Reich could not have been more different</desc>
@@ -4535,13 +4508,6 @@
   </programme>
   <programme start="20261205205808 -0300" stop="20261205214909 -0300" channel="AutenticHistory.de">
     <title lang="en">The End Of The War In Colour</title>
-  </programme>
-  <programme start="20261201150000 -0300" stop="20261201153000 -0300" channel="BBCNews.uk">
-    <title lang="en">The World Today with Maryam Moshiri</title>
-    <desc lang="en">Maryam Moshiri delivers the latest stories from around the world and interviews prominent figures to analyze various issues from multiple perspectives.</desc>
-    <date>2026</date>
-    <icon src="https://metadata-static.plex.tv/7/gracenote/73fe834bb7f0ad4cf90f177d97221722.jpg" />
-    <episode-num system="onscreen">S2026</episode-num>
   </programme>
   <programme start="20261201153000 -0300" stop="20261201160000 -0300" channel="BBCNews.uk">
     <title lang="en">The World Today with Maryam Moshiri</title>
@@ -6732,10 +6698,6 @@
   <programme channel="DAZNF1.es@TvVoo" start="20261204190000 -0300" stop="20261204210500 -0300">
     <title lang="es">Mundial F1 - GP de Las Vegas: Carrera</title>
   </programme>
-  <programme start="20261201150000 -0300" stop="20261201153000 -0300" channel="DW.de">
-    <title lang="es">DW Noticias</title>
-    <desc lang="es">Explicaciones detalladas, análisis competentes, cobertura de la actualidad mundial: política, negocios, deporte y cultura. Perspectivas fascinantes más allá de los titulares. DW noticias: atando cabos para espectadores de todo el mundo.</desc>
-  </programme>
   <programme start="20261201153000 -0300" stop="20261201160000 -0300" channel="DW.de">
     <title lang="es">¡Escápate!</title>
   </programme>
@@ -7105,14 +7067,6 @@
   </programme>
   <programme start="20261204023000 -0300" stop="20261204030000 -0300" channel="DW.de">
     <title lang="es">Fuerza latina, mujeres inspiradoras de América Latina</title>
-  </programme>
-  <programme channel="DWEnglish.de" start="20261201150000 -0300" stop="20261201153000 -0300">
-    <title lang="fr">DW News</title>
-    <category lang="fr">Journal</category>
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/5/0/7/15708705.jpg" />
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/8/9/6/15708698.jpg" />
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/5/9/6/15708695.jpg" />
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/3/8/7/15215783.jpg" />
   </programme>
   <programme channel="DWEnglish.de" start="20261201153000 -0300" stop="20261201160000 -0300">
     <title lang="fr">Eco Africa</title>
@@ -9030,13 +8984,6 @@
       <value>+18</value>
     </rating>
   </programme>
-  <programme start="20261201150000 -0300" stop="20261201153000 -0300" channel="ESPN7.co@Direct181">
-    <title lang="es">Lo mejor de MotoGP</title>
-    <desc lang="es">Lo mejor de la carrera de motos más importante aprobada por la Federación Internacional de Motociclismo que se divide las categorías: MotoGP, Moto2 y Moto3.</desc>
-    <date>2000</date>
-    <category lang="es">Motociclismo</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/28158123.jpg" />
-  </programme>
   <programme start="20261201153000 -0300" stop="20261201160000 -0300" channel="ESPN7.co@Direct181">
     <title lang="es">UEFA Champions League Weekly</title>
     <desc lang="es">La revista semanal de la UEFA Champions League con entrevistas, notas y curiosidades del torneo de clubes más importante del mundo.</desc>
@@ -9443,6 +9390,957 @@
     <country lang="es">Turquía</country>
     <episode-num system="onscreen">S2026</episode-num>
   </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261201155200 -0300" stop="20261201162200 -0300">
+    <title lang="en">eSports</title>
+    <desc lang="en">Excel Esports is a competition where participants solve unusual game tasks in Microsoft Excel. No finance, just Microsoft Excel and logical thinking skills.</desc>
+    <category lang="en">Sports</category>
+    <category lang="en">Gaming</category>
+    <category lang="en">Computers</category>
+    <category lang="en">Esports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p10122190_b_h10_ax.jpg?w=960&amp;h=540" />
+    <previously-shown />
+    <rating system="Australian Classification Board">
+      <value>MA 15+</value>
+    </rating>
+    <rating system="Dirección General de Radio, Televisión y Cinematografía">
+      <value>A</value>
+    </rating>
+    <rating system="Freiwillige Selbstkontrolle der Filmwirtschaft">
+      <value>16</value>
+    </rating>
+    <rating system="Medierådet">
+      <value>A</value>
+    </rating>
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261201162200 -0300" stop="20261201165200 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Speed Chess Champ Final</sub-title>
+    <desc lang="en">The Speed Chess Championship is Chess.com's most elite blitz and bullet event, featuring the strongest speed chess players in the world.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E1</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261201165200 -0300" stop="20261201180500 -0300">
+    <title lang="en">US Air Guitar All-Star Air-Off</title>
+    <desc lang="en">Five of the greatest US Air Guitar champions go head-to-head in a four-round elimination battle.</desc>
+    <date>2022</date>
+    <category lang="en">Special</category>
+    <category lang="en">Entertainment</category>
+    <category lang="en">Music</category>
+    <icon src="http://dtil.tmsimg.com/assets/p22653215_b_h8_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261201180500 -0300" stop="20261201183500 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">National Putting Tour Final</sub-title>
+    <desc lang="en">Some of the best putters in the nation battle it out to see who the best is.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E2</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261201183500 -0300" stop="20261201190500 -0300">
+    <title lang="en">Excel Esports: All-Star Battle</title>
+    <desc lang="en">Excel pros compete in tasks featuring the spreadsheet software.</desc>
+    <date>2022</date>
+    <category lang="en">Special</category>
+    <category lang="en">Esports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p22653114_b_h10_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261201190500 -0300" stop="20261201200400 -0300">
+    <title lang="en">US Quadball Invitational</title>
+    <desc lang="en">Top quadball, formerly known as quidditch, players from around the U.S. compete.</desc>
+    <date>2022</date>
+    <category lang="en">Special</category>
+    <icon src="http://dtil.tmsimg.com/assets/p22679322_b_h10_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261201200400 -0300" stop="20261201210400 -0300">
+    <title lang="en">Viii Sports 2024 National Championship</title>
+    <desc lang="en">Ordinary people with a passion for sports compete in eight athletic events: golf, softball, tennis, basketball, football, soccer, strength, and speed. These everyday athletes push their limits and showcase their skills in a thrilling competition.</desc>
+    <date>2024</date>
+    <category lang="en">Special</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p27910015_b_h8_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261201210400 -0300" stop="20261201220400 -0300">
+    <title lang="en">Turf Wars Kickball Tournament</title>
+    <desc lang="en">Adult kickball players from across the U.S. compete in the popular playground sport.</desc>
+    <date>2022</date>
+    <category lang="en">Special</category>
+    <icon src="http://dtil.tmsimg.com/assets/p22679319_b_h10_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261201220400 -0300" stop="20261201225900 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Slippery Stairs as Part of the Ocho</sub-title>
+    <desc lang="en">Call it controlled chaos as contestants are challenged with unpredictable steps, slippery slime, dodging balls and the challenge of being the first one to the top; Slippery Stairs returns with new contestants, new stairs and new champions!</desc>
+    <date>2022</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E1</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261201225900 -0300" stop="20261201235600 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Blade Masters: Axe &amp; Knife Throwing</sub-title>
+    <desc lang="en">Two teams of competitors face off in various axe and knife throwing disciplines as these throwers aim for perfection and battle for the crown.</desc>
+    <date>2024</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E1</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261201235600 -0300" stop="20261202002600 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">National Beach Tennis Invitational</sub-title>
+    <desc lang="en">The top beach tennis players in the world compete in Hermosa Beach, Calif., for the prestigious National Beach Tennis Invitational Trophy with prize money and bragging rights on the line.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E14</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202002600 -0300" stop="20261202005600 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">CarJitsu Championship</sub-title>
+    <desc lang="en">A craze is booming in Russia, a Jiu Jitsu match held inside a parked car.</desc>
+    <date>2024</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E19</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202005600 -0300" stop="20261202012500 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">ProSayulita SUP Open</sub-title>
+    <desc lang="en">Each year the ProSayulita SUP Open features top athletes and junior competitors in SUP Surf, Long Distance and Technical races.</desc>
+    <date>2026</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E7</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202012500 -0300" stop="20261202031800 -0300">
+    <title lang="en">Cornhole</title>
+    <desc lang="en">From Rock Hill Sports &amp; Event Center in Rock Hill, S.C.</desc>
+    <category lang="en">Sports</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p19811376_b_h10_ac.jpg?w=960&amp;h=540" />
+    <previously-shown />
+    <rating system="Australian Classification Board">
+      <value>G</value>
+    </rating>
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202031800 -0300" stop="20261202035000 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">360 Hoops Championship</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E41</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202035000 -0300" stop="20261202042200 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">2025 Padel Ping Pong Championship</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E37</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202042200 -0300" stop="20261202045400 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Bikepolo</sub-title>
+    <desc lang="en">Coverage of a bicycle polo match between teams of three.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E42</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202045400 -0300" stop="20261202052600 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Longest FlingShot Championship</sub-title>
+    <desc lang="en">FlingGolf action at the FlingShot Longest Shot Championship; participants look to break the 252-yard record set in 2019 by Sam Scannell.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E22</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202052600 -0300" stop="20261202055600 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">2025 NESSBIC Finals</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E10</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202055600 -0300" stop="20261202065500 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">World Axe &amp; Knife Throwing Championship IX</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E38</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202065500 -0300" stop="20261202072700 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">The 2024 Onewheel World Championship: Race for The Rail</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E8</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202072700 -0300" stop="20261202075700 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Goodyear Blimp Sky Race</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2026</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E6</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202075700 -0300" stop="20261202082900 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">2025 Bottle Frisbee Championship</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E36</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202082900 -0300" stop="20261202085900 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">The 2025 Ultimate Ninja World Series Final</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E60</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202085900 -0300" stop="20261202092800 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Buoy Cup</sub-title>
+    <desc lang="en">Buoy Cup coverage with two duos facing off at the Windjammer.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E47</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202092800 -0300" stop="20261202102700 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">National Ball Hockey League</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E56</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202102700 -0300" stop="20261202105700 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Swiss Stone Tossing</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E16</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202105700 -0300" stop="20261202112700 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Roofball: 2025 RFA Cup</sub-title>
+    <desc lang="en">The Roofball season's first major is played at Sherrick Farms.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E7</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202112700 -0300" stop="20261202115800 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">NuLu Bock Fest Goat Racing Championships</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E58</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202115800 -0300" stop="20261202122700 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Coffin Wars</sub-title>
+    <desc lang="en">Two fighters compete to escape from a coffin, each starting at the bottom and must escape to win the round.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E40</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202122700 -0300" stop="20261202125700 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Mailboat Jumping</sub-title>
+    <desc lang="en">Mailboat Jumping is a Lake Geneva competition where participants jump between a dock and moving boats.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E23</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202125700 -0300" stop="20261202132800 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">NHRL Robot Fighting</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E45</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202132800 -0300" stop="20261202135800 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Never Tell Me The Odds: Ocho Special</sub-title>
+    <desc lang="en">The hosts discuss the best sports featured in the world of Star Wars and drafts characters to compete in real-life niche sporting events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E51</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202135800 -0300" stop="20261202145300 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Major League Paintball: 3v3 World Championship</sub-title>
+    <desc lang="en">Major League Paintball action at the 3v3 World Championship, from Champions Stadium in Florida.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E20</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202145300 -0300" stop="20261202152400 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">11th Annual Outhouse Races</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E15</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202152400 -0300" stop="20261202162200 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">NWLA All-Star Game</sub-title>
+    <desc lang="en">Wiffle ball action at the All-Star Game.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E18</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202162200 -0300" stop="20261202171800 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">OmegaBall World Invitational</sub-title>
+    <desc lang="en">Coverage of the OmegaBall World Invitational 2025 from Orlando, Fla.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E19</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202171800 -0300" stop="20261202181200 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Turf Wars Adult Kickball Tournament</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E27</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202181200 -0300" stop="20261202191000 -0300">
+    <title lang="en">Cornhole</title>
+    <desc lang="en">Action from the lawn game in which players try to toss a bean bag into a hole at the end of a raised platform.</desc>
+    <category lang="en">Sports</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p19811376_b_h10_ac.jpg?w=960&amp;h=540" />
+    <previously-shown />
+    <rating system="Australian Classification Board">
+      <value>G</value>
+    </rating>
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202191000 -0300" stop="20261202200900 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">BullShooter Invitational</sub-title>
+    <desc lang="en">See the top dart players in the world go for it all, as they compete for the first-ever BullShooter Invitational Shootout. These 32 incredibly talented dart players will compete in the game of 501 Open In/ Double Out, Split Bull where they must win the best of 5 match, double elimination, to make it to the top 4 players.</desc>
+    <date>2022</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E5</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202200900 -0300" stop="20261202223700 -0300">
+    <title lang="en">Cornhole</title>
+    <desc lang="en">The ACL Pro Shootout Series will consist of 8 ACL Pro Shootouts followed by an ACL Pro Shootout Championship. Winners of each ACL Pro Shootout will qualify for the ACL Pro Shootout Championship.</desc>
+    <category lang="en">Sports</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p19811376_b_h10_ac.jpg?w=960&amp;h=540" />
+    <previously-shown />
+    <rating system="Australian Classification Board">
+      <value>G</value>
+    </rating>
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202223700 -0300" stop="20261202233300 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">2025 Slippery Stairs</sub-title>
+    <desc lang="en">Showcases a beach competition in Atlantic City where contestants race up a slick, soap-covered staircase.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E29</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261202233300 -0300" stop="20261203002800 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">The National Dodgeball League Championship Games</sub-title>
+    <desc lang="en">Teams compete in the National Dodgeball League championship.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E35</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203002800 -0300" stop="20261203012600 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">2025 Extreme Archery Championship</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E26</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203012600 -0300" stop="20261203022200 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">2025 Pop-A-Shot National Championship</sub-title>
+    <desc lang="en">Coverage of the 2025 Pop-A-Shot National Championship final; after overcoming the qualifying stage, eight participants face off for victory.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E31</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203022200 -0300" stop="20261203044900 -0300">
+    <title lang="en">Cornhole</title>
+    <desc lang="en">From Rock Hill Sports &amp; Event Center in Rock Hill, S.C.</desc>
+    <category lang="en">Sports</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p19811376_b_h10_ac.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203044900 -0300" stop="20261203054400 -0300">
+    <title lang="en">Cornhole</title>
+    <desc lang="en">The ACL Pro Shootout Series will consist of 8 ACL Pro Shootouts followed by an ACL Pro Shootout Championship. Winners of each ACL Pro Shootout will qualify for the ACL Pro Shootout Championship.</desc>
+    <category lang="en">Sports</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p19811376_b_h10_ac.jpg?w=960&amp;h=540" />
+    <previously-shown />
+    <rating system="Australian Classification Board">
+      <value>G</value>
+    </rating>
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203054400 -0300" stop="20261203074000 -0300">
+    <title lang="en">Ultimate Frisbee Association</title>
+    <sub-title lang="en">Austin Disco Club at Michigan Hybrid</sub-title>
+    <desc lang="en">Coverage of the semi-professional ultimate disc league in North America.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p27129471_b_h8_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203074000 -0300" stop="20261203094500 -0300">
+    <title lang="en">Cornhole</title>
+    <desc lang="en">The ACL Pro Shootout Series will consist of 8 ACL Pro Shootouts followed by an ACL Pro Shootout Championship. Winners of each ACL Pro Shootout will qualify for the ACL Pro Shootout Championship.</desc>
+    <category lang="en">Sports</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p19811376_b_h10_ac.jpg?w=960&amp;h=540" />
+    <previously-shown />
+    <rating system="Australian Classification Board">
+      <value>G</value>
+    </rating>
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203094500 -0300" stop="20261203113400 -0300">
+    <title lang="en">Ultimate Frisbee Association</title>
+    <sub-title lang="en">2025 U.S. Open Championship: Seattle Riot at San Francisco Fury</sub-title>
+    <desc lang="en">Coverage of the semi-professional ultimate disc league in North America.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p27129471_b_h8_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203113400 -0300" stop="20261203120400 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">Donk Toss World Championship</sub-title>
+    <desc lang="en">Action from the Donk Toss World Championship, where players compete for the most daring throw of inflatable donkeys; Purple Bee Studios in Texas, U.S.A. hosts the event.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E48</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203120400 -0300" stop="20261203133100 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">T-Rex World Championship Races</sub-title>
+    <desc lang="en">Coverage of the 2025 T. rex World Championship Races at Emerald Downs, Auburn, Wash., featuring participants racing in Tyrannosaurus rex costumes.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E5</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203133100 -0300" stop="20261203140000 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">2025 National Bubble Gum Blowing Championship</sub-title>
+    <desc lang="en">Coverage of the 2025 National Bubble Gum Championship from Trenton, Mich.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E21</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203140000 -0300" stop="20261203150000 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">IWL Wrestleball 3x3</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E13</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203150000 -0300" stop="20261203153000 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">National Putting Tour American Dream's Super Roll of Putting</sub-title>
+    <desc lang="en">Special events.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E57</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203153000 -0300" stop="20261203162900 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">2025 World Dog Surfing Championships Best Waves</sub-title>
+    <desc lang="en">Coverage of the World Dog Surfing Championships Best Waves 2025 from Pacifica State Beach, Calif.</desc>
+    <date>2025</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E4</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203162900 -0300" stop="20261203170200 -0300">
+    <title lang="en">eSports</title>
+    <desc lang="en">Events from the world of e-sports.</desc>
+    <category lang="en">Sports</category>
+    <category lang="en">Gaming</category>
+    <category lang="en">Computers</category>
+    <category lang="en">Esports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p10122190_b_h10_ax.jpg?w=960&amp;h=540" />
+    <previously-shown />
+    <rating system="Australian Classification Board">
+      <value>MA 15+</value>
+    </rating>
+    <rating system="Dirección General de Radio, Televisión y Cinematografía">
+      <value>A</value>
+    </rating>
+    <rating system="Freiwillige Selbstkontrolle der Filmwirtschaft">
+      <value>16</value>
+    </rating>
+    <rating system="Medierådet">
+      <value>A</value>
+    </rating>
+    <rating system="Krajowa Rada Radiofonii i Telewizji">
+      <value>12</value>
+    </rating>
+    <rating system="Arcom">
+      <value>-10</value>
+    </rating>
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203170200 -0300" stop="20261203180000 -0300">
+    <title lang="en">USA Climbing</title>
+    <sub-title lang="en">Combined Invitational Championships</sub-title>
+    <desc lang="en">The leading climbers from the United States face off in each discipline of climbing: Bouldering, Speed, Sport. From Salt Lake City.</desc>
+    <date>2019</date>
+    <category lang="en">Series</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p16504859_b_h10_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E1</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203180000 -0300" stop="20261203185800 -0300">
+    <title lang="en">USA Climbing</title>
+    <sub-title lang="en">Bouldering Open National Championships</sub-title>
+    <desc lang="en">The nation's best meet in Redmond, Ore. for the national championships.</desc>
+    <date>2019</date>
+    <category lang="en">Series</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p16504859_b_h10_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E2</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203185800 -0300" stop="20261203195600 -0300">
+    <title lang="en">USA Climbing</title>
+    <sub-title lang="en">Sport &amp; Speed Open: National Championship</sub-title>
+    <desc lang="en">The leading climbers from the U.S. face off in the exciting Sport and Speed disciplines in Alexandria, Va.</desc>
+    <date>2019</date>
+    <category lang="en">Series</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p16504859_b_h10_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E3</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203195600 -0300" stop="20261203205400 -0300">
+    <title lang="en">Spikeball</title>
+    <sub-title lang="en">2019: College Championship</sub-title>
+    <desc lang="en">The 2019 Spikeball College Championships sees two-man teams compete in Roundnet. From Athens, GA.</desc>
+    <date>2019</date>
+    <category lang="en">Series</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p18133886_b_h8_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203205400 -0300" stop="20261203225700 -0300">
+    <title lang="en">World Axe Throwing League</title>
+    <sub-title lang="en">Championship</sub-title>
+    <desc lang="en">The top 64 axe throwers in the world come together to represent their local regions and take home the trophy. From Chicago.</desc>
+    <date>2018</date>
+    <category lang="en">Series</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p16337659_b_h10_ab.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E1</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203225700 -0300" stop="20261203235200 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">2019 ITSF Foosball World Cup</sub-title>
+    <desc lang="en">At the Foosball World Cup, quick reflexes and strong tactics are the name of the game; coverage from the men's and women's singles and doubles action across various playing surfaces.</desc>
+    <date>2020</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E2</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261203235200 -0300" stop="20261204005000 -0300">
+    <title lang="en">Spikeball</title>
+    <sub-title lang="en">2020 College Series: The Lost Season</sub-title>
+    <desc lang="en">A look at the sport of spikeball, played in the roundnet format in two-man college teams.</desc>
+    <date>2021</date>
+    <category lang="en">Series</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p18133886_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E1</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204005000 -0300" stop="20261204014600 -0300">
+    <title lang="en">Spikeball</title>
+    <sub-title lang="en">2020 College Series: The Lost Season</sub-title>
+    <desc lang="en">A look at the sport of spikeball, played in the roundnet format in two-man college teams.</desc>
+    <date>2021</date>
+    <category lang="en">Series</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p18133886_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E1</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204014600 -0300" stop="20261204034600 -0300">
+    <title lang="en">Spikeball's Co-Ed Summer Series</title>
+    <desc lang="en">Fast-paced Spikeball action in a co-ed format.</desc>
+    <date>2021</date>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p19944154_b_h8_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204034600 -0300" stop="20261204053100 -0300">
+    <title lang="en">World Axe Throwing League</title>
+    <sub-title lang="en">2021 World Championship</sub-title>
+    <desc lang="en">Some of the world's best axe throwers and best knife throwers compete across three days to be crowned.</desc>
+    <date>2021</date>
+    <category lang="en">Series</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p16337659_b_h10_ab.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E3</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204053100 -0300" stop="20261204060000 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">CROSSNET Sand Series: SoCal</sub-title>
+    <desc lang="en">CROSSNET athletes from all over the country flocked to Chula Vista, Calif., to compete in the inaugural CROSSNET Sand Series SoCal tournament, each vying for the title and a grand prize of $5,000.</desc>
+    <date>2021</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E1</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204060000 -0300" stop="20261204063000 -0300">
+    <title lang="en">Franklin Rock River Stone Skipping Tournament</title>
+    <desc lang="en">Stone skipping. It takes a day to learn, but years to master. The country's greatest skippers battle it out with pitty-pats, plinkers and plonks to claim the title and a traveling trophy. Like the Stanley Cup, but with rocks.</desc>
+    <date>2021</date>
+    <category lang="en">Special</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p20425001_b_h10_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204063000 -0300" stop="20261204072800 -0300">
+    <title lang="en">Spikeball</title>
+    <sub-title lang="en">Co-ed Summer Series</sub-title>
+    <desc lang="en">Coverage of the sport of roundnet played 2 vs. 2 teams.</desc>
+    <date>2021</date>
+    <category lang="en">Series</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p18133886_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E4</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204072800 -0300" stop="20261204082600 -0300">
+    <title lang="en">USA Climbing</title>
+    <sub-title lang="en">2021 National Championships: Bouldering</sub-title>
+    <desc lang="en">Six new National Champions crowned at the 2021 Yeti Climbing National Championships at Momentum Indoor Climbing in Millcreek and Lehi, Utah.</desc>
+    <date>2021</date>
+    <category lang="en">Series</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p19940644_b_h10_ab.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E3</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204082600 -0300" stop="20261204092400 -0300">
+    <title lang="en">USA Climbing</title>
+    <sub-title lang="en">2022 National Team Trials: Bouldering Finals -- Climbing</sub-title>
+    <desc lang="en">The event selected athletes who will represent the USA at IFSC World Cup and World Championships events in 2022.</desc>
+    <date>2022</date>
+    <category lang="en">Series</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p16504859_b_h10_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E1</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204092400 -0300" stop="20261204102200 -0300">
+    <title lang="en">USA Climbing</title>
+    <sub-title lang="en">2022 National Team Trials: Lead and Speed Finals</sub-title>
+    <desc lang="en">The event selected athletes who will represent the U.S. at IFSC World Cup and World Championships events.</desc>
+    <date>2022</date>
+    <category lang="en">Series</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p16504859_b_h10_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E2</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204102200 -0300" stop="20261204115700 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">eSkootr Championship 2022</sub-title>
+    <desc lang="en">eSC London was the inaugural round of the eSkootr Championship, the world's first electric scooter racing series; showcasing a new sport, with men and women racing against each other; athletes from different sports backgrounds join together to race in one of the most dynamic new sports.</desc>
+    <date>2022</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E2</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204115700 -0300" stop="20261204122600 -0300">
+    <title lang="en">The Story of Spikeball</title>
+    <desc lang="en">The history of Spikeball.</desc>
+    <date>2022</date>
+    <category lang="en">Special</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p22653203_b_h8_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204122600 -0300" stop="20261204141900 -0300">
+    <title lang="en">World Axe Throwing League</title>
+    <sub-title lang="en">U.S. Open</sub-title>
+    <desc lang="en">From Bad Axe Throwing City Center Mall in Minneapolis.</desc>
+    <date>2022</date>
+    <category lang="en">Series</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p16337659_b_h10_ab.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E1</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204141900 -0300" stop="20261204152000 -0300">
+    <title lang="en">World Axe Throwing League</title>
+    <sub-title lang="en">The Commissioners Cup</sub-title>
+    <desc lang="en">Prominent throwers help curate a series of challenges that highlight many aspects of some of our favorite throwing pastimes.</desc>
+    <date>2022</date>
+    <category lang="en">Series</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p16337659_b_h10_ab.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E2</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204152000 -0300" stop="20261204161400 -0300">
+    <title lang="en">Great American Events</title>
+    <sub-title lang="en">2024 USA Dodgeball All-Star Showcase</sub-title>
+    <desc lang="en">The USA Dodgeball All Star Showcase pits the best in the sport against each other in a no holds barred competition for fame, glory, and bragging rights.</desc>
+    <date>2024</date>
+    <category lang="en">Series</category>
+    <category lang="en">Multi-sport event</category>
+    <icon src="http://dtil.tmsimg.com/assets/p709459_b_h8_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E5</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204161400 -0300" stop="20261204180600 -0300">
+    <title lang="en">Ultimate Disc</title>
+    <sub-title lang="en">Philadelphia Amp at Madison Noise</sub-title>
+    <desc lang="en">2022 U.S. Open Ultimate Championships.</desc>
+    <date>2022</date>
+    <category lang="en">Series</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p519921_b_h10_ab.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E9</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204180600 -0300" stop="20261204200100 -0300">
+    <title lang="en">Ultimate Disc</title>
+    <sub-title lang="en">Denver Johnny Bravo at Washington D.C. Truck Stop</sub-title>
+    <desc lang="en">2022 U.S. Open Ultimate Championships.</desc>
+    <date>2022</date>
+    <category lang="en">Series</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p519921_b_h10_ab.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E8</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204200100 -0300" stop="20261204210000 -0300">
+    <title lang="en">Spikeball</title>
+    <desc lang="en">Coverage of the sport of roundnet played 2 vs. 2 teams.</desc>
+    <category lang="en">Sports</category>
+    <category lang="en">Action sports</category>
+    <icon src="http://dtil.tmsimg.com/assets/p22562093_b_h10_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204210000 -0300" stop="20261204225100 -0300">
+    <title lang="en">AKC National Agility Dog Championship</title>
+    <desc lang="en">The top dogs and their handlers tackle an obstacle course to determine a champion.</desc>
+    <date>2023</date>
+    <category lang="en">Special</category>
+    <category lang="en">Animals</category>
+    <category lang="en">Pets</category>
+    <icon src="http://dtil.tmsimg.com/assets/p24298305_b_h10_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204225100 -0300" stop="20261204234700 -0300">
+    <title lang="en">AKC National Championship Dog Show Highlights</title>
+    <desc lang="en">AKC registered purebred dogs vie for Best in Show honors.</desc>
+    <date>2023</date>
+    <category lang="en">Special</category>
+    <category lang="en">Dog show</category>
+    <icon src="http://dtil.tmsimg.com/assets/p23971566_b_h10_ab.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261204234700 -0300" stop="20261205004500 -0300">
+    <title lang="en">USA Climbing</title>
+    <sub-title lang="en">2022 Yeti Climbing National Championships: Lead and Speed</sub-title>
+    <desc lang="en">The American climbers are tested in competitions and challenges.</desc>
+    <date>2023</date>
+    <category lang="en">Series</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p16504859_b_h10_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E1</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261205004500 -0300" stop="20261205014300 -0300">
+    <title lang="en">USA Climbing</title>
+    <sub-title lang="en">2022 Yeti Climbing National Championships: Bouldering</sub-title>
+    <desc lang="en">The American climbers are tested in competitions and challenges.</desc>
+    <date>2022</date>
+    <category lang="en">Series</category>
+    <category lang="en">Outdoors</category>
+    <icon src="http://dtil.tmsimg.com/assets/p16504859_b_h10_aa.jpg?w=960&amp;h=540" />
+    <episode-num system="onscreen">E3</episode-num>
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261205014300 -0300" stop="20261205021200 -0300">
+    <title lang="en">2022 Corunna Belt Sander Races</title>
+    <desc lang="en">Competitors turn their belt sanders into model cars and race them.</desc>
+    <date>2022</date>
+    <category lang="en">Special</category>
+    <icon src="http://dtil.tmsimg.com/assets/p22679309_b_h11_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
+  <programme channel="ESPN8TheOcho.us@Cloudfront" start="20261205021200 -0300" stop="20261205040300 -0300">
+    <title lang="en">AKC Disc Dog Challenge 2023</title>
+    <desc lang="en">Talented dogs track down and catch flying discs.</desc>
+    <date>2023</date>
+    <category lang="en">Special</category>
+    <category lang="en">Animals</category>
+    <category lang="en">Pets</category>
+    <icon src="http://dtil.tmsimg.com/assets/p24935755_b_h8_aa.jpg?w=960&amp;h=540" />
+    <previously-shown />
+  </programme>
   <programme start="20261201150000 -0300" stop="20261201160000 -0300" channel="Eurosport2.es@TvVoo">
     <title lang="es">Copa del mundo de esquí alpino F - Killington</title>
     <sub-title lang="es">Eslalon gigante - 2ª manga</sub-title>
@@ -9754,22 +10652,6 @@
   </programme>
   <programme channel="Eurosport2.es@TvVoo" start="20261204193000 -0300" stop="20261204203000 -0300">
     <title lang="es">El club de la UFC: 04/12/2026</title>
-  </programme>
-  <programme start="20261201150000 -0300" stop="20261201153000 -0300" channel="France24.fr">
-    <title lang="es">Noticias</title>
-    <desc lang="es">Un completo resumen de la actualidad internacional.</desc>
-    <date>2017</date>
-    <category lang="es">Noticiero</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/4787687.jpg" />
-    <country lang="es">Francia</country>
-  </programme>
-  <programme start="20261201153000 -0300" stop="20261201155000 -0300" channel="France24.fr">
-    <title lang="es">Noticias</title>
-    <desc lang="es">Un completo resumen de la actualidad internacional.</desc>
-    <date>2017</date>
-    <category lang="es">Noticiero</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/4787687.jpg" />
-    <country lang="es">Francia</country>
   </programme>
   <programme start="20261201155000 -0300" stop="20261201160000 -0300" channel="France24.fr">
     <title lang="es">Historia</title>
@@ -11009,15 +11891,6 @@
     <category lang="es">Arte</category>
     <icon src="http://www.reportv.com.ar/buscador/img/Programas/10495906.jpg" />
     <country lang="es">Francia</country>
-  </programme>
-  <programme channel="France24.fr@English" start="20261201151000 -0300" stop="20261201155300 -0300">
-    <title lang="fr">The Debate</title>
-    <desc lang="es">A live debate on the international topic of the day bringing together four guests to share perspectives challenge ideas and provide in-depth analysis.</desc>
-    <category lang="fr">Débat</category>
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/4/2/3/15220324.jpg" />
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/9/9/2/15220299.jpg" />
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/0/8/2/15220280.jpg" />
-    <icon src="http://static-cdn.tv.sfr.net/data/img/pl/7/0/3/15220307.jpg" />
   </programme>
   <programme channel="France24.fr@English" start="20261201155300 -0300" stop="20261201160000 -0300">
     <title lang="fr">Short Cuts</title>
@@ -14821,10 +15694,6 @@
       <value>G</value>
     </rating>
   </programme>
-  <programme start="20261201134000 -0300" stop="20261201153000 -0300" channel="IPTVOrg.ESPNPremium.ar-HD">
-    <title lang="es">Liga Profesional 2026 / Instituto vs. River Plate, Cuartos de final, Estadio ...</title>
-    <desc lang="es">Vive los partidos del segundo torneo de la 97 edición de la Primera División del fútbol argentino. Serán 30 equipos divididos en 2 zonas. Los mejores 8 de cada una accederán a la instancia final de playoffs.</desc>
-  </programme>
   <programme start="20261201153000 -0300" stop="20261201172000 -0300" channel="IPTVOrg.ESPNPremium.ar-HD">
     <title lang="es">Liga Profesional 2026 / Vélez Sarsfield vs. Independiente, Cuartos de final, ...</title>
     <desc lang="es">Vive los partidos del segundo torneo de la 97 edición de la Primera División del fútbol argentino. Serán 30 equipos divididos en 2 zonas. Los mejores 8 de cada una accederán a la instancia final de playoffs.</desc>
@@ -14928,18 +15797,6 @@
   <programme start="20261203114000 -0300" stop="20261203133000 -0300" channel="IPTVOrg.ESPNPremium.ar-HD">
     <title lang="es">Liga Profesional 2026 / Vélez Sarsfield vs. Independiente, Cuartos de final, ...</title>
     <desc lang="es">Vive los partidos del segundo torneo de la 97 edición de la Primera División del fútbol argentino. Serán 30 equipos divididos en 2 zonas. Los mejores 8 de cada una accederán a la instancia final de playoffs.</desc>
-  </programme>
-  <programme start="20261201150000 -0300" stop="20261201153000 -0300" channel="IPTVOrg.Eurosport1.fr-Spain">
-    <title lang="es">TCR World Tour - Resumen</title>
-    <sub-title lang="es">Macao</sub-title>
-    <desc lang="es">Las carreras de turismos tienen en el TCR World Tour uno de sus eventos principales. Compiten vehículos de producción modificados para competición, lo que permite una mayor accesibilidad para equipos privados y fabricantes.</desc>
-    <date>2026</date>
-    <icon src="https://cdn.sincroguia.tv/storage/23895/recurso_deportes_automovilismo_2.jpeg" />
-    <country lang="es">España</country>
-    <episode-num system="onscreen">S2026 E8</episode-num>
-    <rating system="ES">
-      <value>Apta</value>
-    </rating>
   </programme>
   <programme start="20261201153000 -0300" stop="20261201160000 -0300" channel="IPTVOrg.Eurosport1.fr-Spain">
     <title lang="es">Campeonato del Reino Unido de snooker</title>
@@ -16756,9 +17613,6 @@
   <programme start="20261206190000 -0300" stop="20261207144500 -0300" channel="M2.ua@SD">
     <title lang="uk">Хіти Нон-стоп</title>
   </programme>
-  <programme start="20261201150000 -0300" stop="20261201153000 -0300" channel="Meganoticias.cl">
-    <title lang="es">Megatiempo</title>
-  </programme>
   <programme start="20261201153000 -0300" stop="20261201170000 -0300" channel="Meganoticias.cl">
     <title lang="es">La tarde en vivo</title>
   </programme>
@@ -16772,19 +17626,22 @@
     <title lang="es">Megainvestiga | Misión submarina contra el narcotráfico</title>
     <desc lang="es">Encuentre aquí todas las noticias de mega investiga en videos, artículos, fotos, virales y las últimas noticias de mega investiga que suceden en Chile.</desc>
   </programme>
-  <programme start="20261201193000 -0300" stop="20261201202000 -0300" channel="Meganoticias.cl">
+  <programme start="20261201193000 -0300" stop="20261201202500 -0300" channel="Meganoticias.cl">
     <title lang="es">Megatiempo PM | El Niño y el calentamiento de los océanos</title>
   </programme>
-  <programme start="20261201202000 -0300" stop="20261201220000 -0300" channel="Meganoticias.cl">
-    <title lang="es">Meganoticias Prime</title>
+  <programme start="20261201202500 -0300" stop="20261201213500 -0300" channel="Meganoticias.cl">
+    <title lang="es">Meganoticias Prime | Tragedia en Lampa, Encuesta CEP y actividad volcánica</title>
   </programme>
-  <programme start="20261201220000 -0300" stop="20261201230000 -0300" channel="Meganoticias.cl">
+  <programme start="20261201213500 -0300" stop="20261201230000 -0300" channel="Meganoticias.cl">
     <title lang="es">Megadeportes</title>
   </programme>
   <programme start="20261201230000 -0300" stop="20261201233000 -0300" channel="Meganoticias.cl">
     <title lang="es">Con Peras y Manzanas</title>
   </programme>
-  <programme start="20261201233000 -0300" stop="20261202003000 -0300" channel="Meganoticias.cl">
+  <programme start="20261201233000 -0300" stop="20261202000000 -0300" channel="Meganoticias.cl">
+    <title lang="es">Meganoticias Hora Cero</title>
+  </programme>
+  <programme start="20261202000000 -0300" stop="20261202003000 -0300" channel="Meganoticias.cl">
     <title lang="es">Meganoticias hora cero</title>
   </programme>
   <programme start="20261202003000 -0300" stop="20261202010000 -0300" channel="Meganoticias.cl">
@@ -16870,20 +17727,6 @@
   </programme>
   <programme start="20261202233000 -0300" stop="20261203003000 -0300" channel="Meganoticias.cl">
     <title lang="es">Meganoticias hora cero</title>
-  </programme>
-  <programme start="20261201150000 -0300" stop="20261201152800 -0300" channel="NHKWorldJapan.jp">
-    <title lang="en">Newsroom Tokyo</title>
-    <desc lang="en">NEWSROOM TOKYO dives deeper into the day's news with insight and analysis, from the perspective of Japan and the rest of Asia. We put a spotlight on what you need to know to understand the issues.</desc>
-  </programme>
-  <programme start="20261201152800 -0300" stop="20261201154300 -0300" channel="NHKWorldJapan.jp">
-    <title lang="en">Direct Talk #253</title>
-    <sub-title lang="en">Exquisite Creations Inspired by Nature</sub-title>
-    <desc lang="en">Hosono Hitomi's botanically themed ceramics are highly acclaimed and held in museum collections across the world. She talks about her intricate designs and unmatched technique.</desc>
-  </programme>
-  <programme start="20261201154300 -0300" stop="20261201154800 -0300" channel="NHKWorldJapan.jp">
-    <title lang="en">Dosukoi Sumo Salon 5 minutes</title>
-    <sub-title lang="en">The Penultimate Day: Day 14</sub-title>
-    <desc lang="en">We look at the penultimate 14th day of sumo tournaments, and dive into historical moments that prove this day can be as or more exciting than the final one, like an emotional brotherly title win!</desc>
   </programme>
   <programme start="20261201154800 -0300" stop="20261201155500 -0300" channel="NHKWorldJapan.jp">
     <title lang="en">Dosukoi Sumo Salon 5 minutes</title>
@@ -20900,40 +21743,6 @@
       <value>5.0/10</value>
     </star-rating>
   </programme>
-  <programme start="20261201150600 -0300" stop="20261201151700 -0300" channel="PublicDirect.11e2d6f2d20ea8500bc4a261">
-    <title lang="es">Los jóvenes titanes en acción</title>
-    <sub-title lang="es">Monstruos de amor</sub-title>
-    <desc lang="es">A pesar de las advertencias de Raven, Starfire cubre de amor a los adorables gemelos destructores del universo.</desc>
-    <date>2014</date>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
-  <programme start="20261201151700 -0300" stop="20261201153200 -0300" channel="PublicDirect.11e2d6f2d20ea8500bc4a261">
-    <title lang="es">Los jóvenes titanes en acción</title>
-    <desc lang="es">Esta continuación de la popular serie presenta a Robin, Starfire, Raven, Beast Boy y Cyborg enfrentándose a los problemas habituales de la adolescencia mientras salvan el mundo.</desc>
-    <date>2013</date>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
-  <programme start="20261201153200 -0300" stop="20261201154300 -0300" channel="PublicDirect.11e2d6f2d20ea8500bc4a261">
-    <title lang="es">Los jóvenes titanes en acción</title>
-    <desc lang="es">Esta continuación de la popular serie presenta a Robin, Starfire, Raven, Beast Boy y Cyborg enfrentándose a los problemas habituales de la adolescencia mientras salvan el mundo.</desc>
-    <date>2013</date>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
-  <programme start="20261201154300 -0300" stop="20261201155300 -0300" channel="PublicDirect.11e2d6f2d20ea8500bc4a261">
-    <title lang="es">Los jóvenes titanes en acción</title>
-    <sub-title lang="es">Vegetales</sub-title>
-    <desc lang="es">Cuando el equipo trata de vivir un estilo de vida vegetariano, se enteran de que vivir de esa manera no es para todos.</desc>
-    <date>2014</date>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
   <programme start="20261201155300 -0300" stop="20261201160600 -0300" channel="PublicDirect.11e2d6f2d20ea8500bc4a261">
     <title lang="es">Los jóvenes titanes en acción</title>
     <sub-title lang="es">¿Quién ríe ahora?</sub-title>
@@ -23413,13 +24222,6 @@
     <rating system="MJColombia">
       <value>+14</value>
     </rating>
-  </programme>
-  <programme start="20261201150000 -0300" stop="20261201153000 -0300" channel="PublicDirect.12addda8ba8591c579cdebfa">
-    <title lang="es">Qué News Telehit</title>
-    <desc lang="es">Noticias del mundo musical con nuestros mejores conductores.</desc>
-    <date>2000</date>
-    <category lang="es">Interés general</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/12108131.jpg" />
   </programme>
   <programme start="20261201153000 -0300" stop="20261201163000 -0300" channel="PublicDirect.12addda8ba8591c579cdebfa">
     <title lang="es">Super Beats</title>
@@ -26288,16 +27090,6 @@
     <country lang="es">EE. UU</country>
     <episode-num system="onscreen">S7 E14</episode-num>
   </programme>
-  <programme start="20261201145300 -0300" stop="20261201154700 -0300" channel="PublicDirect.1e188ecfa187cff642af518c">
-    <title lang="es">CSI</title>
-    <sub-title lang="es">I-15 Murders</sub-title>
-    <desc lang="es">Grissom y Willows tienen que atrapar al asesino en serie de la autopista I-15 antes de que otra persona termine muerta. Mientras, Nick acude al rescate de Kristy, una estríper acusada de robar en una tienda.</desc>
-    <date>2001</date>
-    <episode-num system="onscreen">E11</episode-num>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
   <programme start="20261201154700 -0300" stop="20261201163900 -0300" channel="PublicDirect.1e188ecfa187cff642af518c">
     <title lang="es">CSI</title>
     <sub-title lang="es">Fahrenheit 932</sub-title>
@@ -27324,15 +28116,6 @@
   </programme>
   <programme start="20261204040800 -0300" stop="20261204060100 -0300" channel="PublicDirect.2abd3aff445429e27097a124">
     <title lang="es">La última mirada</title>
-  </programme>
-  <programme start="20261201135100 -0300" stop="20261201153800 -0300" channel="PublicDirect.2f668b9b183e85d1f177f70d">
-    <title lang="es">Zapatero a tus zapatos</title>
-    <desc lang="es">Un zapatero frustrado se encuentra una máquina de coser mágica que le permite ver el mundo de una nueva manera por entrar en la vida de sus clientes.</desc>
-    <date>2014</date>
-    <country lang="es">Estados Unidos</country>
-    <rating system="MJColombia">
-      <value>AGE229</value>
-    </rating>
   </programme>
   <programme start="20261201153800 -0300" stop="20261201174200 -0300" channel="PublicDirect.2f668b9b183e85d1f177f70d">
     <title lang="es">Los peligros de Madea</title>
@@ -28682,15 +29465,6 @@
     <desc lang="es">Dos agentes de la CIA que en el pasado eran compañeros y amigos inseparables utilizan sus conocimientos para asesinar y sus artefactos de alta tecnología el uno contra el otro cuando se enamoran de la misma mujer.</desc>
     <date>2012</date>
     <country lang="es">Estados Unidos</country>
-    <rating system="MJColombia">
-      <value>AGE228</value>
-    </rating>
-  </programme>
-  <programme start="20261201145000 -0300" stop="20261201154500 -0300" channel="PublicDirect.39057ce89326a34e33998e2e">
-    <title lang="es">Milagros Decodificados</title>
-    <desc lang="es">Una hostia parece haber sangrado y revoluciona a la Ciudad de México; la aparición de una misteriosa imagen de la Virgen María moviliza al pueblo argentino; el Señor Caído de Monserrate es el símbolo espiritual de todo Colombia.</desc>
-    <date>2012</date>
-    <episode-num system="onscreen">E2</episode-num>
     <rating system="MJColombia">
       <value>AGE228</value>
     </rating>
@@ -30201,9 +30975,6 @@
   <programme start="20261203203000 -0300" stop="20261203213000 -0300" channel="PublicDirect.42095e66e7aa9b52a50125ae">
     <title lang="es">El Show de la F1</title>
   </programme>
-  <programme channel="PublicDirect.475329883c23116340a88ef6" start="20261201133000 -0300" stop="20261201153000 -0300">
-    <title lang="es">Unión La Calera Vs Universidad De Concepción</title>
-  </programme>
   <programme channel="PublicDirect.475329883c23116340a88ef6" start="20261201153000 -0300" stop="20261201173000 -0300">
     <title lang="es">Todos Somos Técnicos (Repetición) 30-11-2026</title>
   </programme>
@@ -30326,15 +31097,6 @@
   </programme>
   <programme channel="PublicDirect.475329883c23116340a88ef6" start="20261203234500 -0300" stop="20261204004500 -0300">
     <title lang="es">No Es Para Tanto (Repetición) 03-12-2026</title>
-  </programme>
-  <programme start="20261201133500 -0300" stop="20261201152000 -0300" channel="PublicDirect.4d0e0db3fdae2beb2450408b">
-    <title lang="es">Casi amigos</title>
-    <desc lang="es">Charlie, antes un prometedor chef y ahora un tipo desmotivado que vive con su madre, trabaja como asistente en un cine, pero cuando se encuentra con la chica de sus sueños y cuando su padre regresa, deberá probar que puede avanzar.</desc>
-    <date>2016</date>
-    <country lang="es">Estados Unidos</country>
-    <rating system="MJColombia">
-      <value>AGE228</value>
-    </rating>
   </programme>
   <programme start="20261201152000 -0300" stop="20261201171500 -0300" channel="PublicDirect.4d0e0db3fdae2beb2450408b">
     <title lang="es">La barbería 3</title>
@@ -30960,43 +31722,6 @@
   </programme>
   <programme start="20261206021000 -0300" stop="20261206042000 -0300" channel="PublicDirect.549107ff20f3eafa0f8c9580">
     <title lang="es">Soy Nevenka</title>
-  </programme>
-  <programme start="20261201150800 -0300" stop="20261201153200 -0300" channel="PublicDirect.5dcc9d45e7f72f13df740d70">
-    <title lang="en">Dragon Ball Z</title>
-    <sub-title lang="en">Spirit Bomb Triumphant</sub-title>
-    <desc lang="es">Después de que el buen Boo y Mr. Satán liberan a Vegeta, Goku lanza la Bomba Espiritual. Desafortunadamente, el cansado Saiyajin no tiene suficiente poder para lanzar la explosión, y Boo se la devuelve. ¿Goku será destruido por su propio ataque?</desc>
-    <credits>
-      <actor>Masako Nozawa</actor>
-      <actor>Jouji Yanami</actor>
-      <actor>Toshio Furukawa</actor>
-    </credits>
-    <date>1995</date>
-    <category lang="en">Series</category>
-    <category lang="en">Anime</category>
-    <category lang="en">Children</category>
-    <category lang="en">Fantasy</category>
-    <category lang="en">Action</category>
-    <icon src="http://dtil.tmsimg.com/assets/p14343421_b_h10_ag.jpg?w=960&amp;h=540" />
-    <episode-num system="onscreen">S1 E286</episode-num>
-    <previously-shown />
-    <rating system="USA Parental Rating">
-      <value>TVPG</value>
-    </rating>
-    <rating system="Canadian Parental Rating">
-      <value>PG</value>
-    </rating>
-    <rating system="Arcom">
-      <value>-10</value>
-    </rating>
-    <rating system="Australian Classification Board">
-      <value>PG</value>
-    </rating>
-    <rating system="Departamento de Justiça, Classificação, Títulos e Qualificação">
-      <value>A10</value>
-    </rating>
-    <rating system="방송통신심의위원회">
-      <value>15</value>
-    </rating>
   </programme>
   <programme start="20261201153200 -0300" stop="20261201160000 -0300" channel="PublicDirect.5dcc9d45e7f72f13df740d70">
     <title lang="en">Dragon Ball Z</title>
@@ -38915,35 +39640,6 @@
       <value>AGE228</value>
     </rating>
   </programme>
-  <programme start="20261201150300 -0300" stop="20261201152600 -0300" channel="PublicDirect.611041b791c77e57b0831623">
-    <title lang="nl">Here For Your Hubby's Hospitality</title>
-    <desc lang="nl">Sinatra Monroe has come to visit her sister, but she is more interested in brother-in-law Mick Blue. As soon as sister is out of the way, Sinatra and Mick start being intimate! They have no intention of stopping the affair.</desc>
-    <credits>
-      <actor>Sinatra Monroe</actor>
-      <actor>Mick Blue</actor>
-    </credits>
-    <category lang="nl">Erotiek</category>
-    <category lang="nl">Erotisch</category>
-    <icon src="https://staticqbr-prod-nl.gnp.cloud.ziggogo.tv/image-service/ImagesEPG/EventImages/p29601078_b_v12_ac.jpg?supportsTransparency=false" />
-    <rating>
-      <value>18</value>
-    </rating>
-  </programme>
-  <programme start="20261201152600 -0300" stop="20261201154900 -0300" channel="PublicDirect.611041b791c77e57b0831623">
-    <title lang="nl">Maddy's Angry And Envious DP</title>
-    <desc lang="nl">While Maddy May is married to Vince Karter, that does not mean she does not take on other lovers. Maddy and Vince host a cocktail party for their friends, and all seems well and good until Mick Blue arrives.</desc>
-    <credits>
-      <actor>Mick Blue</actor>
-      <actor>Maddy May</actor>
-      <actor>Vince Karter</actor>
-    </credits>
-    <category lang="nl">Erotiek</category>
-    <category lang="nl">Erotisch</category>
-    <icon src="https://staticqbr-prod-nl.gnp.cloud.ziggogo.tv/image-service/ImagesEPG/EventImages/p30382142_b_v12_ab.jpg?supportsTransparency=false" />
-    <rating>
-      <value>18</value>
-    </rating>
-  </programme>
   <programme start="20261201154900 -0300" stop="20261201161100 -0300" channel="PublicDirect.611041b791c77e57b0831623">
     <title lang="nl">T...y Totty Transition</title>
     <desc lang="nl">Move over social media trends because Emiri Momota and Danny D have just upped the transition game! Watch the hot duo have fun with some wild camera trickery, swapping outfits in the bedroom before their clothes come off and they get down to f...ing!</desc>
@@ -41526,15 +42222,6 @@
       <value>18</value>
     </rating>
   </programme>
-  <programme start="20261201140600 -0300" stop="20261201151700 -0300" channel="PublicDirect.650a768cd537cb17d491e369">
-    <title lang="pt">The 1975 - Rock Am Ring 2019</title>
-    <desc lang="pt">Rock im Park is a music festival that takes place in Nuremberg, Germany, lasting three days. Featuring : The 1975.</desc>
-    <category lang="pt">Música</category>
-    <icon src="https://mage.stream.nos.pt/mage/v1/Images?sourceUri=http%3A%2F%2Fvip.pam.local.internal%2FPAM.Images%2FStore%2Fda3e21036eb443349c4656626d597b41&amp;profile=ott_1_452x340&amp;client_id=xe1dgrShwdR1DVOKGmsj8Ut4QLlGyOFI.pt" />
-    <rating system="Imdb">
-      <value>M3</value>
-    </rating>
-  </programme>
   <programme start="20261201151700 -0300" stop="20261201164400 -0300" channel="PublicDirect.650a768cd537cb17d491e369">
     <title lang="pt">Lindsey Buckingham - Songs From Small Machine - Live in L.A.</title>
     <desc lang="pt">Filmed in high definition at an exclusive show at the Saban Theatre in Beverly Hills in April 2007, “Songs From The Small Machine” captures Lindsey Buckingham showcasing tracks from his studio album “Seeds We Sow”, songs from across his solo career and Fleetwood Mac classics.</desc>
@@ -43450,15 +44137,6 @@
       <value>+14</value>
     </rating>
   </programme>
-  <programme start="20261201134500 -0300" stop="20261201155100 -0300" channel="PublicDirect.7af273823473ac60f6ed4a64">
-    <title lang="es">El vengador del futuro</title>
-    <desc lang="es">Quaid, un sencillo trabajador de la construcción, tiene pesadillas recurrentes que lo llevan al planeta Marte y al centro de una conspiración intergaláctica. Lejos de los sueños, sin embargo, pronto descubre que intentan matarlo.</desc>
-    <date>2012</date>
-    <country lang="es">Estados Unidos,Canadá</country>
-    <rating system="MJColombia">
-      <value>AGE227</value>
-    </rating>
-  </programme>
   <programme start="20261201155100 -0300" stop="20261201175400 -0300" channel="PublicDirect.7af273823473ac60f6ed4a64">
     <title lang="es">Rendirse jamás</title>
     <desc lang="es">Jack se ve envuelto en una dura pelea durante una fiesta, donde es vencido y humillado. Avergonzado, decide aprender artes marciales de la mano de un mentor, quien le enseñará disciplina y las claves para llegar a lo más alto.</desc>
@@ -43843,12 +44521,6 @@
       <value>AGE227</value>
     </rating>
   </programme>
-  <programme start="20261201145400 -0300" stop="20261201154000 -0300" channel="PublicDirect.7e4fe7ff47c91a001130c27b">
-    <title lang="es">Al estilo Kindig</title>
-    <sub-title lang="es">El futuro ya llegó</sub-title>
-    <desc lang="es">T4 -Ep.14: El Futuro Ya Llegó. Un roadster de 1932 comprado para la esposa de un cliente llega al local para recibir una mejora mecánica y un cambio de estilo. Dave debe rediseñar un Hummer del 2004, como si fuera construido en el 2020.</desc>
-    <episode-num system="onscreen">S4 E14</episode-num>
-  </programme>
   <programme start="20261201154000 -0300" stop="20261201162600 -0300" channel="PublicDirect.7e4fe7ff47c91a001130c27b">
     <title lang="es">Al estilo Kindig</title>
     <sub-title lang="es">El cliente secreto</sub-title>
@@ -44187,9 +44859,6 @@
     <sub-title lang="es">Auto de veterano</sub-title>
     <episode-num system="onscreen">S11 E13</episode-num>
   </programme>
-  <programme start="20261201143100 -0300" stop="20261201152700 -0300" channel="PublicDirect.8da65ba545fa9fd2512f9901">
-    <title lang="es">Grandes escapes con Morgan Freeman</title>
-  </programme>
   <programme start="20261201152700 -0300" stop="20261201162200 -0300" channel="PublicDirect.8da65ba545fa9fd2512f9901">
     <title lang="es">Maravillas sagradas con Dennis Quaid</title>
   </programme>
@@ -44207,7 +44876,7 @@
     <title lang="es">La evidencia está entre nosotros</title>
   </programme>
   <programme start="20261201200100 -0300" stop="20261201205500 -0300" channel="PublicDirect.8da65ba545fa9fd2512f9901">
-    <title lang="es">La evidencia está entre nosotros</title>
+    <title lang="es">La evidencia está entre nosotros | Ovni en un patio trasero y momia de 16 días</title>
   </programme>
   <programme start="20261201205500 -0300" stop="20261201215100 -0300" channel="PublicDirect.8da65ba545fa9fd2512f9901">
     <title lang="es">Alienígenas ancestrales</title>
@@ -44222,7 +44891,7 @@
     <desc lang="es">El programa visita los diez lugares del mundo más relevantes por sus pirámides, desde un valle en Perú que oculta 250 de estas estructuras a una ciudad griega con ruinas misteriosas de casi 5000 años de antigüedad, pasando, claro está, por Egipto.</desc>
   </programme>
   <programme start="20261202004200 -0300" stop="20261202013800 -0300" channel="PublicDirect.8da65ba545fa9fd2512f9901">
-    <title lang="es">Inexplicable, con William Shatner</title>
+    <title lang="es">Inexplicable</title>
   </programme>
   <programme start="20261202013800 -0300" stop="20261202022300 -0300" channel="PublicDirect.8da65ba545fa9fd2512f9901">
     <title lang="es">Inexplicable, con William Shatner</title>
@@ -45754,10 +46423,6 @@
       <value>A18</value>
     </rating>
   </programme>
-  <programme start="20261201130600 -0300" stop="20261201151800 -0300" channel="PublicDirect.9b6311dbc0425cf6e545649a">
-    <title lang="es">Cómo Entrenar a tu Dragón</title>
-    <desc lang="es">Un desaventurado joven Vikingo que aspira a ser un caza dragones se vuelve amigo de un pequeño dragón, y aprende a controlarlo.</desc>
-  </programme>
   <programme start="20261201151800 -0300" stop="20261201175000 -0300" channel="PublicDirect.9b6311dbc0425cf6e545649a">
     <title lang="es">Spider-Man: Un Nuevo Día</title>
     <desc lang="es">Mientras sus antiguos amigos siguen con sus vidas, Peter Parker enfrenta un cambio que podría salvar a la ciudad de una amenaza invisible y letal.</desc>
@@ -45868,16 +46533,6 @@
   </programme>
   <programme start="20261204045600 -0300" stop="20261204063800 -0300" channel="PublicDirect.9b6311dbc0425cf6e545649a">
     <title lang="es">La secta</title>
-  </programme>
-  <programme start="20261201150500 -0300" stop="20261201153500 -0300" channel="PublicDirect.9c28a0d10a09856e98930cdc">
-    <title lang="es">Vecinos</title>
-    <sub-title lang="es">Síntomas empáticos</sub-title>
-    <desc lang="es">Luis se preocupa porque Silvia no presenta los síntomas de una mujer embarazada, pero, cuando menos lo espera, él comienza a tener náuseas, pies hinchados y antojos.</desc>
-    <date>2021</date>
-    <episode-num system="onscreen">E6</episode-num>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
   </programme>
   <programme start="20261201153500 -0300" stop="20261201160500 -0300" channel="PublicDirect.9c28a0d10a09856e98930cdc">
     <title lang="es">My Wife and Kids</title>
@@ -46748,29 +47403,6 @@
   </programme>
   <programme start="20261204040000 -0300" stop="20261204050000 -0300" channel="PublicDirect.9cd6da14085f95bfe651ca1e">
     <title lang="es">ESPN Premium Chile</title>
-  </programme>
-  <programme start="20261201143500 -0300" stop="20261201153000 -0300" channel="PublicDirect.a247897d9a490d19fa633661">
-    <title lang="es">S.w.a.t.</title>
-    <title lang="xx">Forget Shorty</title>
-    <sub-title lang="es">Olvida a Shorty</sub-title>
-    <desc lang="es">Daniel 'Hondo' Harrelson, un teniente SWAT, se ve dividido entre la lealtad a las calles y el deber con sus compañeros oficiales, cuando lo asignan para dirigir una unidad que estará encargada de detener los crímenes en Los Ángeles.</desc>
-    <credits>
-      <actor>Shemar Moore</actor>
-      <actor>Kenny Johnson</actor>
-      <actor>David Lim</actor>
-      <actor>Lina Esco</actor>
-      <actor>Lou Ferrigno Jr</actor>
-      <actor>Jay Harrington</actor>
-      <actor>Stephanie Sigman</actor>
-      <actor>Patrick St Esprit</actor>
-      <actor>Aaron Bledsoe</actor>
-      <actor>Jim Garrity</actor>
-    </credits>
-    <date>2017</date>
-    <category lang="es">Acción</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/4920903.jpg" />
-    <country lang="es">EE. UU</country>
-    <episode-num system="onscreen">S6 E21</episode-num>
   </programme>
   <programme start="20261201153000 -0300" stop="20261201162500 -0300" channel="PublicDirect.a247897d9a490d19fa633661">
     <title lang="es">S.w.a.t.</title>
@@ -48688,50 +49320,6 @@
     <icon src="http://www.reportv.com.ar/buscador/img/Programas/4920903.jpg" />
     <country lang="es">EE. UU</country>
     <episode-num system="onscreen">S5 E3</episode-num>
-  </programme>
-  <programme start="20261201145900 -0300" stop="20261201152300 -0300" channel="PublicDirect.a4e711feeaae6c78b06460eb">
-    <title lang="en">SexArt</title>
-    <desc lang="es">El erotismo, la sensualidad y el arte de SexArt.</desc>
-    <date>2023</date>
-    <category lang="en">Series</category>
-    <category lang="en">Adults only</category>
-    <category lang="en">Erotic</category>
-    <icon src="http://dtil.tmsimg.com/assets/p21175274_b_h10_aa.jpg?w=960&amp;h=540" />
-    <episode-num system="onscreen">S2 E6</episode-num>
-    <previously-shown />
-    <rating system="USA Parental Rating">
-      <value>TVMA</value>
-    </rating>
-    <rating system="Canadian Parental Rating">
-      <value>18+</value>
-    </rating>
-    <rating system="Régie du cinéma">
-      <value>18+</value>
-    </rating>
-    <rating system="Departamento de Justiça, Classificação, Títulos e Qualificação">
-      <value>A18</value>
-    </rating>
-  </programme>
-  <programme start="20261201152300 -0300" stop="20261201154900 -0300" channel="PublicDirect.a4e711feeaae6c78b06460eb">
-    <title lang="en">A Girl Knows</title>
-    <desc lang="es">Ellas son hermosas, divertidas y saben que nadie puede darles tanto placer... como otra mujer.</desc>
-    <date>2020</date>
-    <category lang="en">Adults only</category>
-    <category lang="en">Erotic</category>
-    <icon src="http://dtil.tmsimg.com/assets/p18534256_b_h8_aa.jpg?w=960&amp;h=540" />
-    <previously-shown />
-    <rating system="Régie du cinéma">
-      <value>18+</value>
-    </rating>
-    <rating system="USA Parental Rating">
-      <value>TVMA</value>
-    </rating>
-    <rating system="Canadian Parental Rating">
-      <value>18+</value>
-    </rating>
-    <rating system="Departamento de Justiça, Classificação, Títulos e Qualificação">
-      <value>18</value>
-    </rating>
   </programme>
   <programme start="20261201154900 -0300" stop="20261201161500 -0300" channel="PublicDirect.a4e711feeaae6c78b06460eb">
     <title lang="en">A Girl Knows</title>
@@ -52019,7 +52607,7 @@
     <desc lang="es">Vive las emociones de los partidos de la 64º edición de la Bundesliga, donde compiten los equipos de primera división del fútbol alemán.</desc>
   </programme>
   <programme start="20261201200000 -0300" stop="20261201210000 -0300" channel="PublicDirect.ac1fca2303c88b6a69359958">
-    <title lang="es">Bundesliga | Fútbol Bundesliga</title>
+    <title lang="es">Bundesliga | Borussia Mönchengladbach vs. VfB Stuttgart</title>
     <desc lang="es">Vive las emociones de los partidos de la 64º edición de la Bundesliga, donde compiten los equipos de primera división del fútbol alemán.</desc>
   </programme>
   <programme start="20261201210000 -0300" stop="20261201220000 -0300" channel="PublicDirect.ac1fca2303c88b6a69359958">
@@ -53310,16 +53898,6 @@
     <icon src="http://www.reportv.com.ar/buscador/img/Programas/21844768.jpg" />
     <country lang="es">EE. UU</country>
   </programme>
-  <programme start="20261201144000 -0300" stop="20261201153000 -0300" channel="PublicDirect.bf407e29eec656d628dfa2d7">
-    <title lang="es">Ley y orden: Unidad de Víctimas Especiales</title>
-    <sub-title lang="es">Fallo institucional</sub-title>
-    <desc lang="es">Cuando un niño hambriento es encontrado vagando por las calles, los detectives son llevados a un hogar donde otro niño se encuentra en estado grave; Jefe Dodds (Peter Gallagher) sugiere que el equipo de Benson puede estar experimentando cambios.</desc>
-    <date>2015</date>
-    <episode-num system="onscreen">E4</episode-num>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
   <programme start="20261201153000 -0300" stop="20261201162000 -0300" channel="PublicDirect.bf407e29eec656d628dfa2d7">
     <title lang="es">Chicago P.D.</title>
     <sub-title lang="es">La misión del año</sub-title>
@@ -54251,16 +54829,6 @@
     <rating system="MJColombia">
       <value>+14</value>
     </rating>
-  </programme>
-  <programme start="20261201151200 -0300" stop="20261201153600 -0300" channel="PublicDirect.c4712375281c919db4593df8">
-    <title lang="es">El mejor hotel</title>
-    <sub-title lang="es">Las Vegas</sub-title>
-    <desc lang="es">Las personas reciben la oportunidad de visitar tres hoteles antes de decidir dónde pasarán sus vacaciones.</desc>
-    <date>2012</date>
-    <category lang="es">Reality Show</category>
-    <icon src="http://www.reportv.com.ar/buscador/img/Programas/29778139.jpg" />
-    <country lang="es">EE. UU</country>
-    <episode-num system="onscreen">S1 E5</episode-num>
   </programme>
   <programme start="20261201153600 -0300" stop="20261201160000 -0300" channel="PublicDirect.c4712375281c919db4593df8">
     <title lang="es">Tocinolandia</title>
@@ -56454,10 +57022,6 @@
     <country lang="es">Polonia</country>
     <episode-num system="onscreen">S1</episode-num>
   </programme>
-  <programme start="20261201132000 -0300" stop="20261201151800 -0300" channel="PublicDirect.c9a179f36540c93c7e6a67b6">
-    <title lang="es">Volver al Futuro</title>
-    <desc lang="es">Un joven regresa treinta años atrás en la máquina del tiempo diseñada por el Dr. Emmet Brown, ahora deberá encontrar la manera de volver al futuro.</desc>
-  </programme>
   <programme start="20261201151800 -0300" stop="20261201165400 -0300" channel="PublicDirect.c9a179f36540c93c7e6a67b6">
     <title lang="es">Mi villano favorito</title>
   </programme>
@@ -57631,16 +58195,6 @@
     <category lang="es">Drama</category>
     <icon src="http://www.reportv.com.ar/buscador/img/Programas/9986361.jpg" />
     <country lang="es">EE. UU</country>
-  </programme>
-  <programme start="20261201150100 -0300" stop="20261201154900 -0300" channel="PublicDirect.d56376275161ef53614ac137">
-    <title lang="es">Casados con secretos</title>
-    <sub-title lang="es">La muchacha en la ventana</sub-title>
-    <desc lang="es">Una visita de la policía revela un secreto devastador que altera para siempre la vida de Lisa, quien hasta ese momento llevaba una vida apacible con su esposo y sus dos hijos en Arkansas.</desc>
-    <date>2018</date>
-    <episode-num system="onscreen">E9</episode-num>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
   </programme>
   <programme start="20261201154900 -0300" stop="20261201163600 -0300" channel="PublicDirect.d56376275161ef53614ac137">
     <title lang="es">Casados con secretos</title>
@@ -60363,16 +60917,6 @@
       <value>6.0</value>
     </star-rating>
   </programme>
-  <programme start="20261201144000 -0300" stop="20261201153500 -0300" channel="PublicDirect.edc3a37181c9a6915fb578c6">
-    <title lang="es">Del amanecer al anochecer</title>
-    <sub-title lang="es">Un día caliente en el nuevo mundo</sub-title>
-    <desc lang="es">A principios de mayo, los animales de Sudamérica, como tortugas gigantes, los titíes y los pingüinos de Humboldt, se enfrentan a sus dramas cotidianos.</desc>
-    <date>2021</date>
-    <episode-num system="onscreen">E1</episode-num>
-    <rating system="MJColombia">
-      <value>+14</value>
-    </rating>
-  </programme>
   <programme start="20261201153500 -0300" stop="20261201163000 -0300" channel="PublicDirect.edc3a37181c9a6915fb578c6">
     <title lang="es">Del amanecer al anochecer</title>
     <sub-title lang="es">El día más largo en Asia</sub-title>
@@ -62143,17 +62687,6 @@
       <value>TV-PG</value>
     </rating>
   </programme>
-  <programme start="20261201142300 -0300" stop="20261201152100 -0300" channel="RealWild.us">
-    <title lang="en">Wild India</title>
-    <desc lang="en">Kaziranga thrives on Ganges floodplains, supporting wildlife through nutrient-rich monsoon floods.</desc>
-    <date>1997</date>
-    <category lang="en">Explore</category>
-    <icon src="https://d11hei8e1dyf6i.cloudfront.net/RWILD/Default_Thumbnail.jpg" />
-    <episode-num system="onscreen">S1 E2</episode-num>
-    <rating system="US">
-      <value>NR</value>
-    </rating>
-  </programme>
   <programme start="20261201152100 -0300" stop="20261201161900 -0300" channel="RealWild.us">
     <title lang="en">Wild India</title>
     <desc lang="en">India's coast reveals ancient maritime heritage, whale sharks, and fragile Lakshadweep coral islands.</desc>
@@ -62994,10 +63527,6 @@
       <value>NR</value>
     </rating>
   </programme>
-  <programme start="20261201151102 -0300" stop="20261201154505 -0300" channel="RedBullChileEspanol.cl">
-    <title lang="es">El ABC de la Fórmula Uno - todo lo que debes saber</title>
-    <desc lang="es">Descubre todo sobre la Fórmula 1, con hechos, cifras, historia, terminología, disciplinas, héroes y los detalles que hace único este deporte.</desc>
-  </programme>
   <programme start="20261201154505 -0300" stop="20261201162028 -0300" channel="RedBullChileEspanol.cl">
     <title lang="es">Futbolistas vs el reto imposible de los 100 balones</title>
     <desc lang="es">Jürgen Klopp lleva a las estrellas del fútbol al límite con una serie de retos de precisión. ¿Podrán superarlos?</desc>
@@ -63158,14 +63687,40 @@
     <title lang="es">Red Bull BC One 2026: La final mundial de breaking</title>
     <desc lang="es">os mejores B-Boys y B-Girls del mundo se enfrentan en Toronto, Canadá, durante la Final Mundial de Red Bull BC One 2026, donde cada batalla los acerca al título mundial de breaking.</desc>
   </programme>
-  <programme channel="RedBullWorldEnglish.int" start="20261201140000 -0300" stop="20261201160000 -0300">
-    <title lang="cs">Program Red Bull TV</title>
+  <programme start="20261201154816 -0300" stop="20261201161216 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">The next generation part 2</title>
+    <sub-title lang="en">Take the Title S1E4</sub-title>
+    <desc lang="en">We take a deep dive behind the scenes of the National Final and follow the top 16 dancers for the World Final.</desc>
   </programme>
-  <programme channel="RedBullWorldEnglish.int" start="20261201160000 -0300" stop="20261201180000 -0300">
-    <title lang="cs">Program Red Bull TV</title>
+  <programme start="20261201161216 -0300" stop="20261201162459 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">NST Snow: Two riders qualify from RND to Revelstoke</title>
+    <sub-title lang="en">Natural Selection Tour 2026</sub-title>
+    <desc lang="en">Women snowboarders compete at Research &amp; Development (RND) for a slot at YETI Natural Selection Revelstoke.</desc>
   </programme>
-  <programme channel="RedBullWorldEnglish.int" start="20261201180000 -0300" stop="20261201191545 -0300">
-    <title lang="cs">Program Red Bull TV</title>
+  <programme start="20261201162459 -0300" stop="20261201173804 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">La Liste: Everything or Nothing</title>
+    <sub-title lang="en">Chasing thrills: Skiing the world's highest mountain ranges</sub-title>
+    <desc lang="en">Big mountain skiers Jérémie Heitz and Sam Anthamatten ski the world’s highest peaks in this big adventure.</desc>
+  </programme>
+  <programme start="20261201173804 -0300" stop="20261201175412 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">The perfect line</title>
+    <sub-title lang="en">Between the Lines S1E6</sub-title>
+    <desc lang="en">Check out the final runs of Freeride World Tour 2019 from five of the top athletes.</desc>
+  </programme>
+  <programme start="20261201175412 -0300" stop="20261201181040 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">Julien Regnier</title>
+    <sub-title lang="en">Dropping In S1E4</sub-title>
+    <desc lang="en">Paddy discovers how French skier Julien Regnier changed the face of European freeskiing with new techniques.</desc>
+  </programme>
+  <programme start="20261201181040 -0300" stop="20261201183242 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">Simon Dumont</title>
+    <sub-title lang="en">Dropping In S1E1</sub-title>
+    <desc lang="en">Paddy goes to Austria to find out how Simon Dumont’s results-oriented approach is the key to his success.</desc>
+  </programme>
+  <programme start="20261201183242 -0300" stop="20261201191545 -0300" channel="RedBullWorldEnglish.int">
+    <title lang="en">Red Bull Bowl Rippers</title>
+    <sub-title lang="en">Red Bull Signature Series S2019E5</sub-title>
+    <desc lang="en">Marseille has been a constant on the global skate calendar – now Red Bull Bowl Rippers re-invents the contest.</desc>
   </programme>
   <programme start="20261201191545 -0300" stop="20261201200020 -0300" channel="RedBullWorldEnglish.int">
     <title lang="en">Red Bull Straight Rhythm</title>
@@ -64803,17 +65358,6 @@
     <desc lang="en">Take a look back at all the memorable moments from the 1997-98 season, a season in which Alex Ferguson's Manchester United and Arsene Wenger's Arsenal had a titanic tussle for the title.</desc>
     <episode-num system="onscreen">6</episode-num>
   </programme>
-  <programme channel="SkySportsTennis.uk" start="20261201150000 -0300" stop="20261201153000 -0300">
-    <title lang="en">WTA Indian Wells 2026 Review</title>
-    <desc lang="en">Enjoy an in-depth review of all the action from the women's main-draw at the 2026 BNP Paribas Open in Indian Wells.</desc>
-    <category lang="en">Sports</category>
-    <category lang="en">Tennis</category>
-    <icon src="https://images.metadata.sky.com/pd-image/f826dee4-bb50-4310-b52d-ee83a54d6904/16-9" />
-    <episode-num system="xmltv_ns">.2.</episode-num>
-    <rating system="UK">
-      <value>U</value>
-    </rating>
-  </programme>
   <programme channel="SkySportsTennis.uk" start="20261201153000 -0300" stop="20261201160000 -0300">
     <title lang="en">WTA Miami 2026 Review</title>
     <desc lang="en">An in-depth review of all the action from the 2026 Miami Open - a WTA 1000 event forming part of the Sunshine Swing.</desc>
@@ -65199,13 +65743,6 @@
     <title lang="en">WTA All Access Magazine 2026</title>
     <desc lang="en">Go behind the scenes with an all-access look at the stars of the WTA Tour as they compete at premier events throughout the season.</desc>
     <episode-num system="onscreen">6</episode-num>
-  </programme>
-  <programme start="20261201150000 -0300" stop="20261201154800 -0300" channel="StingrayClassica.ca">
-    <title lang="en">Brahms - String Sextet No. 1, Op. 18</title>
-    <desc lang="en">Les Dissonances is a collective of artists founded by violinist David Grimal in 2004. The conductorless ensemble consists of musicians from the most prestigious European orchestras, international soloists, and young talents.</desc>
-    <date>2026</date>
-    <icon src="https://metadata-static.plex.tv/5/gracenote/5455027e0525e4e5baa46465507e784a.jpg" />
-    <episode-num system="onscreen">S2026</episode-num>
   </programme>
   <programme start="20261201154800 -0300" stop="20261201155900 -0300" channel="StingrayClassica.ca">
     <title lang="en">Classica Spotlight</title>
@@ -65808,12 +66345,6 @@
     <icon src="https://metadata-static.plex.tv/d/gracenote/dfe61d030b730e071ab4f45ca17c44c7.jpg" />
     <episode-num system="onscreen">S2026</episode-num>
   </programme>
-  <programme channel="TNTSports1.uk" start="20261201151500 -0300" stop="20261201153000 -0300">
-    <title lang="en">Inside the Game</title>
-    <sub-title lang="en">A conversation with Manchester City manager Enzo Maresca</sub-title>
-    <desc lang="en">A conversation with Manchester City manager Enzo Maresca.</desc>
-    <icon src="https://tv.assets.pressassociation.io/f8bd3e97-ec7b-56b0-b5f4-e106ff98edec.jpg" />
-  </programme>
   <programme channel="TNTSports1.uk" start="20261201153000 -0300" stop="20261201160000 -0300">
     <title lang="en">UEFA Champions League - Classics</title>
     <sub-title lang="en">Real Madrid v Atletico Madrid in the 2013/14 final</sub-title>
@@ -66315,12 +66846,6 @@
     <desc lang="en">Celtic v AC Milan. Highlights of the group match from the 2007/08 season, held at Celtic Park.</desc>
     <icon src="https://tv.assets.pressassociation.io/c012522a-a924-5b79-9378-7b6527d7e5a7.jpg" />
   </programme>
-  <programme channel="TNTSports2.uk" start="20261201151500 -0300" stop="20261201154500 -0300">
-    <title lang="en">A-League Highlights</title>
-    <sub-title lang="en">Action from the sixth round of fixtures</sub-title>
-    <desc lang="en">Action from the sixth round of fixtures.</desc>
-    <icon src="https://tv.assets.pressassociation.io/29d424f4-b448-5ed8-99e1-e9485dae48b2.jpg" />
-  </programme>
   <programme channel="TNTSports2.uk" start="20261201154500 -0300" stop="20261201160000 -0300">
     <title lang="en">TNT Sports Cricket Reload</title>
     <sub-title lang="en">A look back at Australia v England in the fourth T20 of the series</sub-title>
@@ -66786,12 +67311,6 @@
     <desc lang="en">Former St. Louis Cardinals pitcher Bob Gibson recaps the best game in his career.</desc>
     <icon src="https://tv.assets.pressassociation.io/425708bf-21fb-503d-abb1-ba4cba927a17.jpg" />
   </programme>
-  <programme channel="TNTSports3.uk@TvVoo" start="20261201144500 -0300" stop="20261201154500 -0300">
-    <title lang="en">Jaecoo PWR</title>
-    <sub-title lang="en">Trailfinders Women v Harlequins Women</sub-title>
-    <desc lang="en">Trailfinders Women v Harlequins Women.</desc>
-    <icon src="https://tv.assets.pressassociation.io/2053665e-244c-5740-b329-f15e8c7a224b.jpg" />
-  </programme>
   <programme channel="TNTSports3.uk@TvVoo" start="20261201154500 -0300" stop="20261201160000 -0300">
     <title lang="en">Premier League Reload</title>
     <sub-title lang="en">A whirlwind catch-up from the weekend's top-flight matches</sub-title>
@@ -67232,33 +67751,6 @@
     <sub-title lang="en">A look back at New Zealand v India in the First Test of the two-match series</sub-title>
     <desc lang="en">A look back at New Zealand v India in the First Test of the two-match series.</desc>
     <icon src="https://tv.assets.pressassociation.io/f2b68ab8-c240-56ef-8d06-b88a48f735bb.jpg" />
-  </programme>
-  <programme channel="TVEInternacionalAmerica.es@HD" start="20261201145500 -0300" stop="20261201154500 -0300">
-    <title lang="es">Saber y ganar</title>
-    <desc lang="es">Concursos que ponen a prueba los conocimientos y agilidad mental a través de un auténtico bombardeo de preguntas de ámbito general.</desc>
-    <credits>
-      <actor>Jordi Hurtado</actor>
-      <director>Sergi Schaaff</director>
-      <director>Abigail Schaaff</director>
-    </credits>
-    <date>1997</date>
-    <category lang="es">Educational</category>
-    <category lang="es">Game show</category>
-    <category lang="es">Entertainment</category>
-    <icon src="http://dtil.tmsimg.com/assets/p480768_b_h10_ae.jpg?w=960&amp;h=540" />
-    <previously-shown />
-    <rating system="Departamento de Justiça, Classificação, Títulos e Qualificação">
-      <value>L</value>
-    </rating>
-    <rating system="USA Parental Rating">
-      <value>TVG</value>
-    </rating>
-    <rating system="Canadian Parental Rating">
-      <value>G</value>
-    </rating>
-    <rating system="Régie du cinéma">
-      <value>G</value>
-    </rating>
   </programme>
   <programme channel="TVEInternacionalAmerica.es@HD" start="20261201154500 -0300" stop="20261201163000 -0300">
     <title lang="es">Malas lenguas</title>
@@ -69351,12 +69843,6 @@
   </programme>
   <programme start="20261204023000 -0300" stop="20261204030000 -0300" channel="TelehitMusica.mx@SD">
     <title lang="es">Playlist Telehit</title>
-  </programme>
-  <programme channel="Vavoo.uk.TNTSPORTS4@TvVoo" start="20261201151500 -0300" stop="20261201153000 -0300">
-    <title lang="en">Premier League Reload</title>
-    <sub-title lang="en">A whirlwind catch-up from the weekend's top-flight matches</sub-title>
-    <desc lang="en">A whirlwind catch-up from the weekend's top-flight matches, featuring all the goals and major talking points.</desc>
-    <icon src="https://tv.assets.pressassociation.io/c33a77ea-42d1-5354-9650-87a557b43247.jpg" />
   </programme>
   <programme channel="Vavoo.uk.TNTSPORTS4@TvVoo" start="20261201153000 -0300" stop="20261201163000 -0300">
     <title lang="en">MotoGP</title>
@@ -73088,12 +73574,6 @@
     <desc lang="en">Round-up of the sports news with live analysis and comments, plus extended interviews with the headline makers.</desc>
     <episode-num system="onscreen">126</episode-num>
   </programme>
-  <programme channel="unitedkingdom|vavoo_TNT%20SPORTS%203%7Cgroup%3Auk@TvVoo" start="20261201144500 -0300" stop="20261201154500 -0300">
-    <title lang="en">Jaecoo PWR</title>
-    <sub-title lang="en">Trailfinders Women v Harlequins Women</sub-title>
-    <desc lang="en">Trailfinders Women v Harlequins Women.</desc>
-    <icon src="https://tv.assets.pressassociation.io/2053665e-244c-5740-b329-f15e8c7a224b.jpg" />
-  </programme>
   <programme channel="unitedkingdom|vavoo_TNT%20SPORTS%203%7Cgroup%3Auk@TvVoo" start="20261201154500 -0300" stop="20261201160000 -0300">
     <title lang="en">Premier League Reload</title>
     <sub-title lang="en">A whirlwind catch-up from the weekend's top-flight matches</sub-title>
@@ -73534,12 +74014,6 @@
     <sub-title lang="en">A look back at New Zealand v India in the First Test of the two-match series</sub-title>
     <desc lang="en">A look back at New Zealand v India in the First Test of the two-match series.</desc>
     <icon src="https://tv.assets.pressassociation.io/f2b68ab8-c240-56ef-8d06-b88a48f735bb.jpg" />
-  </programme>
-  <programme channel="unitedkingdom|vavoo_TNT%20SPORT%204%7Cgroup%3Auk@TvVoo" start="20261201151500 -0300" stop="20261201153000 -0300">
-    <title lang="en">Premier League Reload</title>
-    <sub-title lang="en">A whirlwind catch-up from the weekend's top-flight matches</sub-title>
-    <desc lang="en">A whirlwind catch-up from the weekend's top-flight matches, featuring all the goals and major talking points.</desc>
-    <icon src="https://tv.assets.pressassociation.io/c33a77ea-42d1-5354-9650-87a557b43247.jpg" />
   </programme>
   <programme channel="unitedkingdom|vavoo_TNT%20SPORT%204%7Cgroup%3Auk@TvVoo" start="20261201153000 -0300" stop="20261201163000 -0300">
     <title lang="en">MotoGP</title>
