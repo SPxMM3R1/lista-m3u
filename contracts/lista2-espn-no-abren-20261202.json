@@ -1,0 +1,444 @@
+{
+ "fecha": "2026-12-02",
+ "pedido": "Decisión de Roberto en la tarjeta «¿Mando las 85 filas ESPN que no abren a la papelera ya…?»: «Papelera ya».",
+ "criterio": "tools/probe_open.py (ffprobe decodifica al menos un cuadro de video, cabeceras de la fila)",
+ "pasada_1": {
+  "donde": "GitHub Actions, run 46788531327 (206 filas de Lista 2)",
+  "probadas": 206,
+  "abren": 121
+ },
+ "pasada_2": {
+  "donde": "GitHub Actions, run 46790825565 (solo las 85 fallidas)",
+  "probadas": 85,
+  "abren": 0
+ },
+ "nota": "GitHub corre desde EE. UU.; varias ESPN no abren desde allí aunque sí desde Chile. Se mandan a la papelera por pedido explícito, reversible desde la papelera del editor.",
+ "a_papelera": [
+  {
+   "rowKey": "m3u:PublicDirect.9526e848cfae49f55d6ad69b",
+   "name": "ESPN",
+   "number": 143
+  },
+  {
+   "rowKey": "m3u:PublicDirect.27ce32df0fdf69cae5b98fe6",
+   "name": "ESPN 3",
+   "number": 197
+  },
+  {
+   "rowKey": "m3u:PublicDirect.1432067c127e54059570ee29",
+   "name": "ESPN 5",
+   "number": 244
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN7LatinAmerica.us-SD",
+   "name": "ESPN 7 Latinoamérica",
+   "number": 291
+  },
+  {
+   "rowKey": "m3u:PublicDirect.c25d3a1ccfb396e7b6968446",
+   "name": "ESPN",
+   "number": 123
+  },
+  {
+   "rowKey": "m3u:PublicDirect.ccc1ddc7b44871ea64e4b411",
+   "name": "ESPN 2",
+   "number": 179
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN3LatinAmerica.us-South",
+   "name": "ESPN 3 Sur",
+   "number": 217
+  },
+  {
+   "rowKey": "m3u:PublicDirect.aae0e4d768441ca11372edec",
+   "name": "ESPN 6",
+   "number": 274
+  },
+  {
+   "rowKey": "m3u:PublicDirect.d1987581a6368c5aa46315ed",
+   "name": "ESPN",
+   "number": 114
+  },
+  {
+   "rowKey": "m3u:PublicDirect.00067960d74c6883a9889f6d",
+   "name": "ESPN 2",
+   "number": 162
+  },
+  {
+   "rowKey": "m3u:PublicDirect.f00cfe2748819ff9716a948a",
+   "name": "ESPN 3",
+   "number": 212
+  },
+  {
+   "rowKey": "m3u:PublicDirect.1ebe9d7c822a6fac12de0c76",
+   "name": "ESPN 6",
+   "number": 262
+  },
+  {
+   "rowKey": "m3u:PublicDirect.12ad760b64a1a68eeb39fe70",
+   "name": "ESPN Premium",
+   "number": 307
+  },
+  {
+   "rowKey": "m3u:PublicDirect.0bb314612803f9b4f17878f7",
+   "name": "ESPN 2",
+   "number": 149
+  },
+  {
+   "rowKey": "m3u:PublicDirect.deca0eae5fdc4f601e7e6555",
+   "name": "ESPN 3",
+   "number": 201
+  },
+  {
+   "rowKey": "m3u:PublicDirect.b0e61ea9a8bb6f3e4964c672",
+   "name": "ESPN 5",
+   "number": 251
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPNLatinAmerica.us-Argentina",
+   "name": "ESPN Argentina",
+   "number": 293
+  },
+  {
+   "rowKey": "m3u:PublicDirect.8f9b1cce080ef4f35943ee7e",
+   "name": "ESPN",
+   "number": 141
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN2LatinAmerica.us-South",
+   "name": "ESPN 2 Sur",
+   "number": 190
+  },
+  {
+   "rowKey": "m3u:PublicDirect.a2c83923f54c0232bd9ae74b",
+   "name": "ESPN 5",
+   "number": 243
+  },
+  {
+   "rowKey": "m3u:PublicDirect.d2fb93bfa940401c7419b247",
+   "name": "ESPN 7",
+   "number": 290
+  },
+  {
+   "rowKey": "m3u:PublicDirect.b67d781dac0752813f09c500",
+   "name": "ESPN 2",
+   "number": 154
+  },
+  {
+   "rowKey": "m3u:PublicDirect.a0852a01e05f90a88274c046",
+   "name": "ESPN 3",
+   "number": 207
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN5LatinAmerica.us-South",
+   "name": "ESPN 5 Latin America (1080p)",
+   "number": 254
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN.us-SD",
+   "name": "ESPN EE. UU.",
+   "number": 301
+  },
+  {
+   "rowKey": "m3u:PublicDirect.925bf8e9e6c2861e30226d3a",
+   "name": "ESPN",
+   "number": 125
+  },
+  {
+   "rowKey": "m3u:PublicDirect.fb7dfc58986ad56480645444",
+   "name": "ESPN 2",
+   "number": 182
+  },
+  {
+   "rowKey": "m3u:PublicDirect.7cc0fd73de72cae61e838895",
+   "name": "ESPN 4",
+   "number": 226
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN6LatinAmerica.us-SD",
+   "name": "ESPN 6 Latinoamérica",
+   "number": 281
+  },
+  {
+   "rowKey": "m3u:PublicDirect.e9ba68c6b2f7f44a57ce29c9",
+   "name": "ESPN",
+   "number": 115
+  },
+  {
+   "rowKey": "m3u:PublicDirect.02ac7c7ad7f1f5384281c3b7",
+   "name": "ESPN 2",
+   "number": 163
+  },
+  {
+   "rowKey": "m3u:PublicDirect.ff74bd14ad9c8e48474cf812",
+   "name": "ESPN 3",
+   "number": 213
+  },
+  {
+   "rowKey": "m3u:PublicDirect.2daab47a3a0116ce0af766c7",
+   "name": "ESPN 6",
+   "number": 266
+  },
+  {
+   "rowKey": "m3u:PublicDirect.0d7f155e433c0653cfbc17a1",
+   "name": "ESPN Premium",
+   "number": 308
+  },
+  {
+   "rowKey": "m3u:PublicDirect.dcd8868ec2ff980d13c48e61",
+   "name": "ESPN",
+   "number": 124
+  },
+  {
+   "rowKey": "m3u:PublicDirect.f34189140010db0b883115e2",
+   "name": "ESPN 2",
+   "number": 181
+  },
+  {
+   "rowKey": "m3u:PublicDirect.65e07a3e90edd6603c79a940",
+   "name": "ESPN 4",
+   "number": 222
+  },
+  {
+   "rowKey": "m3u:PublicDirect.cb209a144a3c7f949b80a668",
+   "name": "ESPN 6",
+   "number": 276
+  },
+  {
+   "rowKey": "m3u:PublicDirect.7e744e18cae5a98747d77976",
+   "name": "ESPN",
+   "number": 140
+  },
+  {
+   "rowKey": "m3u:PublicDirect.2f94f68563ee3b5cf130751e",
+   "name": "ESPN 2 Sur",
+   "number": 189
+  },
+  {
+   "rowKey": "m3u:PublicDirect.1545c9dd95bbe75d6e93da50",
+   "name": "ESPN 5",
+   "number": 240
+  },
+  {
+   "rowKey": "m3u:PublicDirect.c423717d317476a7c2e0d7c1",
+   "name": "ESPN 7",
+   "number": 289
+  },
+  {
+   "rowKey": "m3u:PublicDirect.b846a996ccc3404a033e13e1",
+   "name": "ESPN",
+   "number": 110
+  },
+  {
+   "rowKey": "m3u:PublicDirect.78f61ec86ce277cda1ad39f6",
+   "name": "ESPN 2",
+   "number": 161
+  },
+  {
+   "rowKey": "m3u:PublicDirect.d99f2838b857a44f0c438427",
+   "name": "ESPN 3",
+   "number": 210
+  },
+  {
+   "rowKey": "m3u:PublicDirect.d1c8093442ebb8a94f8cb541",
+   "name": "ESPN 6",
+   "number": 258
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN.nl-HD",
+   "name": "ESPN Países Bajos",
+   "number": 306
+  },
+  {
+   "rowKey": "m3u:PublicDirect.3c53768407dae4e648a1f5f7",
+   "name": "ESPN",
+   "number": 120
+  },
+  {
+   "rowKey": "m3u:PublicDirect.c449bcbbecc17dfac1a1ed9e",
+   "name": "ESPN 2",
+   "number": 178
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN3.nl-HD",
+   "name": "ESPN 3 Países Bajos",
+   "number": 216
+  },
+  {
+   "rowKey": "m3u:PublicDirect.97eebdd49c67d8eed827e0d3",
+   "name": "ESPN 6",
+   "number": 273
+  },
+  {
+   "rowKey": "m3u:PublicDirect.ce8756a8f2f3c2420f26865f",
+   "name": "ESPN 2",
+   "number": 160
+  },
+  {
+   "rowKey": "m3u:PublicDirect.d726f1d59a6a42c7126aa930",
+   "name": "ESPN 3",
+   "number": 209
+  },
+  {
+   "rowKey": "m3u:PublicDirect.7b33a82dca560712171ccf55",
+   "name": "ESPN 5 Sur",
+   "number": 255
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPNExtraLatinAmerica.us-Argentine",
+   "name": "ESPN Extra Argentina",
+   "number": 303
+  },
+  {
+   "rowKey": "m3u:PublicDirect.11280d0926261beef947ad90",
+   "name": "ESPN",
+   "number": 133
+  },
+  {
+   "rowKey": "m3u:PublicDirect.f52105024bbc46d4cd6e37f0",
+   "name": "ESPN 2 Colombia",
+   "number": 184
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN4.nl-HD",
+   "name": "ESPN 4 Países Bajos",
+   "number": 236
+  },
+  {
+   "rowKey": "m3u:PublicDirect.f0130027636eae38729f16b5",
+   "name": "ESPN 7",
+   "number": 283
+  },
+  {
+   "rowKey": "m3u:PublicDirect.44a8854e9867f678b515b8dc",
+   "name": "ESPN",
+   "number": 138
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN2.nl-HD",
+   "name": "ESPN 2 Países Bajos",
+   "number": 188
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN4LatinAmerica.us-South",
+   "name": "ESPN 4 Sur",
+   "number": 237
+  },
+  {
+   "rowKey": "m3u:PublicDirect.60556c84c6c42ac11ac28687",
+   "name": "ESPN 7",
+   "number": 286
+  },
+  {
+   "rowKey": "m3u:PublicDirect.7d34c4271e91e27a6a9cca02",
+   "name": "ESPN 2",
+   "number": 150
+  },
+  {
+   "rowKey": "m3u:PublicDirect.64a02f7cdcf77c55e9e1bb1d",
+   "name": "ESPN 3",
+   "number": 205
+  },
+  {
+   "rowKey": "m3u:PublicDirect.d790034f48d5511a29ca25e7",
+   "name": "ESPN 5",
+   "number": 252
+  },
+  {
+   "rowKey": "m3u:PublicDirect.0f9aac5709973676197f678b",
+   "name": "ESPN Colombia",
+   "number": 295
+  },
+  {
+   "rowKey": "m3u:PublicDirect.a452e7af8cdb14b101ffdd4e",
+   "name": "ESPN",
+   "number": 118
+  },
+  {
+   "rowKey": "m3u:PublicDirect.bfd95eca6f6b4804e754df1f",
+   "name": "ESPN 2",
+   "number": 177
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN3.br-SD",
+   "name": "ESPN 3 Brasil",
+   "number": 215
+  },
+  {
+   "rowKey": "m3u:PublicDirect.9033f6b2511bd15874bfd279",
+   "name": "ESPN 6",
+   "number": 271
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPNLatinAmerica.us-South",
+   "name": "ESPN Sur",
+   "number": 310
+  },
+  {
+   "rowKey": "m3u:PublicDirect.052160dad0b58a40c453bc19",
+   "name": "ESPN",
+   "number": 131
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN2LatinAmerica.us-Argentina",
+   "name": "ESPN 2 Argentina",
+   "number": 183
+  },
+  {
+   "rowKey": "m3u:PublicDirect.97552fac7b2af7263f1408f4",
+   "name": "ESPN 4",
+   "number": 228
+  },
+  {
+   "rowKey": "m3u:PublicDirect.f76def453257b4671384bef7",
+   "name": "ESPN 6 Sur",
+   "number": 282
+  },
+  {
+   "rowKey": "m3u:PublicDirect.1f892d22eaed3e2aaa5a8bc6",
+   "name": "ESPN",
+   "number": 116
+  },
+  {
+   "rowKey": "m3u:PublicDirect.a2c30df1a44aefaa23dd938e",
+   "name": "ESPN 2",
+   "number": 174
+  },
+  {
+   "rowKey": "m3u:IPTVOrg.ESPN3LatinAmerica.us-Argentina",
+   "name": "ESPN 3 Argentina",
+   "number": 214
+  },
+  {
+   "rowKey": "m3u:PublicDirect.7890698972a25a364c65d758",
+   "name": "ESPN 6",
+   "number": 269
+  },
+  {
+   "rowKey": "m3u:PublicDirect.ffd108de8f78bf7b1dec098c",
+   "name": "ESPN Premium",
+   "number": 309
+  },
+  {
+   "rowKey": "m3u:PublicDirect.a070bbe48b6e908eb5333d63",
+   "name": "ESPN 1 SUR Liga",
+   "number": 148
+  },
+  {
+   "rowKey": "m3u:PublicDirect.46608c77d4c72ce3e3bb7392",
+   "name": "ESPN 3",
+   "number": 198
+  },
+  {
+   "rowKey": "m3u:PublicDirect.7161bf589eb4c6c0471079e2",
+   "name": "ESPN 5",
+   "number": 247
+  },
+  {
+   "rowKey": "m3u:PublicDirect.7a74b6bb5335426d7a0ed8f5",
+   "name": "ESPN 7 Sur",
+   "number": 292
+  }
+ ],
+ "omitidas": []
+}
