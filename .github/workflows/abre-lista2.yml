@@ -33,6 +33,13 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
       - name: Probar canales
         run: python tools/probe_open.py --playlist "${{ inputs.playlist }}" --prefix "${{ inputs.prefix }}" --shard ${{ matrix.shard }} --shards 20 --out abre-${{ matrix.shard }}.json
+      - name: Listar resultados (sin URLs)
+        run: |
+          python - <<'PY'
+          import json
+          for r in json.load(open("abre-${{ matrix.shard }}.json", encoding="utf-8")):
+              print(f"RES\t{'OK' if r['ok'] else 'FALLA'}\t{r.get('video_frames',0)}\t{r.get('audio_only',False)}\t{r['tvg_id']}\t{r['name']}")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: abre-${{ matrix.shard }}
