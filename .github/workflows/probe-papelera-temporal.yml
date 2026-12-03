@@ -34,6 +34,7 @@ jobs:
               for r in rows:
                   out.write(f"| {r['name']} | {'sí' if r['ok'] else 'no'} | {r.get('width')}x{r.get('height')} | {r.get('fps_measured') or r.get('fps')} | {r.get('kbps')} |\n")
           PY
+          cat resumen.md
           cat resumen.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
