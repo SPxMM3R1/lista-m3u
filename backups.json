@@ -392,7 +392,7 @@
         "source": "claro-guia",
         "source_id": "claro:chile:793457"
       },
-      "verified": "2026-10-25: misma señal por audio con desfase (coincidencia 0.884).; 2026-10-25 (2.ª búsqueda): ESPN HD [IP 181.78.197.59] misma señal por audio (1.0); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 190.108.83.69] misma señal por audio (0.782); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 190.108.91.206] misma señal por audio (0.968); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 181.78.211.244] misma señal por audio (0.929); 2026-10-25: ESPN HD [IP 45.173.231.22] audio dudoso (0.564), respaldo por decisión del usuario; 2026-10-25: ESPN HD [IP 200.7.99.59] audio dudoso (0.554), respaldo por decisión del usuario",
+      "verified": "2026-10-25: misma señal por audio con desfase (coincidencia 0.884).; 2026-10-25 (2.ª búsqueda): ESPN HD [IP 181.78.197.59] misma señal por audio (1.0); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 190.108.83.69] misma señal por audio (0.782); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 190.108.91.206] misma señal por audio (0.968); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 181.78.211.244] misma señal por audio (0.929); 2026-10-25: ESPN HD [IP 45.173.231.22] audio dudoso (0.564), respaldo por decisión del usuario; 2026-10-25: ESPN HD [IP 200.7.99.59] audio dudoso (0.554), respaldo por decisión del usuario; 2026-12-04: ESPN [IP 38.134.250.110] respaldo de ESPN Chile por pedido del usuario (123 de Lista 2 en el catálogo), sin prueba de audio desde el sandbox (el stream responde 403).",
       "backups": [
         {
           "tvg_id": "PublicDirect.52e2a90f3dee03a0fe8d012c",
@@ -524,6 +524,20 @@
             "kbps": 0,
             "ok": false,
             "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.12644c1ea4d4abcc32706d76",
+          "display_name": "ESPN",
+          "source_name": "ESPN [IP 38.134.250.110]",
+          "from_list": "Lista 2",
+          "from_number": 123,
+          "group": "Deportes",
+          "logo": "logos/lista2/13038c11f312.png",
+          "url": "http://38.134.250.110:8000/play/a00q/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
           }
         }
       ],
