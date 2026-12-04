@@ -51,6 +51,8 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **Logos ESPN 2 a 6**: las filas del layout usan `logos/espn-2.png` a `espn-6.png` (el lienzo de
   familia que mide igual que ESPN 7), no los `logos/lista2/<hash>.png` de antes, que la app no
   reconoce como familia y se veían de otro tamaño y posición.
+- **Logos provisionales**: Win Sports (dos feeds de Lista 2) usa `logos/espn-3.png` y WARNER usa la
+  versión blanca `logos/catalogue/warnerchannel-us-blanco.png`; cambiar cuando haya logo propio.
 
 ## Cómo trabaja el usuario (ambos proyectos)
 

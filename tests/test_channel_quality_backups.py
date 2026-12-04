@@ -78,7 +78,9 @@ class EspnChilePlacementTest(unittest.TestCase):
         # 2026-11-23: TNT Sports 4 queda en 39 tras el reorden de Lista 1.
         # 2026-12-01: ESPN 8 The Ocho entra a Lista 1 tras ESPN 7 (28); TNT Sports 4 pasa a 40.
         self.assertEqual(21, target["number"])
-        self.assertEqual(40, tnt4["number"])
+        # 2026-12-02: Sky Sports Main Event UHD Reino Unido salió de Lista 1 por papelera desde la app,
+        # así que TNT Sports 4 queda en 39.
+        self.assertEqual(39, tnt4["number"])
         # 2026-12-01: coletilla de feed (pedido del usuario).
         self.assertEqual("ESPN Chile", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
@@ -127,8 +129,10 @@ class Espn2PlacementTest(unittest.TestCase):
         self.assertEqual("Lista 1", backups[self.TARGET_ID]["list"])
         # 2026-11-22: la señal anterior (Lista 2) fue a la papelera por pedido del usuario
         # («El ESPN 2 que está en la lista 2, mándala a papelera»).
+        # 2026-12-02: volvió desde la papelera con la regla de feeds de canales de Lista 1 que miden
+        # 1280x720 (contracts/lista2-devueltos-desde-papelera-20261202.json). Es la decisión vigente.
         old = next(row for row in layout["channels"] if row.get("tvgId") == self.OLD_ID)
-        self.assertEqual("deleted", old["state"])
+        self.assertEqual("active", old["state"])
         self.assertFalse(any("ESPN2.co@Direct181" in row.get("backupm3u", []) for row in rows))
         self.assertEqual(target, ordered[ordered.index(espn) + 1])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
