@@ -14,3 +14,14 @@ outputs/
 publicado/
 .datos-descarga/
 epg-estado.tar.gz
+
+# Generados que viven en el release «datos» (datos_release.py), no en git.
+/epg.xml
+/epg-2.xml
+/channel-catalog.m3u
+/epg-run-state.json
+/epg-pending.json
+/epg/canales/
+/epg/estado.json
+/epg/indice.json
+/epg/raiz.json
