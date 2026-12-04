@@ -142,7 +142,10 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
 - Canales (`update-channels.yml`): cron `0 4,10,16,22` America/Santiago y cada commit editorial;
   grupo `m3u-publisher` (compartido con cambios dirigidos). Un job por proveedor y uno final.
 - EPG (`update-epg.yml`): despachador cada 30 min que baja solo las fuentes vencidas, más tras
-  canales y al cambiar `epg/manual/**`; grupo propio `m3u-epg`, publica solo archivos de EPG.
+  canales y al cambiar `epg/manual/**`. La guía no se commitea: `epg.xml`, `epg-2.xml`,
+  `channel-catalog.m3u` y el estado de la guía (`epg/` sin `manual/`, en `epg-estado.tar.gz`)
+  viven en el release fijo `datos` (`datos_release.py`); la app lee la guía desde la cabecera
+  `x-tvg-url` de cada M3U. Todos los escritores van en el grupo `m3u-publisher`.
 - Highfly (`update-highfly.yml`): publica `data/highfly-live.json` y copia el id vigente de cada
   `catalogKey` al layout y a la selección. `HIGHFLY_MANIFEST_URL` lleva el código gratuito del
   usuario; si Highfly lo bloquea, se saca otro en `sports.highfly.to/configure` (no se automatiza
