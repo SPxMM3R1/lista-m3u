@@ -5,6 +5,10 @@ name: Publicar datos generados en release
 # El estado de la guía va empaquetado en epg-estado.tar.gz (epg/ sin epg/manual/, que sigue en git).
 
 on:
+  push:
+    # Prueba desde la rama de trabajo: solo sube al release de prueba.
+    branches:
+      - claude/project-thread-fsqd5d
   workflow_dispatch:
     inputs:
       tag:
@@ -22,9 +26,11 @@ jobs:
     timeout-minutes: 15
     env:
       GH_TOKEN: ${{ github.token }}
-      TAG: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@v4
+      - name: Elegir el tag
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then echo "TAG=datos-prueba" >> "$GITHUB_ENV"; else echo "TAG=${{ inputs.tag }}" >> "$GITHUB_ENV"; fi
       - name: Empaquetar el estado de la guía
         run: |
           tar -czf epg-estado.tar.gz --exclude=epg/manual -C . epg
