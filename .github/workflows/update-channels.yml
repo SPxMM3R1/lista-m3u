@@ -86,6 +86,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Descargar datos generados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python datos_release.py pull
+
       - name: Probar importadores EPG
         # Las pruebas del catálogo publicado se saltan aquí: este runner es el que regenera
         # las listas, y una baja aún no aplicada no debe impedir aplicarla.
