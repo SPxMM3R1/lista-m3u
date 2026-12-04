@@ -49,6 +49,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Descargar datos generados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python datos_release.py pull
       - name: Sincronizar contrato de resolutores
         run: python update_m3u.py --sync-resolver-contract
       - name: Verificar y renovar ${{ matrix.provider }}
@@ -81,6 +85,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Descargar datos generados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python datos_release.py pull
 
       - name: Probar importadores EPG
         # Las pruebas del catálogo publicado se saltan aquí: este runner es el que regenera
@@ -139,10 +148,13 @@ jobs:
         id: publish
         if: steps.updater.outputs.status == '0' && steps.updater.outputs.ran == 'true'
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          files=(m3u.m3u m3u-externa.m3u 1.m3u 2.m3u channel-catalog.m3u resolver-catalog.json channel-health-state.json run-state.json data/vibem3u-selection.json)
+          files=(m3u.m3u m3u-externa.m3u 1.m3u 2.m3u resolver-catalog.json channel-health-state.json run-state.json data/vibem3u-selection.json)
           if [ -z "$(git status --porcelain -- "${files[@]}")" ]; then
             echo "Los canales y resolutores ya estaban al dia."
+            python datos_release.py push-changed
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             exit 0
@@ -171,6 +183,7 @@ jobs:
             echo "No se pudo publicar después de integrar el estado remoto."
             exit 1
           fi
+          python datos_release.py push-changed
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
@@ -244,7 +257,7 @@ jobs:
           check_raw m3u-externa.m3u '#EXTM3U' || exit_code=1
           check_raw 1.m3u '#EXTM3U' || exit_code=1
           check_raw 2.m3u '#EXTM3U' || exit_code=1
-          check_raw channel-catalog.m3u '#EXTM3U' || exit_code=1
+          curl --fail --silent --show-error --location --max-time 30 "https://github.com/$GITHUB_REPOSITORY/releases/download/datos/channel-catalog.m3u" | head -c 8 | grep -q '#EXTM3U' || exit_code=1
           check_raw resolver-catalog.json '"schemaVersion"[[:space:]]*:[[:space:]]*1' || exit_code=1
           check_raw channel-health-state.json '"schema"[[:space:]]*:[[:space:]]*1' || exit_code=1
           check_raw run-state.json '"schema"[[:space:]]*:[[:space:]]*2' || exit_code=1

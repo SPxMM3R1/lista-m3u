@@ -31,13 +31,16 @@ on:
       - main
     paths:
       - "epg/manual/**"
+env:
+  DATOS_RELEASE: datos
+
 permissions:
   contents: write
 # Grupo propio: la EPG solo publica epg.xml, epg/, epg-run-state.json y epg-pending.json,
 # que canales y cambios dirigidos no tocan. Si otro proceso publica primero,
 # publish_epg.py integra main y reintenta.
 concurrency:
-  group: m3u-epg
+  group: m3u-publisher
   cancel-in-progress: false
 jobs:
   plan:
@@ -49,6 +52,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Descargar datos generados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python datos_release.py pull
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -81,6 +88,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Descargar datos generados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python datos_release.py pull
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -107,6 +118,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Descargar datos generados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python datos_release.py pull
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -138,11 +153,10 @@ jobs:
       - name: Publicar EPG
         id: publish
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python publish_epg.py
-          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - run: sleep 15
-      - name: Verificar EPG publicada en GitHub Raw
-        env:
-          RAW_BASE: https://raw.githubusercontent.com/${{ github.repository }}
-        run: python update_m3u.py --verify-epg-published "$RAW_BASE/${{ steps.publish.outputs.commit }}/epg.xml"
+      - name: Verificar EPG publicada en el release
+        run: python update_m3u.py --verify-epg-published "https://github.com/${{ github.repository }}/releases/download/$DATOS_RELEASE/epg.xml"

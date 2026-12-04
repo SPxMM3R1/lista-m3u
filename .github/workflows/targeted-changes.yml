@@ -63,6 +63,8 @@ jobs:
         !contains(github.event.head_commit.removed, 'data/channel-editor-layout.json')
       )
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -72,6 +74,11 @@ jobs:
           # bajo demanda solo los archivos que se piden.
           fetch-depth: 0
           filter: blob:none
+
+      - name: Descargar datos generados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python datos_release.py pull
 
       - name: Preparar Python
         uses: actions/setup-python@v5
@@ -104,10 +111,11 @@ jobs:
         id: publish
         shell: bash
         run: |
-          files=(m3u.m3u m3u-externa.m3u 1.m3u 2.m3u channel-catalog.m3u epg.xml epg-2.xml epg stream-overrides.json epg-overrides.json presentation-overrides.json epg-manual-overrides.xml)
+          files=(m3u.m3u m3u-externa.m3u 1.m3u 2.m3u stream-overrides.json epg-overrides.json presentation-overrides.json epg-manual-overrides.xml)
           if [ -d logos ]; then files+=(logos); fi
           if [ -z "$(git status --porcelain -- "${files[@]}")" ]; then
             echo "No hay artefactos dirigidos nuevos para publicar."
+            python datos_release.py push-changed
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             exit 0
@@ -135,6 +143,7 @@ jobs:
             echo "No se pudo publicar el cambio dirigido después de integrar el estado remoto."
             exit 1
           fi
+          python datos_release.py push-changed
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
@@ -150,7 +159,16 @@ jobs:
         run: |
           set -euo pipefail
           base="https://raw.githubusercontent.com/${{ github.repository }}/$PUBLISHED_COMMIT"
-          for file in m3u.m3u m3u-externa.m3u 1.m3u 2.m3u channel-catalog.m3u epg.xml epg-2.xml stream-overrides.json epg-overrides.json presentation-overrides.json epg-manual-overrides.xml; do
+          # Lo que vive en el release fijo (2026-12-04): se compara con su URL pública.
+          for file in channel-catalog.m3u epg.xml epg-2.xml; do
+            tmp="$(mktemp)"
+            curl --fail --silent --show-error --location --retry 3 \
+              "https://github.com/${{ github.repository }}/releases/download/datos/$file" --output "$tmp"
+            cmp --silent "$tmp" "$file"
+            rm -f "$tmp"
+            echo "$file publicado en el release con contenido exacto"
+          done
+          for file in m3u.m3u m3u-externa.m3u 1.m3u 2.m3u stream-overrides.json epg-overrides.json presentation-overrides.json epg-manual-overrides.xml; do
             if ! git cat-file -e "$PUBLISHED_COMMIT:$file" 2>/dev/null; then
               continue
             fi

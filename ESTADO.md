@@ -6,6 +6,10 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 
 ## Listas publicadas
 
+- La guía (`epg.xml`, `epg-2.xml`), el catálogo `channel-catalog.m3u` y el estado de la guía viven
+  en el release `datos` (`datos_release.py`), no en git. Los escritores ya no commitean esos
+  archivos; `datos-generados.yml` sube el snapshot. Pendiente: quitar las copias de git (ver PR).
+
 - **Lista 1**: 106 canales publicados (los dos ESPN Premium siguen en prueba: fuera del
   mantenimiento automático, pero con guía). Orden de
   grupos: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,

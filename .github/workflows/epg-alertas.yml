@@ -19,6 +19,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Descargar datos generados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python datos_release.py pull
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

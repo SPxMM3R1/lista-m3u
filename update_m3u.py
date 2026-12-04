@@ -131,8 +131,10 @@ def restrict_channels_to_scope(
 
 
 PUBLIC_RAW_BASE = "https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main"
-EPG_PUBLIC_URL = f"{PUBLIC_RAW_BASE}/epg.xml"
-EPG2_PUBLIC_URL = f"{PUBLIC_RAW_BASE}/epg-2.xml"
+# La guía vive en un release fijo (2026-12-04, ver datos_release.py): la cabecera x-tvg-url de
+# las M3U apunta ahí; la app la lee de cada lista y no tiene la URL fija.
+EPG_PUBLIC_URL = "https://github.com/SPxMM3R1/lista-m3u/releases/download/datos/epg.xml"
+EPG2_PUBLIC_URL = "https://github.com/SPxMM3R1/lista-m3u/releases/download/datos/epg-2.xml"
 LOCAL_LOGOS_PUBLIC_BASE = f"{PUBLIC_RAW_BASE}/logos"
 RESOLVER_SCHEMA_VERSION = 1
 # This is the base version of the checked-in resolver rules. The writer keeps

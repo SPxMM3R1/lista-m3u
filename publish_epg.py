@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 import json
-import subprocess
 import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime, timezone
+
+import datos_release
 
 # Auditoría 2026-10-15: un tercio de las publicaciones de epg.xml (6,6 MB cada una) solo
 # quitaba programas ya terminados y cambiaba la hora de generación. Cada una agrandaba el
@@ -13,9 +14,12 @@ from datetime import datetime, timezone
 VOLATILE_ROOT_ATTRIBUTES = frozenset({"data-generated-at"})
 
 
-def _git_bytes(*args: str) -> bytes | None:
-    result = subprocess.run(["git", *args], capture_output=True, check=False)
-    return result.stdout if result.returncode == 0 else None
+def _published_bytes(name: str) -> bytes | None:
+    """Lo último publicado (copia que bajó datos_release.pull al empezar la corrida)."""
+    try:
+        return (datos_release.PUBLISHED_DIR / name).read_bytes()
+    except OSError:
+        return None
 
 
 def _stop(programme: ET.Element) -> datetime | None:
@@ -69,7 +73,7 @@ def index_only_timestamp_changed(old: bytes, new: bytes) -> bool:
 
 
 def _keep_file_if_prune_only(name: str, now: datetime) -> bool:
-    published = _git_bytes("show", f"HEAD:{name}")
+    published = _published_bytes(name)
     try:
         with open(name, "rb") as handle:
             current = handle.read()
@@ -93,7 +97,7 @@ def keep_published_guide_if_prune_only(now: datetime | None = None) -> bool:
         print("EPG 2: solo se quitaban programas terminados; se mantiene la guía publicada.")
     if not _keep_file_if_prune_only("epg.xml", now):
         return False
-    published_index = _git_bytes("show", "HEAD:epg/indice.json")
+    published_index = _published_bytes("indice.json")
     try:
         with open("epg/indice.json", "rb") as handle:
             current_index = handle.read()
@@ -107,46 +111,11 @@ def keep_published_guide_if_prune_only(now: datetime | None = None) -> bool:
     return True
 
 
-def run(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(args, check=False)
-
-
-def push_with_rebase() -> int:
-    first_push = run("git", "push", "origin", "HEAD:main")
-    if first_push.returncode == 0:
-        return 0
-
-    # El proceso de canales puede publicar un commit mientras la EPG se
-    # construye. La EPG solo toca sus propios archivos, por lo que se puede
-    # rebasar de forma segura sobre el main nuevo y reintentar sin mezclar
-    # historiales ni perder el commit del otro proceso.
-    # Con grupo de concurrencia propio, canales puede publicar en paralelo:
-    # se integra y reintenta hasta tres veces.
-    result = first_push.returncode
-    for _ in range(3):
-        fetched = run("git", "fetch", "origin", "main")
-        if fetched.returncode != 0:
-            return result
-        rebased = run("git", "rebase", "origin/main")
-        if rebased.returncode != 0:
-            run("git", "rebase", "--abort")
-            return rebased.returncode
-        result = run("git", "push", "origin", "HEAD:main").returncode
-        if result == 0:
-            return 0
-    return result
-
-
 def main() -> int:
     keep_published_guide_if_prune_only()
-    subprocess.run(
-        ["git", "add", "-A", "--", "epg.xml", "epg-2.xml", "epg", "epg-run-state.json", "epg-pending.json"],
-        check=True,
-    )
-    subprocess.run(["git", "config", "user.name", "Actualizador"], check=True)
-    subprocess.run(["git", "config", "user.email", "m3u-bot@users.noreply.github.com"], check=True)
-    subprocess.run(["git", "commit", "-m", "Actualiza EPG independiente [skip ci]"], check=False)
-    return push_with_rebase()
+    # La guía ya no se commitea: se sube al release fijo (ver datos_release.py).
+    datos_release.push(list(datos_release.ALL_ASSETS))
+    return 0
 
 
 if __name__ == "__main__":

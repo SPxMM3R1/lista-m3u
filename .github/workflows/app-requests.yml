@@ -17,7 +17,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: m3u-app-requests
+  group: m3u-publisher
   cancel-in-progress: false
 
 jobs:
@@ -28,6 +28,10 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - name: Descargar datos generados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python datos_release.py pull
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -42,7 +46,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           files=(data/app-requests data/channel-editor-layout.json data/vibem3u-selection.json presentation-overrides.json
                  backups.json epg-overrides.json epg-l2-map.json stream-overrides.json
-                 m3u.m3u m3u-externa.m3u 1.m3u 2.m3u channel-catalog.m3u resolver-catalog.json
+                 m3u.m3u m3u-externa.m3u 1.m3u 2.m3u resolver-catalog.json
                  data/lista2-tvvoo-papelera.json data/lista2-tvvoo-bloque.m3u)
           for attempt in 1 2 3 4 5; do
             summary=$(node scripts/apply_app_requests.mjs | tail -n 1)
@@ -64,6 +68,7 @@ jobs:
             names=$(node -e 'const s=JSON.parse(process.argv[1]);console.log(s.applied.map(a=>a.name).join(", ")||"pedidos inválidos")' "$summary")
             git commit -q -m "Papelera desde la app: $names"
             if git push; then
+              python datos_release.py push-changed
               if [ "$applied" != "0" ]; then echo "APPLIED=$applied" >> "$GITHUB_ENV"; fi
               exit 0
             fi
