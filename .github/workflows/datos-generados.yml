@@ -1,0 +1,48 @@
+name: Publicar datos generados en release
+
+# Sube los archivos generados (EPG, catálogo y estado de la guía) a un release fijo, en vez de
+# commitearlos. Se lanza a mano. El tag por defecto es de prueba; el de producción es «datos».
+# El estado de la guía va empaquetado en epg-estado.tar.gz (epg/ sin epg/manual/, que sigue en git).
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag del release (datos = producción; datos-prueba = prueba)"
+        required: true
+        default: "datos-prueba"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Empaquetar el estado de la guía
+        run: |
+          tar -czf epg-estado.tar.gz --exclude=epg/manual -C . epg
+      - name: Crear o reutilizar el release
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Datos generados ($TAG)" \
+              --notes "Archivos generados de lista-m3u. Se actualizan en cada corrida; no editar a mano." \
+              --prerelease --target "$GITHUB_SHA"
+          fi
+      - name: Subir archivos
+        run: |
+          gh release upload "$TAG" epg.xml epg-2.xml channel-catalog.m3u epg-run-state.json epg-pending.json epg-estado.tar.gz --clobber
+      - name: Comprobar que las URL responden
+        run: |
+          base="https://github.com/${{ github.repository }}/releases/download/$TAG"
+          for f in epg.xml epg-2.xml channel-catalog.m3u epg-run-state.json epg-pending.json epg-estado.tar.gz; do
+            code=$(curl -sL -o /dev/null -w '%{http_code}' "$base/$f")
+            echo "$f -> $code"
+            [ "$code" = "200" ] || exit 1
+          done
