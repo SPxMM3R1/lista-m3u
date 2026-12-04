@@ -32,9 +32,11 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then echo "TAG=datos" >> "$GITHUB_ENV"; else echo "TAG=${{ inputs.tag }}" >> "$GITHUB_ENV"; fi
       - name: Empaquetar el estado de la guía
+        if: hashFiles('epg.xml') != '' && hashFiles('channel-catalog.m3u') != ''
         run: |
           tar -czf epg-estado.tar.gz --exclude=epg/manual -C . epg
       - name: Crear o reutilizar el release
+        if: hashFiles('epg.xml') != '' && hashFiles('channel-catalog.m3u') != ''
         run: |
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --title "Datos generados ($TAG)" \
@@ -42,9 +44,11 @@ jobs:
               --prerelease --target "$GITHUB_SHA"
           fi
       - name: Subir archivos
+        if: hashFiles('epg.xml') != '' && hashFiles('channel-catalog.m3u') != ''
         run: |
           gh release upload "$TAG" epg.xml epg-2.xml channel-catalog.m3u epg-run-state.json epg-pending.json epg-estado.tar.gz --clobber
       - name: Comprobar que las URL responden
+        if: hashFiles('epg.xml') != '' && hashFiles('channel-catalog.m3u') != ''
         run: |
           base="https://github.com/${{ github.repository }}/releases/download/$TAG"
           for f in epg.xml epg-2.xml channel-catalog.m3u epg-run-state.json epg-pending.json epg-estado.tar.gz; do
