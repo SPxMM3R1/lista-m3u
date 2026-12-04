@@ -18,6 +18,13 @@ on:
       - "tests/**"
       - ".github/workflows/deploy-site.yml"
   workflow_dispatch:
+  # El catálogo vive en el release: al publicar canales o cambios dirigidos se reconstruye el sitio.
+  workflow_run:
+    workflows:
+      - Actualizar canales M3U
+      - Publicar cambios dirigidos
+    types:
+      - completed
 
 permissions:
   contents: read
@@ -37,6 +44,10 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
+      - name: Descargar datos generados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python datos_release.py pull
       - name: Configurar Pages
         uses: actions/configure-pages@v5
       - name: Preparar Python

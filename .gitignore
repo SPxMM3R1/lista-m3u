@@ -9,3 +9,8 @@ channel-parts/
 
 # Salidas de trabajo locales (fotogramas, propuestas, auditorías): no se publican.
 outputs/
+
+# Copias de lo publicado en el release de datos (datos_release.py): no se versionan.
+publicado/
+.datos-descarga/
+epg-estado.tar.gz
