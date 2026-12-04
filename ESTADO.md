@@ -48,6 +48,9 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **Logos**: HBO 2, TNT, Space y Brazzers
   tienen en el layout otro archivo de logo que en la M3U (mismo diseño; desde VibeM3U 0.6.84 manda
   el `logoPath` del layout).
+- **Logos ESPN 2 a 6**: las filas del layout usan `logos/espn-2.png` a `espn-6.png` (el lienzo de
+  familia que mide igual que ESPN 7), no los `logos/lista2/<hash>.png` de antes, que la app no
+  reconoce como familia y se veían de otro tamaño y posición.
 
 ## Cómo trabaja el usuario (ambos proyectos)
 
