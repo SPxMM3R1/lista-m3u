@@ -7,7 +7,8 @@ name: Actualizar EPG
 # fuente. Las pruebas del repo corren en cada push de código, no aquí.
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    # Fuera de los minutos 0 y 30: GitHub suele atrasar o descartar las corridas programadas en la hora en punto.
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       fuentes:
