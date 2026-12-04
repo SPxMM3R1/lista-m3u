@@ -26,7 +26,7 @@
         "source": "",
         "source_id": ""
       },
-      "verified": "; 2026-10-25: TVN HD [IP 190.108.83.69] respaldo por pedido del usuario (224 de Lista 2), sin prueba de audio.; 2026-10-25: TVN HD [IP 45.173.231.22] respaldo por pedido del usuario (268 de Lista 2, en el 265 al momento del cambio), sin prueba de audio.",
+      "verified": "; 2026-10-25: TVN HD [IP 190.108.83.69] respaldo por pedido del usuario (224 de Lista 2), sin prueba de audio.; 2026-10-25: TVN HD [IP 45.173.231.22] respaldo por pedido del usuario (268 de Lista 2, en el 265 al momento del cambio), sin prueba de audio.; 2026-12-04: TVN HD [IP 190.108.91.206] respaldo de TVN por pedido del usuario (189 de Lista 2 en el catálogo; el 186 de la TV), sin prueba de audio.",
       "backups": [
         {
           "tvg_id": "PublicDirect.26f00869eaf82b85d56a3e37",
@@ -70,6 +70,20 @@
             "kbps": 0,
             "ok": false,
             "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.2190cd7223897557e12a325f",
+          "display_name": "TVN",
+          "source_name": "TVN HD [IP 190.108.91.206]",
+          "from_list": "Lista 2",
+          "from_number": 189,
+          "group": "Misceláneos",
+          "logo": "logos/lista2/6df4c8f86c82.png",
+          "url": "http://190.108.91.206:9050/play/a03f/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
           }
         }
       ]
@@ -12490,7 +12504,7 @@
         "source": "claro-guia",
         "source_id": "claro:guatemala:1413182"
       },
-      "verified": "Captura 2026-10-24: mismo logo Telehit Música; la escena de la copia es otra.",
+      "verified": "Captura 2026-10-24: mismo logo Telehit Música; la escena de la copia es otra.; 2026-12-04: CANAL 43 Telehit [IP 45.5.118.152] respaldo de Telehit Música por pedido del usuario (186 de Lista 2 en el catálogo; el 183 de la TV), sin prueba de audio.",
       "backups": [
         {
           "tvg_id": "PublicDirect.c55ebbdadb0c82d823d4be7d",
@@ -12512,6 +12526,20 @@
             "kbps": 0,
             "ok": false,
             "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.9be6822a5c250724d0894661",
+          "display_name": "Telehit Música",
+          "source_name": "CANAL 43 Telehit [IP 45.5.118.152]",
+          "from_list": "Lista 2",
+          "from_number": 186,
+          "group": "Música",
+          "logo": "logos/lista2/30c73836013e.png",
+          "url": "http://45.5.118.152:8000/play/a08r/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
           }
         }
       ],
