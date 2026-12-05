@@ -451,9 +451,10 @@ RESOLVER_ATTRIBUTE_NAMES = (
 # /configure; sin él responde «Please reinstall the addon»). El usuario decidió publicarlo en la
 # lista («es de la instancia free, no veo la necesidad de dejarlo como secreto») para que ninguna
 # TV tenga que pegarlo. Si Highfly lo bloquea, se saca otro en /configure y se cambia aquí.
+# 2026-12-05: el usuario pasó un código nuevo (también en las M3U, overrides y resolver-catalog).
 HIGHFLY_MANIFEST_URL = (
     "https://sports.highfly.to/"
-    "64c35d24-2033-4e06-be39-7068d59358d2.7f98f438f84e2006/manifest.json"
+    "2b4b3dc8-18d2-422f-a9f4-844792cb8017.654e49a7cde18e6d/manifest.json"
 )
 # Señal de cada hoja, preguntada con el código del usuario (2026-12-05): la API pública
 # (sin código) responde «Please reinstall the addon» y hacía ver todo «sin señal».
