@@ -58,8 +58,8 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **Logos**: TNT, Space, Brazzers, Cinecanal, Investigation Discovery, Discovery Channel, Warner Channel
   y Golden usan el mismo archivo en la M3U y en el layout. Desde VibeM3U 0.6.84 manda el
   `logoPath` del layout.
-- **Logos ESPN**: las filas usan `logos/espn.svg` y `espn-2.png` a `espn-8.png` (lienzo de familia,
-  igual a ESPN 7), no logos de `logos/lista2/`, que la app no mide como familia.
+- **Logos ESPN**: las filas usan `logos/espn.png` y `espn-2.png` a `espn-8.png` (letras de ESPN 7
+  al píxel), no logos de `logos/lista2/`, que la app no mide como familia.
 - **Logos provisionales**: Win Sports (dos feeds de Lista 2) usa `logos/espn-3.png`; cambiar cuando
   haya logo propio.
 
