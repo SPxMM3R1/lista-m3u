@@ -146,7 +146,19 @@ def live_slug(row: dict, fetch=None, reasons: list[str] | None = None) -> str | 
     return None
 
 
-def build_document(rows: list[dict], fetch=None, now: datetime | None = None) -> dict:
+def direct_link_opens(url: str) -> bool:
+    """¿El enlace sin token abre? Desde 2026-12 papacito pide el token ``ft`` (lleva la IP
+    de quien mira) y responde 403 sin él: ese enlace no sirve para publicar."""
+    try:
+        status, _, _ = update_m3u.fetch_bytes(
+            url, {"User-Agent": update_m3u.BROWSER_USER_AGENT}, timeout=15, limit=4096)
+    except Exception:  # noqa: BLE001 - un 403 o un corte cuentan como «no abre»
+        return False
+    return status == 200
+
+
+def build_document(rows: list[dict], fetch=None, now: datetime | None = None,
+                   probe=None) -> dict:
     channels = []
     for row in rows:
         reasons: list[str] = []
@@ -157,6 +169,10 @@ def build_document(rows: list[dict], fetch=None, now: datetime | None = None) ->
             continue
         url = update_m3u.highfly_fallback_url(slug)
         if not update_m3u.is_highfly_leaf_url(url):
+            continue
+        if probe is not None and not probe(url):
+            print(f"  [--] {row.get('name')}: {slug} con señal, pero su enlace sin token no abre; "
+                  "la app usará su resolutor")
             continue
         channels.append({"catalogKey": row["catalogKey"], "slug": slug, "url": url})
         print(f"  [OK] {row.get('name')}: {slug}")
@@ -208,7 +224,7 @@ def main() -> int:
     for change in sync_files(current):
         print(f"  [ID] {change}")
     layout = json.loads(LAYOUT_PATH.read_text(encoding="utf-8"))
-    document = build_document(active_highfly_rows(layout))
+    document = build_document(active_highfly_rows(layout), probe=direct_link_opens)
     changed = write_if_changed(document, args.output)
     print(f"Enlaces Highfly: {len(document['channels'])} publicados · "
           f"{'actualizado' if changed else 'sin cambios'}")

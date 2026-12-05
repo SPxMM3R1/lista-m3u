@@ -66,9 +66,6 @@ VIBEM3U_SELECTION_PATH = Path(__file__).with_name("data") / "vibem3u-selection.j
 HIGHFLY_PUBLIC_CATALOG_URL = (
     "https://sports.highfly.to/catalog/sport/sports_live.json"
 )
-HIGHFLY_STREAM_API_TEMPLATE = (
-    "https://sports.highfly.to/stream/sport/leaf:{slug}.json"
-)
 HIGHFLY_STREAM_ALLOWED_HOSTS = frozenset({"papacito.cfd"})
 HIGHFLY_LEAF_ID_PATTERN = re.compile(
     r"^leaf:(?P<slug>[a-z0-9][a-z0-9_-]{1,127})$", re.IGNORECASE
@@ -457,6 +454,11 @@ RESOLVER_ATTRIBUTE_NAMES = (
 HIGHFLY_MANIFEST_URL = (
     "https://sports.highfly.to/"
     "64c35d24-2033-4e06-be39-7068d59358d2.7f98f438f84e2006/manifest.json"
+)
+# Señal de cada hoja, preguntada con el código del usuario (2026-12-05): la API pública
+# (sin código) responde «Please reinstall the addon» y hacía ver todo «sin señal».
+HIGHFLY_STREAM_API_TEMPLATE = (
+    HIGHFLY_MANIFEST_URL.rsplit("/", 1)[0] + "/stream/sport/leaf:{slug}.json"
 )
 # El manifiesto público sigue respondiendo y sirve solo para saber si el servicio está arriba.
 HIGHFLY_PUBLIC_MANIFEST_URL = "https://sports.highfly.to/manifest.json"

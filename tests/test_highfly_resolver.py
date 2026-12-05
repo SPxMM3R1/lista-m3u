@@ -173,7 +173,7 @@ class HighflyResolverTest(unittest.TestCase):
             tvg_id="SkySportsF1.uk",
             display_name="Sky Sports F1",
         )
-        api_url = "https://sports.highfly.to/stream/sport/leaf:f1-3949409.json"
+        api_url = update_m3u.HIGHFLY_STREAM_API_TEMPLATE.format(slug="f1-3949409")
         response = {
             "streams": [
                 {"url": "https://papacito.cfd/m3u/f1-3949409/live.m3u8"}
@@ -244,7 +244,7 @@ class HighflyResolverTest(unittest.TestCase):
         self.assertEqual(["de-skyf1"], variants["skysportf1"])
 
     def test_fresh_highfly_falls_back_to_working_variant_and_repoints(self) -> None:
-        api = "https://sports.highfly.to/stream/sport/leaf:{slug}.json"
+        api = update_m3u.HIGHFLY_STREAM_API_TEMPLATE
         channel = update_m3u.Channel(
             name="Sky Sports F1",
             url="https://papacito.cfd/m3u/4k-s34rrer/live.m3u8",
