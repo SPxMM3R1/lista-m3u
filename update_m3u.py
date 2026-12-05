@@ -453,7 +453,7 @@ RESOLVER_ATTRIBUTE_NAMES = (
 # TV tenga que pegarlo. Si Highfly lo bloquea, se saca otro en /configure y se cambia aquí.
 HIGHFLY_MANIFEST_URL = (
     "https://sports.highfly.to/"
-    "64c35d24-2033-4e06-be39-7068d59358d2.7f98f438f84e2006/manifest.json"
+    "2b4b3dc8-18d2-422f-a9f4-844792cb8017.654e49a7cde18e6d/manifest.json"
 )
 # Señal de cada hoja, preguntada con el código del usuario (2026-12-05): la API pública
 # (sin código) responde «Please reinstall the addon» y hacía ver todo «sin señal».
