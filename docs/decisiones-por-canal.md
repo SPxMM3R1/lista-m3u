@@ -140,6 +140,9 @@
 - Cinecanal: `logos/cinecanal-c-solo.png` (solo la C en círculo, sin la palabra).
 - HBO: `logos/hbo-blanco-logoworld.png` (blanco; no el rojo `logos/lista2/fdba246778ca.png`).
 - Golden: `logos/golden-blanco.png` (círculo con G + «GOLDEN», sin «HD»).
+- Golden Edge (canal 59 de Lista 1 y sus filas): `logos/lista2/9aa8194ea952.png`, logo oficial
+  (círculo con G + «EDGE», de tv-logos) en lienzo 509×198 como Golden; el emblema va en x 0–198,
+  y 0–197 en ambos para no moverse al zapear. Layout y presentation-overrides no cambiaron.
 - AMC: `logos/amc-blanco.png` (el oficial pasado a blanco). Stingray iConcerts:
   `logos/stingray-iconcerts.png` (no el de Qello).
 
