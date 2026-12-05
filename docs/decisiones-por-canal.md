@@ -146,10 +146,11 @@
   suavizado; HBO Plus lleva un «+» de una captura del oficial de 2019. No el rojo `logos/lista2/fdba246778ca.png`.
 - ESPN de Lista 1 al píxel: `espn.png` (ESPN Chile, solo letras), `espn-2.png` a `espn-8.png` y
   `espn-premium.png` tienen las letras ESPN copiadas byte a byte de `espn-7.png` (columnas 0–399, filas
-  0–96; en ESPN 8 sin la columna 0, que su apilado en la app empieza en la 1). Al cambiar un ESPN, copiar
-  las letras de `espn-7.png`, no redibujarlas. `espn.svg` ya no se usa en filas activas.
-- ESPN Premium (Chile y Argentina): `logos/espn-premium.png` (512×207), las letras de `espn-7.png` en las filas
-  0–96 y la caja roja «PREMIUM» debajo (filas 125–206), como ESPN 8. Las filas «ESPN», «ESPN 1» y «ESPN 2 EE. UU.»
+  0–96). ESPN 8 y Premium miden 512 de ancho con tinta en la columna 0 y los puntos de esquina de
+  `espn-7.png` a la derecha: la app los carga a la misma escala que ESPN 7 (VibeM3U ≥ 0.6.96). Al cambiar un
+  ESPN, copiar las letras de `espn-7.png`, no redibujarlas. `espn.svg` ya no se usa en filas activas.
+- ESPN Premium (Chile y Argentina): `logos/espn-premium.png` (512×200), las letras de `espn-7.png` en las filas
+  0–96 y la caja roja «PREMIUM» debajo (filas 125–199), como ESPN 8. Las filas «ESPN», «ESPN 1» y «ESPN 2 EE. UU.»
   de Lista 2 usan `logos/espn.png` y `logos/espn-2.png` (antes logos sueltos de `lista2/` y `catalogue/`).
 - Golden: `logos/golden-blanco.png` (círculo con G + «GOLDEN», sin «HD»).
 - Golden Edge (canal 59 de Lista 1 y sus filas): `logos/lista2/9aa8194ea952.png`, logo oficial
