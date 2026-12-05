@@ -2772,20 +2772,20 @@ KNOWN_STREAM_FALLBACKS = {
     "RedBull TV World": [RED_BULL_WORLD_URL],
     "RedBull TV Español": [RED_BULL_CHILE_URL],
     "XITE Hits Germany": [
-        "https://d726x48n2pd5h.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-skxr1pazhltvp/XITE_Hits.m3u8"
+        "https://amg01243-xitenetworksint-hitsuk-samsunguk-mvovq.amagi.tv/playlist/amg01243-xitenetworksint-hitsuk-samsunguk/playlist.m3u8"
     ],
     "XITE 80s Flashback": [
-        "https://d1n314cytqn9r3.cloudfront.net/XITE_80s_Flashback.m3u8"
+        "https://xite-rakuten.amagi.tv/playlist.m3u8"
     ],
     "XITE 90s Throwback": [
-        "https://d284aawtm5vi48.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-fjdfi2br1jtq7/XITE_90s_Throwback.m3u8"
+        "https://xite-rakuten.amagi.tv/playlist.m3u8"
     ],
     "XITE Rock x Metal": [
-        "https://d198ro05q94rc4.cloudfront.net/XITE_Rock_On.m3u8",
+        "https://jmp2.uk/plu-623a1b5188ecdc0007c9ef5a.m3u8",
         "https://jmp2.uk/plu-623a1b5188ecdc0007c9ef5a.m3u8",
     ],
     "XITE Just Chill": [
-        "https://dvnftgdlbnemm.cloudfront.net/XITE_Just_Chill.m3u8"
+        "https://xite-rakuten.amagi.tv/playlist.m3u8"
     ],
     "MTV Biggest Pop": [
         "https://jmp2.uk/plu-6047fabfce6e8e00070bcc9f.m3u8",
