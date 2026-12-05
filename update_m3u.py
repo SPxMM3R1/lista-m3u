@@ -49,6 +49,8 @@ SHORT_EXTERNAL_PLAYLIST = Path(__file__).with_name("2.m3u")
 # validaciones de la partición lo ignoran (no es parte del catálogo canónico).
 TVVOO_CATALOG_BLOCK_PATH = Path(__file__).with_name("data") / "lista2-tvvoo-bloque.m3u"
 TVVOO_CATALOG_BLOCK_ATTRIBUTE = "x-vibem3u-block"
+LISTA2_NEW_BLOCK_PATH = Path(__file__).with_name("data") / "lista2-nuevas.m3u"
+LISTA2_NEW_BLOCK_ATTRIBUTE = "x-vibem3u-block"
 # 2026-11-19: pedido del usuario «Elimina todos los vavoo en lista 2 por ahora». Con esto en
 # False la Lista 2 se publica sin el bloque (las filas ya publicadas se quitan al escribirla);
 # el archivo del bloque se conserva generado para reactivarlo poniendo True, sin más cambios.
@@ -4232,6 +4234,41 @@ def with_tvvoo_catalog_block(lines: list[str], path: Path | None = None) -> list
         if line and not line.startswith("#EXTM3U")
     ]
     return base + block
+
+
+def strip_lista2_new_block(lines: list[str]) -> list[str]:
+    """La lista sin el bloque manual de señales nuevas de Lista 2."""
+    marker = f'{LISTA2_NEW_BLOCK_ATTRIBUTE}="nuevas"'
+    result: list[str] = []
+    skip_url = False
+    for line in lines:
+        if skip_url:
+            skip_url = False
+            if line and not line.startswith("#"):
+                continue
+        if line.startswith("#EXTINF") and marker in line:
+            skip_url = True
+            continue
+        result.append(line)
+    return result
+
+
+def with_lista2_new_block(lines: list[str], path: Path | None = None) -> list[str]:
+    """La lista con el bloque manual de señales nuevas al final, una sola vez."""
+    base = strip_lista2_new_block(lines)
+    while base and not base[-1].strip():
+        base.pop()
+    block_path = LISTA2_NEW_BLOCK_PATH if path is None else path
+    if not block_path.is_file():
+        return base
+    block = [
+        line
+        for line in block_path.read_text(encoding="utf-8-sig").splitlines()
+        if line and not line.startswith("#EXTM3U")
+    ]
+    if not block:
+        return base
+    return base + [""] + block
 
 
 def external_publication_channel_ids(
@@ -11684,7 +11721,7 @@ def main() -> int:
     if args.refresh_tvvoo_block:
         current = EXTERNAL_PLAYLIST.read_text(encoding="utf-8-sig").splitlines()
         EXTERNAL_PLAYLIST.write_text(
-            "\n".join(with_tvvoo_catalog_block(current)) + "\n", encoding="utf-8", newline="\n"
+            "\n".join(with_lista2_new_block(with_tvvoo_catalog_block(current))) + "\n", encoding="utf-8", newline="\n"
         )
         sync_short_playlist_aliases()
         print(
@@ -12559,7 +12596,7 @@ def main() -> int:
         )
     elif external_publication["publication_ready"]:
         EXTERNAL_PLAYLIST.write_text(
-            "\n".join(with_tvvoo_catalog_block(candidate_external_lines)) + "\n",
+            "\n".join(with_lista2_new_block(with_tvvoo_catalog_block(candidate_external_lines))) + "\n",
             encoding="utf-8",
             newline="\n",
         )
