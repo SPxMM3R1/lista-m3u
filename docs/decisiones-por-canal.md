@@ -138,11 +138,15 @@
 - Discovery Channel: `logos/lista2/85d1bdbc581b.png` (la palabra «Discovery» en blanco, no la «D» con el globo). Pedido del usuario: el logo de la palabra.
   Discovery Science conserva su logo anterior.
 - Cinecanal: `logos/cinecanal-c-solo.png` (solo la C en círculo, sin la palabra).
-- HBO: familia en `logos/hbo-familia/` (512×240). Las letras HBO son el mismo recorte del logo base
-  (`logos/hbo-blanco-logoworld.png`) en todas las variantes, en (30, 30), 110 px de alto; solo cambia el sufijo.
-  HBO 2 usa el «2» del archivo oficial, recortado en x = 296 (borde de la O). HBO Plus lleva un «+» blanco
-  reproducido de una captura del oficial de 2019 (el SVG de Commons no se pudo bajar): cambiarlo cuando esté.
-  No el rojo `logos/lista2/fdba246778ca.png`.
+- HBO: familia en `logos/hbo-familia/`, recortada a las letras: `hbo.png` mide 266×110 (las letras HBO
+  llenan el archivo), `hbo-2.png` 370×110 y `hbo-plus.png` 345×110 (mismas letras en 0–265 y el sufijo a la
+  derecha), y `hbo-family`/`hbo-pop`/`hbo-xtreme` 266×206/194/181 (letras en las filas 0–109, texto desde la
+  fila 123/130/130). VibeM3U ≥ 0.6.94 los trata como familia (letras del mismo alto y en el mismo lugar); no
+  cambiar estas medidas sin cambiar `LogoFit` en la app. El «2» de HBO 2 es el de `hbo2-usuario-blanco.png`
+  suavizado; HBO Plus lleva un «+» de una captura del oficial de 2019. No el rojo `logos/lista2/fdba246778ca.png`.
+- ESPN Premium (Chile y Argentina): `logos/espn-premium.png` (512×207), las letras de `espn-7.png` en las filas
+  0–96 y la caja roja «PREMIUM» debajo (filas 125–206), como ESPN 8. Las filas «ESPN», «ESPN 1» y «ESPN 2 EE. UU.»
+  de Lista 2 usan `logos/espn.svg` y `logos/espn-2.png` (antes logos sueltos de `lista2/` y `catalogue/`).
 - Golden: `logos/golden-blanco.png` (círculo con G + «GOLDEN», sin «HD»).
 - Golden Edge (canal 59 de Lista 1 y sus filas): `logos/lista2/9aa8194ea952.png`, logo oficial
   (círculo con G + «EDGE», de tv-logos) en lienzo 509×198 como Golden; el emblema va en x 0–198,
