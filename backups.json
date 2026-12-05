@@ -98,7 +98,7 @@
         "source": "",
         "source_id": ""
       },
-      "verified": "2026-10-25: misma señal por audio con desfase (coincidencia 0.894).",
+      "verified": "2026-10-25: misma señal por audio con desfase (coincidencia 0.894).; 2026-12-05: MEGA HD [IP 181.78.211.244], [IP 190.108.83.69] y [IP 190.108.91.206] respaldo de Mega por pedido del usuario (176, 177 y 178 de Lista 2 en el catálogo; 173 a 176 de la TV), sin prueba de audio.",
       "backups": [
         {
           "tvg_id": "PublicDirect.f4e53f65646dcab8c6e535c9",
@@ -120,6 +120,48 @@
             "kbps": 0,
             "ok": false,
             "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.746bfee6db3151b9ef572652",
+          "display_name": "Mega",
+          "source_name": "MEGA HD [IP 181.78.211.244]",
+          "from_list": "Lista 2",
+          "from_number": 176,
+          "group": "Misceláneos",
+          "logo": "logos/lista2/5c8bc538ef6b.png",
+          "url": "http://181.78.211.244:8000/play/a0ag/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.7bba1004e8d78ba912203301",
+          "display_name": "Mega",
+          "source_name": "MEGA HD [IP 190.108.83.69]",
+          "from_list": "Lista 2",
+          "from_number": 177,
+          "group": "Misceláneos",
+          "logo": "logos/lista2/5c8bc538ef6b.png",
+          "url": "http://190.108.83.69:8000/play/a03m/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.ff712bd1d75dc4f4fd22b07d",
+          "display_name": "Mega",
+          "source_name": "MEGA HD [IP 190.108.91.206]",
+          "from_list": "Lista 2",
+          "from_number": 178,
+          "group": "Misceláneos",
+          "logo": "logos/lista2/5c8bc538ef6b.png",
+          "url": "http://190.108.91.206:9050/play/a03m/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
           }
         }
       ],
