@@ -48,6 +48,8 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **Logos**: HBO 2, TNT, Space y Brazzers
   tienen en el layout otro archivo de logo que en la M3U (mismo diseño; desde VibeM3U 0.6.84 manda
   el `logoPath` del layout).
+- **Golden Edge** (canal 59, Lista 1): logo oficial (círculo con G y EDGE), en el mismo lienzo
+  509×198 px que Golden; el emblema queda en x 0–198, y 0–197 en ambos para no moverse al zapear.
 
 ## Cómo trabaja el usuario (ambos proyectos)
 
