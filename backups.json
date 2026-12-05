@@ -98,7 +98,7 @@
         "source": "",
         "source_id": ""
       },
-      "verified": "2026-10-25: misma señal por audio con desfase (coincidencia 0.894).; 2026-12-05: MEGA HD [IP 181.78.211.244], [IP 190.108.83.69] y [IP 190.108.91.206] respaldo de Mega por pedido del usuario (176, 177 y 178 de Lista 2 en el catálogo; 173 a 176 de la TV), sin prueba de audio.",
+      "verified": "2026-10-25: misma señal por audio con desfase (coincidencia 0.894).; 2026-12-05: MEGA HD [IP 181.78.211.244], [IP 190.108.83.69] y [IP 190.108.91.206] respaldo de Mega por pedido del usuario (176, 177 y 178 de Lista 2 en el catálogo; 173 a 176 de la TV), sin prueba de audio.; 2026-12-05: Mega [Movistar] respaldo de Mega por pedido del usuario (176 de Lista 2 al momento del cambio), sin prueba de audio.",
       "backups": [
         {
           "tvg_id": "PublicDirect.f4e53f65646dcab8c6e535c9",
@@ -159,6 +159,20 @@
           "group": "Misceláneos",
           "logo": "logos/lista2/5c8bc538ef6b.png",
           "url": "http://190.108.91.206:9050/play/a03m/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          }
+        },
+        {
+          "tvg_id": "Mega.cl@Movistar",
+          "display_name": "Mega",
+          "source_name": "Mega [Movistar]",
+          "from_list": "Lista 2",
+          "from_number": 176,
+          "group": "Nacionales",
+          "logo": "logos/mega.png",
+          "url": "https://pantera1-100gb-cl-movistar.dps.live/mega/mega.smil/playlist.m3u8",
           "guide": {
             "source": "",
             "source_id": ""
