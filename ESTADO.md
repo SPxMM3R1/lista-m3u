@@ -25,7 +25,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **Respaldos de CHV**: CHV HD [IP 190.108.91.206] y CHV HD [IP 190.108.83.69] (114 y 115 de Lista 2 en el
   catálogo) son respaldo de CHV (Lista 1) por pedido del usuario (`backups.json`, 2026-12-04). Salieron de
   Lista 2 a la papelera y no aparecen como canales separados.
-- Respaldos por pedido, sin prueba de audio: TVN HD 190.108.91.206 y CANAL 43 Telehit.
+- Respaldos por pedido, sin audio: TVN, Telehit, Mega (3 IP).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; la instancia pública se
   retiró) y Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (sin él Highfly
   responde «Please reinstall the addon»; Premium se pega en cada TV). Nauta y M6Foot no existen.
