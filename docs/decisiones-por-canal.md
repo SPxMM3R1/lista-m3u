@@ -147,7 +147,7 @@
 - ESPN de Lista 1 al píxel: `espn.png` (ESPN Chile, solo letras), `espn-2.png` a `espn-8.png` y
   `espn-premium.png` tienen las letras ESPN copiadas byte a byte de `espn-7.png` (columnas 0–399, filas
   0–96). ESPN 8 y Premium son familia exacta 512×97 como ESPN 7; lo de abajo va aparte en
-  `espn-8-abajo.png` (512×50) y `espn-premium-abajo.png` (512×75), con 28 px de hueco (VibeM3U ≥ 0.6.97). Al cambiar un
+  `espn-8-abajo.png` (512×50) y `espn-premium-abajo.png` (512×75), con 28 px de hueco (VibeM3U ≥ 0.6.96). Al cambiar un
   ESPN, copiar las letras de `espn-7.png`, no redibujarlas. `espn.svg` ya no se usa en filas activas.
 - ESPN Premium (Chile y Argentina): `logos/espn-premium.png` (igual a `espn.png`) y la caja PREMIUM en
   `espn-premium-abajo.png`. Las filas «ESPN», «ESPN 1» y «ESPN 2 EE. UU.»
