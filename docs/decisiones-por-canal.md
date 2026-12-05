@@ -186,8 +186,9 @@
 
 ### Señales y respaldos
 
-- Sky Sports Main Event (TvVoo), TNT Sports 3 y DAZN F1 no llevan la coletilla de feed en el texto
-  del M3U porque `TVVOO_STREAM_RESOLVER_IDS` los busca por ese nombre (en el layout y `names` sí).
+- Lista 1 sin coletilla de feed (2026-12-05, pedido del usuario): se quitó el país de 60 nombres
+  visibles. Las filas TvVoo/Highfly (Sky, TNT Sports, DAZN F1, Eurosport 2) mantienen en el texto
+  del M3U el nombre que busca `TVVOO_STREAM_RESOLVER_IDS`; el nombre corto va en `displayName`.
 
 - Mega `0105`: la señal VTR/Claro de siempre; `PublicDirect.f4e53f…` (45.173.231.22) es respaldo.
   La guía oficial, Zapping, Claro y el logo de Mega están amarrados a `0105`: no cambiar su tvg-id.

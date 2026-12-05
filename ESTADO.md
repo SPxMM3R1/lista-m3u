@@ -10,8 +10,8 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   en el release `datos` (`datos_release.py`), no en git. Los escritores ya no commitean esos
   archivos; `datos-generados.yml` sube el snapshot. Pendiente: quitar las copias de git (ver PR).
 
-- **Lista 1**: 106 canales publicados (los dos ESPN Premium siguen en prueba: fuera del
-  mantenimiento automático, pero con guía). Orden de
+- **Lista 1**: 105 canales, sin coletilla de país en el nombre salvo ESPN Premium Chile/Argentina
+  (en prueba: fuera del mantenimiento automático, con guía). Orden de
   grupos: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música y Adultos al final; dentro de cada grupo, las señales en
   español primero. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho con logo propio y guía EPGShare US2; su evento va como título, regla en `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT Sports Premium; luego Sky,
@@ -25,7 +25,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **Respaldos de CHV**: CHV HD [IP 190.108.91.206] y CHV HD [IP 190.108.83.69] (114 y 115 de Lista 2 en el
   catálogo) son respaldo de CHV (Lista 1) por pedido del usuario (`backups.json`, 2026-12-04). Salieron de
   Lista 2 a la papelera y no aparecen como canales separados.
-- Respaldos por pedido, sin audio: TVN, Telehit, Mega (3 IP y Movistar), Warner.
+- Respaldos por pedido sin audio: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; la instancia pública se
   retiró) y Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (sin él
   «Please reinstall the addon»; Premium se pega en cada TV). Nauta y M6Foot no existen.
@@ -56,7 +56,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **Logos HBO y ESPN Premium**: recortados a las letras para que VibeM3U ≥ 0.6.94 los mida como
   familia (`docs/decisiones-por-canal.md`). HBO Plus: + de captura.
 - **Logos**: TNT, Space, Brazzers, Cinecanal, Investigation Discovery, Discovery Channel, Warner Channel
-  y Golden Perú usan el mismo archivo en la M3U y en el layout. Desde VibeM3U 0.6.84 manda el
+  y Golden usan el mismo archivo en la M3U y en el layout. Desde VibeM3U 0.6.84 manda el
   `logoPath` del layout.
 - **Logos ESPN**: las filas usan `logos/espn.svg` y `espn-2.png` a `espn-8.png` (lienzo de familia,
   igual a ESPN 7), no logos de `logos/lista2/`, que la app no mide como familia.
