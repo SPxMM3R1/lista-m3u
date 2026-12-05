@@ -53,9 +53,13 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - es2 (Movistar/Orange en GitHub Pages) está muerto desde el 2026-11-06; sigue configurado para
   DAZN F1 y Eurosport, pero no aporta.
 - **RWND**: falta probar en la TV la URL nueva del reproductor oficial (el usuario pidió no probar).
-- **Logos**: HBO 2, TNT, Space, Brazzers, Cinecanal, Investigation Discovery, Discovery Channel,
-  Warner Channel y Golden Perú usan el mismo archivo en la M3U y en el layout. Desde VibeM3U 0.6.84
-  manda el `logoPath` del layout.
+- **Logos HBO**: HBO, HBO 2, HBO Plus, HBO Family, HBO Pop y HBO Xtreme usan `logos/hbo-familia/`
+  (512×240; las letras HBO son el mismo recorte en todas, en la misma posición). HBO Plus lleva el
+  «+» blanco reproducido a partir de una captura del oficial de 2019: el SVG de Commons no se pudo
+  bajar; cambiar por el archivo oficial cuando esté. El «2» de HBO 2 queda recortado en el borde de la O.
+- **Logos**: TNT, Space, Brazzers, Cinecanal, Investigation Discovery, Discovery Channel, Warner Channel
+  y Golden Perú usan el mismo archivo en la M3U y en el layout. Desde VibeM3U 0.6.84 manda el
+  `logoPath` del layout.
 - **Logos ESPN 2 a 6**: las filas del layout usan `logos/espn-2.png` a `espn-6.png` (el lienzo de
   familia que mide igual que ESPN 7), no los `logos/lista2/<hash>.png` de antes, que la app no
   reconoce como familia y se veían de otro tamaño y posición.
