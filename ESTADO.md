@@ -27,8 +27,9 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   Lista 2 a la papelera y no aparecen como canales separados.
 - Respaldos por pedido, sin audio: TVN, Telehit, Mega (3 IP y Movistar), Warner.
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; la instancia pública se
-  retiró) y Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (sin él Highfly
-  responde «Please reinstall the addon»; Premium se pega en cada TV). Nauta y M6Foot no existen.
+  retiró) y Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (sin él
+  «Please reinstall the addon»; Premium se pega en cada TV). Nauta y M6Foot no existen.
+  Papacito: 403 sin token (2026-12).
 - La app lee `data/app-layout.json` (solo filas activas y ocultas, ~50 KB; el layout completo
   tiene ~16.000 filas casi todas borradas).
 
