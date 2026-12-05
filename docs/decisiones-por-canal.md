@@ -135,7 +135,7 @@
 
 ### Logos
 
-- Discovery Channel: `logos/discovery-channel-color.png`, sin `logoOverride` de catálogo en el layout (la «D» blanca con el globo a color).
+- Discovery Channel: `logos/lista2/85d1bdbc581b.png` (la palabra «Discovery» en blanco, no la «D» con el globo). Pedido del usuario: el logo de la palabra.
   Discovery Science conserva su logo anterior.
 - Cinecanal: `logos/cinecanal-c-solo.png` (solo la C en círculo, sin la palabra).
 - HBO: `logos/hbo-blanco-logoworld.png` (blanco; no el rojo `logos/lista2/fdba246778ca.png`).
