@@ -138,7 +138,11 @@
 - Discovery Channel: `logos/discovery-channel-color.png`, sin `logoOverride` de catálogo en el layout (la «D» blanca con el globo a color).
   Discovery Science conserva su logo anterior.
 - Cinecanal: `logos/cinecanal-c-solo.png` (solo la C en círculo, sin la palabra).
-- HBO: `logos/hbo-blanco-logoworld.png` (blanco; no el rojo `logos/lista2/fdba246778ca.png`).
+- HBO: familia en `logos/hbo-familia/` (512×240). Las letras HBO son el mismo recorte del logo base
+  (`logos/hbo-blanco-logoworld.png`) en todas las variantes, en (30, 30), 110 px de alto; solo cambia el sufijo.
+  HBO 2 usa el «2» del archivo oficial, recortado en x = 296 (borde de la O). HBO Plus lleva un «+» blanco
+  reproducido de una captura del oficial de 2019 (el SVG de Commons no se pudo bajar): cambiarlo cuando esté.
+  No el rojo `logos/lista2/fdba246778ca.png`.
 - Golden: `logos/golden-blanco.png` (círculo con G + «GOLDEN», sin «HD»).
 - Golden Edge (canal 59 de Lista 1 y sus filas): `logos/lista2/9aa8194ea952.png`, logo oficial
   (círculo con G + «EDGE», de tv-logos) en lienzo 509×198 como Golden; el emblema va en x 0–198,
