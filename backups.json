@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "description": "Copias (casi todas de Lista 2) que respaldan a un canal de Lista 1: misma señal, confirmada con captura. Esas copias ya no se publican en Lista 2; la app las prueba en orden si la señal principal falla.",
   "fields": {
     "channels.<clave>": "tvg-id del canal principal en Lista 1 (la identidad estable; el número puede cambiar).",
@@ -9176,7 +9176,7 @@
         "source": "claro-guia",
         "source_id": "claro:colombia:927691"
       },
-      "verified": "2026-10-29: Adult Swim HD [IP 138.59.227.20] (Lista 2 #91) respaldo por pedido del usuario («y que el 91 sea su backup»); misma guía Claro Colombia; abre en 1080p (sin prueba de audio). 2026-10-29: ADULT SWIM [IP 190.61.47.54] (Lista 2 #89) segundo respaldo por pedido del usuario («089 bacup de adultswim»); abre en 1080p30, ~3,9 Mbps (sin prueba de audio).",
+      "verified": "2026-10-29: Adult Swim HD [IP 138.59.227.20] (Lista 2 #91) respaldo por pedido del usuario («y que el 91 sea su backup»); misma guía Claro Colombia; abre en 1080p (sin prueba de audio). 2026-10-29: ADULT SWIM [IP 190.61.47.54] (Lista 2 #89) segundo respaldo por pedido del usuario («089 bacup de adultswim»); abre en 1080p30, ~3,9 Mbps (sin prueba de audio).; 2026-12-06 (pedido del usuario «El 103 déjalo como backup de adult swim»): el Adult Swim de Lista 2 (fila 106 del layout; en la app se ve como 103 con los adultos bloqueados) salió de las listas y queda como respaldo.",
       "backups": [
         {
           "tvg_id": "PublicDirect.c87da2a6265509d2ea0f88b7",
@@ -9209,6 +9209,28 @@
           "group": "Misceláneos",
           "logo": "logos/lista2/5054e465a674.png",
           "url": "http://190.61.47.54:8000/play/a02j/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:927691"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.8a27bf721d75ba9d244d010c",
+          "display_name": "Adult Swim",
+          "source_name": "ADULT SWIM-IXP [IP 138.59.177.78]",
+          "from_list": "Lista 2",
+          "from_number": 103,
+          "group": "Series",
+          "logo": "logos/lista2/5054e465a674.png",
+          "url": "http://138.59.177.78:9999/play/a08n/index.m3u8",
           "guide": {
             "source": "claro-guia",
             "source_id": "claro:colombia:927691"
