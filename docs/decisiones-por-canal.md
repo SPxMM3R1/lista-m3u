@@ -148,7 +148,7 @@
   `espn-premium.png` tienen las letras ESPN copiadas byte a byte de `espn-7.png` (columnas 0–399, filas
   0–96). ESPN 8 y Premium son familia exacta 512×97 como ESPN 7; lo de abajo va aparte en
   `espn-8-abajo.png` (512×50) y `espn-premium-abajo.png` (512×75), con 28 px de hueco (VibeM3U ≥ 0.6.96). Al cambiar un
-  ESPN, copiar las letras de `espn-7.png`, no redibujarlas. `espn.svg` ya no se usa en filas activas.
+  ESPN, copiar las letras de `espn-7.png`, no redibujarlas. El «3» de `espn-3.png` se ensanchó (2026-12-06) al ancho de los otros números (borde derecho ≈507, trazo como el «8»). `espn.svg` ya no se usa en filas activas.
 - Golden, Golden Edge y Golden Premiere (Lista 1) al píxel: `logos/golden-familia/golden*.png`, lienzo 509×198
   con puntos alfa 12 en las esquinas; la G (columnas 0–214) es byte a byte la de `golden-blanco.png` y solo
   cambia el texto (EDGE de `lista2/9aa8194ea952.png`, PREMIER reescalado de `lista2/brand_golden_premier.png`).
