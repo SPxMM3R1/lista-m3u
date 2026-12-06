@@ -149,6 +149,10 @@
   0–96). ESPN 8 y Premium son familia exacta 512×97 como ESPN 7; lo de abajo va aparte en
   `espn-8-abajo.png` (512×50) y `espn-premium-abajo.png` (512×75), con 28 px de hueco (VibeM3U ≥ 0.6.96). Al cambiar un
   ESPN, copiar las letras de `espn-7.png`, no redibujarlas. `espn.svg` ya no se usa en filas activas.
+- Golden, Golden Edge y Golden Premiere (Lista 1) al píxel: `logos/golden-familia/golden*.png`, lienzo 509×198
+  con puntos alfa 12 en las esquinas; la G (columnas 0–214) es byte a byte la de `golden-blanco.png` y solo
+  cambia el texto (EDGE de `lista2/9aa8194ea952.png`, PREMIER reescalado de `lista2/brand_golden_premier.png`).
+  La app los mide como familia (VibeM3U ≥ 0.7.1). Al cambiar uno, copiar la G, no redibujarla.
 - ESPN Premium (Chile y Argentina): `logos/espn-premium.png` (mismas letras que `espn.png`, pero en blanco: lo pidió el usuario el 2026-12-06; solo cambia el color, el alfa es idéntico) y la caja PREMIUM en
   `espn-premium-abajo.png`. Las filas «ESPN», «ESPN 1» y «ESPN 2 EE. UU.»
   de Lista 2 usan `logos/espn.png` y `logos/espn-2.png` (antes logos sueltos de `lista2/` y `catalogue/`).
