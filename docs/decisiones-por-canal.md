@@ -141,7 +141,8 @@
 - HBO: familia en `logos/hbo-familia/`, recortada a las letras: `hbo.png` mide 266×110 (las letras HBO
   llenan el archivo), `hbo-2.png` 370×110 y `hbo-plus.png` 345×110 (mismas letras en 0–265 y el sufijo a la
   derecha), y `hbo-family`/`hbo-pop`/`hbo-xtreme` 266×206/194/181 (letras en las filas 0–109, texto desde la
-  fila 123/130/130). VibeM3U ≥ 0.6.94 los trata como familia (letras del mismo alto y en el mismo lugar); no
+  fila 123/130/131; el texto family/POP/XTREME es el de los SVG oficiales de Wikimedia, 2026-12-06,
+  que termina en la última fila para que el recorte no la quite). VibeM3U ≥ 0.6.94 los trata como familia (letras del mismo alto y en el mismo lugar); no
   cambiar estas medidas sin cambiar `LogoFit` en la app. El «2» de HBO 2 es el de `hbo2-usuario-blanco.png`
   suavizado; HBO Plus lleva un «+» de una captura del oficial de 2019. No el rojo `logos/lista2/fdba246778ca.png`.
 - ESPN de Lista 1 al píxel: `espn.png` (ESPN Chile, solo letras), `espn-2.png` a `espn-8.png` y
