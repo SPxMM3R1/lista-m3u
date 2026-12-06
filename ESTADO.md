@@ -21,7 +21,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   2026-12-02 (`contracts/lista2-espn-no-abren-20261202.json`), y las que miden menos de 1280×720 el
   mismo día (`contracts/lista2-bajo-1280x720-20261202.json`). Ese día también volvieron desde la
   papelera los feeds de canales que ya están en Lista 1 y miden 1280×720
-  (`contracts/lista2-devueltos-desde-papelera-20261202.json`). El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`). Las señales nuevas de paneles (sin las ZX/Z/IXP que pasaron a Lista 1) viven en `data/lista2-nuevas.m3u` y se pegan al final de Lista 2 con `x-vibem3u-block="nuevas"`; `update_m3u.py` las conserva.
+  (`contracts/lista2-devueltos-desde-papelera-20261202.json`). El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`). Las señales nuevas de paneles (sin las ZX/Z/IXP, ya en Lista 1) viven en `data/lista2-nuevas.m3u` y van al final de Lista 2 con `x-vibem3u-block="nuevas"`; `update_m3u.py` las conserva. Todas con logo (sin marca: `logos/lista2/texto-*`).
 - **Respaldos de CHV**: CHV HD [IP 190.108.91.206] y [IP 190.108.83.69] son respaldo de CHV
   (`backups.json`, 2026-12-04), no canales separados.
 - Adult Swim IXP es respaldo de Adult Swim (`backups.json`), no canal separado.
@@ -56,8 +56,8 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **Logos HBO, ESPN y Golden**: familias al píxel (`docs/decisiones-por-canal.md`); Premium con letras
   blancas, caja centrada; HBO Family/Pop/Xtreme, texto oficial.
 - **Logos**: TNT, Space, Brazzers, Cinecanal, Investigation Discovery, Discovery Channel, Warner Channel
-  y Golden usan el mismo archivo en la M3U y en el layout. Desde VibeM3U 0.6.84 manda el
-  `logoPath` del layout.
+  y Golden usan el mismo archivo en la M3U y en el layout. Manda el `logoPath` del layout
+  (app ≥0.6.84).
 - **Logo provisional**: Win Sports (Lista 2) usa `logos/espn-3.png` hasta tener uno propio.
 
 ## Cómo trabaja el usuario (ambos proyectos)
