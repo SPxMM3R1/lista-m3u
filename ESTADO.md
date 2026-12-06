@@ -55,8 +55,8 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **RWND**: falta probar en la TV la URL nueva del reproductor oficial (no probar, pidió el usuario).
 - **Logos HBO, ESPN y Golden**: familias al píxel (`docs/decisiones-por-canal.md`); Premium con letras
   blancas, caja centrada; HBO Family/Pop/Xtreme, texto oficial.
-- **Logos**: manda el `logoPath` del layout (app ≥0.6.84). 16 PNG se rehicieron desde su SVG de
-  Wikimedia con el mismo lienzo; sin SVG que calce: 13 Cultura, DAZN F1, Cinecanal, DHE, TNT Sports, Sky, Golden.
+- **Logos**: manda el `logoPath` del layout (app ≥0.6.84). 34 PNG nítidos: 16 desde su SVG de
+  Wikimedia y 18 retrazados del propio PNG (mismo diseño y caja). Pendientes: DAZN F1, Sky y degradados.
 - **Logo provisional**: Win Sports (Lista 2) usa `logos/espn-3.png` hasta tener uno propio.
 
 ## Cómo trabaja el usuario (ambos proyectos)
