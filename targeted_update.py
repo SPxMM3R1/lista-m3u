@@ -507,8 +507,9 @@ def _validate_partition(updated: dict[Path, list[str]]) -> None:
 def _write_playlists(updated: dict[Path, list[str]]) -> None:
     for path, lines in updated.items():
         if path.name == "m3u-externa.m3u":
-            # Bloque TvVoo de Lista 2 (fuera del layout y del catálogo): siempre al final.
-            lines = update_m3u.with_tvvoo_catalog_block(lines)
+            # Bloque TvVoo y señales nuevas de Lista 2 (fuera del layout y del catálogo):
+            # siempre al final, igual que en update_m3u.
+            lines = update_m3u.with_lista2_new_block(update_m3u.with_tvvoo_catalog_block(lines))
         if path.suffix == ".m3u" and not update_m3u.parse_channels(lines):
             # Lista sin canales: solo la cabecera, sin las cabeceras de grupo del catálogo.
             lines = reorder_playlist_lines(lines, [])
