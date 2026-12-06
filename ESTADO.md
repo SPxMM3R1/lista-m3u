@@ -10,8 +10,8 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   en el release `datos` (`datos_release.py`), no en git. Los escritores ya no commitean esos
   archivos; `datos-generados.yml` sube el snapshot. Pendiente: quitar las copias de git (ver PR).
 
-- **Lista 1**: 105 canales, sin coletilla de país en el nombre salvo ESPN Premium Chile/Argentina
-  (en prueba: fuera del mantenimiento automático, con guía). Orden de
+- **Lista 1**: 121 canales, sin coletilla de país en el nombre salvo ESPN Premium Chile/Argentina
+  y las 16 señales ZX/Z/IXP tras su canal (en prueba; `docs/decisiones-por-canal.md`). Orden de
   grupos: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música y Adultos al final; dentro de cada grupo, las señales en
   español primero. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho con logo propio y guía EPGShare US2; su evento va como título, regla en `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT Sports Premium; luego Sky,
@@ -21,11 +21,10 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   2026-12-02 (`contracts/lista2-espn-no-abren-20261202.json`), y las que miden menos de 1280×720 el
   mismo día (`contracts/lista2-bajo-1280x720-20261202.json`). Ese día también volvieron desde la
   papelera los feeds de canales que ya están en Lista 1 y miden 1280×720
-  (`contracts/lista2-devueltos-desde-papelera-20261202.json`). El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`). Las 440 señales nuevas de paneles que no estaban en Lista 1/2 ni en la papelera viven en `data/lista2-nuevas.m3u` y se pegan al final de Lista 2 con `x-vibem3u-block="nuevas"`; `update_m3u.py` las conserva.
-- **Respaldos de CHV**: CHV HD [IP 190.108.91.206] y CHV HD [IP 190.108.83.69] (114 y 115 de Lista 2 en el
-  catálogo) son respaldo de CHV (Lista 1) por pedido del usuario (`backups.json`, 2026-12-04). Salieron de
-  Lista 2 a la papelera y no aparecen como canales separados.
-- **Respaldo de Adult Swim**: el Adult Swim de Lista 2 (fila 106 del layout; en la app se ve como 103 con los adultos bloqueados) salió de las listas y quedó como respaldo del de Lista 1 por pedido del usuario (`backups.json`).
+  (`contracts/lista2-devueltos-desde-papelera-20261202.json`). El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`). Las señales nuevas de paneles (sin las ZX/Z/IXP que pasaron a Lista 1) viven en `data/lista2-nuevas.m3u` y se pegan al final de Lista 2 con `x-vibem3u-block="nuevas"`; `update_m3u.py` las conserva.
+- **Respaldos de CHV**: CHV HD [IP 190.108.91.206] y [IP 190.108.83.69] son respaldo de CHV
+  (`backups.json`, 2026-12-04), no canales separados.
+- Adult Swim IXP es respaldo de Adult Swim (`backups.json`), no canal separado.
 - Respaldos por pedido sin audio: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; la instancia pública se
   retiró) y Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (sin él

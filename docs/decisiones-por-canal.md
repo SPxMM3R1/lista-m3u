@@ -225,3 +225,21 @@
   con `group: "Adultos"` y `trial: true` (Brazzers TV, Venus Tv, VENUS RADIO TV, ADULTOS 1–10), junto
   con las 50 de `cdn.adultiptv.net` y `live.mycamtv.com` (sin logo ni EPG; registro
   `contracts/adultos-foros-20261025.json`).
+
+## Señales ZX, Z e IXP en Lista 1 (2026-12-06)
+
+- Pedido del usuario: «Todos los que dice zx pásalos a lista 1 después del canal correspondiente.
+  Ejemplo zxtelehit después del Telehit», luego «Los que dice z haz lo mismo» y «Los que dice ixp
+  también». 16 filas quedan en Lista 1 justo después de su canal, con `trial: true`, el `group` y
+  el logo de su canal, nombre «<canal> ZX/Z/IXP» y en `epg-overrides.json` la guía de su canal
+  (ESPN 5 IXP conserva su guía propia confirmada por fotograma).
+- ZX: Sony Movies, Golden, Golden Edge, AXN, Sony Channel, History Channel 2 y Telehit. Z:
+  Discovery Channel. IXP: ESPN, ESPN 5, ESPN 6, HBO Xtreme, AMC, AXN y USA Network (×2, una es
+  «clone»). Adult Swim IXP no: minutos antes había pasado a respaldo de Adult Swim por pedido. Se reactivaron sus filas del layout (mismo tvg-id y URL del catálogo) y
+  se quitaron sus duplicados de `data/lista2-nuevas.m3u`; las 10 que eran respaldo en
+  `backups.json` dejaron de serlo (ahora son canales visibles).
+- Sin canal correspondiente en Lista 1, siguen en Lista 2: Z Animal Planet, Z Cartoonito,
+  Z Discovery Home Health, Z TCM, Claro Sports 2 IXP, Fox Sports 2 IXP, Golden Premiere 2 IXP,
+  Universal Premiere IXP y Universal Premiere 2 IXP. ID Channel IXP (sería tras Investigation
+  Discovery) no tiene fila en el catálogo: queda en Lista 2 hasta darla de alta. Zona TV Plus no
+  es una señal «Z».
