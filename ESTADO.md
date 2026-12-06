@@ -25,6 +25,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **Respaldos de CHV**: CHV HD [IP 190.108.91.206] y CHV HD [IP 190.108.83.69] (114 y 115 de Lista 2 en el
   catálogo) son respaldo de CHV (Lista 1) por pedido del usuario (`backups.json`, 2026-12-04). Salieron de
   Lista 2 a la papelera y no aparecen como canales separados.
+- **Respaldo de Adult Swim**: el Adult Swim de Lista 2 (fila 106 del layout; en la app se ve como 103 con los adultos bloqueados) salió de las listas y quedó como respaldo del de Lista 1 por pedido del usuario (`backups.json`).
 - Respaldos por pedido sin audio: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; la instancia pública se
   retiró) y Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (sin él
