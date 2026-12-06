@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LAYOUT_PATH = ROOT / "data" / "channel-editor-layout.json"
 ADULTOS_PATH = ROOT / "adultos.json"
+BLOQUE_NUEVAS_PATH = ROOT / "data" / "lista2-nuevas.m3u"
 
 
 def load():
@@ -41,6 +42,14 @@ class AdultosJsonTest(unittest.TestCase):
     def test_entries_exist_in_the_layout(self):
         layout, document = load()
         known = {row.get("tvgId") for row in layout["channels"]}
+        # El bloque manual de Lista 2 no tiene fila de layout; sus adultos igual van en
+        # adultos.json para que la app los oculte con el PIN.
+        if BLOQUE_NUEVAS_PATH.is_file():
+            known.update(
+                line.split('tvg-id="', 1)[1].split('"', 1)[0]
+                for line in BLOQUE_NUEVAS_PATH.read_text(encoding="utf-8-sig").splitlines()
+                if line.startswith("#EXTINF") and 'tvg-id="' in line
+            )
         unknown = [channel_id for channel_id in document["channels"] if channel_id not in known]
         self.assertEqual([], unknown, "adultos.json no debe inventar identidades")
 
