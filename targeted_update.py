@@ -207,12 +207,26 @@ def _collect_info_updates(
     return updates
 
 
+def _lista2_new_block_ids() -> set[str]:
+    """IDs del bloque manual de señales nuevas: no tienen fila de layout ni orden."""
+    path = update_m3u.LISTA2_NEW_BLOCK_PATH
+    if not path.is_file():
+        return set()
+    return {
+        channel.tvg_id
+        for channel in update_m3u.parse_channels(
+            path.read_text(encoding="utf-8-sig").splitlines()
+        )
+    }
+
+
 def _changed_presentation_orders(
     plan: change_plan.ChangePlan,
     before: dict[str, str],
     after: dict[str, str],
 ) -> dict[str, list[str]]:
     orders: dict[str, list[str]] = {}
+    new_block_ids = _lista2_new_block_ids()
     for path in plan.changed_files:
         if path not in change_plan._PLAYLIST_PATHS:
             continue
@@ -231,6 +245,10 @@ def _changed_presentation_orders(
                 update_m3u.strip_tvvoo_catalog_block(after[path].splitlines())
             )
         ]
+        # Las señales del bloque manual tampoco tienen fila de layout: van al final de
+        # Lista 2 y no deben entrar a ``orders`` (el test de deriva las rechaza).
+        before_ids = [channel_id for channel_id in before_ids if channel_id not in new_block_ids]
+        after_ids = [channel_id for channel_id in after_ids if channel_id not in new_block_ids]
         if before_ids != after_ids:
             orders[path] = after_ids
     return orders

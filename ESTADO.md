@@ -21,7 +21,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   2026-12-02 (`contracts/lista2-espn-no-abren-20261202.json`), y las que miden menos de 1280×720 el
   mismo día (`contracts/lista2-bajo-1280x720-20261202.json`). Ese día también volvieron desde la
   papelera los feeds de canales que ya están en Lista 1 y miden 1280×720
-  (`contracts/lista2-devueltos-desde-papelera-20261202.json`). El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`). Las señales nuevas de paneles (sin las ZX/Z/IXP, ya en Lista 1) viven en `data/lista2-nuevas.m3u` y van al final de Lista 2 con `x-vibem3u-block="nuevas"`; los publicadores las conservan. Todas con logo (sin marca: `lista2/texto-*`).
+  (`contracts/lista2-devueltos-desde-papelera-20261202.json`). El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`). Las señales nuevas de paneles (sin las ZX/Z/IXP, ya en Lista 1) viven en `data/lista2-nuevas.m3u` y van al final de Lista 2 con `x-vibem3u-block="nuevas"`; los publicadores las conservan. No tienen fila de layout ni orden: `presentation-overrides.orders` no las incluye y `targeted_update.py` las excluye de la deriva. Todas con logo (sin marca: `lista2/texto-*`).
 - **Respaldos de CHV**: CHV HD [IP 190.108.91.206] y [IP 190.108.83.69] son respaldo de CHV
   (`backups.json`, 2026-12-04), no canales separados.
 - Adult Swim IXP es respaldo de Adult Swim (`backups.json`), no canal separado.
