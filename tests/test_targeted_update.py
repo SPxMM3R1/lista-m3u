@@ -580,3 +580,32 @@ https://example.test/two.m3u8
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Lista2NewBlockTest(unittest.TestCase):
+    def test_write_playlists_keeps_lista2_new_block(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            external = root / "m3u-externa.m3u"
+            external.write_text("#EXTM3U\n", encoding="utf-8")
+            block = root / "nuevas.m3u"
+            block.write_text(
+                '#EXTM3U\n#EXTINF:-1 tvg-id="Nuevo.1" tvg-logo="x" '
+                'x-vibem3u-block="nuevas",Nueva\nhttp://example.invalid/1.m3u8\n',
+                encoding="utf-8",
+            )
+            lines = [
+                "#EXTM3U",
+                '#EXTINF:-1 tvg-id="A" group-title="Cine",A',
+                "http://example.invalid/a.m3u8",
+            ]
+            original = update_m3u.with_lista2_new_block
+            with patch.object(
+                update_m3u,
+                "with_lista2_new_block",
+                side_effect=lambda value: original(value, block),
+            ), patch.object(update_m3u, "sync_short_playlist_aliases"):
+                targeted_update._write_playlists({external: lines})
+            text = external.read_text(encoding="utf-8")
+            self.assertIn('tvg-id="A"', text)
+            self.assertEqual(text.count('x-vibem3u-block="nuevas"'), 1)
