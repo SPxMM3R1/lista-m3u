@@ -53,7 +53,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - es2 (Movistar/Orange en GitHub Pages) está muerto desde el 2026-11-06; sigue configurado para
   DAZN F1 y Eurosport, pero no aporta.
 - **RWND**: falta probar en la TV la URL nueva del reproductor oficial (el usuario pidió no probar).
-- **Logos HBO y ESPN**: familias al píxel (`docs/decisiones-por-canal.md`); ESPN Premium con letras
+- **Logos HBO, ESPN y Golden**: familias al píxel (`docs/decisiones-por-canal.md`); ESPN Premium con letras
   blancas. No usar logos de `logos/lista2/` para ellos.
 - **Logos**: TNT, Space, Brazzers, Cinecanal, Investigation Discovery, Discovery Channel, Warner Channel
   y Golden usan el mismo archivo en la M3U y en el layout. Desde VibeM3U 0.6.84 manda el
