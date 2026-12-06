@@ -52,7 +52,7 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
   se alinea con `info_lines`.
 - **Sin coletilla de feed en Lista 1** (pedido del usuario, 2026-12-05): el nombre visible no
   lleva país ni feed al final («HBO», no «HBO Latinoamérica»). Excepción: los dos ESPN Premium
-  siguen como «ESPN Premium Chile» y «ESPN Premium Argentina» para distinguirlos. Las filas TvVoo
+  siguen como «ESPN Premium Chile» y «ESPN Premium Argentina» para distinguirlos. Las señales ZX, Z e IXP que van tras su canal (2026-12-06) llevan esa sigla («Telehit ZX») por la misma razón. Las filas TvVoo
   y Highfly conservan su nombre canónico en el texto del M3U (`TVVOO_STREAM_RESOLVER_IDS` busca
   por nombre); solo cambia `displayName` del layout. No usar nombres de
   `PERMANENTLY_REMOVED_CHANNEL_NAME_PATTERNS` (p. ej. «Turquía»): el runner borraría la fila.

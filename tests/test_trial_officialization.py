@@ -12,6 +12,9 @@ OPTIMIZED=json.loads((ROOT/'contracts/logos-optimizados-20261031.json').read_tex
 # Logos editados a pedido del usuario (2026-11-01, History 2 con letras blancas): misma cadena.
 OPTIMIZED.update(json.loads((ROOT/'contracts/logos-editados-20261101.json').read_text(encoding='utf-8'))['logos'])
 
+# Filas que el usuario pasó de Lista 2 a Lista 1 tras su canal (2026-12-06, «ixp»).
+MOVED_TO_LISTA1_20261206={'PublicDirect.5c8f98d3876cb07b0c0884f6'}
+
 class TrialOfficializationTest(unittest.TestCase):
     def test_authorization_is_closed_to_exact_existing_references(self):
         audit=json.loads(AUDIT.read_text(encoding='utf-8'))
@@ -97,7 +100,11 @@ class TrialOfficializationTest(unittest.TestCase):
                     self.assertEqual((source,source_id),runner.EPG_PROGRAMME_SOURCES[tvg_id])
                     self.assertIn((source,source_id),runner.epg_source_chain(tvg_id))
                     row=layout_by_id[tvg_id]
-                    if row['state']=='active':
+                    if row['state']=='active' and tvg_id in MOVED_TO_LISTA1_20261206:
+                        # 2026-12-06: AMC IXP pasó a Lista 1 detrás de AMC (pedido del usuario
+                        # «Los que dice ixp también»), en prueba y con la guía de AMC.
+                        self.assertEqual(('1.m3u',True),(row.get('sourceList'),row.get('trial')))
+                    elif row['state']=='active':
                         # Lista 2 no publica guía; la fila activa vive allí.
                         self.assertEqual('2.m3u',row.get('sourceList'))
                     else:

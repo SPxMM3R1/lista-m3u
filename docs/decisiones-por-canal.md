@@ -141,7 +141,8 @@
 - HBO: familia en `logos/hbo-familia/`, recortada a las letras: `hbo.png` mide 266×110 (las letras HBO
   llenan el archivo), `hbo-2.png` 370×110 y `hbo-plus.png` 345×110 (mismas letras en 0–265 y el sufijo a la
   derecha), y `hbo-family`/`hbo-pop`/`hbo-xtreme` 266×206/194/181 (letras en las filas 0–109, texto desde la
-  fila 123/130/130). VibeM3U ≥ 0.6.94 los trata como familia (letras del mismo alto y en el mismo lugar); no
+  fila 123/130/131; el texto family/POP/XTREME es el de los SVG oficiales de Wikimedia, 2026-12-06,
+  que termina en la última fila para que el recorte no la quite). VibeM3U ≥ 0.6.94 los trata como familia (letras del mismo alto y en el mismo lugar); no
   cambiar estas medidas sin cambiar `LogoFit` en la app. El «2» de HBO 2 es el de `hbo2-usuario-blanco.png`
   suavizado; HBO Plus lleva un «+» de una captura del oficial de 2019. No el rojo `logos/lista2/fdba246778ca.png`.
 - ESPN de Lista 1 al píxel: `espn.png` (ESPN Chile, solo letras), `espn-2.png` a `espn-8.png` y
@@ -224,3 +225,21 @@
   con `group: "Adultos"` y `trial: true` (Brazzers TV, Venus Tv, VENUS RADIO TV, ADULTOS 1–10), junto
   con las 50 de `cdn.adultiptv.net` y `live.mycamtv.com` (sin logo ni EPG; registro
   `contracts/adultos-foros-20261025.json`).
+
+## Señales ZX, Z e IXP en Lista 1 (2026-12-06)
+
+- Pedido del usuario: «Todos los que dice zx pásalos a lista 1 después del canal correspondiente.
+  Ejemplo zxtelehit después del Telehit», luego «Los que dice z haz lo mismo» y «Los que dice ixp
+  también». 16 filas quedan en Lista 1 justo después de su canal, con `trial: true`, el `group` y
+  el logo de su canal, nombre «<canal> ZX/Z/IXP» y en `epg-overrides.json` la guía de su canal
+  (ESPN 5 IXP conserva su guía propia confirmada por fotograma).
+- ZX: Sony Movies, Golden, Golden Edge, AXN, Sony Channel, History Channel 2 y Telehit. Z:
+  Discovery Channel. IXP: ESPN, ESPN 5, ESPN 6, HBO Xtreme, AMC, AXN y USA Network (×2, una es
+  «clone»). Adult Swim IXP no: minutos antes había pasado a respaldo de Adult Swim por pedido. Se reactivaron sus filas del layout (mismo tvg-id y URL del catálogo) y
+  se quitaron sus duplicados de `data/lista2-nuevas.m3u`; las 10 que eran respaldo en
+  `backups.json` dejaron de serlo (ahora son canales visibles).
+- Sin canal correspondiente en Lista 1, siguen en Lista 2: Z Animal Planet, Z Cartoonito,
+  Z Discovery Home Health, Z TCM, Claro Sports 2 IXP, Fox Sports 2 IXP, Golden Premiere 2 IXP,
+  Universal Premiere IXP y Universal Premiere 2 IXP. ID Channel IXP (sería tras Investigation
+  Discovery) no tiene fila en el catálogo: queda en Lista 2 hasta darla de alta. Zona TV Plus no
+  es una señal «Z».
