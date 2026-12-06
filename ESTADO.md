@@ -55,9 +55,8 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **RWND**: falta probar en la TV la URL nueva del reproductor oficial (el usuario pidió no probar).
 - **Logos HBO, ESPN y Golden**: familias al píxel (`docs/decisiones-por-canal.md`); ESPN Premium con letras
   blancas y caja centrada. Sin logos de `logos/lista2/`.
-- **Logos**: TNT, Space, Brazzers, Cinecanal, Investigation Discovery, Discovery Channel, Warner Channel
-  y Golden usan el mismo archivo en la M3U y en el layout. Desde VibeM3U 0.6.84 manda el
-  `logoPath` del layout.
+- **Logos**: manda el `logoPath` del layout (VibeM3U 0.6.84+). 16 PNG se rehicieron desde su SVG de
+  Wikimedia con el mismo lienzo; sin SVG que calce: 13 Cultura, DAZN F1, Cinecanal, DHE, TNT Sports, Sky, Golden.
 - **Logo provisional**: Win Sports (Lista 2) usa `logos/espn-3.png` hasta tener uno propio.
 
 ## Cómo trabaja el usuario (ambos proyectos)
