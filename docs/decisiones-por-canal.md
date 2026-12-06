@@ -154,7 +154,7 @@
   cambia el texto (EDGE de `lista2/9aa8194ea952.png`, PREMIER reescalado de `lista2/brand_golden_premier.png`).
   La app los mide como familia (VibeM3U ≥ 0.7.1). Al cambiar uno, copiar la G, no redibujarla.
 - ESPN Premium (Chile y Argentina): `logos/espn-premium.png` (mismas letras que `espn.png`, pero en blanco: lo pidió el usuario el 2026-12-06; solo cambia el color, el alfa es idéntico) y la caja PREMIUM en
-  `espn-premium-abajo.png`. Las filas «ESPN», «ESPN 1» y «ESPN 2 EE. UU.»
+  `espn-premium-abajo.png` (caja centrada bajo las letras, centro en la columna 196 como en el oficial; 2026-12-06). Las filas «ESPN», «ESPN 1» y «ESPN 2 EE. UU.»
   de Lista 2 usan `logos/espn.png` y `logos/espn-2.png` (antes logos sueltos de `lista2/` y `catalogue/`).
 - Golden: `logos/golden-blanco.png` (círculo con G + «GOLDEN», sin «HD»).
 - Golden Edge (canal 59 de Lista 1 y sus filas): `logos/lista2/9aa8194ea952.png`, logo oficial
