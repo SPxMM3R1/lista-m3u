@@ -53,15 +53,12 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - es2 (Movistar/Orange en GitHub Pages) está muerto desde el 2026-11-06; sigue configurado para
   DAZN F1 y Eurosport, pero no aporta.
 - **RWND**: falta probar en la TV la URL nueva del reproductor oficial (el usuario pidió no probar).
-- **Logos HBO y ESPN Premium**: recortados a las letras para que VibeM3U ≥ 0.6.94 los mida como
-  familia (`docs/decisiones-por-canal.md`). HBO Plus: + de captura.
+- **Logos HBO y ESPN**: familias al píxel (`docs/decisiones-por-canal.md`); ESPN Premium con letras
+  blancas. No usar logos de `logos/lista2/` para ellos.
 - **Logos**: TNT, Space, Brazzers, Cinecanal, Investigation Discovery, Discovery Channel, Warner Channel
   y Golden usan el mismo archivo en la M3U y en el layout. Desde VibeM3U 0.6.84 manda el
   `logoPath` del layout.
-- **Logos ESPN**: las filas usan `logos/espn.png` y `espn-2.png` a `espn-8.png` (letras de ESPN 7
-  al píxel), no logos de `logos/lista2/`, que la app no mide como familia.
-- **Logos provisionales**: Win Sports (dos feeds de Lista 2) usa `logos/espn-3.png`; cambiar cuando
-  haya logo propio.
+- **Logo provisional**: Win Sports (Lista 2) usa `logos/espn-3.png` hasta tener uno propio.
 
 ## Cómo trabaja el usuario (ambos proyectos)
 
