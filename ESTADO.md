@@ -21,7 +21,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   2026-12-02 (`contracts/lista2-espn-no-abren-20261202.json`), y las que miden menos de 1280×720 el
   mismo día (`contracts/lista2-bajo-1280x720-20261202.json`). Ese día también volvieron desde la
   papelera los feeds de canales que ya están en Lista 1 y miden 1280×720
-  (`contracts/lista2-devueltos-desde-papelera-20261202.json`). El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`). Las 435 señales nuevas de paneles que no estaban en Lista 1/2 ni en la papelera viven en `data/lista2-nuevas.m3u` y se pegan al final de Lista 2 con `x-vibem3u-block="nuevas"`; `update_m3u.py` las conserva.
+  (`contracts/lista2-devueltos-desde-papelera-20261202.json`). El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`). Las 438 señales nuevas de paneles que no estaban en Lista 1/2 ni en la papelera viven en `data/lista2-nuevas.m3u` y se pegan al final de Lista 2 con `x-vibem3u-block="nuevas"`; `update_m3u.py` las conserva.
 - **Respaldos de CHV**: CHV HD [IP 190.108.91.206] y CHV HD [IP 190.108.83.69] (114 y 115 de Lista 2 en el
   catálogo) son respaldo de CHV (Lista 1) por pedido del usuario (`backups.json`, 2026-12-04). Salieron de
   Lista 2 a la papelera y no aparecen como canales separados.
