@@ -1,0 +1,75 @@
+Logos oficiales de HBO Family, HBO Pop y HBO Xtreme (reunidos el 2026-12-06)
+=========================================================================
+
+Fuente: Wikimedia Commons. Son copias del logo oficial subidas por usuarios; no
+hay descarga directa de HBO/Warner. Los SVG son los originales de Commons y los
+PNG son el render de Commons a 1920 px de ancho, con fondo transparente.
+
+hbo-family.svg / hbo-family.png
+  https://commons.wikimedia.org/wiki/File:HBO_Family.svg  (512×397, subido 2024-10-06)
+  Según Commons, es el logo en uso desde marzo de 2021 (negro, con el punto de
+  la «i» en rosa). Es el de EE. UU.; no encontré un logo propio de Latinoamérica.
+
+hbo-pop.svg / hbo-pop.png
+  https://commons.wikimedia.org/wiki/File:HBO_Pop.svg  (512×372, 2020-02-02)
+  «Logo del canal de televisión HBO Pop» (Latinoamérica), en negro.
+hbo-pop-latam-blanco.png
+  https://commons.wikimedia.org/wiki/File:Pop_hbo.png  (388×282, 2023-03-28)
+  «HBO pop canal latinoamerica», en blanco. Tiene las mismas proporciones que el SVG.
+
+hbo-xtreme.svg / hbo-xtreme.png
+  https://commons.wikimedia.org/wiki/File:HBO_Xtreme.svg  (512×346, 2020-02-02)
+  «Logo del canal de televisión HBO Xtreme» (Latinoamérica), en negro.
+
+Descartados por viejos: File:HBO_Family_logo.svg (1998–2014),
+File:HBO_Family_(2014).svg, File:HBO_Family_logo.png (2010),
+File:HBO_Family_Logo.png (2015) y File:Hbo_family.png (2017).
+
+Medidas, en px de cada archivo
+------------------------------
+Las razones se toman sobre las letras HBO de cada logo:
+  texto alto / HBO alto, texto ancho / HBO ancho, hueco / HBO alto.
+«Sobra izq./der.» es cuánto le falta al texto para llegar a los bordes de las
+letras HBO, en fracción del ancho de HBO (un número negativo indica que el
+texto se pasa del borde).
+
+                  HBO alto×ancho  texto alto×ancho  hueco  t_alto/HBO  t_ancho/HBO  hueco/HBO  sobra izq./der.
+Family oficial    786×1903        596×1835          106    0,758       0,964        0,135      −0,009 / 0,045
+Family nuestro    110×266          83×252            13    0,755       0,947        0,118       0,023 / 0,030
+Pop oficial       790×1920        454×1047          148    0,575       0,545        0,187       0,219 / 0,235
+Pop LatAm blanco  159×386          91×211            30    0,572       0,547        0,189       0,218 / 0,236
+Pop nuestro       110×266          64×145            20    0,582       0,545        0,182       0,233 / 0,222
+Xtreme oficial    790×1919        351×1665          157    0,444       0,868        0,199       0,025 / 0,107
+Xtreme nuestro    110×266          47×227            22    0,427       0,853        0,200       0,075 / 0,071
+
+En resumen, nuestros PNG ya tienen las proporciones oficiales, con menos de 2
+puntos de diferencia. Lo único distinto:
+  - Family: nuestro hueco es un poco más chico (0,118 contra 0,135) y nuestro
+    texto va centrado. En el oficial, «family» arranca un poco a la izquierda
+    de la H y termina antes del borde de la O.
+  - Xtreme: el oficial va alineado a la izquierda, con la H (le sobra 0,025 a
+    la izquierda y 0,107 a la derecha). El nuestro va centrado (0,075 / 0,071).
+  - Colores: en el oficial, el punto de la «i» de family es rosa y POP es
+    negro o blanco. Nuestro POP es verde.
+
+Qué pasa en la Guía (fila de 60 px de alto, letras HBO de 37 px)
+---------------------------------------------------------------
+  Medidas en el emulador (texto / letras HBO):
+    0.7.2:  family 24/31,2 = 0,77   POP 20/33,1 = 0,60   XTREME 17/35,5 = 0,48   → proporción oficial
+    PR #84: family 17/37  = 0,46   POP 16/37  = 0,43   XTREME 15/37  = 0,41   → texto achicado
+  Con las proporciones oficiales y las letras a 37 px, el logo completo mediría:
+    Family 37 × (1 + 0,135 + 0,758) = 70 px   → no cabe en 60
+    Pop    37 × (1 + 0,187 + 0,575) = 65 px   → no cabe
+    Xtreme 37 × (1 + 0,199 + 0,444) = 61 px   → justo al límite
+  Para que entre en 60 px, las letras HBO pueden medir como máximo ~31,7 px
+  (Family), ~34 px (Pop) y ~36,5 px (Xtreme). Eso es lo que hacía la 0.7.2.
+
+PNG de 2400 px (agregados el 2026-12-06)
+-----------------------------------------
+hbo-family-2400.png (2400×1860), hbo-pop-2400.png (2400×1742) y
+hbo-xtreme-2400.png (2400×1622).
+Commons los rasteriza desde el SVG a 3840 px; después los bajé a 2400 px de
+ancho (LANCZOS). El fondo es transparente y no cambié colores ni recorte.
+hbo-pop-latam-blanco.png se sube tal cual vino de Commons (388×282).
+Ojo: el SVG de Pop es negro, no tiene color. La versión blanca de
+Latinoamérica es la otra.
