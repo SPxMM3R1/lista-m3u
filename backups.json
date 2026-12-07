@@ -14218,6 +14218,66 @@
         }
       ]
     },
+    "PublicDirect.a52c913a30233f55dc54d10c": {
+      "display_name": "TCM",
+      "list": "Lista 2",
+      "number": 125,
+      "group": "Películas",
+      "source_name": "Z TCM [IP 177.234.218.66]",
+      "guide": {
+        "source": "uy1",
+        "source_id": "TCM.uy"
+      },
+      "verified": "2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.f5ff1fc4a352eef23ab8b2de",
+          "display_name": "TCM",
+          "source_name": "@DIG - TCM HD [IP 181.78.14.26]",
+          "from_list": "Lista 2",
+          "from_number": 267,
+          "group": "Películas",
+          "logo": "logos/lista2/9857f32f74d4.png",
+          "url": "http://181.78.14.26:4000/play/a04d/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "TCM.uy"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 4479,
+            "ok": true,
+            "interlaced": true
+          },
+          "audio_corr": 0.692
+        },
+        {
+          "tvg_id": "IPTVOrg.TCMLatinAmerica.us-Chile",
+          "display_name": "TCM",
+          "source_name": "TCM Latin America Chile (1080p)",
+          "from_list": "Lista 2",
+          "from_number": 269,
+          "group": "Sin categoría",
+          "logo": "",
+          "url": "https://streaming.onnethn.com/TCM_HD/playlist.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 4258,
+            "ok": true,
+            "interlaced": false
+          },
+          "audio_corr": 0.927
+        }
+      ]
+    },
     "PublicDirect.70687441d630ed78b80f7044": {
       "display_name": "ESPN 3",
       "list": "Lista 2",
@@ -15297,256 +15357,6 @@
         }
       ]
     },
-    "PublicDirect.a52c913a30233f55dc54d10c": {
-      "display_name": "TCM",
-      "list": "Lista 2",
-      "number": 133,
-      "group": "Películas",
-      "source_name": "Z TCM [IP 177.234.218.66]",
-      "guide": {
-        "source": "uy1",
-        "source_id": "TCM.uy"
-      },
-      "verified": "2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.f5ff1fc4a352eef23ab8b2de",
-          "display_name": "TCM",
-          "source_name": "@DIG - TCM HD [IP 181.78.14.26]",
-          "from_list": "Lista 2",
-          "from_number": 267,
-          "group": "Películas",
-          "logo": "logos/lista2/9857f32f74d4.png",
-          "url": "http://181.78.14.26:4000/play/a04d/index.m3u8",
-          "guide": {
-            "source": "uy1",
-            "source_id": "TCM.uy"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 4479,
-            "ok": true,
-            "interlaced": true
-          },
-          "audio_corr": 0.692
-        },
-        {
-          "tvg_id": "IPTVOrg.TCMLatinAmerica.us-Chile",
-          "display_name": "TCM",
-          "source_name": "TCM Latin America Chile (1080p)",
-          "from_list": "Lista 2",
-          "from_number": 269,
-          "group": "Sin categoría",
-          "logo": "",
-          "url": "https://streaming.onnethn.com/TCM_HD/playlist.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 4258,
-            "ok": true,
-            "interlaced": false
-          },
-          "audio_corr": 0.927
-        }
-      ]
-    },
-    "PublicDirect.d6cca6d4aa23a69d50439c22": {
-      "display_name": "ESPN 2",
-      "list": "Lista 2",
-      "number": 136,
-      "group": "Deportes",
-      "source_name": "ESPN 2 HD [IP 181.224.200.5]",
-      "guide": {
-        "source": "claro-guia",
-        "source_id": "claro:chile:793494"
-      },
-      "verified": "2026-10-25 (2.ª búsqueda): ESPN 2 HD [IP 190.108.83.69] misma señal por audio (0.771); 2026-10-25 (2.ª búsqueda): ESPN 2 [IP 38.87.224.19] misma señal por audio (0.828); 2026-10-25 (2.ª búsqueda): ESPN 2 HD [IP 45.173.231.22] · señal 2 misma señal por audio (0.604); 2026-10-25: ESPN 2 [IP 38.134.250.110] audio dudoso (0.527), respaldo por decisión del usuario; 2026-10-25: ESPN 2 HD [IP 158.172.217.18] audio dudoso (0.41), respaldo por decisión del usuario | 2026-10-28: detector de clones sobre toda Lista 2; pasan solo copias estables (abren al primer intento y graban 60 s), misma resolución y fps que la de Lista 1, audio igual (correlación 342 0,7).; 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.4d0eb277fe4eb7e15a73dd7a",
-          "display_name": "ESPN 2",
-          "source_name": "ESPN 2 HD [IP 190.108.83.69]",
-          "from_list": "Lista 2",
-          "from_number": 256,
-          "group": "Deportes",
-          "logo": "logos/lista2/c5f053da5123.png",
-          "url": "http://190.108.83.69:8000/play/a0an/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:788718"
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 59.94,
-            "kbps": 3190,
-            "ok": true,
-            "interlaced": false
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.b77f1d29fbaf37804e8fc000",
-          "display_name": "ESPN 2",
-          "source_name": "ESPN 2 [IP 38.87.224.19]",
-          "from_list": "Lista 2",
-          "from_number": 808,
-          "group": "Deportes",
-          "logo": "logos/lista2/c5f053da5123.png",
-          "url": "http://38.87.224.19:2220/play/a00u/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:788718"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.29545f73b4791cab07ecb4ed",
-          "display_name": "ESPN 2",
-          "source_name": "ESPN 2 HD [IP 45.173.231.22] · señal 2",
-          "from_list": "Lista 2",
-          "from_number": 818,
-          "group": "Deportes",
-          "logo": "logos/lista2/c5f053da5123.png",
-          "url": "http://45.173.231.22:8000/play/a06p/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:788718"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.4d1dfc5f7e43cb512abcb0fd",
-          "display_name": "ESPN 2",
-          "source_name": "ESPN 2 [IP 38.134.250.110]",
-          "from_list": "Lista 2",
-          "from_number": 189,
-          "group": "Deportes",
-          "logo": "logos/lista2/c5f053da5123.png",
-          "url": "http://38.134.250.110:8000/play/a00r/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:788718"
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 30.0,
-            "kbps": 3230,
-            "ok": true,
-            "interlaced": false
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.21b740ebf12edc120fe22f81",
-          "display_name": "ESPN 2",
-          "source_name": "ESPN 2 HD [IP 158.172.217.18]",
-          "from_list": "Lista 2",
-          "from_number": 239,
-          "group": "Deportes",
-          "logo": "logos/lista2/c5f053da5123.png",
-          "url": "http://158.172.217.18:8000/play/a0ny/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:788718"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.41364d2a9d006e1c2050f21b",
-          "display_name": "ESPN 2",
-          "source_name": "ESPN 2 HD [IP 181.78.211.244]",
-          "from_list": "Lista 2",
-          "from_number": 342,
-          "group": "Deportes",
-          "logo": "logos/lista2/c5f053da5123.png",
-          "url": "http://181.78.211.244:8000/play/a0b3/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 59.94,
-            "kbps": 2183,
-            "ok": true,
-            "interlaced": false
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.ffc0253de60974af959e3220",
-          "display_name": "ESPN 2",
-          "source_name": "ESPN 2 HD [IP 190.60.46.228]",
-          "from_list": "Lista 2",
-          "from_number": 103,
-          "group": "Deportes",
-          "logo": "logos/lista2/c5f053da5123.png",
-          "url": "http://190.60.46.228:8888/play/a062/index.m3u8",
-          "guide": {
-            "source": "uy1",
-            "source_id": "[ESP2LS].ESPN.2.uy"
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 59.94,
-            "kbps": 3190,
-            "ok": true,
-            "interlaced": false
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.7f8acb0c7365f70bc5f07e21",
-          "display_name": "ESPN 2",
-          "source_name": "ESPN 2 [IP 190.61.47.54]",
-          "from_list": "Lista 2",
-          "from_number": 192,
-          "group": "Deportes",
-          "logo": "logos/lista2/c5f053da5123.png",
-          "url": "http://190.61.47.54:8000/play/a005/index.m3u8",
-          "guide": {
-            "source": "ar1",
-            "source_id": "Canal.ESPN.2.(Bolivia).ar"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false
-          }
-        }
-      ]
-    },
     "PublicDirect.f7860545d45db8d5592cd048": {
       "display_name": "TNT",
       "list": "Lista 2",
@@ -15760,6 +15570,196 @@
         }
       ]
     },
+    "PublicDirect.d6cca6d4aa23a69d50439c22": {
+      "display_name": "ESPN 2",
+      "list": "Lista 2",
+      "number": 140,
+      "group": "Deportes",
+      "source_name": "ESPN 2 HD [IP 181.224.200.5]",
+      "guide": {
+        "source": "claro-guia",
+        "source_id": "claro:chile:793494"
+      },
+      "verified": "2026-10-25 (2.ª búsqueda): ESPN 2 HD [IP 190.108.83.69] misma señal por audio (0.771); 2026-10-25 (2.ª búsqueda): ESPN 2 [IP 38.87.224.19] misma señal por audio (0.828); 2026-10-25 (2.ª búsqueda): ESPN 2 HD [IP 45.173.231.22] · señal 2 misma señal por audio (0.604); 2026-10-25: ESPN 2 [IP 38.134.250.110] audio dudoso (0.527), respaldo por decisión del usuario; 2026-10-25: ESPN 2 HD [IP 158.172.217.18] audio dudoso (0.41), respaldo por decisión del usuario | 2026-10-28: detector de clones sobre toda Lista 2; pasan solo copias estables (abren al primer intento y graban 60 s), misma resolución y fps que la de Lista 1, audio igual (correlación 342 0,7).; 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.4d0eb277fe4eb7e15a73dd7a",
+          "display_name": "ESPN 2",
+          "source_name": "ESPN 2 HD [IP 190.108.83.69]",
+          "from_list": "Lista 2",
+          "from_number": 256,
+          "group": "Deportes",
+          "logo": "logos/lista2/c5f053da5123.png",
+          "url": "http://190.108.83.69:8000/play/a0an/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:788718"
+          },
+          "quality": {
+            "height": 720,
+            "width": 1280,
+            "fps": 59.94,
+            "kbps": 3190,
+            "ok": true,
+            "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.b77f1d29fbaf37804e8fc000",
+          "display_name": "ESPN 2",
+          "source_name": "ESPN 2 [IP 38.87.224.19]",
+          "from_list": "Lista 2",
+          "from_number": 808,
+          "group": "Deportes",
+          "logo": "logos/lista2/c5f053da5123.png",
+          "url": "http://38.87.224.19:2220/play/a00u/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:788718"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.29545f73b4791cab07ecb4ed",
+          "display_name": "ESPN 2",
+          "source_name": "ESPN 2 HD [IP 45.173.231.22] · señal 2",
+          "from_list": "Lista 2",
+          "from_number": 818,
+          "group": "Deportes",
+          "logo": "logos/lista2/c5f053da5123.png",
+          "url": "http://45.173.231.22:8000/play/a06p/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:788718"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.4d1dfc5f7e43cb512abcb0fd",
+          "display_name": "ESPN 2",
+          "source_name": "ESPN 2 [IP 38.134.250.110]",
+          "from_list": "Lista 2",
+          "from_number": 189,
+          "group": "Deportes",
+          "logo": "logos/lista2/c5f053da5123.png",
+          "url": "http://38.134.250.110:8000/play/a00r/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:788718"
+          },
+          "quality": {
+            "height": 720,
+            "width": 1280,
+            "fps": 30.0,
+            "kbps": 3230,
+            "ok": true,
+            "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.21b740ebf12edc120fe22f81",
+          "display_name": "ESPN 2",
+          "source_name": "ESPN 2 HD [IP 158.172.217.18]",
+          "from_list": "Lista 2",
+          "from_number": 239,
+          "group": "Deportes",
+          "logo": "logos/lista2/c5f053da5123.png",
+          "url": "http://158.172.217.18:8000/play/a0ny/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:788718"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.41364d2a9d006e1c2050f21b",
+          "display_name": "ESPN 2",
+          "source_name": "ESPN 2 HD [IP 181.78.211.244]",
+          "from_list": "Lista 2",
+          "from_number": 342,
+          "group": "Deportes",
+          "logo": "logos/lista2/c5f053da5123.png",
+          "url": "http://181.78.211.244:8000/play/a0b3/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 720,
+            "width": 1280,
+            "fps": 59.94,
+            "kbps": 2183,
+            "ok": true,
+            "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.ffc0253de60974af959e3220",
+          "display_name": "ESPN 2",
+          "source_name": "ESPN 2 HD [IP 190.60.46.228]",
+          "from_list": "Lista 2",
+          "from_number": 103,
+          "group": "Deportes",
+          "logo": "logos/lista2/c5f053da5123.png",
+          "url": "http://190.60.46.228:8888/play/a062/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "[ESP2LS].ESPN.2.uy"
+          },
+          "quality": {
+            "height": 720,
+            "width": 1280,
+            "fps": 59.94,
+            "kbps": 3190,
+            "ok": true,
+            "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.7f8acb0c7365f70bc5f07e21",
+          "display_name": "ESPN 2",
+          "source_name": "ESPN 2 [IP 190.61.47.54]",
+          "from_list": "Lista 2",
+          "from_number": 192,
+          "group": "Deportes",
+          "logo": "logos/lista2/c5f053da5123.png",
+          "url": "http://190.61.47.54:8000/play/a005/index.m3u8",
+          "guide": {
+            "source": "ar1",
+            "source_id": "Canal.ESPN.2.(Bolivia).ar"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false
+          }
+        }
+      ]
+    },
     "PublicDirect.c239c57686df265bb88b82af": {
       "display_name": "Studio Universal",
       "list": "Lista 2",
@@ -15823,7 +15823,7 @@
     "PublicDirect.fd9760d46756a2caf2496601": {
       "display_name": "ESPN 5",
       "list": "Lista 2",
-      "number": 150,
+      "number": 154,
       "group": "Deportes",
       "source_name": "ESPN 5 HD [IP 181.78.197.59]",
       "guide": {
@@ -15859,7 +15859,7 @@
     "PublicDirect.68f85dd0f314a681d7a5e4d5": {
       "display_name": "Sony Movies",
       "list": "Lista 2",
-      "number": 186,
+      "number": 190,
       "group": "Cine",
       "source_name": "Sony Movies HD [IP 138.59.177.78]",
       "guide": {

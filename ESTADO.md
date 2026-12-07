@@ -11,7 +11,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   archivos; `datos-generados.yml` sube el snapshot. Pendiente: quitar las copias de git (ver PR).
 
 - **Lista 1**: 121 canales, sin coletilla de país en el nombre salvo ESPN Premium Chile/Argentina
-  y 16 clones ZX/Z/IXP volvieron a `backups.json`; no quedan visibles. Orden de
+  y 16 clones ZX/Z/IXP volvieron a `backups.json`; 4 bases Z en Lista 1. Orden de
   grupos: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música y Adultos al final; dentro de cada grupo, las señales en
   español primero. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho con logo propio y guía EPGShare US2; su evento va como título, regla en `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT Sports Premium; luego Sky,
