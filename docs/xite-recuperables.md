@@ -41,7 +41,13 @@ Siguen en Lista 1:
 
 ## Búsqueda diaria
 
-`.github/workflows/buscar-xite.yml` corre todos los días y busca en GitHub código con enlaces
-XITE. Si encuentra algo fuera de este repo, abre o comenta un issue **XITE: posibles señales
-nuevas** con los enlaces. Un agente o el usuario revisa el issue y aplica el procedimiento de
-arriba.
+`.github/workflows/restaurar-xite.yml` corre todos los días:
+
+1. Busca en GitHub los 5 nombres exactos.
+2. Baja los archivos que los mencionan y saca las URLs.
+3. Prueba cada URL dos veces con `ffmpeg`; descarta el feed genérico y las URLs con credenciales.
+4. Si una URL abre, `scripts/restaurar_xite.py` reactiva el canal, agrega la M3U, orden,
+   `stream-overrides.json` y regenera `app-layout`.
+5. Corre las pruebas. Si pasan, abre un PR y lo mergea solo; si fallan, no publica nada.
+
+Si GitHub bloquea el auto-merge, el PR queda abierto para revisión.
