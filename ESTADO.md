@@ -25,6 +25,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **Respaldos de CHV**: CHV HD [IP 190.108.91.206] y [IP 190.108.83.69] son respaldo de CHV
   (`backups.json`, 2026-12-04), no canales separados.
 - Adult Swim IXP es respaldo de Adult Swim (`backups.json`), no canal separado.
+- **Sony**: #187→#186.
 - Respaldos por pedido sin audio: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; la instancia pública se
   retiró) y Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (sin él
