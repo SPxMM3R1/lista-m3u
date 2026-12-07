@@ -14,11 +14,14 @@ SPEC.loader.exec_module(measure)
 class MeasureBackupQualityTest(unittest.TestCase):
     def test_summary_keeps_what_the_app_reads(self):
         self.assertEqual(
-            {"height": 1080, "width": 1920, "fps": 29.97, "kbps": 2600, "ok": True, "interlaced": False},
-            measure.summary({"ok": True, "height": 1080, "width": 1920, "fps": "30000/1001", "kbps": 2600}),
+            {"height": 1080, "width": 1920, "fps": 29.97, "kbps": 2600, "ok": True, "interlaced": False,
+             "audio": "aac", "ac3": True},
+            measure.summary({"ok": True, "height": 1080, "width": 1920, "fps": "30000/1001", "kbps": 2600,
+                             "audio_codec": "aac", "audio_codecs": ["aac", "ac3"]}),
         )
         self.assertEqual(
-            {"height": 0, "width": 0, "fps": 0.0, "kbps": 0, "ok": False, "interlaced": False},
+            {"height": 0, "width": 0, "fps": 0.0, "kbps": 0, "ok": False, "interlaced": False,
+             "audio": "", "ac3": False},
             measure.summary({"ok": False, "fps": "0/0"}),
         )
 
@@ -53,6 +56,25 @@ class MeasureBackupQualityTest(unittest.TestCase):
         self.assertEqual(1900, doc["channels"]["b"]["principal_quality"]["kbps"])
         self.assertFalse(doc["channels"]["b"]["backups"][0]["quality"]["ok"])
         self.assertEqual("2026-10-31 12:00 UTC", doc["quality_measured"])
+
+    def test_published_principal_url_prefers_stream_override(self):
+        with tempfile.TemporaryDirectory() as folder:
+            playlist = Path(folder) / "m3u.m3u"
+            playlist.write_text('#EXTM3U\n#EXTINF:-1 tvg-id="b",AXN\nhttp://x/axn.m3u8\n', encoding="utf-8")
+            streams = {"channels": {"b": {"url": "http://y/axn.m3u8"}, "z": {"url": "http://y/z.m3u8"}}}
+            self.assertEqual({"b": "http://y/axn.m3u8"}, measure.published_principal_urls(playlist, streams))
+
+    def test_apply_keeps_last_good_measurement_after_one_failure(self):
+        good = {"height": 1080, "width": 1920, "fps": 30.0, "kbps": 1900, "ok": True}
+        bad = {"height": 0, "width": 0, "fps": 0.0, "kbps": 0, "ok": False}
+        doc = {"channels": {"b": {"display_name": "AXN", "principal_quality": good, "backups": []}}}
+        measure.apply(doc, {"b": bad}, "2026-12-07 09:15 UTC")
+        quality = doc["channels"]["b"]["principal_quality"]
+        self.assertEqual((1, good), (quality["fails"], quality["last_ok"]))
+        measure.apply(doc, {"b": bad}, "2026-12-08 09:15 UTC")
+        self.assertEqual(2, doc["channels"]["b"]["principal_quality"]["fails"])
+        measure.apply(doc, {"b": good}, "2026-12-09 09:15 UTC")
+        self.assertEqual(good, doc["channels"]["b"]["principal_quality"])
 
 
 if __name__ == "__main__":

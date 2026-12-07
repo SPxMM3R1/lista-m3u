@@ -1,7 +1,10 @@
 name: Medir calidad de respaldos
 
 # 2026-10-31: mide el principal y cada copia de backups.json (alto, fps, bitrate, si abre) para
-# las barras del selector de respaldos de VibeM3U. Solo toca backups.json.
+# las barras del selector de respaldos de VibeM3U.
+# 2026-12-07: también guarda el audio (AC3), ordena las copias por calidad y, si una copia le gana
+# claro a la principal dos mediciones seguidas, la fija en stream-overrides.json y la publica
+# (scripts/backup_ranking.py).
 on:
   schedule:
     - cron: "15 9 * * *"
@@ -33,26 +36,70 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
 
       - name: Medir
-        run: python scripts/measure_backup_quality.py --save "$RUNNER_TEMP/calidad.json"
+        run: python scripts/measure_backup_quality.py --save "$RUNNER_TEMP/calidad.json" --changed "$RUNNER_TEMP/cambiados.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calidad
+          path: ${{ runner.temp }}/calidad.json
+          retention-days: 3
+
+  publicar:
+    # 2026-12-07: la medición también ordena las versiones y puede cambiar la principal de un canal
+    # (stream-overrides.json + listas). Se publica con el mismo candado que los demás publicadores
+    # de listas; medir (40 min) no lo toma.
+    needs: medir
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: m3u-publisher
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: calidad
+          path: ${{ runner.temp }}
 
       - name: Publicar si cambió
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- backups.json)" ]; then
-            echo "Sin cambios."
-            exit 0
-          fi
           git config user.name "Actualizador de respaldos"
           git config user.email "m3u-bot@users.noreply.github.com"
-          git add backups.json
-          git commit -m "Mide calidad de respaldos en backups.json [skip ci]"
+          files=(backups.json stream-overrides.json m3u.m3u m3u-externa.m3u 1.m3u 2.m3u resolver-catalog.json)
+          pulled=""
           for attempt in 1 2 3; do
-            if git push origin HEAD:main; then exit 0; fi
+            python scripts/measure_backup_quality.py --apply "$RUNNER_TEMP/calidad.json" --changed "$RUNNER_TEMP/cambiados.txt"
+            changed=$(tr '\n' ' ' < "$RUNNER_TEMP/cambiados.txt")
+            if [ -n "${changed// }" ]; then
+              # Igual que «promover respaldo» desde la app: la señal nueva entra ya a las listas.
+              if [ -z "$pulled" ]; then python datos_release.py pull; pulled=1; fi
+              python targeted_update.py --mode stream --channel-ids $changed \
+                || echo "Aviso: la señal se fijó pero no se validó; la publica el runner"
+            fi
+            if [ -z "$(git status --porcelain -- "${files[@]}")" ]; then
+              echo "Sin cambios."
+              exit 0
+            fi
+            git add -A -- "${files[@]}"
+            message="Mide y ordena respaldos por calidad en backups.json"
+            if [ -n "${changed// }" ]; then message="$message; principal nueva: $changed"; fi
+            git commit -q -m "$message [skip ci]"
+            if git push origin HEAD:main; then
+              if [ -n "$pulled" ]; then python datos_release.py push-changed; fi
+              exit 0
+            fi
             git fetch origin main
-            git reset --hard origin/main
-            python scripts/measure_backup_quality.py --apply "$RUNNER_TEMP/calidad.json"
-            git add backups.json
-            git commit -m "Mide calidad de respaldos en backups.json [skip ci]" || exit 0
+            git reset -q --hard origin/main
           done
           echo "No se pudo publicar después de 3 intentos."
           exit 1
