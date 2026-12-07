@@ -49,7 +49,9 @@ class EpgOverrides20261123Test(unittest.TestCase):
         self.assertIn("IPTVOrg.ESPNPremium.ar-HD", scope)
         # 2026-12-01: ESPN 8 The Ocho entra a Lista 1 (sin guía todavía).
         # 2026-12-02: Sky Sports Main Event UHD Reino Unido salió de Lista 1 por papelera desde la app.
-        self.assertEqual(105, len(scope))
+        # 2026-12-07: 5 clones pasan a respaldo (PR #62), entran 4 bases Z (PR #63) y salen 5 XITE
+        # sin feed propio (PR #64).
+        self.assertEqual(99, len(scope))
 
 
 if __name__ == "__main__":

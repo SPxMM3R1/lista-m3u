@@ -30,8 +30,8 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; la instancia pública se
   retiró) y Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (sin él
   «Please reinstall the addon»; Premium se pega en cada TV). Nauta y M6Foot no existen.
-- La app lee `data/app-layout.json` (solo filas activas y ocultas, ~50 KB; el layout completo
-  tiene ~16.000 filas casi todas borradas).
+- La app lee `data/app-layout.json` (activas y ocultas); el layout completo tiene ~16.000 filas
+  casi todas borradas, `order` 1..N sin repetir.
 
 ## Guía (EPG)
 
