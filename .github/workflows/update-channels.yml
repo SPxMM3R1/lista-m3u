@@ -240,11 +240,13 @@ jobs:
         run: |
           set +e
           exit_code=0
-          check_raw() {
+          # Se baja a un archivo y luego se revisa: con `curl | head` el shell de Actions (pipefail)
+          # marcaba error cuando head cerraba el tubo antes de que curl terminara (curl: (23)).
+          check_url() {
             local tmp status
             tmp="$(mktemp)"
-            if ! curl --fail --silent --show-error --location --max-time 30 \
-              "$RAW_BASE/$1?health=$GITHUB_RUN_ID" --output "$tmp"; then
+            if ! curl --fail --silent --show-error --location --max-time 30 --retry 3 \
+              "$1" --output "$tmp"; then
               rm -f "$tmp"
               return 1
             fi
@@ -253,11 +255,12 @@ jobs:
             rm -f "$tmp"
             return "$status"
           }
+          check_raw() { check_url "$RAW_BASE/$1?health=$GITHUB_RUN_ID" "$2"; }
           check_raw m3u.m3u '#EXTM3U' || exit_code=1
           check_raw m3u-externa.m3u '#EXTM3U' || exit_code=1
           check_raw 1.m3u '#EXTM3U' || exit_code=1
           check_raw 2.m3u '#EXTM3U' || exit_code=1
-          curl --fail --silent --show-error --location --max-time 30 "https://github.com/$GITHUB_REPOSITORY/releases/download/datos/channel-catalog.m3u" | head -c 8 | grep -q '#EXTM3U' || exit_code=1
+          check_url "https://github.com/$GITHUB_REPOSITORY/releases/download/datos/channel-catalog.m3u" '#EXTM3U' || exit_code=1
           check_raw resolver-catalog.json '"schemaVersion"[[:space:]]*:[[:space:]]*1' || exit_code=1
           check_raw channel-health-state.json '"schema"[[:space:]]*:[[:space:]]*1' || exit_code=1
           check_raw run-state.json '"schema"[[:space:]]*:[[:space:]]*2' || exit_code=1
