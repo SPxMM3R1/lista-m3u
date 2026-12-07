@@ -139,8 +139,8 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
 
 - `docs/decisiones-por-canal.md`: decisiones vigentes de canales puntuales (buscar por nombre o
   tvg-id antes de tocar un canal).
-- XITE caídos: `data/xite-recuperables.json` y `docs/xite-recuperables.md`; buscar feed propio y
-  verificar dos veces antes de restaurar.
+- XITE caídos: `data/xite-recuperables.json` y `docs/xite-recuperables.md`; el workflow
+  `restaurar-xite.yml` busca, verifica dos veces y auto-mergea con pruebas; a mano, igual.
 - `docs/epg.md` (fuentes, overrides, alertas), `docs/respaldos.md`, `docs/tvvoo.md`.
 - `VIBEM3U_ID_CONTRACT_EPG_LOGOS.md`, `RESOLVER_RECIPE_CONTRACT.md`, `TVVOO_UK_EQUIVALENCIAS.md`,
   `LOCAL_CATALOG_EDITOR.md`, `PRODUCT.md`, `README.md`.

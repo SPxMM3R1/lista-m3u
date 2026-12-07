@@ -1,0 +1,104 @@
+name: Restaurar señales XITE
+
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: xite-auto
+  cancel-in-progress: false
+
+jobs:
+  restaurar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+
+      - name: Buscar, validar y restaurar
+        id: buscar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/buscar_xite.py
+
+      - name: Probar cambios
+        id: pruebas
+        run: |
+          if git diff --quiet; then
+            echo "cambios=false" >> "$GITHUB_OUTPUT"
+            echo "Sin cambios."
+            exit 0
+          fi
+          echo "cambios=true" >> "$GITHUB_OUTPUT"
+          python -m unittest \
+            tests.test_docs_size \
+            tests.test_adultos_json \
+            tests.test_backups_json \
+            tests.test_channel_quality_backups \
+            tests.test_refresh_backup_numbers \
+            tests.test_app_layout
+          node --test tests/derived-drift.test.mjs
+
+      - name: Publicar PR y auto-merge
+        if: steps.pruebas.outputs.cambios == 'true'
+        env:
+          BRANCH: xite-auto-${{ github.run_id }}
+        run: |
+          git config user.name "SPxMM3R1"
+          git config user.email "sp4mm3r@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m "feat(xite): restaura feed propio validado [skip ci]"
+          git push origin "$BRANCH"
+
+      - name: Auto-merge
+        if: steps.pruebas.outputs.cambios == 'true'
+        uses: actions/github-script@v7
+        env:
+          BRANCH: xite-auto-${{ github.run_id }}
+        with:
+          script: |
+            const branch = process.env.BRANCH;
+            const { data: pr } = await github.rest.pulls.create({
+              ...context.repo,
+              head: branch,
+              base: "main",
+              title: "feat(xite): restaura feed propio validado",
+              body: [
+                "Restauración automática de XITE.",
+                "",
+                "La URL fue validada dos veces con ffmpeg y las pruebas del repo pasaron",
+                "antes de abrir este PR. Se mergea solo si la rama lo permite.",
+                "",
+                "Registro: `data/xite-recuperables.json`."
+              ].join("\n")
+            });
+            try {
+              await github.rest.pulls.merge({
+                ...context.repo,
+                pull_number: pr.number,
+                merge_method: "merge"
+              });
+              core.info(`PR #${pr.number} mergeado.`);
+            } catch (error) {
+              core.warning(`PR #${pr.number} quedó abierto: ${error.message}`);
+            }
