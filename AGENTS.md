@@ -114,7 +114,9 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
   ESPN y deportivos, si en ambas pasadas daban el mismo evento en vivo no cuenta. Máximo 4 señales HD
   a la vez. Al pasar un principal a respaldo hereda sus respaldos.
 - Medición de calidad: `tools/probe_bitrate.py` (variante HLS mayor; fps = cuadros decodificados).
-  `backup-quality.yml` escribe `quality` en `backups.json`: no borrar esos campos a mano.
+  `backup-quality.yml` escribe `quality` en `backups.json`: no borrar esos campos a mano. Desde
+  2026-12-07 también ordena las copias y puede cambiar la principal (`scripts/backup_ranking.py`,
+  ver `docs/respaldos.md`); `"orden_fijo": true` en un canal lo deja como está.
 
 ## Automatización (workflows)
 

@@ -9,6 +9,11 @@ dibuja una barra por señal cuyo alto es su bitrate. Este script mide el princip
   ``{"height", "width", "fps", "kbps", "ok"}`` (``ok`` = abrió y se pudo medir);
 - ``quality_measured``: fecha y hora UTC de la medición.
 
+Desde 2026-12-07 también guarda el audio (``audio``: códec de la primera pista, ``ac3``: alguna
+pista AC3/E-AC3) y, después de medir, ordena las versiones de cada canal por calidad y cambia la
+principal cuando corresponde (``scripts/backup_ranking.py``; la URL nueva va a
+``stream-overrides.json`` y los tvg-id cambiados a ``--changed``).
+
 Uso: ``python scripts/measure_backup_quality.py`` (mide y escribe) o
 ``--save resultados.json`` / ``--apply resultados.json`` para volver a escribir una medición
 ya hecha (el workflow lo usa si otro commit cambió backups.json mientras medía).
@@ -29,8 +34,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import probe_bitrate  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "scripts"))
+import backup_ranking  # noqa: E402
+
 BACKUPS_PATH = ROOT / "backups.json"
 PLAYLIST_PATH = ROOT / "m3u.m3u"
+STREAMS_PATH = ROOT / "stream-overrides.json"
 ATTR = re.compile(r'(\S+?)="([^"]*)"')
 
 
@@ -50,6 +59,23 @@ def principal_urls(path: Path) -> dict[str, str]:
     return urls
 
 
+def published_principal_urls(path: Path = PLAYLIST_PATH, streams: dict | None = None) -> dict[str, str]:
+    """URL de cada principal directa: la fijada en stream-overrides.json manda sobre la de la lista
+    (el runner la aplica en la corrida siguiente)."""
+    urls = principal_urls(path)
+    fixed = (streams or {}).get("channels", {})
+    for key in urls:
+        if isinstance(fixed.get(key), dict) and fixed[key].get("url"):
+            urls[key] = fixed[key]["url"]
+    return urls
+
+
+def audio_fields(result: dict) -> dict:
+    codecs = [str(codec).lower() for codec in result.get("audio_codecs") or [] if codec]
+    first = str(result.get("audio_codec") or (codecs[0] if codecs else "")).lower()
+    return {"audio": first, "ac3": any(codec in backup_ranking.AC3_CODECS for codec in codecs + [first])}
+
+
 def summary(result: dict) -> dict:
     """Lo que lee la app: alto, ancho, fps, kbps y si abrió."""
     # Cuadros reales medidos (paquetes de video por segundo); si no, lo que declara ffprobe.
@@ -61,6 +87,7 @@ def summary(result: dict) -> dict:
             "kbps": int(result.get("kbps") or 0),
             "ok": bool(result.get("ok") and result.get("height")),
             "interlaced": bool(result.get("interlaced")),
+            **audio_fields(result),
         }
     fps = 0.0
     text = str(result.get("fps") or "0")
@@ -77,6 +104,7 @@ def summary(result: dict) -> dict:
         "kbps": int(result.get("kbps") or 0),
         "ok": ok,
         "interlaced": bool(result.get("interlaced")),
+        **audio_fields(result),
     }
 
 
@@ -101,19 +129,29 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
     written = 0
     for key, entry in backups.get("channels", {}).items():
         if key in results:
-            entry["principal_quality"] = results[key]
+            entry["principal_quality"] = backup_ranking.carry_failures(entry.get("principal_quality"), results[key])
             written += 1
         else:
             entry.pop("principal_quality", None)
         for copy in entry.get("backups", []):
             if copy["tvg_id"] in results:
-                copy["quality"] = results[copy["tvg_id"]]
+                copy["quality"] = backup_ranking.carry_failures(copy.get("quality"), results[copy["tvg_id"]])
                 written += 1
     backups["quality_measured"] = measured_at
     fields = backups.setdefault("fields", {})
     fields["principal_quality / backups[].quality"] = (
-        "Medición de la señal (variante HLS mayor): height, width, fps, kbps y ok (abrió y se "
-        "midió). La app VibeM3U dibuja con esto las barras del selector de respaldos."
+        "Medición de la señal (variante HLS mayor): height, width, fps, kbps, ok (abrió y se "
+        "midió), audio (códec de la primera pista) y ac3 (alguna pista AC3/E-AC3); si no abrió, "
+        "fails (fallas seguidas) y last_ok (última medición buena). La app VibeM3U dibuja con esto "
+        "las barras del selector de respaldos."
+    )
+    fields["backups[] (orden)"] = (
+        "La medición diaria ordena las copias por calidad (scripts/backup_ranking.py): abre, audio, "
+        "AC3 con 720p o más, alto, fps, progresivo y Mbps."
+    )
+    fields["candidata"] = (
+        "Copia que le ganó a la principal en la última medición; a la segunda seguida pasa a ser "
+        "la principal (URL en stream-overrides.json). orden_fijo: true lo impide."
     )
     fields["quality_measured"] = "Fecha y hora UTC de la última medición (scripts/measure_backup_quality.py)."
     return written
@@ -124,17 +162,25 @@ def write(backups: dict) -> None:
     BACKUPS_PATH.write_bytes(text.replace("\n", "\r\n").encode("utf-8"))
 
 
+def write_streams(streams: dict) -> None:
+    STREAMS_PATH.write_text(json.dumps(streams, indent=2, ensure_ascii=False) + "\n",
+                            encoding="utf-8", newline="\n")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--save", help="guarda también los resultados en este archivo")
     parser.add_argument("--apply", help="no mide: escribe los resultados de este archivo")
+    parser.add_argument("--changed", help="escribe aquí los tvg-id cuya principal cambió (uno por línea)")
     args = parser.parse_args()
     backups = json.loads(BACKUPS_PATH.read_text(encoding="utf-8"))
+    streams = json.loads(STREAMS_PATH.read_text(encoding="utf-8"))
+    urls = published_principal_urls(PLAYLIST_PATH, streams)
     if args.apply:
         saved = json.loads(Path(args.apply).read_text(encoding="utf-8"))
         results, measured_at = saved["results"], saved["measured_at"]
     else:
-        results = measure(targets(backups, principal_urls(PLAYLIST_PATH)))
+        results = measure(targets(backups, urls))
         measured_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         if args.save:
             Path(args.save).write_text(
@@ -142,9 +188,15 @@ def main() -> int:
                 encoding="utf-8",
             )
     written = apply(backups, results, measured_at)
+    changed = backup_ranking.order_all(backups, urls, streams, measured_at)
     write(backups)
+    if changed:
+        write_streams(streams)
+    if args.changed:
+        Path(args.changed).write_text("".join(f"{key}\n" for key in changed), encoding="utf-8")
     ok = sum(1 for value in results.values() if value["ok"])
     print(f"backups.json: {written} señales con medición ({ok} abrieron), {measured_at}")
+    print(f"Principal cambiada por mejor versión: {', '.join(changed) or 'ninguna'}")
     return 0
 
 

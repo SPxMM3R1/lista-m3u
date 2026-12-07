@@ -80,6 +80,9 @@ def probe(item):
                           fps=video.get("avg_frame_rate"), video_codec=video.get("codec_name"))
         if audio:
             result.update(audio_codec=audio.get("codec_name"), audio_channels=audio.get("channels"))
+        # 2026-12-07: todas las pistas de audio (una versión con AC3 va primero en backups.json).
+        result["audio_codecs"] = sorted({s.get("codec_name") for s in info.get("streams", [])
+                                         if s.get("codec_type") == "audio" and s.get("codec_name")})
         packets = json.loads(run(["ffprobe", "-v", "error", "-read_intervals", f"%+{SECONDS}",
                                   "-show_entries", "packet=size,pts_time",
                                   "-of", "json", url]) or "{}").get("packets", [])
