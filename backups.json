@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "description": "Copias (casi todas de Lista 2) que respaldan a un canal de Lista 1: misma señal, confirmada con captura. Esas copias ya no se publican en Lista 2; la app las prueba en orden si la señal principal falla.",
   "fields": {
     "channels.<clave>": "tvg-id del canal principal en Lista 1 (la identidad estable; el número puede cambiar).",
@@ -699,6 +699,28 @@
             "fps": 59.94,
             "kbps": 3588,
             "ok": true,
+            "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.3c93c3a97d11cf503ad2345f",
+          "display_name": "ESPN IXP",
+          "source_name": "ESPN 1 IXP [IP 138.59.177.78]",
+          "from_list": "Lista 1",
+          "from_number": 22,
+          "group": "Deportes",
+          "logo": "logos/espn.png",
+          "url": "http://138.59.177.78:9999/play/a003/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
             "interlaced": false
           }
         }
@@ -1579,6 +1601,28 @@
             "fps": 59.94,
             "kbps": 2233,
             "ok": true,
+            "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.effbe7a65381e6ac04591e58",
+          "display_name": "ESPN 5 IXP",
+          "source_name": "ESPN 5-IXP [IP 138.59.177.78]",
+          "from_list": "Lista 1",
+          "from_number": 27,
+          "group": "Deportes",
+          "logo": "logos/espn-5.png",
+          "url": "http://138.59.177.78:9999/play/a07x/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
             "interlaced": false
           }
         }
@@ -5899,6 +5943,28 @@
             "ok": true,
             "interlaced": true
           }
+        },
+        {
+          "tvg_id": "PublicDirect.5c8f98d3876cb07b0c0884f6",
+          "display_name": "AMC IXP",
+          "source_name": "AMC-IXP [IP 138.59.177.78]",
+          "from_list": "Lista 1",
+          "from_number": 63,
+          "group": "Cine",
+          "logo": "logos/amc-blanco.png",
+          "url": "http://138.59.177.78:9999/play/a08o/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false
+          }
         }
       ],
       "principal_quality": {
@@ -7851,6 +7917,28 @@
             "kbps": 3414,
             "ok": true,
             "interlaced": true
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.5a22443a3f672adf92312ddb",
+          "display_name": "AXN IXP",
+          "source_name": "AXN-IXP [IP 138.59.177.78]",
+          "from_list": "Lista 1",
+          "from_number": 73,
+          "group": "Series",
+          "logo": "logos/catalogue/axnlatinamerica-us.png",
+          "url": "http://138.59.177.78:9999/play/a085/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false
           }
         }
       ],
@@ -10020,6 +10108,28 @@
           "guide": {
             "source": "claro-guia",
             "source_id": "claro:colombia:790564"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.36857621e77d520e601badcf",
+          "display_name": "Discovery Channel Z",
+          "source_name": "Z DISCOVERY CHANNEL [IP 177.234.218.66]",
+          "from_list": "Lista 1",
+          "from_number": 83,
+          "group": "Documentales",
+          "logo": "logos/lista2/85d1bdbc581b.png",
+          "url": "http://177.234.218.66:8084/play/a09l/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
           },
           "quality": {
             "height": 0,

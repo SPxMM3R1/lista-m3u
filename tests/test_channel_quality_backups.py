@@ -101,9 +101,8 @@ class EspnChilePlacementTest(unittest.TestCase):
             target_index = order.index(self.TARGET_ID)
             if playlist_name != "channel-catalog.m3u":
                 # 2026-11-07: el ESPN 2 de Lista 1 pasa a ser la señal 45.173.231.22 (intercambio pedido por el usuario).
-                # 2026-12-06: ESPN IXP entra entre ESPN y ESPN 2 (pedido del usuario).
-                self.assertEqual("PublicDirect.3c93c3a97d11cf503ad2345f", order[target_index + 1])
-                self.assertEqual("PublicDirect.42095e66e7aa9b52a50125ae", order[target_index + 2])
+                # 2026-12-07: ESPN IXP pasó a respaldo («1 y 5»); ESPN 2 vuelve a ir después de ESPN.
+                self.assertEqual("PublicDirect.42095e66e7aa9b52a50125ae", order[target_index + 1])
             if playlist_name == "channel-catalog.m3u":
                 # El catálogo vive en el release y el runner le aplica `names` después de las
                 # pruebas: un cambio de nombre no puede exigirlo antes de regenerarlo (2026-12-05).
@@ -129,7 +128,7 @@ class Espn2PlacementTest(unittest.TestCase):
         # 2026-11-04: corrido +1 por CNN en Lista 1 (18).
         # 2026-11-14: corrido +1 por Star TVE en Lista 1 (20).
         # 2026-11-22: reorden aprobado (Deportes abre con ESPN 1–7).
-        # 2026-12-06: ESPN IXP entra justo después de ESPN (pedido del usuario): ESPN 2 pasa a 23.
+        # 2026-12-07: ESPN IXP pasó a respaldo («1 y 5»); ESPN 2 queda justo después de ESPN.
         self.assertEqual(23, target["number"])
         self.assertEqual(21, espn["number"])
         self.assertEqual("ESPN 2", target["displayName"])
@@ -149,9 +148,8 @@ class Espn2PlacementTest(unittest.TestCase):
         old = next(row for row in layout["channels"] if row.get("tvgId") == self.OLD_ID)
         self.assertEqual("active", old["state"])
         self.assertFalse(any("ESPN2.co@Direct181" in row.get("backupm3u", []) for row in rows))
-        # 2026-12-06: ESPN IXP va entre ESPN y ESPN 2 (pedido del usuario).
-        self.assertEqual("ESPN IXP", ordered[ordered.index(espn) + 1].get("displayName"))
-        self.assertEqual(target, ordered[ordered.index(espn) + 2])
+        # 2026-12-07: sin ESPN IXP, ESPN 2 queda inmediatamente después de ESPN.
+        self.assertEqual(target, ordered[ordered.index(espn) + 1])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
 
         presentation = json.loads((ROOT / "presentation-overrides.json").read_text(encoding="utf-8"))
@@ -160,9 +158,8 @@ class Espn2PlacementTest(unittest.TestCase):
             order = presentation["orders"][playlist_name]
             target_index = order.index(self.TARGET_ID)
             if playlist_name != "channel-catalog.m3u":
-                # 2026-12-06: ESPN IXP entre ESPN y ESPN 2 (pedido del usuario).
-                self.assertEqual("PublicDirect.3c93c3a97d11cf503ad2345f", order[target_index - 1])
-                self.assertEqual(self.ESPN_ID, order[target_index - 2])
+                # 2026-12-07: sin ESPN IXP, ESPN 2 queda inmediatamente después de ESPN.
+                self.assertEqual(self.ESPN_ID, order[target_index - 1])
             if playlist_name == "channel-catalog.m3u":
                 # El catálogo vive en el release y el runner le aplica `names` después de las
                 # pruebas: un cambio de nombre no puede exigirlo antes de regenerarlo (2026-12-05).

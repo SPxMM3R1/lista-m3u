@@ -239,6 +239,7 @@
   se quitaron sus duplicados de `data/lista2-nuevas.m3u`; las 10 que eran respaldo en
   `backups.json` dejaron de serlo (ahora son canales visibles).
 - 2026-12-06 (pedido «revisa cuáles son clones»): 11 de las 16 vuelven a `backups.json` y salen de Lista 1: los 10 que ya eran respaldo y ESPN 6 IXP (confirmado por video). Quedan visibles ESPN IXP, ESPN 5 IXP, AMC IXP, AXN IXP y Discovery Channel Z: la comparación de 30 s no los confirmó clones.
+- 2026-12-07 (pedido «1 y 5»): ESPN IXP, ESPN 5 IXP, AMC IXP, AXN IXP y Discovery Channel Z también vuelven a `backups.json` y salen de Lista 1, aunque la comparación de 30 s no los había confirmado como clones.
 - Sin canal correspondiente en Lista 1, siguen en Lista 2: Z Animal Planet, Z Cartoonito,
   Z Discovery Home Health, Z TCM, Claro Sports 2 IXP, Fox Sports 2 IXP, Golden Premiere 2 IXP,
   Universal Premiere IXP y Universal Premiere 2 IXP. ID Channel IXP (sería tras Investigation
