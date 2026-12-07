@@ -10,7 +10,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   en el release `datos` (`datos_release.py`), no en git. Los escritores ya no commitean esos
   archivos; `datos-generados.yml` sube el snapshot. Pendiente: quitar las copias de git (ver PR).
 
-- **Lista 1**: 121 canales, sin coletilla de país en el nombre salvo ESPN Premium Chile/Argentina
+- **Lista 1**: 99 canales, sin coletilla de país en el nombre salvo ESPN Premium Chile/Argentina
   y 16 clones ZX/Z/IXP volvieron a `backups.json`; 4 bases Z en Lista 1. Orden de
   grupos: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música y Adultos al final; dentro de cada grupo, las señales en
@@ -25,12 +25,11 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **Respaldos de CHV**: CHV HD [IP 190.108.91.206] y [IP 190.108.83.69] son respaldo de CHV
   (`backups.json`, 2026-12-04), no canales separados.
 - Adult Swim IXP es respaldo de Adult Swim (`backups.json`), no canal separado.
-- **Sony**: #187→#186.
+- **XITE**: 5 caídos en `data/xite-recuperables.json`; Hits y Rock siguen.
 - Respaldos por pedido sin audio: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; la instancia pública se
   retiró) y Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (sin él
   «Please reinstall the addon»; Premium se pega en cada TV). Nauta y M6Foot no existen.
-  Papacito: 403 sin token (2026-12).
 - La app lee `data/app-layout.json` (solo filas activas y ocultas, ~50 KB; el layout completo
   tiene ~16.000 filas casi todas borradas).
 
