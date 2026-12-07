@@ -51,7 +51,7 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
 
 ## Pruebas y commits
 
-- Antes de commitear: `python -m unittest discover -s tests -p "test_*.py"` (484 pruebas, 7
+- Antes de commitear: `python -m unittest discover -s tests -p "test_*.py"` (491 pruebas, 7
   omitidas) y `node --test tests/*.mjs` (66 pruebas). Las pruebas solo usan la biblioteca estándar
   (el CI no instala PIL ni otras).
 - Validar el editor sin tocar el repo: `python scripts/build_site_data.py --output <carpeta temp>`.
@@ -65,6 +65,8 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
 
 ## Cómo hacer cambios editoriales
 
+- `order` del layout = posición de la fila (1..N, sin repetir ni huecos; incluye borradas y
+  ocultas): al mover o activar filas, renumerar todo y volver a sellar.
 - Layout, selección y presentación se generan con `editor-core` y se publican en un solo commit;
   `tests/test_editorial_consistency.py` exige que declaren los mismos proveedores activos.
 - Los órdenes de `presentation-overrides.json` salen del layout (`buildPresentationOverrides`):
