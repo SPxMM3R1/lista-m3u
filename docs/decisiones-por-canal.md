@@ -242,6 +242,7 @@
 - 2026-12-07 (pedido «1 y 5»): ESPN IXP, ESPN 5 IXP, AMC IXP, AXN IXP y Discovery Channel Z también vuelven a `backups.json` y salen de Lista 1, aunque la comparación de 30 s no los había confirmado como clones.
 - 2026-12-07 (pedido «1 y revisa duplicados»): las 4 Z de Lista 2 son el mismo feed e identidad de catálogo que Animal Planet, Cartoonito, Discovery Home & Health y TCM. Se dieron de alta esas bases en Lista 1 al final (122–125) y se sacaron los Z duplicados de Lista 2.
 - 2026-12-07 (auditoría de identidades): no hay `tvg-id` duplicados en Lista 1, Lista 2 ni papelera. Se sacó el ESPN de Lista 2 (#139) porque usa la misma URL que `ESPN.co@Direct181` de Lista 1. Los 5 XITE comparten el feed general de Rakuten a propósito (no hay feeds por canal).
+- 2026-12-07 (pedido «analiza la lista 2 y manda a papelera los que no abran»): se probaron los 476 canales dos veces con ffmpeg y los fallos con ffprobe; 210 no abrieron (6 con fila, 204 del bloque) y salieron. Registro: `contracts/lista2-caidos-20261207.json`. Disney Jr se salvó por ffprobe.
 - Sin canal correspondiente en Lista 1, siguen en Lista 2: Z Animal Planet, Z Cartoonito,
   Z Discovery Home Health, Z TCM, Claro Sports 2 IXP, Fox Sports 2 IXP, Golden Premiere 2 IXP,
   Universal Premiere IXP y Universal Premiere 2 IXP. ID Channel IXP (sería tras Investigation

@@ -1,0 +1,2317 @@
+{
+  "schema": 1,
+  "date": "2026-12-07",
+  "description": "Canales de Lista 2 que no abrieron en dos pasadas ffmpeg (y ffprobe sin streams); se sacaron de la lista. Filas con layout quedan deleted; el resto salio de data/lista2-nuevas.m3u.",
+  "channels": [
+    {
+      "tvg_id": "IPTVOrg.AlJazeera.qa-English",
+      "name": "Al Jazeera English (1080p)",
+      "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
+      "list": "Lista 2",
+      "layout": true,
+      "block": false,
+      "probe": [
+        "Command '['ffmpeg', '-v', 'error', '-user_agent', 'Mozilla/5.0', '-rw_timeout', '15000000', '-i', 'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8', '-t', '2', '-f', 'null', '-']' timed out after 20 seconds"
+      ]
+    },
+    {
+      "tvg_id": "PublicDirect.727b6475106bd926971d0941",
+      "name": "DHE",
+      "url": "http://181.78.82.130:8000/play/a0l4/index.m3u8",
+      "list": "Lista 2",
+      "layout": true,
+      "block": false,
+      "probe": [
+        "Error opening input files: Error number -138 occurred"
+      ]
+    },
+    {
+      "tvg_id": "PublicDirect.8a5300eedbb2bd838899a498",
+      "name": "ESPN 3",
+      "url": "http://181.78.82.130:8000/play/a0n5/index.m3u8",
+      "list": "Lista 2",
+      "layout": true,
+      "block": false,
+      "probe": [
+        "Error opening input files: Error number -138 occurred"
+      ]
+    },
+    {
+      "tvg_id": "PublicDirect.9c2c56fbbb65790b727f02f5",
+      "name": "ESPN 4",
+      "url": "http://181.78.82.130:8000/play/a0m4/index.m3u8",
+      "list": "Lista 2",
+      "layout": true,
+      "block": false,
+      "probe": [
+        "Error opening input files: Error number -138 occurred"
+      ]
+    },
+    {
+      "tvg_id": "PublicDirect.4dbf85bd2736ac49db36b220",
+      "name": "ESPN 5",
+      "url": "http://181.78.82.130:8000/play/a0e8/index.m3u8",
+      "list": "Lista 2",
+      "layout": true,
+      "block": false,
+      "probe": [
+        "Error opening input files: Error number -138 occurred"
+      ]
+    },
+    {
+      "tvg_id": "PublicDirect.8dbcbd9ac96c93370d16338a",
+      "name": "ESPN 6",
+      "url": "http://181.78.82.130:8000/play/a0mr/index.m3u8",
+      "list": "Lista 2",
+      "layout": true,
+      "block": false,
+      "probe": [
+        "Error opening input files: Error number -138 occurred"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.b433a1819e9524d3",
+      "name": "14 t",
+      "url": "http://45.171.64.30:6060/play/a05g/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.f1095530d7a3fff1",
+      "name": "20:2000-Concepcion-CAM1",
+      "url": "http://158.172.155.130:8000/play/a07q/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.113631cbfa9719da",
+      "name": "2ENC2 - SPACE HD",
+      "url": "http://190.128.214.97:64333/play/a03f/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.abe01182d400015f",
+      "name": "2ENC3 - FX",
+      "url": "http://190.128.214.97:64333/play/a03h/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.5b5d154f1063f91f",
+      "name": "2ENC7 - PASIONES HD",
+      "url": "http://190.128.214.97:64333/play/a045/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.9f040fe45ced13a2",
+      "name": "70's hits",
+      "url": "http://45.171.64.30:6060/play/a06b/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.c72960864ad93cf9",
+      "name": "80's hits",
+      "url": "http://45.171.64.30:6060/play/a06c/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.60c3b76f091506b2",
+      "name": "@DIG - DISCOVERY SCIENCE HD",
+      "url": "http://181.78.14.26:4000/play/a02w/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.46026b8955e3fad0",
+      "name": "@DIG - DISCOVERY TURBO HD",
+      "url": "http://181.78.14.26:4000/play/a02z/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.5f6f273c5961487b",
+      "name": "@DIG - ESPN 5 HD",
+      "url": "http://181.78.14.26:4000/play/a03x/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.63daa8d3f4a94b36",
+      "name": "@DIG - RANCHENATO HD",
+      "url": "http://181.78.14.26:4000/play/a06y/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.1a8ce48ec1bfb551",
+      "name": "@DIG - RCN SD",
+      "url": "http://181.78.14.26:4000/play/a072/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.5ba47dd973bff4e5",
+      "name": "@DIG - TELEANTIOQUIA SD",
+      "url": "http://181.78.14.26:4000/play/a01y/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.508d29f5cc3f1abd",
+      "name": "@DIG - TELEMEDELLIN HD",
+      "url": "http://181.78.14.26:4000/play/a03m/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.e37314ed698e6494",
+      "name": "A&E OK",
+      "url": "http://158.172.155.130:8000/play/a08d/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.7160d1597631c8f8",
+      "name": "A24 PY",
+      "url": "http://190.128.214.97:64333/play/a04e/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.23022c39d465c031",
+      "name": "Adult swim HD-AR",
+      "url": "http://158.172.155.130:8000/play/a0as/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.39f110ed976793ab",
+      "name": "ALIENTO_VISION",
+      "url": "http://45.70.201.81:8000/play/a00w/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.ab048b8b5851dc89",
+      "name": "America TV HD-OK",
+      "url": "http://158.172.155.130:8000/play/a03c/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.19d4355280f24fe9",
+      "name": "Animal Planet-OK",
+      "url": "http://158.172.155.130:8000/play/a081/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.0a419c62936a35b3",
+      "name": "ATB HD",
+      "url": "http://158.172.155.130:8000/play/a003/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.a669b63ecf642dad",
+      "name": "AXN Latin America - p",
+      "url": "http://190.128.214.97:64333/play/a071/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.99a80d1ae7f730d7",
+      "name": "AXN-OK",
+      "url": "http://158.172.155.130:8000/play/a0df/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.155e8e247375438d",
+      "name": "BETHEL PANAMA SD",
+      "url": "http://38.134.250.110:8000/play/a02v/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.b34cc0d54e308150",
+      "name": "Big Band",
+      "url": "http://45.171.64.30:6060/play/a06n/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.a6c40a21126b02d5",
+      "name": "Blues",
+      "url": "http://45.171.64.30:6060/play/a06x/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.5b18ba8555495446",
+      "name": "CABLE SUR",
+      "url": "http://190.108.91.206:9050/play/a05x/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.6fda690564f136f4",
+      "name": "CANAL 118 MUSICA RADIO EN LINEA",
+      "url": "http://45.5.118.152:8000/play/a083/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.38271d0d7ad95003",
+      "name": "CANAL 12 (TELEVISION CHICHICASTECA)",
+      "url": "http://45.5.118.152:8000/play/a06t/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.9b46b228c476f180",
+      "name": "CANAL 27 (TELEVISION CHICHICASTECA)",
+      "url": "http://45.5.118.152:8000/play/a029/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.7e00db244a6a8acb",
+      "name": "Canal 3 Formosa | AR",
+      "url": "http://190.128.214.97:64333/play/a06k/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.d84a9ba660e39403",
+      "name": "CANAL 39 (TELEVISION CHICHICASTECA)",
+      "url": "http://45.5.118.152:8000/play/a077/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.8c590084786a3c05",
+      "name": "Canal 5 El Lider",
+      "url": "http://138.59.177.78:9999/play/a0b7/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.ef601494be1def27",
+      "name": "CANAL 57 (TELEVISION CHICHICASTECA)",
+      "url": "http://45.5.118.152:8000/play/a08i/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.22871dee21324d09",
+      "name": "CANAL 6 (TELEVISION CHICHICASTECA)",
+      "url": "http://45.5.118.152:8000/play/a06s/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.d9d05539f236ada9",
+      "name": "CANAL 60 RUDDY VISION 12 QUICHE",
+      "url": "http://45.5.118.152:8000/play/a060/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.47bca65da2e15666",
+      "name": "CANAL 87 (TELEVISION CHICHICASTECA)",
+      "url": "http://45.5.118.152:8000/play/a085/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.32d0c57710394ec8",
+      "name": "CANAL CAPITAL",
+      "url": "http://190.61.47.54:8000/play/a00x/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.ce396911c1c4c217",
+      "name": "Canal de las Estrellas Mexico",
+      "url": "http://138.59.177.78:9999/play/a0fr/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.402e5b49003dfb10",
+      "name": "Caracol conax",
+      "url": "http://181.78.12.119:16123/play/a06s/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.395cfb5333fb460b",
+      "name": "Caribbean Rhythms",
+      "url": "http://45.171.64.30:6060/play/a06u/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.e1c9f885c79036e6",
+      "name": "Cartoon Network-AR",
+      "url": "http://158.172.155.130:8000/play/a0a9/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.c136ebe435c806d5",
+      "name": "Cartoon Network-OK",
+      "url": "http://158.172.155.130:8000/play/a080/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.03f310ecbc627472",
+      "name": "CHOLUSAT",
+      "url": "http://45.166.93.156:9999/play/a0js/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.3abec898c5be51de",
+      "name": "Cine Infanti HD",
+      "url": "http://45.166.93.156:9999/play/a0j6/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.a7d2731a911f81c2",
+      "name": "Cinecanal HD-AR-OK",
+      "url": "http://158.172.155.130:8000/play/a0ap/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.b477dda826875dbd",
+      "name": "Cinecanal-AR",
+      "url": "http://158.172.155.130:8000/play/a09z/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.ec7703df8e79857d",
+      "name": "Cinemax-OK",
+      "url": "http://158.172.155.130:8000/play/a0db/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.fd20e1c8fd110dbe",
+      "name": "Classic Jazz",
+      "url": "http://45.171.64.30:6060/play/a067/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.e680f72bc969fde1",
+      "name": "CNBC",
+      "url": "http://138.59.177.78:9999/play/a0f4/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.a8e3a307b692b9b0",
+      "name": "CNBC",
+      "url": "http://181.78.106.127:5000/play/a0rk/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.cf29b9e2b97a3220",
+      "name": "CNBC",
+      "url": "http://45.166.93.156:9999/play/a0fd/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.c32f01daa778b51b",
+      "name": "Cnn Esp",
+      "url": "http://190.128.214.97:64333/play/a03k/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.86cd394b11f866ec",
+      "name": "Contemporary",
+      "url": "http://45.171.64.30:6060/play/a06z/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.499226d3fdbb9d75",
+      "name": "Corazon de Jesus TV",
+      "url": "http://45.171.64.30:6060/play/a05d/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.e55304a04505ecc3",
+      "name": "D-Sport",
+      "url": "http://167.249.23.102:8000/play/a0in/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.6b44576951e264c4",
+      "name": "Daystar_Espanol",
+      "url": "http://167.249.23.102:8000/play/a0ev/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.28a279f7f6c1a969",
+      "name": "DeporTV-AR",
+      "url": "http://158.172.155.130:8000/play/a09y/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.4c1521ac8cb45fa3",
+      "name": "DHE HD-OK",
+      "url": "http://158.172.155.130:8000/play/a024/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.5fedc75c76fcafb4",
+      "name": "DISC THEATHER HD",
+      "url": "http://167.249.23.102:8000/play/a0il/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.7c807929de259ee2",
+      "name": "Discovery Channel-AR",
+      "url": "http://158.172.155.130:8000/play/a0ag/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.ccb18fedf258b084",
+      "name": "Discovery HD-AR-OK",
+      "url": "http://158.172.155.130:8000/play/a0av/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.ebe13be943014123",
+      "name": "Discovery Kids-AR",
+      "url": "http://158.172.155.130:8000/play/a0aa/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.49f99858ee273010",
+      "name": "Discovery-ChannelHD",
+      "url": "http://167.249.23.102:8000/play/Discovery-ChannelHD/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.f62dd8d0791273d2",
+      "name": "Discovery-IDHD",
+      "url": "http://167.249.23.102:8000/play/Discovery-IDHD/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.6be5b49b32a9f8b6",
+      "name": "Discovery-WorldHD",
+      "url": "http://167.249.23.102:8000/play/Discovery-WorldHD/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.3bd9a6b4e3706130",
+      "name": "Disney Channel - OK",
+      "url": "http://158.172.155.130:8000/play/a00c/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.8f93a69a687b2edf",
+      "name": "Disney_Ch",
+      "url": "http://45.70.201.81:8000/play/a00i/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.e4d26e53f2872097",
+      "name": "Disney_JR_Col",
+      "url": "http://45.70.201.81:8000/play/a00g/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.3b73b640f9240ab4",
+      "name": "Dreamworks SRT",
+      "url": "http://167.249.23.102:8000/play/a0ij/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.b5c9fee5e4a7142c",
+      "name": "DSPORT ARGENTINA",
+      "url": "http://181.78.106.127:5000/play/a00e/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.2059f4a5abfbecb5",
+      "name": "E10 Cartoon Network",
+      "url": "http://190.128.214.97:64333/play/a01v/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.84c23c0a00630f39",
+      "name": "E12 AMERICA TV AR",
+      "url": "http://190.128.214.97:64333/play/a01w/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.2de3d505cfc18af5",
+      "name": "E14 - DIRECTV SPORT HD",
+      "url": "http://190.128.214.97:64333/play/a01c/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.850fd07ef0ff4a83",
+      "name": "E15 CANAL 13 ARGENTINA",
+      "url": "http://190.128.214.97:64333/play/a01d/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.b3a1d2bde3cce071",
+      "name": "E16 HBO",
+      "url": "http://190.128.214.97:64333/play/a01e/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.95765738694326e9",
+      "name": "E18 - ESPN 6",
+      "url": "http://190.128.214.97:64333/play/a01b/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.2c2f19e5a66b4d8c",
+      "name": "E19 PARAMONT",
+      "url": "http://190.128.214.97:64333/play/a01g/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.6d080fe68aa270dc",
+      "name": "e40",
+      "url": "http://158.172.217.18:8000/play/a0nz/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.622ca8c20c61999c",
+      "name": "E6 ID",
+      "url": "http://190.128.214.97:64333/play/a01r/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.eca29c612db9f639",
+      "name": "E8 TELEFE HD",
+      "url": "http://190.128.214.97:64333/play/a01t/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.70042d13ff046b27",
+      "name": "EL CONGRESO",
+      "url": "http://190.108.91.206:9050/play/a0di/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.079a46b0602b05a5",
+      "name": "El Gourmet OK",
+      "url": "http://158.172.155.130:8000/play/a084/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.2629f85f62d9fb31",
+      "name": "El Gourmet-AR",
+      "url": "http://158.172.155.130:8000/play/a0ac/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.982f7fc128a659a2",
+      "name": "El Mocambo",
+      "url": "http://45.171.64.30:6060/play/a06w/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.fe80befbb1e9e16f",
+      "name": "ENC3 - ESPN PREMIUM",
+      "url": "http://190.128.214.97:64333/play/a02i/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.5cffe939c71e9e30",
+      "name": "ENC4 - FOX SPORTS",
+      "url": "http://190.128.214.97:64333/play/a02l/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.31e59c3b509e7fbd",
+      "name": "ENC7 - TNT SPORT HD",
+      "url": "http://190.128.214.97:64333/play/a03c/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.6fac484e0f133d2b",
+      "name": "ENC8 - TNT HD",
+      "url": "http://190.128.214.97:64333/play/a03d/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.b794817ae0241e1c",
+      "name": "ESPN 2 HD-OK",
+      "url": "http://158.172.155.130:8000/play/a0dq/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.675c5e67ebd1b7c1",
+      "name": "ESPN 3 HD-OK",
+      "url": "http://158.172.155.130:8000/play/a0ds/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.3a914e33527da79d",
+      "name": "ESPN 4 HD-AR-OK",
+      "url": "http://158.172.155.130:8000/play/a0am/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.6b5c057f202df67c",
+      "name": "ESPN 5 Sur (ESPN07)",
+      "url": "http://190.61.47.54:8000/play/a00a/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.524dbf6680b4a23a",
+      "name": "ESPN HD-OK",
+      "url": "http://158.172.155.130:8000/play/a0dr/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.c63fff1927b14231",
+      "name": "ESPN USA",
+      "url": "http://167.249.23.102:8000/play/a0ht/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.e41f24e360132788",
+      "name": "ESPN-3HD",
+      "url": "http://167.249.23.102:8000/play/ESPN-3HD/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.8a379c2d8181882d",
+      "name": "ESPN-6HD",
+      "url": "http://167.249.23.102:8000/play/ESPN-6HD/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.5d816102ed281106",
+      "name": "ESPN_1",
+      "url": "http://45.70.201.81:8000/play/a001/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.55e35b1b7c99f454",
+      "name": "Estrella TV",
+      "url": "http://45.166.93.156:9999/play/a00a/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.136701dd1fa5fed0",
+      "name": "Farra Play",
+      "url": "http://158.172.217.18:8000/play/a0o0/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.d0114c11f386c8b2",
+      "name": "FARRA TV",
+      "url": "http://190.128.214.97:64333/play/a05x/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.f2361df4db40fd54",
+      "name": "FETV",
+      "url": "http://38.134.250.110:8000/play/a01j/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.8173ae4dd3dfb8f6",
+      "name": "Fiesta Tropical",
+      "url": "http://45.171.64.30:6060/play/a06e/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.e4100d56f6aa3fc3",
+      "name": "FOX mx",
+      "url": "http://167.249.23.102:8000/play/a0i0/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.29c6fad9917ead0f",
+      "name": "FOX SPORT",
+      "url": "http://138.59.177.78:9999/play/a080/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.c00717fc8e51b6e3",
+      "name": "Fox Sports 3 HD - OK",
+      "url": "http://158.172.155.130:8000/play/a04x/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.f4eae0fd3656aacb",
+      "name": "Fox Sports HD-AR",
+      "url": "http://158.172.155.130:8000/play/a0an/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.9ce580cb7dbd1d76",
+      "name": "Fox Sports-AR-AR",
+      "url": "http://158.172.155.130:8000/play/a09x/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.4845eaec475fe9e7",
+      "name": "FX-OK",
+      "url": "http://158.172.155.130:8000/play/a005/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.832f7cc90a088e23",
+      "name": "Galaxy Vision Usa",
+      "url": "http://167.249.23.102:8000/play/a0i8/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.90e0f98696d7b82d",
+      "name": "GOL TV",
+      "url": "http://158.172.217.18:8000/play/a00v/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.1bab1e7aee9376f2",
+      "name": "GOL TV",
+      "url": "http://181.78.106.127:5000/play/ca041/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.a889efda0421714f",
+      "name": "GOL TV",
+      "url": "http://45.170.130.224:8000/play/a01z/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.a30a5aba74094c35",
+      "name": "Great Singers",
+      "url": "http://45.171.64.30:6060/play/a06o/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.144763355b5c6b62",
+      "name": "H1E2 ANIMAL PLANET",
+      "url": "http://190.128.214.97:64333/play/a01n/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.9fc9c5368fcd6b12",
+      "name": "H2E1 - GOURMET",
+      "url": "http://190.128.214.97:64333/play/a01q/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.57d4670b299023b3",
+      "name": "HBO 2-AR-OK",
+      "url": "http://158.172.155.130:8000/play/a0a7/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.399f4cd19fd50e61",
+      "name": "HBO Family-AR-OK",
+      "url": "http://158.172.155.130:8000/play/a0a8/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.2b3a4713ac470a16",
+      "name": "HBO Plus-AR",
+      "url": "http://158.172.155.130:8000/play/a0a6/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.445e1c3b1f4c38e5",
+      "name": "HBO Signature - ok",
+      "url": "http://158.172.155.130:8000/play/a08m/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.4f1b76efb34990ce",
+      "name": "History 2-OK",
+      "url": "http://158.172.155.130:8000/play/a008/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.7d70356894841eac",
+      "name": "History Channel - OK",
+      "url": "http://158.172.155.130:8000/play/a083/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.30a4c0ec9ba4411b",
+      "name": "Hola TV - OK",
+      "url": "http://158.172.155.130:8000/play/a087/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.9ba81e1bd27ec72b",
+      "name": "Hot Jam",
+      "url": "http://45.171.64.30:6060/play/a070/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.1810e06964b6f168",
+      "name": "Italian Hits",
+      "url": "http://45.171.64.30:6060/play/a06s/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.68a09beaa369655e",
+      "name": "Jazz Vocal Blends",
+      "url": "http://45.171.64.30:6060/play/a06f/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.e312b0ba618f5691",
+      "name": "L3 H3 - GOLDEN",
+      "url": "http://190.128.214.97:64333/play/a05r/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.223cec81528cffd1",
+      "name": "L3E1 ESPN 3",
+      "url": "http://190.128.214.97:64333/play/a01i/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.9b119e436797b6bc",
+      "name": "L3E2 - ESPN 5",
+      "url": "http://190.128.214.97:64333/play/a01j/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.da9172c96d4929e6",
+      "name": "Las Estrellas-OK",
+      "url": "http://158.172.155.130:8000/play/a086/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.fbf1c9ee6171a4fd",
+      "name": "Latina HD-OK",
+      "url": "http://158.172.155.130:8000/play/a03d/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.f417f550ca761320",
+      "name": "Lifetime-OK",
+      "url": "http://158.172.155.130:8000/play/a00l/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.d6de2e9f2f847d1a",
+      "name": "Lite Classic",
+      "url": "http://45.171.64.30:6060/play/a06y/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.44781a930d1e98b6",
+      "name": "Love Music",
+      "url": "http://45.171.64.30:6060/play/a06d/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.e9a94a978bec74ad",
+      "name": "Mariachi",
+      "url": "http://45.171.64.30:6060/play/a06m/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.637884142aad295c",
+      "name": "MEGA TV",
+      "url": "http://190.128.214.97:64333/play/a00t/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.347f3f12b240cc6a",
+      "name": "Mi Musica HD Hits",
+      "url": "http://45.166.93.156:9999/play/a0j8/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.2bce7061c7f4fa05",
+      "name": "Mi Musica HD Regional",
+      "url": "http://45.166.93.156:9999/play/a0j7/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.70ef94f1ec0f2699",
+      "name": "MPTS 1 AMC",
+      "url": "http://177.234.218.66:8084/play/a002/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.4b29af09801dad69",
+      "name": "MTV 00s",
+      "url": "http://45.171.64.30:6060/play/a011/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.a939d63707b981a0",
+      "name": "MTV 00s - OK",
+      "url": "http://158.172.155.130:8000/play/a08q/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.4d6f46b534b4fd04",
+      "name": "MTV 00s HD",
+      "url": "http://45.171.64.30:6060/play/a03o/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.286397d0f2b3c7e7",
+      "name": "MTV 80s",
+      "url": "http://45.171.64.30:6060/play/a01x/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.1c8a768c6e1c0f68",
+      "name": "MTV Hits",
+      "url": "http://45.171.64.30:6060/play/a01w/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.c55321bda6c94a28",
+      "name": "MTV SIM HD",
+      "url": "http://45.171.64.30:6060/play/a03n/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.193ad2f91106e96d",
+      "name": "MTV×00",
+      "url": "http://158.172.155.130:8000/play/a0dn/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.5908bf0527489ab7",
+      "name": "Music of Americas",
+      "url": "http://45.171.64.30:6060/play/a06v/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.9c34e743b5f9a7a0",
+      "name": "Nat-GeoHD",
+      "url": "http://167.249.23.102:8000/play/Nat-GeoHD/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.dda9bec4115a46b6",
+      "name": "Natgeo OK",
+      "url": "http://158.172.155.130:8000/play/a082/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.d25441f223bd1718",
+      "name": "NATIVA HD",
+      "url": "http://190.108.91.206:9050/play/a05r/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.a287807c40c5b210",
+      "name": "NETPLAY HD",
+      "url": "http://158.172.217.18:8000/play/a0o4/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.ce865791e2407c57",
+      "name": "New Wave",
+      "url": "http://45.171.64.30:6060/play/a071/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.606dc0318dbf23bb",
+      "name": "Nick Jr-AR-OK",
+      "url": "http://158.172.155.130:8000/play/a0ab/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.45d4d9d5aebe6757",
+      "name": "Paramount-OK",
+      "url": "http://158.172.155.130:8000/play/a006/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.fbf4ed628e3727a3",
+      "name": "Pasiones - OK",
+      "url": "http://158.172.155.130:8000/play/a08g/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.14e99f885485d849",
+      "name": "Power Hits",
+      "url": "http://45.171.64.30:6060/play/a06l/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.17ead7ea172af69b",
+      "name": "Power Hits",
+      "url": "http://45.171.64.30:6060/play/a06i/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.8d1753def8e7b15a",
+      "name": "PRIDEtv Latam Web",
+      "url": "http://190.128.214.97:64333/play/a06j/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.3004b034e6980c4d",
+      "name": "RADIO BETHEL",
+      "url": "http://167.249.23.102:8000/play/a0hl/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.d8df251002d6d370",
+      "name": "Radio Disney",
+      "url": "http://190.181.61.93:8000/play/a00x/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.10ef1fc838bf311b",
+      "name": "RADIO NACIONAL ASU",
+      "url": "http://190.128.214.97:64333/play/a070/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.eae09c5f2929d744",
+      "name": "RADIO PBO",
+      "url": "http://190.108.91.206:9050/play/a042/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.207daadc94911798",
+      "name": "RADIO SUR TV HD",
+      "url": "http://190.128.214.97:64333/play/a022/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.7611a12d2ffd6546",
+      "name": "Rally tv",
+      "url": "http://190.128.214.97:64333/play/a05s/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.0fcf128ac94b7105",
+      "name": "Red 23 EA",
+      "url": "http://190.181.61.93:8000/play/a00c/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.a33cbfde14afc788",
+      "name": "Regional Mexican",
+      "url": "http://45.171.64.30:6060/play/a06k/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.ab3d60bd55a9718f",
+      "name": "Regional Mexican",
+      "url": "http://45.171.64.30:6060/play/a06h/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.57b77d3459aa477d",
+      "name": "REGIONAL TV",
+      "url": "http://190.128.214.97:64333/play/a05o/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.4aff1f4cac088cd3",
+      "name": "Rock Latino",
+      "url": "http://45.171.64.30:6060/play/a06j/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.f5d184a35651ebb5",
+      "name": "Rock Latino",
+      "url": "http://45.171.64.30:6060/play/a06g/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.995781757c116afc",
+      "name": "Rock'n Roll Oldies",
+      "url": "http://45.171.64.30:6060/play/a06t/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.200987e2e1ddae7a",
+      "name": "SER TV",
+      "url": "http://38.134.250.110:8000/play/a01n/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.d55ef5f1d7fdc83e",
+      "name": "SONY - OK",
+      "url": "http://158.172.155.130:8000/play/a0dc/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.37f42fd5b339a64f",
+      "name": "Sony-OK",
+      "url": "http://158.172.155.130:8000/play/a08b/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.7b84ee7cfcc29277",
+      "name": "Sophia TV",
+      "url": "http://167.249.23.102:8000/play/a0ex/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.d1922ce7115bd9c4",
+      "name": "Space HD-ok",
+      "url": "http://158.172.155.130:8000/play/a00s/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.c6bc04aa02e7e8a7",
+      "name": "Star",
+      "url": "http://45.70.201.81:8000/play/a00l/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.8d712abf2577b503",
+      "name": "Sun Channel - OK",
+      "url": "http://158.172.155.130:8000/play/a08f/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.eca2d531dde4a95c",
+      "name": "SUPER CANAL 33",
+      "url": "http://168.196.127.137:6001/play/a0br/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.41202c4a19c9b4b9",
+      "name": "Symphonics",
+      "url": "http://45.171.64.30:6060/play/a06r/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.c1bab01a9f134d88",
+      "name": "Tango",
+      "url": "http://45.171.64.30:6060/play/a06p/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.3fb32567bad96091",
+      "name": "TELEANTIOQUIA (R)",
+      "url": "http://190.61.47.54:8000/play/a00z/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.c338ff3fa4230e5c",
+      "name": "TELECARIBE (R)",
+      "url": "http://190.61.47.54:8000/play/a010/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.066bc9819a664058",
+      "name": "TELEHIT LATINIO",
+      "url": "http://190.61.47.54:8000/play/a029/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.b8d92bf0c4d3df65",
+      "name": "TELEMEDELLIN",
+      "url": "http://190.61.47.54:8000/play/a01p/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.7e17cf75539e4f0a",
+      "name": "TELEPACIFICO (R)",
+      "url": "http://190.61.47.54:8000/play/a011/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.206cfab62b07db8d",
+      "name": "The History Channel HD",
+      "url": "http://158.172.155.130:8000/play/a0dy/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.b71fdf6b1019c618",
+      "name": "TLNovelas-AR",
+      "url": "http://158.172.155.130:8000/play/a0af/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.004cd7dec772c016",
+      "name": "TNT HD-OK",
+      "url": "http://158.172.155.130:8000/play/a00i/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.ab1af24c80d79030",
+      "name": "TNT HD-OK",
+      "url": "http://158.172.155.130:8000/play/a04v/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.0a518a1b87b731f4",
+      "name": "TNT Novelas HD-AR",
+      "url": "http://158.172.155.130:8000/play/a0at/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.a5c919a9db93115a",
+      "name": "TNT-SeriesHD",
+      "url": "http://167.249.23.102:8000/play/TNT-SeriesHD/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.64cf9f03dfb024ac",
+      "name": "Tv Aire Paraguay | PY",
+      "url": "http://190.128.214.97:64333/play/a05y/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.1238ec68d1754e1f",
+      "name": "TV Culturas",
+      "url": "http://190.181.61.93:8000/play/a00w/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.35a579e23f72f486",
+      "name": "TV Universitaria",
+      "url": "http://190.181.61.93:8000/play/a00s/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.2ad2f6a1d8fb1d7f",
+      "name": "UNITEL-LPZ",
+      "url": "http://190.181.61.93:8000/play/a00t/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.955d081536d6cdc2",
+      "name": "UNITEL-SCZ",
+      "url": "http://190.181.61.93:8000/play/a00r/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.e1a9274f89a6d717",
+      "name": "UNIVERSAL CHANNEL - OK",
+      "url": "http://158.172.155.130:8000/play/a08n/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.ad1fd944e31540a9",
+      "name": "UNIVERSAL EZ-NET",
+      "url": "http://138.59.177.78:9999/play/a0i5/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.e717adf6a19f4231",
+      "name": "UNIVERSAL-CINEMA-ESTEHD",
+      "url": "http://167.249.23.102:8000/play/UNIVERSAL-CINEMA-ESTEHD/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 403 Forbidden (access denied)"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.6b158f8916192081",
+      "name": "UP",
+      "url": "http://181.224.200.5:2277/play/a0d2/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.53f09fb55c4f9847",
+      "name": "World Beat",
+      "url": "http://45.171.64.30:6060/play/a06q/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.2a20506aaa2c92c9",
+      "name": "PlayBoy Latino",
+      "url": "http://138.59.177.78:9999/play/a0ak/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    },
+    {
+      "tvg_id": "Nuevo.c058f11415ba4acc",
+      "name": "SexTream",
+      "url": "http://138.59.177.78:9999/play/a0aj/index.m3u8",
+      "list": "Lista 2",
+      "layout": false,
+      "block": true,
+      "probe": [
+        "Error opening input files: Server returned 404 Not Found"
+      ]
+    }
+  ]
+}
