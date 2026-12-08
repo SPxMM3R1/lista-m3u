@@ -1,0 +1,17 @@
+name: Diagnóstico estabilidad (temporal)
+on:
+  push:
+    branches: ["claude/diag-estabilidad-*"]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          while read -r url; do
+            [ -z "$url" ] && continue
+            echo "=== $url"
+            timeout 60 ffmpeg -hide_banner -nostdin -loglevel warning -nostats -user_agent Mozilla/5.0 -rw_timeout 10000000 -i "$url" -t 30 -map 0 -c copy -f null - 2>&1 | sed -E 's/[0-9]{4,}/N/g' | sort | uniq -c | sort -rn | head -12
+          done < diag-urls.txt
