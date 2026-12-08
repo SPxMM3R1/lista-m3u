@@ -4,8 +4,9 @@ Pedido del usuario: «que la app siempre elija la mejor versión de canal», con
 por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), no la app, y que:
 
 - el orden sea (2026-12-08, «el parámetro ac3 sácalo; lo principal será estabilidad, después
-  resolución y bitrate»): abre > tiene audio > estabilidad (promedio de 7 días de 30 s en vivo,
-  `tools/probe_stability.py`; estable ≥90, regular ≥60, inestable) > alto > Mbps;
+  resolución y bitrate»; «la primera debería ser la más estable»): estabilidad (promedio de 7 días
+  de 30 s en vivo, `tools/probe_stability.py`; estable ≥90, regular ≥60, inestable; sin audio
+  cuenta como inestable y lo que no abre va al final) > alto > Mbps;
 - una versión que no abre una vez conserve su lugar con su última medición buena; desde la segunda
   falla seguida baja al final (GitHub mide desde EE. UU. y a veces no abre lo que en Chile sí);
 - la principal cambie solo cuando la misma versión le gana claro (mejor nivel, o 1,5 veces el
@@ -67,13 +68,18 @@ def stability_band(quality: dict | None) -> int:
 
 
 def tier_key(quality: dict | None) -> tuple:
-    """Lo que cuenta para cambiar la principal. Mayor es mejor; sin medición útil, (0,)."""
+    """Lo que cuenta para cambiar la principal: estabilidad primero, después el alto.
+
+    Sin medición útil (no abre dos veces seguidas) queda (0,), al final de todo. Una versión sin
+    audio cuenta como inestable: se corta el sonido aunque el video siga (2026-12-08, «la primera
+    debería ser la más estable»)."""
     value = effective(quality)
     if not value:
         return (0,)
     # Sin el campo «audio» (mediciones anteriores a 2026-12-07) no se castiga.
-    has_audio = 1 if "audio" not in value or value.get("audio") else 0
-    return (1, has_audio, stability_band(quality), int(value.get("height") or 0))
+    has_audio = "audio" not in value or bool(value.get("audio"))
+    band = stability_band(quality) if has_audio else 0
+    return (1 + band, int(value.get("height") or 0))
 
 
 def rank_key(quality: dict | None) -> tuple:

@@ -29,8 +29,9 @@ class RankKeyTest(unittest.TestCase):
         self.assertLess(ranking.rank_key(q(720, ac3=True)), ranking.rank_key(q(1080)))
 
     def test_order_stability_then_height_then_bitrate(self):
+        # Sin audio cuenta como inestable (queda junto a la de 40 por alto y Mbps).
         ordered = [q(720, kbps=2000, stable=100), q(1080, kbps=9000, stable=70), q(1080, kbps=4000, stable=65),
-                   q(1080, kbps=9000, stable=40), q(1080, audio="", stable=100), q(ok=False)]
+                   q(1080, kbps=9000, audio="", stable=100), q(1080, kbps=4000, stable=40), q(ok=False)]
         self.assertEqual(ordered, sorted(ordered, key=ranking.rank_key, reverse=True))
 
     def test_unmeasured_stability_counts_as_regular(self):

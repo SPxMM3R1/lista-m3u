@@ -31,7 +31,8 @@
 ## Orden por estabilidad y calidad (2026-12-07; criterio del 2026-12-08, pedido del usuario)
 
 - La medición diaria (`backup-quality.yml`, `scripts/backup_ranking.py`) ordena las copias de cada
-  canal de `backups.json`: abre > tiene audio > estabilidad > alto > Mbps. AC3 no cuenta
+  canal de `backups.json`: estabilidad > alto > Mbps (una sin audio cuenta como inestable y una que
+  no abre dos veces seguidas va al final). AC3 no cuenta
   («el parámetro ac3 sácalo»); `ac3` se sigue guardando solo para la etiqueta de la app.
 - Estabilidad (`tools/probe_stability.py`): cada versión que abre se lee 30 s en vivo con ffmpeg
   (copia a null, máx. 3 a la vez por servidor). Puntaje del día: 100 − 25 por corte (el video
