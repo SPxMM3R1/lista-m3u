@@ -64,3 +64,10 @@
   ocupa el lugar de la copia que ganó. Unos pocos Mbps más solo ordenan respaldos.
 - No cambian la principal: si no abrió en esa medición (puede ser bloqueo por país), si es
   TvVoo/Highfly o tiene token, si es de Lista 2 o si el canal lleva `"orden_fijo": true`.
+- **Principal elegida en la app** (2026-12-08, «si en la app yo elijo una señal a mano, que exista
+  un botón de promover a principal»): la app deja un pedido `promote-main` en `data/app-requests/`;
+  `scripts/apply_app_requests.mjs` intercambia (la URL del respaldo va a `stream-overrides.json` y la
+  principal anterior queda como ese respaldo, no va a la papelera) y anota `principal_manual` {url,
+  desde}. El ranking no la cambia por puntaje; la marca se suelta si falla 2 mediciones seguidas o si
+  la URL publicada ya no es esa. La regla ESPN manda igual. Sin URL fija (resolutor, token) se omite.
+  El `promote-backup` de la Papelera de la app (0.6.57) sigue igual: manda la principal a la papelera.
