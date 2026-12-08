@@ -18,7 +18,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   TNT Sports, DAZN F1, Eurosport y Red Bull.
 - **Lista 2**: 266 canales; solo filas que abren y miden al menos 1280×720 (A–Z con calidad, logo de la familia
   ESPN). El 2026-12-02 fueron a la papelera las que no abrieron en dos pruebas desde EE. UU. y las
-  de menos de 1280×720, y volvieron feeds de canales de Lista 1 que miden 1280×720 (`contracts/lista2-*-20261202.json`). El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`). Las señales nuevas de paneles (sin las ZX/Z/IXP, ya en Lista 1) viven en `data/lista2-nuevas.m3u` y van al final de Lista 2 con `x-vibem3u-block="nuevas"`; los publicadores las conservan. Todas con logo (sin marca: `lista2/texto-*`).
+  de menos de 1280×720, y volvieron feeds de canales de Lista 1 que miden 1280×720 (`contracts/lista2-*-20261202.json`). El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`). Las señales nuevas de paneles (sin las ZX/Z/IXP, ya en Lista 1) viven en `data/lista2-nuevas.m3u` y van al final de Lista 2 con `x-vibem3u-block="nuevas"`; los publicadores las conservan; la papelera de la app las pasa a `data/lista2-nuevas-papelera.m3u`. Con logo (sin marca: `lista2/texto-*`).
 - CHV HD [IP 190.108.91.206] y [IP 190.108.83.69] y Adult Swim IXP son respaldos, no canales.
 - **Mejor versión** (2026-12-07): la medición diaria guarda el audio (AC3), ordena respaldos y
   cambia la principal si una copia gana claro 2 veces seguidas (`docs/respaldos.md`).

@@ -12,6 +12,9 @@
 // Canales del bloque TvVoo de Lista 2 (data/lista2-tvvoo-bloque.m3u, 2026-11-18): no tienen fila en
 // el layout; la papelera los anota en data/lista2-tvvoo-papelera.json y
 // tools/build_lista2_tvvoo_block.py los deja fuera del bloque.
+// Señales nuevas de Lista 2 (data/lista2-nuevas.m3u, tvg-id «Nuevo.…», 2026-12-08): tampoco tienen
+// fila; la papelera saca su entrada del bloque y la guarda tal cual en
+// data/lista2-nuevas-papelera.m3u, desde donde se recupera copiándola de vuelta.
 //
 // Uso: node scripts/apply_app_requests.mjs [--root <repo>]
 // Escribe los tres documentos del editor, borra los pedidos procesados (válidos o no) e imprime
@@ -41,6 +44,26 @@ export const BLOCK_FILES = {
   block: "data/lista2-tvvoo-bloque.m3u",
   trash: "data/lista2-tvvoo-papelera.json",
 };
+export const NEW_BLOCK_FILES = {
+  block: "data/lista2-nuevas.m3u",
+  trash: "data/lista2-nuevas-papelera.m3u",
+};
+
+/**
+ * Saca del bloque de señales nuevas la entrada (#EXTINF + URL) con ese tvg-id.
+ * Devuelve { block, entry } o null si no está.
+ */
+export function removeNewBlockEntry(text, tvgId) {
+  const lines = String(text ?? "").split("\n");
+  const marker = `tvg-id="${tvgId}"`;
+  const index = lines.findIndex((line) => line.startsWith("#EXTINF") && line.includes(marker));
+  if (index < 0) return null;
+  let end = index + 1;
+  while (end < lines.length && lines[end].startsWith("#") && !lines[end].startsWith("#EXTINF")) end++;
+  if (end < lines.length && lines[end] && !lines[end].startsWith("#")) end++;
+  const entry = lines.slice(index, end);
+  return { block: [...lines.slice(0, index), ...lines.slice(end)].join("\n"), entry: entry.join("\n") };
+}
 
 /** catalogKey de cada canal del bloque TvVoo (tvg-id «<catalogKey>@TvVoo»). */
 export function blockKeys(text) {
@@ -183,6 +206,22 @@ export async function applyRequests(documents, requests) {
       applied.push({ rowKey: parsed.rowKey, name: parsed.name || blockKey, number: null, block: true });
       continue;
     }
+    const newBlockId = !row && !parsed.backupTvgId && parsed.rowKey.startsWith("m3u:")
+      ? parsed.rowKey.slice("m3u:".length) : "";
+    if (newBlockId && typeof documents.newBlock === "string") {
+      const removed = removeNewBlockEntry(documents.newBlock, newBlockId);
+      if (removed) {
+        documents.newBlock = removed.block;
+        const trash = String(documents.newBlockTrash ?? "").replace(/\n*$/, "");
+        documents.newBlockTrash = `${trash || "#EXTM3U"}\n${removed.entry}\n`;
+        applied.push({ rowKey: parsed.rowKey, name: parsed.name || newBlockId, number: null, block: true, newBlock: true });
+        continue;
+      }
+      if (String(documents.newBlockTrash ?? "").includes(`tvg-id="${newBlockId}"`)) {
+        skipped.push({ file: request.file, reason: `${parsed.name || newBlockId} ya estaba en la papelera` });
+        continue;
+      }
+    }
     if (!row) {
       skipped.push({ file: request.file, reason: `no existe ${parsed.rowKey}` });
       continue;
@@ -211,6 +250,8 @@ export async function applyRequests(documents, requests) {
     applied,
     skipped,
     blockTrash: documents.blockTrash,
+    newBlock: documents.newBlock,
+    newBlockTrash: documents.newBlockTrash,
     layout: finalLayout,
     presentation: buildPresentationOverrides(finalLayout, documents.presentation),
     backups: documents.backups,
@@ -242,9 +283,17 @@ async function main() {
   documents.blockKeys = existsSync(blockPath) ? blockKeys(readFileSync(blockPath, "utf8")) : new Set();
   const trashPath = join(root, BLOCK_FILES.trash);
   documents.blockTrash = existsSync(trashPath) ? JSON.parse(readFileSync(trashPath, "utf8")) : { canales: [] };
+  const newBlockPath = join(root, NEW_BLOCK_FILES.block);
+  if (existsSync(newBlockPath)) documents.newBlock = readFileSync(newBlockPath, "utf8");
+  const newTrashPath = join(root, NEW_BLOCK_FILES.trash);
+  documents.newBlockTrash = existsSync(newTrashPath) ? readFileSync(newTrashPath, "utf8") : "";
   const requests = files.map((file) => ({ file, text: readFileSync(join(dir, file), "utf8") }));
   const result = await applyRequests(documents, requests);
-  if (result.applied.some((item) => item.block)) {
+  if (result.applied.some((item) => item.newBlock)) {
+    writeFileSync(newBlockPath, result.newBlock);
+    writeFileSync(newTrashPath, result.newBlockTrash);
+  }
+  if (result.applied.some((item) => item.block && !item.newBlock)) {
     writeFileSync(trashPath, formatJson({
       motivo: "Canales del bloque TvVoo de Lista 2 enviados a la papelera desde la app.",
       ...result.blockTrash,
