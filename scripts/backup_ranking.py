@@ -3,14 +3,19 @@
 Pedido del usuario: «que la app siempre elija la mejor versión de canal», con los respaldos ordenados
 por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), no la app, y que:
 
-- el orden sea (2026-12-08, «el parámetro ac3 sácalo; lo principal será estabilidad, después
-  resolución y bitrate»; «la primera debería ser la más estable»): estabilidad (promedio de 7 días
-  de 30 s en vivo, `tools/probe_stability.py`; estable ≥90, regular ≥60, inestable; sin audio
-  cuenta como inestable y lo que no abre va al final) > alto > Mbps;
+- el orden sea un puntaje donde estabilidad y calidad pesan igual (2026-12-08, «necesito que la
+  estabilidad y la calidad (resolución y bitrate) tengan la misma jerarquía, no me sirve buena
+  estabilidad si se ve horrendo»): puntaje = (estabilidad + calidad) / 2, con estabilidad = promedio
+  de 7 días de 30 s en vivo (`tools/probe_stability.py`; sin medir = 75; sin audio = máx. 40) y
+  calidad = (puntos del alto + puntos de Mbps para ese alto) / 2; lo que no abre va al final;
+- los ESPN tengan regla fija (2026-12-08, «para los ESPN hay una regla especial, máx. 1280 y sí o sí
+  progresivo a 60 FPS, lo demás a papelera»): solo 1280×720 o menos, progresivo y ≥59 fps; el resto
+  va a `papelera` (motivo «regla ESPN») y una principal que no cumple se cambia en el acto por la
+  mejor copia que sí cumple;
 - una versión que no abre una vez conserve su lugar con su última medición buena; desde la segunda
   falla seguida baja al final (GitHub mide desde EE. UU. y a veces no abre lo que en Chile sí);
-- la principal cambie solo cuando la misma versión le gana claro (mejor nivel, o 1,5 veces el
-  bitrate con el mismo nivel) dos mediciones seguidas y la principal
+- la principal cambie solo cuando la misma versión le gana claro (10 puntos o más) dos mediciones
+  seguidas y la principal
   abrió en esta medición (si no abre desde EE. UU. puede ser bloqueo por país: no se cambia);
 - el canal conserve su tvg-id (guía, logo, número): la URL ganadora se fija en
   `stream-overrides.json`, como el «promover respaldo» de la app, y la URL anterior pasa al lugar de
@@ -59,14 +64,21 @@ def effective(quality: dict | None) -> dict | None:
     return None
 
 
-BITRATE_GAIN_TO_SWAP = 1.5
+SWAP_MARGIN = 10
 STABILITY_DAYS = 7
 STABLE, REGULAR = 90, 60
 STABILITY_VERSION = 2
+UNMEASURED_STABILITY = 75
+NO_AUDIO_STABILITY = 40
+# Puntos por alto y Mbps con los que ese alto se ve bien (100 puntos de bitrate).
+HEIGHT_POINTS = ((1080, 100), (720, 80), (576, 60), (480, 50), (360, 35), (1, 20))
+GOOD_KBPS = ((1080, 6000), (720, 4000), (1, 2500))
+ESPN_MAX_WIDTH, ESPN_MAX_HEIGHT, ESPN_MIN_FPS = 1280, 720, 59
+TRASH_NO_SIGNAL, TRASH_ESPN = "sin señal 7 días", "regla ESPN"
 
 
 def stability_band(quality: dict | None) -> int:
-    """2 estable, 1 regular (o sin medir todavía), 0 inestable."""
+    """2 estable, 1 regular (o sin medir todavía), 0 inestable. Solo informativo."""
     value = (quality or {}).get("estabilidad") or {}
     if "puntaje" not in value:
         return 1
@@ -74,36 +86,66 @@ def stability_band(quality: dict | None) -> int:
     return 2 if points >= STABLE else 1 if points >= REGULAR else 0
 
 
-def tier_key(quality: dict | None) -> tuple:
-    """Lo que cuenta para cambiar la principal: estabilidad primero, después el alto.
+def _table(height: int, table: tuple) -> int:
+    return next((points for floor, points in table if height >= floor), 0)
 
-    Sin medición útil (no abre dos veces seguidas) queda (0,), al final de todo. Una versión sin
-    audio cuenta como inestable: se corta el sonido aunque el video siga (2026-12-08, «la primera
-    debería ser la más estable»)."""
-    value = effective(quality)
-    if not value:
-        return (0,)
+
+def stability_points(quality: dict | None) -> float:
+    value = effective(quality) or {}
+    measured = (quality or {}).get("estabilidad") or {}
+    points = float(measured["puntaje"]) if "puntaje" in measured else UNMEASURED_STABILITY
     # Sin el campo «audio» (mediciones anteriores a 2026-12-07) no se castiga.
-    has_audio = "audio" not in value or bool(value.get("audio"))
-    band = stability_band(quality) if has_audio else 0
-    return (1 + band, int(value.get("height") or 0))
+    if "audio" in value and not value.get("audio"):
+        points = min(points, NO_AUDIO_STABILITY)
+    return points
+
+
+def quality_points(quality: dict | None) -> float:
+    """Resolución y bitrate, mitad y mitad. Los Mbps se miden contra lo que ese alto necesita."""
+    value = effective(quality) or {}
+    height = int(value.get("height") or 0)
+    kbps = int(value.get("kbps") or 0)
+    bitrate = min(100.0, 100.0 * kbps / _table(height, GOOD_KBPS)) if height else 0.0
+    return (_table(height, HEIGHT_POINTS) + bitrate) / 2
+
+
+def score(quality: dict | None) -> float | None:
+    """Estabilidad y calidad con el mismo peso; None si no hay medición útil."""
+    if not effective(quality):
+        return None
+    return round((stability_points(quality) + quality_points(quality)) / 2, 1)
 
 
 def rank_key(quality: dict | None) -> tuple:
-    """Orden completo de las copias: el nivel y luego los Mbps."""
-    tier = tier_key(quality)
-    if tier == (0,):
-        return tier
-    return (*tier, int(effective(quality).get("kbps") or 0) // 1000)
+    """Orden de las copias: puntaje; lo que no abre (dos veces seguidas) al final."""
+    points = score(quality)
+    return (0,) if points is None else (1, points)
 
 
 def beats(challenger: dict, principal: dict) -> bool:
-    """Gana claro: mejor nivel, o mismo nivel con 1,5 veces el bitrate. Unos pocos Mbps más solo
-    ordenan respaldos: no cambian la principal."""
-    mine, theirs = tier_key(challenger), tier_key(principal)
-    if mine != theirs:
-        return mine > theirs
-    return int(challenger.get("kbps") or 0) >= BITRATE_GAIN_TO_SWAP * int(principal.get("kbps") or 0) > 0
+    """Gana claro: 10 puntos más. Diferencias chicas solo ordenan respaldos."""
+    mine, theirs = score(challenger), score(principal)
+    if mine is None:
+        return False
+    return theirs is None or mine >= theirs + SWAP_MARGIN
+
+
+def is_espn(entry: dict) -> bool:
+    return "ESPN" in str(entry.get("display_name") or "").upper()
+
+
+def meets_espn_rule(quality: dict | None) -> bool | None:
+    """Máx. 1280×720, progresivo, ≥59 fps. None si no hay medición útil (no se juzga)."""
+    value = effective(quality)
+    if not value:
+        return None
+    height, width = int(value.get("height") or 0), int(value.get("width") or 0)
+    return (0 < height <= ESPN_MAX_HEIGHT and width <= ESPN_MAX_WIDTH and not value.get("interlaced")
+            and float(value.get("fps") or 0) >= ESPN_MIN_FPS)
+
+
+def allowed(entry: dict, quality: dict | None) -> bool:
+    return not is_espn(entry) or meets_espn_rule(quality) is not False
 
 
 def carry_quality(previous: dict | None, current: dict, measured_at: str = "") -> dict:
@@ -155,8 +197,16 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str) -> d
     copies = entry.get("backups", [])
     # Orden estable: a igual medición se respeta el orden actual.
     copies.sort(key=lambda copy: rank_key(copy.get("quality")), reverse=True)
-    if (entry.get("orden_fijo") or not principal_url or not is_persistable_url(principal_url)
-            or not (entry.get("principal_quality") or {}).get("ok")):
+    if entry.get("orden_fijo") or not principal_url or not is_persistable_url(principal_url):
+        entry.pop("candidata", None)
+        return None
+    if not allowed(entry, entry.get("principal_quality")):
+        # Regla ESPN: sin esperar dos mediciones; si ninguna copia cumple, la principal se queda.
+        best = next((copy for copy in copies if (copy.get("quality") or {}).get("ok")
+                     and meets_espn_rule(copy["quality"]) and is_persistable_url(copy.get("url"))), None)
+        entry.pop("candidata", None)
+        return _swap(entry, best, principal_url, TRASH_ESPN) if best else None
+    if not (entry.get("principal_quality") or {}).get("ok"):
         entry.pop("candidata", None)
         return None
 
@@ -179,13 +229,18 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str) -> d
         return None
 
     entry.pop("candidata", None)
+    return _swap(entry, best, principal_url, "mejor versión medida")
+
+
+def _swap(entry: dict, best: dict, principal_url: str, why: str) -> dict:
+    copies = entry["backups"]
     new_url = best["url"]
     best["url"] = principal_url
     best["quality"], entry["principal_quality"] = entry["principal_quality"], best["quality"]
     if "source_name" in entry and "source_name" in best:
         best["source_name"], entry["source_name"] = entry["source_name"], best["source_name"]
     copies.sort(key=lambda copy: rank_key(copy.get("quality")), reverse=True)
-    return {"url": new_url, "slot": best["tvg_id"], "old_url": principal_url}
+    return {"url": new_url, "slot": best["tvg_id"], "old_url": principal_url, "why": why}
 
 
 def days_without_signal(quality: dict | None, measured_at: str) -> int:
@@ -199,26 +254,35 @@ def days_without_signal(quality: dict | None, measured_at: str) -> int:
 
 
 def move_dead_copies(entry: dict, measured_at: str) -> tuple[int, int]:
-    """Copias sin señal 7 días → `papelera`; las de la papelera que abrieron → `backups`.
-    Devuelve (a la papelera, de vuelta)."""
+    """Copias sin señal 7 días o ESPN fuera de regla → `papelera` (con `papelera_motivo`); las de la
+    papelera que abren (y, en un ESPN, cumplen la regla) → `backups`. Devuelve (a la papelera, de
+    vuelta)."""
     copies = entry.get("backups", [])
     trash = entry.get("papelera", [])
-    dead = [copy for copy in copies if days_without_signal(copy.get("quality"), measured_at) >= DEAD_DAYS]
-    back = [copy for copy in trash if (copy.get("quality") or {}).get("ok")]
-    if not dead and not back:
+    out = []
+    for copy in copies:
+        if days_without_signal(copy.get("quality"), measured_at) >= DEAD_DAYS:
+            out.append((copy, TRASH_NO_SIGNAL))
+        elif not allowed(entry, copy.get("quality")):
+            out.append((copy, TRASH_ESPN))
+    back = [copy for copy in trash
+            if (copy.get("quality") or {}).get("ok") and allowed(entry, copy.get("quality"))]
+    if not out and not back:
         return 0, 0
     for copy in back:
         copy.pop("papelera_desde", None)
-    for copy in dead:
+        copy.pop("papelera_motivo", None)
+    for copy, why in out:
         copy["papelera_desde"] = measured_at[:10]
-    dead_ids, back_ids = {id(copy) for copy in dead}, {id(copy) for copy in back}
-    entry["backups"] = [copy for copy in copies if id(copy) not in dead_ids] + back
-    trash = [copy for copy in trash if id(copy) not in back_ids] + dead
+        copy["papelera_motivo"] = why
+    out_ids, back_ids = {id(copy) for copy, _ in out}, {id(copy) for copy in back}
+    entry["backups"] = [copy for copy in copies if id(copy) not in out_ids] + back
+    trash = [copy for copy in trash if id(copy) not in back_ids] + [copy for copy, _ in out]
     if trash:
         entry["papelera"] = trash
     else:
         entry.pop("papelera", None)
-    return len(dead), len(back)
+    return len(out), len(back)
 
 
 def order_all(backups: dict, principal_urls: dict[str, str], streams: dict, measured_at: str) -> list[str]:
@@ -229,9 +293,11 @@ def order_all(backups: dict, principal_urls: dict[str, str], streams: dict, meas
         move_dead_copies(entry, measured_at)
         swap = order_channel(entry, principal_urls.get(key), measured_at)
         if swap:
+            # La principal anterior queda como copia: si es un ESPN fuera de regla, a la papelera.
+            move_dead_copies(entry, measured_at)
             streams.setdefault("channels", {})[key] = {
                 "url": swap["url"],
-                "reason": f"mejor versión medida {day} (antes en {swap['slot']})",
+                "reason": f"{swap['why']} {day} (antes en {swap['slot']})",
             }
             changed.append(key)
     return changed

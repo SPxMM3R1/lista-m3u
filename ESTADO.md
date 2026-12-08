@@ -19,9 +19,9 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   ESPN). El 2026-12-02 fueron a la papelera las que no abrieron en dos pruebas desde EE. UU. y las
   de menos de 1280×720, y volvieron feeds de canales de Lista 1 que miden 1280×720 (`contracts/lista2-*-20261202.json`). El bloque TvVoo de Lista 2 está apagado (`docs/tvvoo.md`). Las señales nuevas de paneles (sin las ZX/Z/IXP, ya en Lista 1) viven en `data/lista2-nuevas.m3u` y van al final de Lista 2 con `x-vibem3u-block="nuevas"`; los publicadores las conservan; la papelera de la app las pasa a `data/lista2-nuevas-papelera.m3u`. Con logo (sin marca: `lista2/texto-*`).
 - CHV HD (IP 91.206 y 83.69) y Adult Swim IXP son respaldos, no canales.
-- **Mejor versión**: la medición diaria ordena respaldos por estabilidad, alto y Mbps, cambia la
-  principal si una copia gana claro 2 veces y manda a `papelera` lo que no abre 7 días
-  (`docs/respaldos.md`).
+- **Mejor versión**: se ordena por estabilidad y calidad a igual peso, cambia la
+  principal si otra gana claro 2 veces; a `papelera` lo que no abre 7 días y los ESPN fuera de
+  720p60 (`docs/respaldos.md`).
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits y Rock siguen.
 - Respaldos por pedido sin audio: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; la instancia pública se

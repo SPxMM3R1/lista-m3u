@@ -26,12 +26,16 @@ class RankKeyTest(unittest.TestCase):
     def test_ac3_is_not_a_criterion(self):
         # 2026-12-08: «el parámetro ac3 sácalo».
         self.assertEqual(ranking.rank_key(q(1080, ac3=True)), ranking.rank_key(q(1080)))
-        self.assertLess(ranking.rank_key(q(720, ac3=True)), ranking.rank_key(q(1080)))
+        self.assertLess(ranking.rank_key(q(720, kbps=3000, ac3=True)), ranking.rank_key(q(1080, kbps=6000)))
 
-    def test_order_stability_then_height_then_bitrate(self):
-        # Sin audio cuenta como inestable (queda junto a la de 40 por alto y Mbps).
-        ordered = [q(720, kbps=2000, stable=100), q(1080, kbps=9000, stable=70), q(1080, kbps=4000, stable=65),
-                   q(1080, kbps=9000, audio="", stable=100), q(1080, kbps=4000, stable=40), q(ok=False)]
+    def test_stability_and_quality_weigh_the_same(self):
+        # 2026-12-08: «no me sirve buena estabilidad si se ve horrendo».
+        self.assertEqual(95.0, ranking.score(q(1080, kbps=6000, stable=90)))   # (90 + 100) / 2
+        self.assertEqual(80.0, ranking.score(q(1080, kbps=6000, stable=60)))   # (60 + 100) / 2
+        self.assertEqual(80.0, ranking.score(q(720, kbps=2000, stable=95)))    # (95 + (80 + 50) / 2) / 2
+        self.assertGreater(ranking.score(q(1080, kbps=6000, stable=80)), ranking.score(q(360, kbps=600, stable=100)))
+        ordered = [q(1080, kbps=6000, stable=100), q(720, kbps=4000, stable=95), q(1080, kbps=9000, stable=70),
+                   q(1080, kbps=9000, audio="", stable=100), q(480, kbps=800, stable=60), q(ok=False)]
         self.assertEqual(ordered, sorted(ordered, key=ranking.rank_key, reverse=True))
 
     def test_unmeasured_stability_counts_as_regular(self):
@@ -71,24 +75,33 @@ class OrderChannelTest(unittest.TestCase):
                 "backups": list(copies)}
 
     def test_copies_sorted_by_quality_stably(self):
-        entry = self.entry(q(1080, 59.94), copy("a", q(720)), copy("b", q(ok=False)), copy("c", q(1080)),
+        entry = self.entry(q(1080, 59.94), copy("a", q(720)), copy("b", q(ok=False)), copy("c", q(1080, kbps=6000)),
                            copy("d", q(720)))
         self.assertIsNone(ranking.order_channel(entry, None, "d1"))
         self.assertEqual(["c", "a", "d", "b"], [item["tvg_id"] for item in entry["backups"]])
 
-    def test_more_stable_copy_beats_sharper_principal(self):
+    def test_clear_win_needed_to_change_principal(self):
         entry = self.entry(q(1080, stable=50), copy("a", q(720, stable=95)))
+        ranking.order_channel(entry, "http://x/p.m3u8", "d1")
+        self.assertIsNotNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
+        entry = self.entry(q(1080, kbps=6000, stable=85), copy("a", q(1080, kbps=6000, stable=95)))
+        ranking.order_channel(entry, "http://x/p.m3u8", "d1")
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
+
+    def test_sharp_copy_beats_stable_but_poor_principal(self):
+        entry = self.entry(q(480, kbps=900, stable=100), copy("a", q(1080, kbps=6000, stable=85)))
         ranking.order_channel(entry, "http://x/p.m3u8", "d1")
         self.assertIsNotNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
 
     def test_principal_changes_after_two_measurements(self):
-        entry = self.entry(q(720), copy("a", q(1080, kbps=5000)), copy("b", q(1080)))
+        entry = self.entry(q(720, kbps=800), copy("a", q(1080, kbps=5000)), copy("b", q(1080)))
         self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d1"))
         self.assertEqual(1, entry["candidata"]["mediciones"])
         # La misma medición aplicada otra vez (reintento del push) no cuenta doble.
         self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d1"))
         swap = ranking.order_channel(entry, "http://x/p.m3u8", "d2")
-        self.assertEqual({"url": "http://x/a.m3u8", "slot": "a", "old_url": "http://x/p.m3u8"}, swap)
+        self.assertEqual({"url": "http://x/a.m3u8", "slot": "a", "old_url": "http://x/p.m3u8",
+                          "why": "mejor versión medida"}, swap)
         self.assertNotIn("candidata", entry)
         self.assertEqual(5000, entry["principal_quality"]["kbps"])
         self.assertEqual("a", entry["source_name"])
@@ -96,7 +109,7 @@ class OrderChannelTest(unittest.TestCase):
         self.assertEqual("http://x/p.m3u8", entry["backups"][1]["url"])
 
     def test_challenger_resets_when_another_wins(self):
-        entry = self.entry(q(720), copy("a", q(1080)))
+        entry = self.entry(q(720, kbps=800), copy("a", q(1080)))
         ranking.order_channel(entry, "http://x/p.m3u8", "d1")
         entry["backups"][0]["quality"] = q(ok=False)
         entry["backups"][0]["quality"]["fails"] = 2
@@ -114,7 +127,7 @@ class OrderChannelTest(unittest.TestCase):
                 self.assertIsNone(ranking.order_channel(entry, url, day))
 
     def test_order_all_pins_new_url_in_stream_overrides(self):
-        backups = {"channels": {"b": self.entry(q(720), copy("a", q(1080)))}}
+        backups = {"channels": {"b": self.entry(q(720, kbps=800), copy("a", q(1080)))}}
         streams = {"schema": 1, "channels": {}}
         urls = {"b": "http://x/p.m3u8"}
         self.assertEqual([], ranking.order_all(backups, urls, streams, "2026-12-07 09:15 UTC"))
@@ -151,6 +164,45 @@ class TrashTest(unittest.TestCase):
         quality = ranking.carry_quality(quality, q(), "2026-12-02 09:15 UTC")
         quality = self.failing(quality, 3)
         self.assertEqual("2026-12-03", quality["sin_senal_desde"])
+
+
+class EspnRuleTest(unittest.TestCase):
+    # 2026-12-08: «para los ESPN … máx. 1280 y sí o sí progresivo a 60 FPS, lo demás a papelera».
+    def test_rule(self):
+        self.assertTrue(ranking.meets_espn_rule(q(720, 59.94)))
+        for quality in (q(1080, 59.94), q(1080, 29.97, interlaced=True), q(720, 29.97), q(720, 59.94, interlaced=True)):
+            self.assertFalse(ranking.meets_espn_rule(quality), quality)
+        self.assertIsNone(ranking.meets_espn_rule(q(ok=False)))
+
+    def test_out_of_rule_copies_go_to_trash_and_principal_changes_now(self):
+        entry = {"display_name": "ESPN 6", "source_name": "p", "principal_quality": q(1080, 29.97, interlaced=True),
+                 "backups": [copy("a", q(1080, 30)), copy("b", q(720, 59.94, kbps=2000)),
+                             copy("c", q(720, 59.94, kbps=4000)), copy("d", q(ok=False))]}
+        backups = {"channels": {"e": entry}}
+        streams = {"channels": {}}
+        self.assertEqual(["e"], ranking.order_all(backups, {"e": "http://x/p.m3u8"}, streams, "2026-12-08 15:00 UTC"))
+        self.assertEqual("http://x/c.m3u8", streams["channels"]["e"]["url"])
+        self.assertIn("regla ESPN", streams["channels"]["e"]["reason"])
+        self.assertEqual(59.94, entry["principal_quality"]["fps"])
+        self.assertEqual(["b", "d"], [item["tvg_id"] for item in entry["backups"]])
+        self.assertEqual({"a", "c"}, {item["tvg_id"] for item in entry["papelera"]})
+        self.assertTrue(all(item["papelera_motivo"] == "regla ESPN" for item in entry["papelera"]))
+        # La antigua principal quedó en la papelera con su URL; si un día cumple, vuelve.
+        old = next(item for item in entry["papelera"] if item["url"] == "http://x/p.m3u8")
+        old["quality"] = q(720, 59.94)
+        self.assertEqual((0, 1), ranking.move_dead_copies(entry, "2026-12-09 09:15 UTC"))
+        self.assertNotIn("papelera_motivo", entry["backups"][-1])
+
+    def test_principal_kept_if_no_copy_meets_rule(self):
+        entry = {"display_name": "ESPN 3", "principal_quality": q(1080, 29.97, interlaced=True),
+                 "backups": [copy("a", q(1080, 30))]}
+        self.assertEqual([], ranking.order_all({"channels": {"e": entry}}, {"e": "http://x/p.m3u8"}, {}, "2026-12-08 15:00 UTC"))
+        self.assertEqual([], entry["backups"])
+
+    def test_other_channels_keep_1080(self):
+        entry = {"display_name": "AXN", "principal_quality": q(720), "backups": [copy("a", q(1080, 29.97, interlaced=True))]}
+        ranking.move_dead_copies(entry, "2026-12-08 15:00 UTC")
+        self.assertEqual(["a"], [item["tvg_id"] for item in entry["backups"]])
 
 
 if __name__ == "__main__":
