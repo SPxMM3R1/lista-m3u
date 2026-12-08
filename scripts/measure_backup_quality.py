@@ -157,8 +157,8 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
         "medición buena). La app VibeM3U dibuja con esto las barras del selector de respaldos."
     )
     fields["backups[] (orden)"] = (
-        "La medición diaria ordena las copias (scripts/backup_ranking.py): abre, tiene audio, "
-        "estabilidad (estable ≥90, regular ≥60, inestable), alto y Mbps."
+        "La medición diaria ordena las copias (scripts/backup_ranking.py): estabilidad (estable ≥90, "
+        "regular ≥60, inestable; sin audio = inestable; si no abre, al final), alto y Mbps."
     )
     fields["candidata"] = (
         "Copia que le ganó a la principal en la última medición; a la segunda seguida pasa a ser "
