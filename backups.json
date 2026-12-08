@@ -125,7 +125,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -336,7 +336,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -482,7 +482,7 @@
       "principal_quality": {
         "height": 0,
         "width": 0,
-        "fps": 0.0,
+        "fps": 0,
         "kbps": 0,
         "ok": false,
         "interlaced": false,
@@ -652,7 +652,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -693,7 +693,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -734,7 +734,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -763,7 +763,7 @@
       "principal_quality": {
         "height": 0,
         "width": 0,
-        "fps": 0.0,
+        "fps": 0,
         "kbps": 0,
         "ok": false,
         "interlaced": false,
@@ -894,7 +894,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -935,7 +935,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -992,52 +992,13 @@
       "list": "Lista 1",
       "number": 21,
       "group": "Deportes",
-      "source_name": "ESPN 1 IXP [IP 138.59.177.78]",
+      "source_name": "ESPN HD [IP 181.78.197.59]",
       "guide": {
         "source": "claro-guia",
         "source_id": "claro:chile:793457"
       },
       "verified": "2026-10-25: misma señal por audio con desfase (coincidencia 0.884).; 2026-10-25 (2.ª búsqueda): ESPN HD [IP 181.78.197.59] misma señal por audio (1.0); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 190.108.83.69] misma señal por audio (0.782); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 190.108.91.206] misma señal por audio (0.968); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 181.78.211.244] misma señal por audio (0.929); 2026-10-25: ESPN HD [IP 45.173.231.22] audio dudoso (0.564), respaldo por decisión del usuario; 2026-10-25: ESPN HD [IP 200.7.99.59] audio dudoso (0.554), respaldo por decisión del usuario",
       "backups": [
-        {
-          "tvg_id": "PublicDirect.3c93c3a97d11cf503ad2345f",
-          "display_name": "ESPN IXP",
-          "source_name": "ESPN HD [IP 181.78.197.59]",
-          "from_list": "Lista 1",
-          "from_number": 22,
-          "group": "Deportes",
-          "logo": "logos/espn.png",
-          "url": "http://181.78.197.59:8000/play/a0ff/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 59.94,
-            "kbps": 1413,
-            "ok": true,
-            "interlaced": false,
-            "audio": "mp2",
-            "ac3": false,
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
         {
           "tvg_id": "PublicDirect.52e2a90f3dee03a0fe8d012c",
           "display_name": "ESPN",
@@ -1249,7 +1210,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -1276,13 +1237,13 @@
         }
       ],
       "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.97,
-        "kbps": 1902,
+        "height": 720,
+        "width": 1280,
+        "fps": 59.94,
+        "kbps": 1413,
         "ok": true,
-        "interlaced": true,
-        "audio": "aac",
+        "interlaced": false,
+        "audio": "mp2",
         "ac3": false,
         "estabilidad": {
           "v": 2,
@@ -1293,11 +1254,11 @@
             100,
             100,
             100,
-            80
+            100
           ],
-          "puntaje": 97,
+          "puntaje": 100,
           "cortes": 0,
-          "errores": 4
+          "errores": 0
         }
       }
     },
@@ -1356,7 +1317,7 @@
       "principal_quality": {
         "height": 0,
         "width": 0,
-        "fps": 0.0,
+        "fps": 0,
         "kbps": 0,
         "ok": false,
         "interlaced": false,
@@ -1694,7 +1655,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -1735,7 +1696,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -1776,7 +1737,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -1817,7 +1778,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -2131,7 +2092,7 @@
           "quality": {
             "height": 720,
             "width": 1280,
-            "fps": 30.0,
+            "fps": 30,
             "kbps": 2716,
             "ok": true,
             "interlaced": false,
@@ -2221,7 +2182,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -2262,7 +2223,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -2303,7 +2264,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -2344,7 +2305,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -2385,7 +2346,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -2426,7 +2387,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -2467,7 +2428,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -2793,7 +2754,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -2842,7 +2803,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -2883,7 +2844,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -2924,7 +2885,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -3367,7 +3328,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -3408,7 +3369,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -3449,7 +3410,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -3814,7 +3775,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -4050,7 +4011,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -4130,7 +4091,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -4159,7 +4120,7 @@
       "principal_quality": {
         "height": 0,
         "width": 0,
-        "fps": 0.0,
+        "fps": 0,
         "kbps": 0,
         "ok": false,
         "interlaced": false,
@@ -4409,7 +4370,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -4802,7 +4763,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -4843,7 +4804,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -4884,7 +4845,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -4925,7 +4886,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -4954,7 +4915,7 @@
       "principal_quality": {
         "height": 0,
         "width": 0,
-        "fps": 0.0,
+        "fps": 0,
         "kbps": 0,
         "ok": false,
         "interlaced": false,
@@ -5203,7 +5164,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -5244,7 +5205,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -5285,7 +5246,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -5678,7 +5639,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -5719,7 +5680,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -5748,7 +5709,7 @@
       "principal_quality": {
         "height": 0,
         "width": 0,
-        "fps": 0.0,
+        "fps": 0,
         "kbps": 0,
         "ok": false,
         "interlaced": false,
@@ -5969,7 +5930,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -5998,7 +5959,7 @@
       "principal_quality": {
         "height": 0,
         "width": 0,
-        "fps": 0.0,
+        "fps": 0,
         "kbps": 0,
         "ok": false,
         "interlaced": false,
@@ -6403,7 +6364,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -6444,7 +6405,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -6485,7 +6446,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -7072,7 +7033,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -7113,7 +7074,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -7154,7 +7115,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -7195,7 +7156,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -7224,7 +7185,7 @@
       "principal_quality": {
         "height": 0,
         "width": 0,
-        "fps": 0.0,
+        "fps": 0,
         "kbps": 0,
         "ok": false,
         "interlaced": false,
@@ -7901,7 +7862,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -7942,7 +7903,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -7983,7 +7944,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -8024,7 +7985,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -8065,7 +8026,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -8106,7 +8067,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -8147,7 +8108,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -8500,7 +8461,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -8541,7 +8502,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -8582,7 +8543,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -8935,7 +8896,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -8976,7 +8937,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -9017,7 +8978,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -9058,7 +9019,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -9099,7 +9060,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -9140,7 +9101,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -9181,7 +9142,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -9222,7 +9183,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -9263,7 +9224,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -9616,7 +9577,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -9657,7 +9618,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -10127,7 +10088,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -10168,7 +10129,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -10209,7 +10170,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -10250,7 +10211,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -10291,7 +10252,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -10566,7 +10527,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -10607,7 +10568,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -10648,7 +10609,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -10689,7 +10650,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -10730,7 +10691,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -10771,7 +10732,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -11046,7 +11007,7 @@
           "quality": {
             "height": 1080,
             "width": 1920,
-            "fps": 30.0,
+            "fps": 30,
             "kbps": 3689,
             "ok": true,
             "interlaced": false,
@@ -11175,7 +11136,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -11216,7 +11177,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -11257,7 +11218,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -11298,7 +11259,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -11339,7 +11300,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -11537,7 +11498,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -11578,7 +11539,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -11619,7 +11580,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -11816,7 +11777,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -11857,7 +11818,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -12446,7 +12407,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -12487,7 +12448,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -12528,7 +12489,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -12557,7 +12518,7 @@
       "principal_quality": {
         "height": 0,
         "width": 0,
-        "fps": 0.0,
+        "fps": 0,
         "kbps": 0,
         "ok": false,
         "interlaced": false,
@@ -12727,7 +12688,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -12768,7 +12729,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -13238,7 +13199,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -13279,7 +13240,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -13320,7 +13281,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -13361,7 +13322,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -13402,7 +13363,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -13443,7 +13404,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -13615,7 +13576,7 @@
           "quality": {
             "height": 1080,
             "width": 1920,
-            "fps": 30.0,
+            "fps": 30,
             "kbps": 3826,
             "ok": true,
             "interlaced": false,
@@ -14122,7 +14083,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -14163,7 +14124,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -14204,7 +14165,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -14245,7 +14206,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -14286,7 +14247,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -14327,7 +14288,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -14485,7 +14446,7 @@
           "quality": {
             "height": 1080,
             "width": 1920,
-            "fps": 30.0,
+            "fps": 30,
             "kbps": 3527,
             "ok": true,
             "interlaced": false,
@@ -14914,7 +14875,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -14955,7 +14916,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -14996,7 +14957,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -15037,7 +14998,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -15078,7 +15039,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -15119,7 +15080,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -15160,7 +15121,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -15201,7 +15162,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -15675,7 +15636,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -15716,7 +15677,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -16031,7 +15992,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -16462,7 +16423,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -16503,7 +16464,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -16544,7 +16505,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -16585,7 +16546,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -16626,7 +16587,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -16667,7 +16628,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -16708,7 +16669,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -16827,7 +16788,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -16868,7 +16829,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -17261,7 +17222,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -17302,7 +17263,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -17344,7 +17305,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -17385,7 +17346,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -17861,7 +17822,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -17902,7 +17863,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -17943,7 +17904,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -17984,7 +17945,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -18025,7 +17986,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -18066,7 +18027,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -18095,7 +18056,7 @@
       "principal_quality": {
         "height": 0,
         "width": 0,
-        "fps": 0.0,
+        "fps": 0,
         "kbps": 0,
         "ok": false,
         "interlaced": false,
@@ -18187,7 +18148,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -18657,7 +18618,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -18698,7 +18659,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -18739,7 +18700,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -18780,7 +18741,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -18821,7 +18782,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -18862,7 +18823,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -18892,7 +18853,7 @@
       "principal_quality": {
         "height": 0,
         "width": 0,
-        "fps": 0.0,
+        "fps": 0,
         "kbps": 0,
         "ok": false,
         "interlaced": false,
@@ -18945,7 +18906,7 @@
           "quality": {
             "height": 1080,
             "width": 1920,
-            "fps": 30.0,
+            "fps": 30,
             "kbps": 2579,
             "ok": true,
             "interlaced": false,
@@ -18985,7 +18946,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -19066,7 +19027,7 @@
           "quality": {
             "height": 1080,
             "width": 1920,
-            "fps": 30.0,
+            "fps": 30,
             "kbps": 2626,
             "ok": true,
             "interlaced": false,
@@ -19535,7 +19496,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -19576,7 +19537,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -19617,7 +19578,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -19658,7 +19619,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -19699,7 +19660,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -19740,7 +19701,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -19782,7 +19743,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -20371,7 +20332,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -20412,7 +20373,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -20453,7 +20414,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -20494,7 +20455,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -20535,7 +20496,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -20576,7 +20537,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -20734,7 +20695,7 @@
           "quality": {
             "height": 1080,
             "width": 1920,
-            "fps": 30.0,
+            "fps": 30,
             "kbps": 3709,
             "ok": true,
             "interlaced": false,
@@ -21046,7 +21007,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -21087,7 +21048,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -21128,7 +21089,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -21169,7 +21130,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -21444,7 +21405,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -22070,7 +22031,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -22111,7 +22072,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -22152,7 +22113,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -22193,7 +22154,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -22234,7 +22195,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -22275,7 +22236,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -22316,7 +22277,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -22357,7 +22318,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -22451,7 +22412,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -22687,7 +22648,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -22728,7 +22689,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -22769,7 +22730,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -23044,7 +23005,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -23100,7 +23061,7 @@
           "quality": {
             "height": 720,
             "width": 1280,
-            "fps": 60.0,
+            "fps": 60,
             "kbps": 4464,
             "ok": true,
             "interlaced": false,
@@ -23139,7 +23100,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -23219,7 +23180,7 @@
           "quality": {
             "height": 1080,
             "width": 1920,
-            "fps": 25.0,
+            "fps": 25,
             "kbps": 4200,
             "ok": true,
             "interlaced": true,
@@ -23258,7 +23219,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -23287,7 +23248,7 @@
       "principal_quality": {
         "height": 1080,
         "width": 1920,
-        "fps": 25.0,
+        "fps": 25,
         "kbps": 4302,
         "ok": true,
         "interlaced": true,
@@ -23338,7 +23299,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -23510,7 +23471,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -23551,7 +23512,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -23826,7 +23787,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -23867,7 +23828,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -23908,7 +23869,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -23949,7 +23910,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -23990,7 +23951,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -24226,7 +24187,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -24267,7 +24228,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -24308,7 +24269,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -24558,7 +24519,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -24811,7 +24772,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -24852,7 +24813,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -25064,7 +25025,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -25105,7 +25066,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -25201,7 +25162,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -25257,7 +25218,7 @@
           "quality": {
             "height": 1080,
             "width": 1920,
-            "fps": 30.0,
+            "fps": 30,
             "kbps": 6087,
             "ok": true,
             "interlaced": false,
@@ -25310,7 +25271,7 @@
           "quality": {
             "height": 720,
             "width": 1280,
-            "fps": 30.0,
+            "fps": 30,
             "kbps": 2654,
             "ok": true,
             "interlaced": false,
@@ -25558,7 +25519,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -25599,7 +25560,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -25640,7 +25601,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -25695,7 +25656,7 @@
           "quality": {
             "height": 720,
             "width": 1280,
-            "fps": 30.0,
+            "fps": 30,
             "kbps": 2042,
             "ok": true,
             "interlaced": false,
@@ -25748,7 +25709,7 @@
           "quality": {
             "height": 720,
             "width": 1280,
-            "fps": 30.0,
+            "fps": 30,
             "kbps": 2611,
             "ok": true,
             "interlaced": false,
@@ -25802,7 +25763,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -25843,7 +25804,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -25898,7 +25859,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -25953,7 +25914,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -25994,7 +25955,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -26088,7 +26049,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -26129,7 +26090,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -26379,7 +26340,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -26420,7 +26381,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -26461,7 +26422,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -26711,7 +26672,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -26752,7 +26713,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -26793,7 +26754,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27043,7 +27004,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27084,7 +27045,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27125,7 +27086,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27258,7 +27219,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27299,7 +27260,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27354,7 +27315,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27395,7 +27356,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27436,7 +27397,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27477,7 +27438,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27518,7 +27479,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27559,7 +27520,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27783,7 +27744,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27824,7 +27785,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -27865,7 +27826,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -28154,7 +28115,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -28196,7 +28157,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -28237,7 +28198,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -28478,7 +28439,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -28519,7 +28480,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -28575,7 +28536,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -28616,7 +28577,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -28657,7 +28618,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -28698,7 +28659,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
