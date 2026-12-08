@@ -2,9 +2,10 @@ name: Medir calidad de respaldos
 
 # 2026-10-31: mide el principal y cada copia de backups.json (alto, fps, bitrate, si abre) para
 # las barras del selector de respaldos de VibeM3U.
-# 2026-12-07: también guarda el audio (AC3), ordena las copias por calidad y, si una copia le gana
-# claro a la principal dos mediciones seguidas, la fija en stream-overrides.json y la publica
-# (scripts/backup_ranking.py).
+# 2026-12-07: también guarda el audio, ordena las copias y, si una copia le gana claro a la
+# principal dos mediciones seguidas, la fija en stream-overrides.json y la publica
+# (scripts/backup_ranking.py). 2026-12-08: el orden es estabilidad (30 s en vivo por versión,
+# tools/probe_stability.py, promedio de 7 días), alto y Mbps; medir pasa a ~35 min.
 on:
   schedule:
     - cron: "15 9 * * *"
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   medir:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:

@@ -10,7 +10,8 @@ dibuja una barra por señal cuyo alto es su bitrate. Este script mide el princip
 - ``quality_measured``: fecha y hora UTC de la medición.
 
 Desde 2026-12-07 también guarda el audio (``audio``: códec de la primera pista, ``ac3``: alguna
-pista AC3/E-AC3) y, después de medir, ordena las versiones de cada canal por calidad y cambia la
+pista AC3/E-AC3, que solo muestra la app); desde 2026-12-08 lee cada versión que abre 30 s en vivo
+(``tools/probe_stability.py``) y guarda su estabilidad; después de medir, ordena las versiones de cada canal por calidad y cambia la
 principal cuando corresponde (``scripts/backup_ranking.py``; la URL nueva va a
 ``stream-overrides.json`` y los tvg-id cambiados a ``--changed``).
 
@@ -33,6 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import probe_bitrate  # noqa: E402
+import probe_stability  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import backup_ranking  # noqa: E402
@@ -121,7 +123,15 @@ def targets(backups: dict, urls: dict[str, str]) -> list[tuple[str, str, str]]:
 def measure(items: list[tuple[str, str, str]]) -> dict[str, dict]:
     with ThreadPoolExecutor(max_workers=12) as pool:
         rows = list(pool.map(probe_bitrate.probe, items))
-    return {row["tvg_id"]: summary(row) for row in rows}
+    results = {row["tvg_id"]: summary(row) for row in rows}
+    # 2026-12-08: estabilidad (30 s en vivo) solo de las que abrieron; las demás puntúan 0.
+    readable = [row for row in rows if results[row["tvg_id"]]["ok"]]
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        reads = list(pool.map(lambda row: probe_stability.read_live(row.get("variant_url") or row["url"]),
+                              readable))
+    for row, read in zip(readable, reads):
+        results[row["tvg_id"]]["estabilidad_hoy"] = read
+    return results
 
 
 def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
@@ -129,25 +139,26 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
     written = 0
     for key, entry in backups.get("channels", {}).items():
         if key in results:
-            entry["principal_quality"] = backup_ranking.carry_failures(entry.get("principal_quality"), results[key])
+            entry["principal_quality"] = backup_ranking.carry_quality(entry.get("principal_quality"), results[key])
             written += 1
         else:
             entry.pop("principal_quality", None)
         for copy in entry.get("backups", []):
             if copy["tvg_id"] in results:
-                copy["quality"] = backup_ranking.carry_failures(copy.get("quality"), results[copy["tvg_id"]])
+                copy["quality"] = backup_ranking.carry_quality(copy.get("quality"), results[copy["tvg_id"]])
                 written += 1
     backups["quality_measured"] = measured_at
     fields = backups.setdefault("fields", {})
     fields["principal_quality / backups[].quality"] = (
         "Medición de la señal (variante HLS mayor): height, width, fps, kbps, ok (abrió y se "
-        "midió), audio (códec de la primera pista) y ac3 (alguna pista AC3/E-AC3); si no abrió, "
-        "fails (fallas seguidas) y last_ok (última medición buena). La app VibeM3U dibuja con esto "
-        "las barras del selector de respaldos."
+        "midió), audio (códec de la primera pista), ac3 (alguna pista AC3/E-AC3; solo la muestra la "
+        "app), estabilidad (dias: puntaje de 30 s en vivo de los últimos 7 días; puntaje: su "
+        "promedio; cortes y errores de hoy); si no abrió, fails (fallas seguidas) y last_ok (última "
+        "medición buena). La app VibeM3U dibuja con esto las barras del selector de respaldos."
     )
     fields["backups[] (orden)"] = (
-        "La medición diaria ordena las copias por calidad (scripts/backup_ranking.py): abre, audio, "
-        "AC3 con 720p o más, alto, fps, progresivo y Mbps."
+        "La medición diaria ordena las copias (scripts/backup_ranking.py): abre, tiene audio, "
+        "estabilidad (estable ≥90, regular ≥60, inestable), alto y Mbps."
     )
     fields["candidata"] = (
         "Copia que le ganó a la principal en la última medición; a la segunda seguida pasa a ser "

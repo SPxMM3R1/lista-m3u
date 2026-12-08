@@ -74,7 +74,10 @@ class MeasureBackupQualityTest(unittest.TestCase):
         measure.apply(doc, {"b": bad}, "2026-12-08 09:15 UTC")
         self.assertEqual(2, doc["channels"]["b"]["principal_quality"]["fails"])
         measure.apply(doc, {"b": good}, "2026-12-09 09:15 UTC")
-        self.assertEqual(good, doc["channels"]["b"]["principal_quality"])
+        quality = dict(doc["channels"]["b"]["principal_quality"])
+        # Las dos fallas cuentan 0 en la estabilidad; un día sin lectura en vivo no suma.
+        self.assertEqual([0, 0], quality.pop("estabilidad")["dias"])
+        self.assertEqual(good, quality)
 
 
 if __name__ == "__main__":

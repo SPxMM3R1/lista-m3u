@@ -1,11 +1,11 @@
 """Orden de las versiones de cada canal según la medición diaria (2026-12-07).
 
 Pedido del usuario: «que la app siempre elija la mejor versión de canal», con los respaldos ordenados
-por calidad y una versión con audio AC3 de principal o, si hay otra, de primer respaldo. Se acordó
-que ordene la medición diaria (`backup-quality.yml`), no la app, y que:
+por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), no la app, y que:
 
-- el orden sea: abre > tiene audio > AC3/E-AC3 con 720p o más > alto > fps (en Deportes fps antes
-  que alto) > cuadros parejos > progresivo > Mbps;
+- el orden sea (2026-12-08, «el parámetro ac3 sácalo; lo principal será estabilidad, después
+  resolución y bitrate»): abre > tiene audio > estabilidad (promedio de 7 días de 30 s en vivo,
+  `tools/probe_stability.py`; estable ≥90, regular ≥60, inestable) > alto > Mbps;
 - una versión que no abre una vez conserve su lugar con su última medición buena; desde la segunda
   falla seguida baja al final (GitHub mide desde EE. UU. y a veces no abre lo que en Chile sí);
 - la principal cambie solo cuando la misma versión le gana claro (mejor nivel, o 1,5 veces el
@@ -52,48 +52,64 @@ def effective(quality: dict | None) -> dict | None:
     return None
 
 
-STANDARD_FPS = (23.976, 24.0, 25.0, 29.97, 30.0, 50.0, 59.94, 60.0)
 BITRATE_GAIN_TO_SWAP = 1.5
+STABILITY_DAYS = 7
+STABLE, REGULAR = 90, 60
 
 
-def is_smooth(fps: float) -> bool:
-    """Cuadros reales cerca de una tasa estándar (27,2 en vez de 29,97 = pierde cuadros)."""
-    return any(abs(fps - rate) <= rate * 0.04 for rate in STANDARD_FPS)
+def stability_band(quality: dict | None) -> int:
+    """2 estable, 1 regular (o sin medir todavía), 0 inestable."""
+    value = (quality or {}).get("estabilidad") or {}
+    if "puntaje" not in value:
+        return 1
+    points = float(value["puntaje"])
+    return 2 if points >= STABLE else 1 if points >= REGULAR else 0
 
 
-def tier_key(quality: dict | None, sports: bool = False) -> tuple:
+def tier_key(quality: dict | None) -> tuple:
     """Lo que cuenta para cambiar la principal. Mayor es mejor; sin medición útil, (0,)."""
     value = effective(quality)
     if not value:
         return (0,)
-    height = int(value.get("height") or 0)
     # Sin el campo «audio» (mediciones anteriores a 2026-12-07) no se castiga.
     has_audio = 1 if "audio" not in value or value.get("audio") else 0
-    ac3 = 1 if value.get("ac3") and height >= 720 else 0
-    fps = float(value.get("fps") or 0)
-    fps_band = 2 if fps >= 47 else 1 if fps >= 23 else 0
-    # Deportes: 720p a 60 cuadros vale más que 1080 a 30 (regla de respaldos ESPN).
-    picture = (fps_band, height) if sports else (height, fps_band)
-    return (1, has_audio, ac3, *picture, 1 if is_smooth(fps) else 0)
+    return (1, has_audio, stability_band(quality), int(value.get("height") or 0))
 
 
-def rank_key(quality: dict | None, sports: bool = False) -> tuple:
-    """Orden completo de las copias: el nivel, luego progresivo y Mbps."""
-    tier = tier_key(quality, sports)
+def rank_key(quality: dict | None) -> tuple:
+    """Orden completo de las copias: el nivel y luego los Mbps."""
+    tier = tier_key(quality)
     if tier == (0,):
         return tier
-    value = effective(quality)
-    progressive = 0 if value.get("interlaced") else 1
-    return (*tier, progressive, int(value.get("kbps") or 0) // 1000)
+    return (*tier, int(effective(quality).get("kbps") or 0) // 1000)
 
 
-def beats(challenger: dict, principal: dict, sports: bool = False) -> bool:
-    """Gana claro: mejor nivel, o mismo nivel con 1,5 veces el bitrate. Progresivo o unos pocos
-    Mbps más solo ordenan respaldos: no cambian la principal."""
-    mine, theirs = tier_key(challenger, sports), tier_key(principal, sports)
+def beats(challenger: dict, principal: dict) -> bool:
+    """Gana claro: mejor nivel, o mismo nivel con 1,5 veces el bitrate. Unos pocos Mbps más solo
+    ordenan respaldos: no cambian la principal."""
+    mine, theirs = tier_key(challenger), tier_key(principal)
     if mine != theirs:
         return mine > theirs
     return int(challenger.get("kbps") or 0) >= BITRATE_GAIN_TO_SWAP * int(principal.get("kbps") or 0) > 0
+
+
+def carry_quality(previous: dict | None, current: dict) -> dict:
+    """La medición de hoy con su falla seguida (carry_failures) y la estabilidad de 7 días."""
+    current = dict(current)
+    today = current.pop("estabilidad_hoy", None)
+    result = carry_failures(previous, current)
+    days = list(((previous or {}).get("estabilidad") or {}).get("dias") or [])
+    if not current.get("ok"):
+        today = {"segundos": 0.0, "cortes": 0, "errores": 0, "puntaje": 0}
+    elif not today:
+        # Abrió pero no se leyó en vivo (medición sin estabilidad): no suma un día.
+        if days:
+            result["estabilidad"] = (previous or {})["estabilidad"]
+        return result
+    days = (days + [int(today["puntaje"])])[-STABILITY_DAYS:]
+    result["estabilidad"] = {"dias": days, "puntaje": round(sum(days) / len(days)),
+                             "cortes": int(today.get("cortes") or 0), "errores": int(today.get("errores") or 0)}
+    return result
 
 
 def carry_failures(previous: dict | None, current: dict) -> dict:
@@ -103,7 +119,7 @@ def carry_failures(previous: dict | None, current: dict) -> dict:
     previous = previous or {}
     current = dict(current)
     current["fails"] = int(previous.get("fails") or 0) + 1 if not previous.get("ok") else 1
-    last_ok = {k: v for k, v in previous.items() if k not in {"fails", "last_ok"}} if previous.get("ok") \
+    last_ok = {k: v for k, v in previous.items() if k not in {"fails", "last_ok", "estabilidad"}} if previous.get("ok") \
         else previous.get("last_ok")
     if last_ok:
         current["last_ok"] = last_ok
@@ -117,9 +133,8 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str) -> d
     (resolutor, Lista 2, sin URL fija).
     """
     copies = entry.get("backups", [])
-    sports = entry.get("group") == "Deportes"
     # Orden estable: a igual medición se respeta el orden actual.
-    copies.sort(key=lambda copy: rank_key(copy.get("quality"), sports), reverse=True)
+    copies.sort(key=lambda copy: rank_key(copy.get("quality")), reverse=True)
     if (entry.get("orden_fijo") or not principal_url or not is_persistable_url(principal_url)
             or not (entry.get("principal_quality") or {}).get("ok")):
         entry.pop("candidata", None)
@@ -127,7 +142,7 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str) -> d
 
     best = next((copy for copy in copies
                  if (copy.get("quality") or {}).get("ok") and is_persistable_url(copy.get("url"))), None)
-    if not best or not beats(best["quality"], entry["principal_quality"], sports):
+    if not best or not beats(best["quality"], entry["principal_quality"]):
         entry.pop("candidata", None)
         return None
 
@@ -149,7 +164,7 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str) -> d
     best["quality"], entry["principal_quality"] = entry["principal_quality"], best["quality"]
     if "source_name" in entry and "source_name" in best:
         best["source_name"], entry["source_name"] = entry["source_name"], best["source_name"]
-    copies.sort(key=lambda copy: rank_key(copy.get("quality"), sports), reverse=True)
+    copies.sort(key=lambda copy: rank_key(copy.get("quality")), reverse=True)
     return {"url": new_url, "slot": best["tvg_id"], "old_url": principal_url}
 
 
