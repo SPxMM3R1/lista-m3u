@@ -42,7 +42,7 @@
   0 si no abre o no llega a 30 s. `quality.estabilidad.puntaje` es el promedio de los últimos 7
   días (`dias`, `v` = 2; las muestras sin `v` de la 1.ª corrida se descartan); estable ≥ 90,
   regular ≥ 60 (también sin medir), inestable < 60. `gh workflow run backup-quality.yml -f
-  rondas=N` encadena N corridas seguidas (se usó el 2026-12-08 para llenar 10 muestras en la noche).
+  rondas=N` encadena N corridas seguidas (candado propio `backup-quality`, no el de los números) (se usó el 2026-12-08 para llenar 10 muestras en la noche).
 - Una copia que no abre una vez conserva su lugar con `last_ok`; desde la segunda falla seguida
   (`fails`) baja al final. Si no abre en 7 días seguidos (`sin_senal_desde`) pasa a `papelera`
   del canal (`papelera_desde`): la app no la prueba, la medición diaria sí, y vuelve a `backups`
