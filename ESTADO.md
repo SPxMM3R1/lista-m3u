@@ -10,11 +10,10 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   en el release `datos` (`datos_release.py`), no en git. Los escritores ya no commitean esos
   archivos; `datos-generados.yml` sube el snapshot. Pendiente: quitar las copias de git (ver PR).
 
-- **Lista 1**: 97 canales, sin coletilla de país en el nombre salvo ESPN Premium Chile/Argentina
-  y 16 clones ZX/Z/IXP volvieron a `backups.json`; 4 bases Z en Lista 1. Orden de
+- **Lista 1**: 102 canales (sin huecos; 5 TvVoo, clave en `orders`), sin coletilla de país en el nombre salvo ESPN Premium Chile/Argentina
+  y 16 clones ZX/Z/IXP volvieron a `backups.json`; 4 bases Z. Orden de
   grupos: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
-  Series, Documentales, Infantil, Música y Adultos al final; dentro de cada grupo, las señales en
-  español primero. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho con logo propio y guía EPGShare US2; su evento va como título, regla en `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT Sports Premium; luego Sky,
+  Series, Documentales, Infantil, Música y Adultos al final; español primero en cada grupo. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho: logo propio, guía EPGShare US2, evento como título por `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT Sports Premium; luego Sky,
   TNT Sports, DAZN F1, Eurosport y Red Bull.
 - **Lista 2**: 266 canales; solo filas que abren y miden al menos 1280×720 (A–Z con calidad, logo de la familia
   ESPN). El 2026-12-02 fueron a la papelera las que no abrieron en dos pruebas desde EE. UU. y las

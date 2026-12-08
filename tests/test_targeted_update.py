@@ -296,6 +296,26 @@ class TargetedUpdateTest(unittest.TestCase):
             {row.tvg_id for row in update_m3u.parse_channels(filtered)},
         )
 
+    def test_presentation_orders_use_layout_key_for_tvvoo_rows(self) -> None:
+        # 2026-12-07: el cambio dirigido escribió «DAZNF1.es@TvVoo» en orders; el test de
+        # deriva lo rechazó, se sacó a mano y el mantenimiento borró 5 canales de Lista 1.
+        key = "spain|vavoo_DAZN%20F1%7Cgroup%3Aes"
+        lines = [
+            "#EXTM3U",
+            '#EXTINF:-1 tvg-id="one" group-title="News",One',
+            "https://example.test/one.m3u8",
+            '#EXTINF:-1 tvg-id="DAZNF1.es@TvVoo" group-title="Deportes" x-resolver="tvvoo" '
+            f'x-resolver-stable-id="{key}",DAZN F1',
+            "tvvoo://channel/spain%7Cvavoo_DAZN%2520F1%257Cgroup%253Aes",
+            '#EXTINF:-1 tvg-id="SkySportsF1.uk" x-resolver="highfly" '
+            'x-resolver-stable-id="now-sky-sports-f1",Sky Sports F1',
+            "vibem3u://resolver/highfly/now-sky-sports-f1",
+        ]
+        self.assertEqual(
+            ["one", key, "SkySportsF1.uk"],
+            targeted_update._presentation_order_ids(lines),
+        )
+
     def test_scheduled_runner_reapplies_presentation_order_and_metadata(self) -> None:
         lines = [
             "#EXTM3U",

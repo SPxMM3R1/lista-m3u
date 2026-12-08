@@ -88,7 +88,9 @@ class EspnChilePlacementTest(unittest.TestCase):
         # así que TNT Sports 4 queda en 39.
         # 2026-12-06: ESPN IXP, ESPN 5 IXP y ESPN 6 IXP entran tras su canal (pedido del usuario):
         # TNT Sports 4 pasa a 42.
-        self.assertEqual(42, tnt4["number"])
+        # 2026-12-08: el editor numera Lista 1 sin huecos (1..102) al aplicar la papelera de la
+        # app y vuelven los 5 TvVoo: TNT Sports 4 queda en 39.
+        self.assertEqual(39, tnt4["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed (pedido del usuario).
         self.assertEqual("ESPN", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
@@ -129,7 +131,8 @@ class Espn2PlacementTest(unittest.TestCase):
         # 2026-11-14: corrido +1 por Star TVE en Lista 1 (20).
         # 2026-11-22: reorden aprobado (Deportes abre con ESPN 1–7).
         # 2026-12-07: ESPN IXP pasó a respaldo («1 y 5»); ESPN 2 queda justo después de ESPN.
-        self.assertEqual(23, target["number"])
+        # 2026-12-08: numeración sin huecos (editor): ESPN 2 es el 22.
+        self.assertEqual(22, target["number"])
         self.assertEqual(21, espn["number"])
         self.assertEqual("ESPN 2", target["displayName"])
         # 2026-10-22: sin respaldos directos (pasaron a Lista 2 como canales independientes).
@@ -184,8 +187,9 @@ class Espn4PlacementTest(unittest.TestCase):
         # 2026-11-14: corrido +1 por Star TVE en Lista 1 (20).
         # 2026-11-22: reorden aprobado.
         # 2026-12-06: corrido +1 por ESPN IXP tras ESPN (pedido del usuario).
-        self.assertEqual(25, target["number"])
-        self.assertEqual(24, espn3["number"])
+        # 2026-12-08: numeración sin huecos (editor): ESPN 3 es el 23 y ESPN 4 el 24.
+        self.assertEqual(24, target["number"])
+        self.assertEqual(23, espn3["number"])
         self.assertEqual("ESPN 4", target["displayName"])
         self.assertEqual(target, ordered[ordered.index(espn3) + 1])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
