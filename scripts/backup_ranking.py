@@ -8,6 +8,11 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
   estabilidad si se ve horrendo»): puntaje = (estabilidad + calidad) / 2, con estabilidad = promedio
   de 7 días de 30 s en vivo (`tools/probe_stability.py`; sin medir = 75; sin audio = máx. 40) y
   calidad = (puntos del alto + puntos de Mbps para ese alto) / 2; lo que no abre va al final;
+- se prefieran las versiones con AC3 y sus servidores (2026-12-08, «las señales que vengan de la
+  misma IP que viene Cartoon Network ahora con AC3, dales preferencia, y en general a las IP con
+  AC3»): +5 puntos a una versión con AC3 y +10 a toda versión de un servidor «AC3» (≥80 % de sus
+  versiones que abren traen AC3, con 3 o más; hoy el de Cartoon Network, 177.234.218.66); la regla
+  ESPN manda igual;
 - los ESPN tengan regla fija (2026-12-08, «para los ESPN hay una regla especial, máx. 1280 y sí o sí
   progresivo a 60 FPS, lo demás a papelera»): solo 1280×720 o menos, progresivo y ≥59 fps; el resto
   va a `papelera` (motivo «regla ESPN») y una principal que no cumple se cambia en el acto por la
@@ -74,6 +79,8 @@ NO_AUDIO_STABILITY = 40
 HEIGHT_POINTS = ((1080, 100), (720, 80), (576, 60), (480, 50), (360, 35), (1, 20))
 GOOD_KBPS = ((1080, 6000), (720, 4000), (1, 2500))
 ESPN_MAX_WIDTH, ESPN_MAX_HEIGHT, ESPN_MIN_FPS = 1280, 720, 59
+AC3_BONUS, AC3_HOST_BONUS = 5, 10
+AC3_HOST_SHARE, AC3_HOST_MIN = 0.8, 3
 TRASH_NO_SIGNAL, TRASH_ESPN = "sin señal 7 días", "regla ESPN"
 
 
@@ -109,25 +116,55 @@ def quality_points(quality: dict | None) -> float:
     return (_table(height, HEIGHT_POINTS) + bitrate) / 2
 
 
-def score(quality: dict | None) -> float | None:
-    """Estabilidad y calidad con el mismo peso; None si no hay medición útil."""
-    if not effective(quality):
+def host_of(url: str | None) -> str:
+    return (urlparse(str(url or "")).hostname or "").casefold()
+
+
+def ac3_hosts(versions) -> frozenset[str]:
+    """Servidores «AC3»: de sus versiones que abren, ≥80 % traen AC3 (mínimo 3 versiones).
+    `versions` son pares (url, quality)."""
+    counts: dict[str, list[int]] = {}
+    for url, quality in versions:
+        value = effective(quality)
+        host = host_of(url)
+        if not value or not host:
+            continue
+        seen = counts.setdefault(host, [0, 0])
+        seen[0] += 1
+        seen[1] += bool(value.get("ac3"))
+    return frozenset(host for host, (total, ac3) in counts.items()
+                     if total >= AC3_HOST_MIN and ac3 >= AC3_HOST_SHARE * total)
+
+
+def score(quality: dict | None, url: str | None = None, hosts: frozenset[str] = frozenset()) -> float | None:
+    """Estabilidad y calidad con el mismo peso, más la preferencia por AC3; None si no hay
+    medición útil."""
+    value = effective(quality)
+    if not value:
         return None
-    return round((stability_points(quality) + quality_points(quality)) / 2, 1)
+    points = (stability_points(quality) + quality_points(quality)) / 2
+    if value.get("ac3"):
+        points += AC3_BONUS
+    if url and host_of(url) in hosts:
+        points += AC3_HOST_BONUS
+    return round(points, 1)
 
 
-def rank_key(quality: dict | None) -> tuple:
+def rank_key(quality: dict | None, url: str | None = None, hosts: frozenset[str] = frozenset()) -> tuple:
     """Orden de las copias: puntaje; lo que no abre (dos veces seguidas) al final."""
-    points = score(quality)
+    points = score(quality, url, hosts)
     return (0,) if points is None else (1, points)
 
 
-def beats(challenger: dict, principal: dict) -> bool:
-    """Gana claro: 10 puntos más. Diferencias chicas solo ordenan respaldos."""
-    mine, theirs = score(challenger), score(principal)
-    if mine is None:
+def copy_key(hosts: frozenset[str]):
+    return lambda copy: rank_key(copy.get("quality"), copy.get("url"), hosts)
+
+
+def beats(challenger: float | None, principal: float | None) -> bool:
+    """Gana claro: 10 puntos más (puntajes de `score`). Diferencias chicas solo ordenan respaldos."""
+    if challenger is None:
         return False
-    return theirs is None or mine >= theirs + SWAP_MARGIN
+    return principal is None or challenger >= principal + SWAP_MARGIN
 
 
 def is_espn(entry: dict) -> bool:
@@ -188,7 +225,8 @@ def carry_failures(previous: dict | None, current: dict) -> dict:
     return current
 
 
-def order_channel(entry: dict, principal_url: str | None, measured_at: str) -> dict | None:
+def order_channel(entry: dict, principal_url: str | None, measured_at: str,
+                  hosts: frozenset[str] = frozenset()) -> dict | None:
     """Ordena las copias y, si toca, cambia la principal. Devuelve el cambio o None.
 
     `principal_url` es la URL publicada de la principal; None si no se puede cambiar
@@ -196,7 +234,7 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str) -> d
     """
     copies = entry.get("backups", [])
     # Orden estable: a igual medición se respeta el orden actual.
-    copies.sort(key=lambda copy: rank_key(copy.get("quality")), reverse=True)
+    copies.sort(key=copy_key(hosts), reverse=True)
     if entry.get("orden_fijo") or not principal_url or not is_persistable_url(principal_url):
         entry.pop("candidata", None)
         return None
@@ -205,14 +243,15 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str) -> d
         best = next((copy for copy in copies if (copy.get("quality") or {}).get("ok")
                      and meets_espn_rule(copy["quality"]) and is_persistable_url(copy.get("url"))), None)
         entry.pop("candidata", None)
-        return _swap(entry, best, principal_url, TRASH_ESPN) if best else None
+        return _swap(entry, best, principal_url, TRASH_ESPN, hosts) if best else None
     if not (entry.get("principal_quality") or {}).get("ok"):
         entry.pop("candidata", None)
         return None
 
     best = next((copy for copy in copies
                  if (copy.get("quality") or {}).get("ok") and is_persistable_url(copy.get("url"))), None)
-    if not best or not beats(best["quality"], entry["principal_quality"]):
+    if not best or not beats(score(best["quality"], best["url"], hosts),
+                             score(entry["principal_quality"], principal_url, hosts)):
         entry.pop("candidata", None)
         return None
 
@@ -229,17 +268,17 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str) -> d
         return None
 
     entry.pop("candidata", None)
-    return _swap(entry, best, principal_url, "mejor versión medida")
+    return _swap(entry, best, principal_url, "mejor versión medida", hosts)
 
 
-def _swap(entry: dict, best: dict, principal_url: str, why: str) -> dict:
+def _swap(entry: dict, best: dict, principal_url: str, why: str, hosts: frozenset[str]) -> dict:
     copies = entry["backups"]
     new_url = best["url"]
     best["url"] = principal_url
     best["quality"], entry["principal_quality"] = entry["principal_quality"], best["quality"]
     if "source_name" in entry and "source_name" in best:
         best["source_name"], entry["source_name"] = entry["source_name"], best["source_name"]
-    copies.sort(key=lambda copy: rank_key(copy.get("quality")), reverse=True)
+    copies.sort(key=copy_key(hosts), reverse=True)
     return {"url": new_url, "slot": best["tvg_id"], "old_url": principal_url, "why": why}
 
 
@@ -289,9 +328,13 @@ def order_all(backups: dict, principal_urls: dict[str, str], streams: dict, meas
     """Ordena todos los canales; fija en `streams` (stream-overrides.json) las principales nuevas."""
     changed = []
     day = measured_at[:10]
-    for key, entry in backups.get("channels", {}).items():
+    channels = backups.get("channels", {})
+    hosts = ac3_hosts([(principal_urls.get(key), entry.get("principal_quality")) for key, entry in channels.items()]
+                      + [(copy.get("url"), copy.get("quality")) for entry in channels.values()
+                         for copy in entry.get("backups", []) + entry.get("papelera", [])])
+    for key, entry in channels.items():
         move_dead_copies(entry, measured_at)
-        swap = order_channel(entry, principal_urls.get(key), measured_at)
+        swap = order_channel(entry, principal_urls.get(key), measured_at, hosts)
         if swap:
             # La principal anterior queda como copia: si es un ESPN fuera de regla, a la papelera.
             move_dead_copies(entry, measured_at)

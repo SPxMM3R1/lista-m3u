@@ -23,10 +23,31 @@ def copy(tvg_id, quality, url=None):
 
 
 class RankKeyTest(unittest.TestCase):
-    def test_ac3_is_not_a_criterion(self):
-        # 2026-12-08: «el parámetro ac3 sácalo».
-        self.assertEqual(ranking.rank_key(q(1080, ac3=True)), ranking.rank_key(q(1080)))
-        self.assertLess(ranking.rank_key(q(720, kbps=3000, ac3=True)), ranking.rank_key(q(1080, kbps=6000)))
+    def test_ac3_gives_preference(self):
+        # 2026-12-08: «en general a las IP con AC3»: un empujón, no un criterio que mande solo.
+        self.assertEqual(ranking.score(q(1080)) + 5, ranking.score(q(1080, ac3=True)))
+        self.assertLess(ranking.rank_key(q(480, kbps=800, ac3=True)), ranking.rank_key(q(1080, kbps=6000)))
+
+    def test_ac3_host_gives_preference_to_all_its_versions(self):
+        # «las señales que vengan de la misma IP que viene Cartoon Network ahora con AC3».
+        versions = [(f"http://177.234.218.66:8084/{n}/index.m3u8", q(ac3=True)) for n in range(4)]
+        versions += [("http://9.9.9.9:8000/a.m3u8", q(ac3=True)), ("http://9.9.9.9:8000/b.m3u8", q()),
+                     ("http://9.9.9.9:8000/c.m3u8", q()), ("http://8.8.8.8/x.m3u8", q(ac3=True))]
+        hosts = ranking.ac3_hosts(versions)
+        self.assertEqual({"177.234.218.66"}, set(hosts))
+        self.assertEqual(ranking.score(q()) + 10, ranking.score(q(), "http://177.234.218.66:8084/z.m3u8", hosts))
+        entry = {"display_name": "Cartoon Network", "principal_quality": q(),
+                 "backups": [copy("a", q(ac3=True), "http://177.234.218.66:8084/a.m3u8")]}
+        ranking.order_channel(entry, "http://1.1.1.1/p.m3u8", "d1", hosts)
+        self.assertEqual("http://177.234.218.66:8084/a.m3u8",
+                         ranking.order_channel(entry, "http://1.1.1.1/p.m3u8", "d2", hosts)["url"])
+
+    def test_espn_rule_beats_ac3(self):
+        hosts = frozenset({"177.234.218.66"})
+        entry = {"display_name": "ESPN", "principal_quality": q(720, 59.94),
+                 "backups": [copy("a", q(1080, 29.97, ac3=True), "http://177.234.218.66:8084/a.m3u8")]}
+        ranking.move_dead_copies(entry, "2026-12-08 15:00 UTC")
+        self.assertEqual([], entry["backups"])
 
     def test_stability_and_quality_weigh_the_same(self):
         # 2026-12-08: «no me sirve buena estabilidad si se ve horrendo».
