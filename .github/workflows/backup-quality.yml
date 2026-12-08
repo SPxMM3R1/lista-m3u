@@ -10,9 +10,17 @@ on:
   schedule:
     - cron: "15 9 * * *"
   workflow_dispatch:
+    inputs:
+      rondas:
+        # 2026-12-08 (pedido del usuario: «haz 10 pruebas, solo por hoy», «que sean separadas»,
+        # «a lo largo de la noche»): N corridas completas seguidas; al terminar cada una lanza la
+        # siguiente. La diaria es 1.
+        description: "Corridas seguidas (cada una suma una muestra de estabilidad)"
+        default: "1"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: backup-numbers
@@ -104,3 +112,15 @@ jobs:
           done
           echo "No se pudo publicar después de 3 intentos."
           exit 1
+
+  siguiente:
+    # Encadena la próxima corrida mientras queden rondas (aunque esta haya fallado).
+    needs: [medir, publicar]
+    if: always() && fromJSON(github.event.inputs.rondas || '1') > 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RONDAS: ${{ github.event.inputs.rondas }}
+        run: gh workflow run backup-quality.yml --repo "$GITHUB_REPOSITORY" --ref main -f rondas="$((RONDAS - 1))"

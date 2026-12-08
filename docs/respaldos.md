@@ -36,11 +36,18 @@
   («el parámetro ac3 sácalo»); `ac3` se sigue guardando solo para la etiqueta de la app.
 - Estabilidad (`tools/probe_stability.py`): cada versión que abre se lee 30 s en vivo con ffmpeg
   (copia a null, máx. 3 a la vez por servidor). Puntaje del día: 100 − 25 por corte (el video
-  bajado queda > 3 s atrás de lo que mostraría un reproductor) − 5 por error de ffmpeg (máx. 10);
+  bajado queda > 3 s atrás de lo que mostraría un reproductor) − 5 por error de red o de
+  transporte (segmento o lista que no baja, HTTP, conexión, paquetes TS perdidos; máx. 10; los
+  avisos del decodificador al entrar a mitad de GOP no cuentan);
   0 si no abre o no llega a 30 s. `quality.estabilidad.puntaje` es el promedio de los últimos 7
-  días (`dias`); estable ≥ 90, regular ≥ 60 (también sin medir), inestable < 60.
+  días (`dias`, `v` = 2; las muestras sin `v` de la 1.ª corrida se descartan); estable ≥ 90,
+  regular ≥ 60 (también sin medir), inestable < 60. `gh workflow run backup-quality.yml -f
+  rondas=N` encadena N corridas seguidas (se usó el 2026-12-08 para llenar 10 muestras en la noche).
 - Una copia que no abre una vez conserva su lugar con `last_ok`; desde la segunda falla seguida
-  (`fails`) baja al final. No se borra: GitHub mide desde EE. UU.
+  (`fails`) baja al final. Si no abre en 7 días seguidos (`sin_senal_desde`) pasa a `papelera`
+  del canal (`papelera_desde`): la app no la prueba, la medición diaria sí, y vuelve a `backups`
+  el día que abre. Ojo: GitHub mide desde EE. UU., así que una señal solo de Chile también
+  termina en la papelera.
 - Cambio de principal: la mejor copia le gana claro (mejor nivel, o 1,5× el bitrate con el mismo
   nivel) dos mediciones seguidas (`candidata`). El canal conserva su tvg-id: la URL nueva va a
   `stream-overrides.json`, se publica con `targeted_update.py --mode stream` y la URL anterior

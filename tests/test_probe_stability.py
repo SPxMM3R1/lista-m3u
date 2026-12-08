@@ -20,6 +20,16 @@ class ProbeStabilityTest(unittest.TestCase):
         samples = [(0.5, 6.0), (1.0, 12.0), (11.0, 18.0), (21.0, 24.0), (30.0, 30.0)]
         self.assertEqual((30.0, 2), stability.parse_progress(samples))
 
+    def test_decoder_warnings_at_start_are_not_errors(self):
+        # Diagnóstico 2026-12-08: estas líneas salían ~80 veces en casi todas las señales.
+        for line in ("[h264 @ 0x5e3c0] non-existing PPS 0 referenced", "[h264 @ 0x5e3c0] no frame!",
+                     "[NULL @ 0x5cf40] non-existing PPS 0 referenced", "    Last message repeated 1 times"):
+            self.assertFalse(stability.is_stream_error(line), line)
+        for line in ("[hls @ 0x1] Failed to open segment 12 of playlist 0",
+                     "[http @ 0x1] HTTP error 404 Not Found",
+                     "[mpegts @ 0x1] Packet corrupt (stream = 0, dts = 1)"):
+            self.assertTrue(stability.is_stream_error(line), line)
+
     def test_score(self):
         self.assertEqual(100, stability.score(True, 0, 0))
         self.assertEqual(65, stability.score(True, 1, 2))

@@ -115,7 +115,8 @@ def targets(backups: dict, urls: dict[str, str]) -> list[tuple[str, str, str]]:
     for key, entry in backups.get("channels", {}).items():
         if key in urls:
             items.append((key, entry.get("display_name", key), urls[key]))
-        for copy in entry.get("backups", []):
+        # La papelera (sin señal 7 días) también se prueba una vez al día para devolverla.
+        for copy in entry.get("backups", []) + entry.get("papelera", []):
             items.append((copy["tvg_id"], copy.get("display_name", ""), copy["url"]))
     return items
 
@@ -139,13 +140,15 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
     written = 0
     for key, entry in backups.get("channels", {}).items():
         if key in results:
-            entry["principal_quality"] = backup_ranking.carry_quality(entry.get("principal_quality"), results[key])
+            entry["principal_quality"] = backup_ranking.carry_quality(entry.get("principal_quality"), results[key],
+                                                                     measured_at)
             written += 1
         else:
             entry.pop("principal_quality", None)
-        for copy in entry.get("backups", []):
+        for copy in entry.get("backups", []) + entry.get("papelera", []):
             if copy["tvg_id"] in results:
-                copy["quality"] = backup_ranking.carry_quality(copy.get("quality"), results[copy["tvg_id"]])
+                copy["quality"] = backup_ranking.carry_quality(copy.get("quality"), results[copy["tvg_id"]],
+                                                               measured_at)
                 written += 1
     backups["quality_measured"] = measured_at
     fields = backups.setdefault("fields", {})
@@ -153,12 +156,16 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
         "Medición de la señal (variante HLS mayor): height, width, fps, kbps, ok (abrió y se "
         "midió), audio (códec de la primera pista), ac3 (alguna pista AC3/E-AC3; solo la muestra la "
         "app), estabilidad (dias: puntaje de 30 s en vivo de los últimos 7 días; puntaje: su "
-        "promedio; cortes y errores de hoy); si no abrió, fails (fallas seguidas) y last_ok (última "
-        "medición buena). La app VibeM3U dibuja con esto las barras del selector de respaldos."
+        "promedio; cortes y errores de hoy); si no abrió, fails (fallas seguidas), sin_senal_desde "
+        "(fecha) y last_ok (última medición buena). La app VibeM3U dibuja con esto las barras del selector de respaldos."
     )
     fields["backups[] (orden)"] = (
         "La medición diaria ordena las copias (scripts/backup_ranking.py): estabilidad (estable ≥90, "
         "regular ≥60, inestable; sin audio = inestable; si no abre, al final), alto y Mbps."
+    )
+    fields["papelera"] = (
+        "Copias que no abrieron 7 días seguidos (papelera_desde = fecha). La app no las prueba; la "
+        "medición diaria sí, y vuelven a backups[] el día que abren."
     )
     fields["candidata"] = (
         "Copia que le ganó a la principal en la última medición; a la segunda seguida pasa a ser "

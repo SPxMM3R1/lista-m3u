@@ -5,7 +5,10 @@ segundos en vivo con ffmpeg (sin decodificar: copia a null), como si se estuvier
 cuentan:
 
 - cortes: más de STALL_SECONDS de reloj sin que avance el tiempo del video;
-- errores: líneas de error/advertencia de ffmpeg (segmentos rotos, saltos de tiempo, HTTP);
+- errores: líneas de ffmpeg de red o de transporte (segmento o lista que no baja, HTTP, conexión,
+  datos inválidos, pérdida de paquetes TS). Los avisos del decodificador al entrar a mitad de un
+  GOP («non-existing PPS 0 referenced», «no frame!») no cuentan: salen en casi todas las señales
+  (diagnóstico del 2026-12-08 en Actions) y no son cortes;
 - si llegó a los STABILITY_SECONDS de video antes de STABILITY_TIMEOUT.
 
 Puntaje del día: 100 − 25 por corte − 5 por error (máx. 10), 0 si no llegó. La medición diaria
@@ -13,6 +16,7 @@ Puntaje del día: 100 − 25 por corte − 5 por error (máx. 10), 0 si no lleg�
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import threading
 import time
@@ -23,6 +27,17 @@ STABILITY_SECONDS = 30
 STALL_SECONDS = 3.0
 STABILITY_TIMEOUT = 75
 MAX_PER_HOST = 3
+
+# Solo errores de red o de transporte; nunca los avisos de los decodificadores ([h264 @ …]).
+NETWORK_ERROR = re.compile(r"segment|playlist|HTTP|Connection|timed out|reset by peer|Invalid data|"
+                           r"I/O error|reconnect|Continuity check|Packet corrupt|PES packet size", re.I)
+DECODER_PREFIX = re.compile(r"^\[(h264|hevc|NULL|aac|mp2|mp3|ac3|eac3|mpeg2video) @")
+
+
+def is_stream_error(line: str) -> bool:
+    line = line.strip()
+    return bool(line) and not DECODER_PREFIX.match(line) and bool(NETWORK_ERROR.search(line))
+
 
 _host_limits: dict[str, threading.Semaphore] = defaultdict(lambda: threading.Semaphore(MAX_PER_HOST))
 _host_lock = threading.Lock()
@@ -96,6 +111,6 @@ def read_live(url: str) -> dict:
         reader.join(timeout=2)
     seconds, stalls = parse_progress(samples)
     reached = seconds >= STABILITY_SECONDS - 1
-    error_count = sum(1 for line in errors if line.strip())
+    error_count = sum(1 for line in errors if is_stream_error(line))
     return {"segundos": round(seconds, 1), "cortes": stalls, "errores": error_count,
             "puntaje": score(reached, stalls, error_count)}
