@@ -71,6 +71,7 @@ def probe(item):
     result = {"tvg_id": tvg_id, "name": name, "url": url, "ok": False}
     try:
         url, result["variantes"] = best_variant(url)
+        result["variant_url"] = url
         info = json.loads(run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams",
                                "-analyzeduration", "4000000", "-probesize", "2000000", url]) or "{}")
         video = next((s for s in info.get("streams", []) if s.get("codec_type") == "video"), None)

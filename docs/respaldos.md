@@ -28,17 +28,21 @@
 - **Respaldos de Lista 2 en `backups.json` (2026-10-24)**: `backups.json` (raíz) guarda por canal de Lista 1 sus copias de Lista 2 con la misma familia y la misma guía exacta (`source_id` igual), confirmadas con captura de ambos lados. Esas copias pasan a papelera (`state=deleted`) y salen de `2.m3u`. No es respaldo activo en la app: la app todavía no lee el archivo. Una copia nueva solo entra con captura y guía exacta; si la guía difiere, no es clon.
 - **Respaldos por detector de clones (2026-10-28)**: una copia de Lista 2 pasa a respaldo de un canal de Lista 1 solo si abre al primer intento, graba 60 s seguidos, tiene la misma resolución y fps (comparar `r_frame_rate` y además contar cuadros reales: `avg_frame_rate` de HLS da valores falsos como 23,08 o 56) y su audio correlaciona ≥ 0,6 con la de Lista 1 grabada en paralelo. No lanzar varias familias contra el mismo servidor a la vez: 181.78.12.119 dejó de aceptar conexiones. Si la referencia de Lista 1 no graba 60 s, la familia queda sin comparar.
 
-## Orden por calidad (2026-12-07, pedido del usuario)
+## Orden por estabilidad y calidad (2026-12-07; criterio del 2026-12-08, pedido del usuario)
 
 - La medición diaria (`backup-quality.yml`, `scripts/backup_ranking.py`) ordena las copias de cada
-  canal de `backups.json`: abre > tiene audio > AC3/E-AC3 con 720p o más > alto > fps (en Deportes
-  fps antes que alto) > cuadros parejos (±4 % de una tasa estándar) > progresivo > Mbps. La app las
-  prueba en ese orden; no reordena por su cuenta.
+  canal de `backups.json`: abre > tiene audio > estabilidad > alto > Mbps. AC3 no cuenta
+  («el parámetro ac3 sácalo»); `ac3` se sigue guardando solo para la etiqueta de la app.
+- Estabilidad (`tools/probe_stability.py`): cada versión que abre se lee 30 s en vivo con ffmpeg
+  (copia a null, máx. 3 a la vez por servidor). Puntaje del día: 100 − 25 por corte (el video
+  bajado queda > 3 s atrás de lo que mostraría un reproductor) − 5 por error de ffmpeg (máx. 10);
+  0 si no abre o no llega a 30 s. `quality.estabilidad.puntaje` es el promedio de los últimos 7
+  días (`dias`); estable ≥ 90, regular ≥ 60 (también sin medir), inestable < 60.
 - Una copia que no abre una vez conserva su lugar con `last_ok`; desde la segunda falla seguida
   (`fails`) baja al final. No se borra: GitHub mide desde EE. UU.
 - Cambio de principal: la mejor copia le gana claro (mejor nivel, o 1,5× el bitrate con el mismo
   nivel) dos mediciones seguidas (`candidata`). El canal conserva su tvg-id: la URL nueva va a
   `stream-overrides.json`, se publica con `targeted_update.py --mode stream` y la URL anterior
-  ocupa el lugar de la copia que ganó. Progresivo o pocos Mbps más solo ordenan respaldos.
+  ocupa el lugar de la copia que ganó. Unos pocos Mbps más solo ordenan respaldos.
 - No cambian la principal: si no abrió en esa medición (puede ser bloqueo por país), si es
   TvVoo/Highfly o tiene token, si es de Lista 2 o si el canal lleva `"orden_fijo": true`.

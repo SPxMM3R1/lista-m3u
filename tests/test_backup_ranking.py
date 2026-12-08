@@ -10,9 +10,12 @@ ranking = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(ranking)
 
 
-def q(height=1080, fps=29.97, kbps=3000, ok=True, audio="aac", ac3=False, interlaced=False, **extra):
-    return {"height": height, "width": height * 16 // 9, "fps": fps, "kbps": kbps, "ok": ok,
-            "interlaced": interlaced, "audio": audio, "ac3": ac3, **extra}
+def q(height=1080, fps=29.97, kbps=3000, ok=True, audio="aac", ac3=False, interlaced=False, stable=95, **extra):
+    value = {"height": height, "width": height * 16 // 9, "fps": fps, "kbps": kbps, "ok": ok,
+             "interlaced": interlaced, "audio": audio, "ac3": ac3, **extra}
+    if stable is not None:
+        value["estabilidad"] = {"dias": [stable], "puntaje": stable, "cortes": 0, "errores": 0}
+    return value
 
 
 def copy(tvg_id, quality, url=None):
@@ -20,14 +23,18 @@ def copy(tvg_id, quality, url=None):
 
 
 class RankKeyTest(unittest.TestCase):
-    def test_ac3_wins_only_from_720p(self):
-        self.assertGreater(ranking.rank_key(q(720, ac3=True)), ranking.rank_key(q(1080)))
-        self.assertLess(ranking.rank_key(q(480, ac3=True)), ranking.rank_key(q(1080)))
+    def test_ac3_is_not_a_criterion(self):
+        # 2026-12-08: «el parámetro ac3 sácalo».
+        self.assertEqual(ranking.rank_key(q(1080, ac3=True)), ranking.rank_key(q(1080)))
+        self.assertLess(ranking.rank_key(q(720, ac3=True)), ranking.rank_key(q(1080)))
 
-    def test_order_opens_audio_height_fps_scan_bitrate(self):
-        ordered = [q(1080, 59.94), q(1080, 29.97), q(1080, 29.97, interlaced=True), q(720, 59.94, kbps=9000),
-                   q(1080, audio=""), q(ok=False)]
+    def test_order_stability_then_height_then_bitrate(self):
+        ordered = [q(720, kbps=2000, stable=100), q(1080, kbps=9000, stable=70), q(1080, kbps=4000, stable=65),
+                   q(1080, kbps=9000, stable=40), q(1080, audio="", stable=100), q(ok=False)]
         self.assertEqual(ordered, sorted(ordered, key=ranking.rank_key, reverse=True))
+
+    def test_unmeasured_stability_counts_as_regular(self):
+        self.assertEqual(ranking.rank_key(q(1080, stable=None)), ranking.rank_key(q(1080, stable=75)))
 
     def test_one_failure_keeps_place_two_drop(self):
         good = q(1080)
@@ -37,7 +44,19 @@ class RankKeyTest(unittest.TestCase):
 
     def test_old_measurements_without_audio_are_not_penalized(self):
         old = {"height": 1080, "fps": 29.97, "kbps": 3000, "ok": True}
-        self.assertEqual(ranking.rank_key(q(1080)), ranking.rank_key(old))
+        self.assertEqual(ranking.rank_key(q(1080, stable=None)), ranking.rank_key(old))
+
+    def test_stability_is_the_average_of_the_last_seven_days(self):
+        quality = None
+        for points in (100, 100, 75, 100, 100, 100, 100, 50):
+            quality = ranking.carry_quality(quality, {**q(stable=None), "estabilidad_hoy": {
+                "segundos": 30.0, "cortes": 1, "errores": 0, "puntaje": points}})
+        self.assertEqual([100, 75, 100, 100, 100, 100, 50], quality["estabilidad"]["dias"])
+        self.assertEqual(89, quality["estabilidad"]["puntaje"])
+        self.assertNotIn("estabilidad_hoy", quality)
+        failed = ranking.carry_quality(quality, q(ok=False, height=0, stable=None))
+        self.assertEqual(0, failed["estabilidad"]["dias"][-1])
+        self.assertNotIn("estabilidad", failed["last_ok"])
 
     def test_persistable_matches_update_m3u_rule(self):
         self.assertTrue(ranking.is_persistable_url("http://1.2.3.4:8000/play/a0/index.m3u8"))
@@ -56,8 +75,13 @@ class OrderChannelTest(unittest.TestCase):
         self.assertIsNone(ranking.order_channel(entry, None, "d1"))
         self.assertEqual(["c", "a", "d", "b"], [item["tvg_id"] for item in entry["backups"]])
 
+    def test_more_stable_copy_beats_sharper_principal(self):
+        entry = self.entry(q(1080, stable=50), copy("a", q(720, stable=95)))
+        ranking.order_channel(entry, "http://x/p.m3u8", "d1")
+        self.assertIsNotNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
+
     def test_principal_changes_after_two_measurements(self):
-        entry = self.entry(q(720), copy("a", q(1080, ac3=True)), copy("b", q(1080)))
+        entry = self.entry(q(720), copy("a", q(1080, kbps=5000)), copy("b", q(1080)))
         self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d1"))
         self.assertEqual(1, entry["candidata"]["mediciones"])
         # La misma medición aplicada otra vez (reintento del push) no cuenta doble.
@@ -65,7 +89,7 @@ class OrderChannelTest(unittest.TestCase):
         swap = ranking.order_channel(entry, "http://x/p.m3u8", "d2")
         self.assertEqual({"url": "http://x/a.m3u8", "slot": "a", "old_url": "http://x/p.m3u8"}, swap)
         self.assertNotIn("candidata", entry)
-        self.assertTrue(entry["principal_quality"]["ac3"])
+        self.assertEqual(5000, entry["principal_quality"]["kbps"])
         self.assertEqual("a", entry["source_name"])
         self.assertEqual(["b", "a"], [item["tvg_id"] for item in entry["backups"]])
         self.assertEqual("http://x/p.m3u8", entry["backups"][1]["url"])
