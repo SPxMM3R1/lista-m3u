@@ -35,8 +35,8 @@
   sirve buena estabilidad si se ve horrendo»): (estabilidad + calidad) / 2. Calidad = (puntos del
   alto: 1080 → 100, 720 → 80, 576 → 60, 480 → 50, 360 → 35, menos → 20; + Mbps contra lo que ese alto
   necesita: 6 Mbps en 1080, 4 en 720, 2,5 abajo, tope 100) / 2. Estabilidad sin medir = 75; sin
-  audio = máx. 40; una que no abre dos veces seguidas va al final. AC3 no cuenta
-  («el parámetro ac3 sácalo»); `ac3` se sigue guardando solo para la etiqueta de la app.
+  audio = máx. 40; una que no abre dos veces seguidas va al final. AC3 suma (ver abajo); en la
+  mañana del 2026-12-08 no contaba («el parámetro ac3 sácalo»); `ac3` también da la etiqueta de la app.
 - Estabilidad (`tools/probe_stability.py`): cada versión que abre se lee 30 s en vivo con ffmpeg
   (copia a null, máx. 3 a la vez por servidor). Puntaje del día: 100 − 25 por corte (el video
   bajado queda > 3 s atrás de lo que mostraría un reproductor) − 5 por error de red o de
@@ -51,6 +51,10 @@
   del canal (`papelera_desde`): la app no la prueba, la medición diaria sí, y vuelve a `backups`
   el día que abre. Ojo: GitHub mide desde EE. UU., así que una señal solo de Chile también
   termina en la papelera.
+- **AC3** (2026-12-08, «las señales que vengan de la misma IP que viene Cartoon Network ahora con
+  AC3, dales preferencia, y en general a las IP con AC3»): +5 puntos a una versión con AC3 y +10 a
+  toda versión de un servidor «AC3» (de sus versiones que abren, ≥ 80 % traen AC3, mínimo 3; se
+  calcula en cada medición; hoy solo 177.234.218.66, el de Cartoon Network). La regla ESPN manda igual.
 - **ESPN** (canal con «ESPN» en el nombre; 2026-12-08, «máx. 1280 y sí o sí progresivo a 60 FPS, lo
   demás a papelera»): solo valen copias ≤ 1280×720, progresivas y ≥ 59 fps. El resto va a `papelera`
   con `papelera_motivo: "regla ESPN"` (vuelve si un día mide dentro de la regla). Una principal fuera

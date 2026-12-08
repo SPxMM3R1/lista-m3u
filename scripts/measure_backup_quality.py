@@ -162,7 +162,8 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
     fields["backups[] (orden)"] = (
         "La medición diaria ordena las copias (scripts/backup_ranking.py) por puntaje = (estabilidad + "
         "calidad) / 2; calidad = (puntos del alto + Mbps para ese alto) / 2; sin audio = estabilidad "
-        "máx. 40; si no abre, al final. ESPN: solo ≤1280×720 progresivo ≥59 fps."
+        "máx. 40; si no abre, al final; +5 con AC3 y +10 en un servidor donde casi todo trae AC3. "
+        "ESPN: solo ≤1280×720 progresivo ≥59 fps."
     )
     fields["papelera"] = (
         "Copias que no abrieron 7 días seguidos o ESPN fuera de regla (papelera_desde = fecha, "
