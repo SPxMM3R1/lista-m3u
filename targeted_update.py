@@ -220,6 +220,26 @@ def _lista2_new_block_ids() -> set[str]:
     }
 
 
+def _presentation_order_ids(lines: list[str]) -> list[str]:
+    """IDs de ``orders`` como los escribe el editor (``buildPresentationOverrides``).
+
+    Las filas TvVoo van con la clave del layout (``x-resolver-stable-id``), no con el
+    ``tvg-id`` «…@TvVoo» (AGENTS.md). El 2026-12-07 este paso escribió los ``…@TvVoo``; el
+    test de deriva los rechazó, se sacaron de ``orders`` a mano y el mantenimiento borró de
+    Lista 1 Sky Sports Main Event, TNT Sports 3 y 4, DAZN F1 y Eurosport 2.
+    """
+    ids: list[str] = []
+    for channel in update_m3u.parse_channels(lines):
+        line = lines[channel.info_line] if 0 <= channel.info_line < len(lines) else ""
+        attributes = dict(update_m3u._M3U_ATTRIBUTE_PATTERN.findall(line))
+        stable_id = attributes.get(update_m3u.STABLE_ID_ATTRIBUTE, "").strip()
+        if attributes.get("x-resolver") == "tvvoo" and stable_id:
+            ids.append(stable_id)
+        else:
+            ids.append(channel.tvg_id)
+    return ids
+
+
 def _changed_presentation_orders(
     plan: change_plan.ChangePlan,
     before: dict[str, str],
@@ -233,18 +253,12 @@ def _changed_presentation_orders(
         if path not in before or path not in after:
             continue
         # El bloque TvVoo de Lista 2 no tiene orden editorial: va siempre al final.
-        before_ids = [
-            channel.tvg_id
-            for channel in update_m3u.parse_channels(
-                update_m3u.strip_tvvoo_catalog_block(before[path].splitlines())
-            )
-        ]
-        after_ids = [
-            channel.tvg_id
-            for channel in update_m3u.parse_channels(
-                update_m3u.strip_tvvoo_catalog_block(after[path].splitlines())
-            )
-        ]
+        before_ids = _presentation_order_ids(
+            update_m3u.strip_tvvoo_catalog_block(before[path].splitlines())
+        )
+        after_ids = _presentation_order_ids(
+            update_m3u.strip_tvvoo_catalog_block(after[path].splitlines())
+        )
         # Las señales del bloque manual tampoco tienen fila de layout: van al final de
         # Lista 2 y no deben entrar a ``orders`` (el test de deriva las rechaza).
         before_ids = [channel_id for channel_id in before_ids if channel_id not in new_block_ids]

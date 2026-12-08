@@ -130,9 +130,11 @@ class AlcatelLista1Test(unittest.TestCase):
         # con que Telehit Música vaya justo después de Telehit.
         # 2026-12-06: «Telehit ZX» entra justo después de Telehit (pedido del usuario «zxtelehit
         # después del Telehit»), así que Telehit Música queda dos más abajo.
+        # 2026-12-07: Telehit ZX volvió a respaldo (16 clones a backups.json, PR #62): Telehit
+        # Música vuelve a ir justo después de Telehit.
         telehit_zx = rows["PublicDirect.c2fbb4cca191466b22cac3cf"]
-        self.assertEqual(telehit["number"] + 1, telehit_zx["number"])
-        self.assertEqual(telehit["number"] + 2, telehit_musica["number"])
+        self.assertEqual("deleted", telehit_zx["state"])
+        self.assertEqual(telehit["number"] + 1, telehit_musica["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed (pedido del usuario).
         self.assertEqual("Telehit Música", telehit_musica["displayName"])
         # 2026-10-21: logo blanco «TELEHIT MÚSICA» (el que se usaba hasta el 20-10), a pedido.
