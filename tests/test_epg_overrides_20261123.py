@@ -51,7 +51,8 @@ class EpgOverrides20261123Test(unittest.TestCase):
         # 2026-12-02: Sky Sports Main Event UHD Reino Unido salió de Lista 1 por papelera desde la app.
         # 2026-12-07: 5 clones pasan a respaldo (PR #62), entran 4 bases Z (PR #63) y salen 5 XITE
         # sin feed propio (PR #64).
-        self.assertEqual(99, len(scope))
+        # 2026-12-08: M1 y M2 pasan a canales recuperables (PR #75).
+        self.assertEqual(97, len(scope))
 
 
 if __name__ == "__main__":
