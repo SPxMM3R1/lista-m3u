@@ -124,8 +124,8 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
   `python update_m3u.py --fetch-channel-part <proveedor>`), `update-epg.yml` (despachador cada
   30 min), `update-highfly.yml`, `targeted-changes.yml`, `app-layout.yml`, `app-requests.yml`,
   `backup-quality.yml`, `backup-numbers.yml`, `bitrate-lista2.yml`, `epg-alertas.yml` (issue «Fuentes
-  EPG caídas»), `deploy-site.yml` (editor en GitHub Pages), `buscar-xite.yml` (búsqueda diaria de
-  enlaces XITE).
+  EPG caídas»), `deploy-site.yml` (editor en GitHub Pages), `restaurar-recuperables.yml` (búsqueda diaria de
+  canales recuperables).
 - `highfly_live.py` copia en cada corrida el id vigente de cada `catalogKey` al layout y a la
   selección (`sync_files`) y renueva el sello con el mismo origen; un editor abierto de antes puede
   republicar el id viejo y la corrida siguiente lo corrige. `data/highfly-live.json` renueva
@@ -143,8 +143,8 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
 
 - `docs/decisiones-por-canal.md`: decisiones vigentes de canales puntuales (buscar por nombre o
   tvg-id antes de tocar un canal).
-- XITE caídos: `data/xite-recuperables.json` y `docs/xite-recuperables.md`; el workflow
-  `restaurar-xite.yml` busca, verifica dos veces y auto-mergea con pruebas; a mano, igual.
+- Canales recuperables (XITE, M1/M2): `data/canales-recuperables.json` y `docs/canales-recuperables.md`; el workflow
+  `restaurar-recuperables.yml` busca, verifica dos veces y auto-mergea con pruebas; a mano, igual.
 - `docs/epg.md` (fuentes, overrides, alertas), `docs/respaldos.md`, `docs/tvvoo.md`.
 - `VIBEM3U_ID_CONTRACT_EPG_LOGOS.md`, `RESOLVER_RECIPE_CONTRACT.md`, `TVVOO_UK_EQUIVALENCIAS.md`,
   `LOCAL_CATALOG_EDITOR.md`, `PRODUCT.md`, `README.md`.

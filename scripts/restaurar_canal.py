@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Restaura un XITE caído desde data/xite-recuperables.json.
+"""Restaura un canal recuperable desde data/canales-recuperables.json.
 
 Solo cambia un canal por vez. El workflow lo llama después de validar la URL
 dos veces; también se puede usar a mano:
 
-    python scripts/restaurar_xite.py --tvg-id XITE80sFlashback.us --url URL
-    python scripts/restaurar_xite.py ... --dry-run
+    python scripts/restaurar_canal.py --tvg-id XITE80sFlashback.us --url URL
+    python scripts/restaurar_canal.py ... --dry-run
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LAYOUT = ROOT / "data" / "channel-editor-layout.json"
-REGISTRY = ROOT / "data" / "xite-recuperables.json"
+REGISTRY = ROOT / "data" / "canales-recuperables.json"
 OVERRIDES = ROOT / "presentation-overrides.json"
 STREAM_OVERRIDES = ROOT / "stream-overrides.json"
 LISTS = ("m3u.m3u", "1.m3u")
@@ -115,7 +115,7 @@ def restore(tvg_id: str, url: str, dry_run: bool = False) -> bool:
         None,
     )
     if not entry:
-        print(f"{tvg_id}: no está en xite-recuperables.json", file=sys.stderr)
+        print(f"{tvg_id}: no está en canales-recuperables.json", file=sys.stderr)
         return False
     if "xite-rakuten.amagi.tv" in url or "hardcoremedia" in url:
         print(f"{tvg_id}: URL genérica/con credenciales rechazada", file=sys.stderr)

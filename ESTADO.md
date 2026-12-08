@@ -10,7 +10,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   en el release `datos` (`datos_release.py`), no en git. Los escritores ya no commitean esos
   archivos; `datos-generados.yml` sube el snapshot. Pendiente: quitar las copias de git (ver PR).
 
-- **Lista 1**: 99 canales, sin coletilla de país en el nombre salvo ESPN Premium Chile/Argentina
+- **Lista 1**: 97 canales, sin coletilla de país en el nombre salvo ESPN Premium Chile/Argentina
   y 16 clones ZX/Z/IXP volvieron a `backups.json`; 4 bases Z en Lista 1. Orden de
   grupos: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música y Adultos al final; dentro de cada grupo, las señales en
@@ -22,7 +22,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - CHV HD [IP 190.108.91.206] y [IP 190.108.83.69] y Adult Swim IXP son respaldos, no canales.
 - **Mejor versión** (2026-12-07): la medición diaria guarda el audio (AC3), ordena respaldos y
   cambia la principal si una copia gana claro 2 veces seguidas (`docs/respaldos.md`).
-- **XITE**: 5 caídos en `data/xite-recuperables.json`; Hits y Rock siguen.
+- **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits y Rock siguen.
 - Respaldos por pedido sin audio: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; la instancia pública se
   retiró) y Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (sin él
@@ -34,7 +34,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 
 - Lista 1: todos los canales con programación; cada uno debe tener dos fuentes independientes.
   Siguen con **una sola fuente** (ninguna guía pública coincide todavía): La Red, Star TVE, ESPN
-  Premium ×2, Universal TV, Discovery, ID, Warner, Real Wild, XITE Hits Germany, M1, M2, Music Box
+  Premium ×2, Universal TV, Discovery, ID, Warner, Real Wild, XITE Hits Germany, Music Box
   ×2, Qello, Stingray iConcerts, RedBull TV Español, Venus y Brazzers.
 - Red Bull TV Español y World: su fuente publica 16–24 h y se les exigen 12 h
   (`EPG_SOURCE_LIMITED_COVERAGE`); ninguna otra guía coincide (Roku, Pluto, EPGShare).

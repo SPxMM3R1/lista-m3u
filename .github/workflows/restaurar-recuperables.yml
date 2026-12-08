@@ -1,4 +1,4 @@
-name: Restaurar señales XITE
+name: Restaurar canales recuperables
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: xite-auto
+  group: recuperables-auto
   cancel-in-progress: false
 
 jobs:
@@ -38,7 +38,7 @@ jobs:
         id: buscar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/buscar_xite.py
+        run: python3 scripts/buscar_recuperables.py
 
       - name: Probar cambios
         id: pruebas
@@ -61,20 +61,20 @@ jobs:
       - name: Publicar PR y auto-merge
         if: steps.pruebas.outputs.cambios == 'true'
         env:
-          BRANCH: xite-auto-${{ github.run_id }}
+          BRANCH: recuperables-auto-${{ github.run_id }}
         run: |
           git config user.name "SPxMM3R1"
           git config user.email "sp4mm3r@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add -A
-          git commit -m "feat(xite): restaura feed propio validado [skip ci]"
+          git commit -m "feat(recuperables): restaura feed propio validado [skip ci]"
           git push origin "$BRANCH"
 
       - name: Auto-merge
         if: steps.pruebas.outputs.cambios == 'true'
         uses: actions/github-script@v7
         env:
-          BRANCH: xite-auto-${{ github.run_id }}
+          BRANCH: recuperables-auto-${{ github.run_id }}
         with:
           script: |
             const branch = process.env.BRANCH;
@@ -82,14 +82,14 @@ jobs:
               ...context.repo,
               head: branch,
               base: "main",
-              title: "feat(xite): restaura feed propio validado",
+              title: "feat(recuperables): restaura feed propio validado",
               body: [
-                "Restauración automática de XITE.",
+                "Restauración automática de canales recuperables.",
                 "",
                 "La URL fue validada dos veces con ffmpeg y las pruebas del repo pasaron",
                 "antes de abrir este PR. Se mergea solo si la rama lo permite.",
                 "",
-                "Registro: `data/xite-recuperables.json`."
+                "Registro: `data/canales-recuperables.json`."
               ].join("\n")
             });
             try {
