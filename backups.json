@@ -1279,7 +1279,7 @@
       "list": "Lista 1",
       "number": 22,
       "group": "Deportes",
-      "source_name": "ESPN 2 HD [IP 45.173.231.22]",
+      "source_name": "ESPN 2 HD [IP 181]",
       "guide": {
         "source": "uy1",
         "source_id": "[ESP2LS].ESPN.2.uy"
@@ -1289,37 +1289,39 @@
         {
           "tvg_id": "ESPN2.co@Direct181",
           "display_name": "ESPN 2",
-          "source_name": "ESPN 2 HD [IP 181]",
+          "source_name": "ESPN 2 HD [IP 45.173.231.22]",
           "from_list": "Lista 2",
           "from_number": 117,
           "group": "Deportes",
           "logo": "logos/espn-2.png",
-          "url": "http://181.78.12.119:16123/play/ch17/index.m3u8",
+          "url": "http://45.173.231.22:8000/play/a08a/index.m3u8",
           "guide": {
             "source": "ar1",
             "source_id": "Canal.ESPN.2.(Bolivia).ar"
           },
           "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 59.94,
-            "kbps": 3393,
-            "ok": true,
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
             "interlaced": false,
-            "audio": "mp2",
+            "audio": "",
             "ac3": false,
+            "fails": 15,
+            "sin_senal_desde": "2026-12-08",
             "estabilidad": {
               "v": 2,
               "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
               ],
-              "puntaje": 100,
+              "puntaje": 0,
               "cortes": 0,
               "errores": 0
             }
@@ -1327,28 +1329,26 @@
         }
       ],
       "principal_quality": {
-        "height": 0,
-        "width": 0,
-        "fps": 0.0,
-        "kbps": 0,
-        "ok": false,
+        "height": 720,
+        "width": 1280,
+        "fps": 59.94,
+        "kbps": 3393,
+        "ok": true,
         "interlaced": false,
-        "audio": "",
+        "audio": "mp2",
         "ac3": false,
-        "fails": 15,
-        "sin_senal_desde": "2026-12-08",
         "estabilidad": {
           "v": 2,
           "dias": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
           ],
-          "puntaje": 0,
+          "puntaje": 100,
           "cortes": 0,
           "errores": 0
         }
