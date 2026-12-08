@@ -147,6 +147,34 @@ class OrderChannelTest(unittest.TestCase):
             for day in ("d1", "d2", "d3"):
                 self.assertIsNone(ranking.order_channel(entry, url, day))
 
+    def test_manual_principal_is_kept_while_it_opens(self):
+        # 2026-12-08: «promover a principal» desde la app; la medición diaria no la cambia.
+        entry = {**self.entry(q(480, kbps=800), copy("a", q(1080, kbps=6000))),
+                 "principal_manual": {"url": "http://x/p.m3u8", "desde": "2026-12-08"}}
+        for day in ("d1", "d2", "d3"):
+            self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", day))
+        self.assertIn("principal_manual", entry)
+        self.assertNotIn("candidata", entry)
+
+    def test_manual_principal_released_after_two_failures_or_url_change(self):
+        failing = q(ok=False)
+        failing["fails"] = 2
+        entry = {**self.entry(failing, copy("a", q(1080))), "principal_manual": {"url": "http://x/p.m3u8"}}
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d1"))
+        self.assertNotIn("principal_manual", entry)
+        moved = {**self.entry(q(480, kbps=800), copy("a", q(1080, kbps=6000))),
+                 "principal_manual": {"url": "http://x/otra.m3u8"}}
+        ranking.order_channel(moved, "http://x/p.m3u8", "d1")
+        self.assertNotIn("principal_manual", moved)
+        self.assertIsNotNone(ranking.order_channel(moved, "http://x/p.m3u8", "d2"))
+
+    def test_espn_rule_beats_manual_principal(self):
+        entry = {"display_name": "ESPN 2", "principal_quality": q(1080, 29.97),
+                 "backups": [copy("a", q(720, 59.94))], "principal_manual": {"url": "http://x/p.m3u8"}}
+        swap = ranking.order_channel(entry, "http://x/p.m3u8", "d1")
+        self.assertEqual("http://x/a.m3u8", swap["url"])
+        self.assertNotIn("principal_manual", entry)
+
     def test_order_all_pins_new_url_in_stream_overrides(self):
         backups = {"channels": {"b": self.entry(q(720, kbps=800), copy("a", q(1080)))}}
         streams = {"schema": 1, "channels": {}}

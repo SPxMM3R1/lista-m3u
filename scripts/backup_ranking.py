@@ -28,6 +28,10 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
 - una copia que no abre en 7 días seguidos pase a `papelera` del canal (2026-12-08, «mándala a una
   papelera especial donde se probarán 1 vez al día; si recuperan señal vuelven»): la app no la
   prueba, la medición diaria sí, y vuelve a `backups` el día que abre;
+- una principal elegida a mano en la app (2026-12-08, «promover a principal»; `principal_manual` en
+  backups.json, la escribe scripts/apply_app_requests.mjs) no se cambie por puntaje; la marca se
+  suelta si la principal falla 2 mediciones seguidas o si su URL ya no es la publicada, y la regla
+  ESPN manda igual;
 - no se toquen las principales TvVoo/Highfly (no se miden), las URL con token ni un canal con
   `"orden_fijo": true` en backups.json.
 """
@@ -40,6 +44,7 @@ from urllib.parse import urlparse
 AC3_CODECS = {"ac3", "eac3"}
 RUNS_TO_SWAP = 2
 FAILS_TO_DROP = 2
+MANUAL_FAILS_TO_RELEASE = 2
 # Días seguidos sin abrir para pasar a la papelera: del 1.º al 7.º día de falla hay 6 días.
 DEAD_DAYS = 6
 
@@ -225,6 +230,18 @@ def carry_failures(previous: dict | None, current: dict) -> dict:
     return current
 
 
+def manual_pin(entry: dict, principal_url: str | None) -> bool:
+    """Principal elegida en la app: manda mientras abra; se suelta con 2 fallas seguidas o si cambió."""
+    pin = entry.get("principal_manual")
+    if not pin:
+        return False
+    fails = int((entry.get("principal_quality") or {}).get("fails") or 0)
+    if not isinstance(pin, dict) or pin.get("url") != principal_url or fails >= MANUAL_FAILS_TO_RELEASE:
+        entry.pop("principal_manual", None)
+        return False
+    return True
+
+
 def order_channel(entry: dict, principal_url: str | None, measured_at: str,
                   hosts: frozenset[str] = frozenset()) -> dict | None:
     """Ordena las copias y, si toca, cambia la principal. Devuelve el cambio o None.
@@ -244,7 +261,7 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str,
                      and meets_espn_rule(copy["quality"]) and is_persistable_url(copy.get("url"))), None)
         entry.pop("candidata", None)
         return _swap(entry, best, principal_url, TRASH_ESPN, hosts) if best else None
-    if not (entry.get("principal_quality") or {}).get("ok"):
+    if manual_pin(entry, principal_url) or not (entry.get("principal_quality") or {}).get("ok"):
         entry.pop("candidata", None)
         return None
 
@@ -279,6 +296,7 @@ def _swap(entry: dict, best: dict, principal_url: str, why: str, hosts: frozense
     if "source_name" in entry and "source_name" in best:
         best["source_name"], entry["source_name"] = entry["source_name"], best["source_name"]
     copies.sort(key=copy_key(hosts), reverse=True)
+    entry.pop("principal_manual", None)
     return {"url": new_url, "slot": best["tvg_id"], "old_url": principal_url, "why": why}
 
 

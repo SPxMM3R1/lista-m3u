@@ -5,6 +5,10 @@
 // editor. Desde la papelera del editor se recupera o se borra para siempre. Sus respaldos siguen en
 // backups.json colgando de esa fila: al recuperarla vuelven con ella.
 // «promote-backup» (VibeM3U 0.6.57): uno de sus respaldos pasa a ser la señal del canal.
+// «promote-main» (2026-12-08, «si en la app yo elijo una señal a mano, que exista un botón de
+// promover a principal»): intercambio, la principal de hoy queda como respaldo en el lugar del que
+// sube (no va a la papelera) y `principal_manual` en backups.json hace que la medición diaria la
+// respete mientras abra (scripts/backup_ranking.py). Solo con URL fija en ambas.
 // Desde 2026-11-23 el canal conserva su tvg-id y solo cambia la URL (stream-overrides.json): muchas
 // guías y logos están amarrados al tvg-id en el runner (Mega «0105» perdió su guía oficial al tomar
 // el id del respaldo). Si el respaldo no tiene URL fija (resolutor, token) se usa el método anterior:
@@ -80,6 +84,29 @@ export const PROMOTE_FILES = {
   streams: "stream-overrides.json",
 };
 export const REQUESTS_DIR = "data/app-requests";
+const PLAYLIST = "m3u.m3u";
+
+/**
+ * tvg-id → URL directa de Lista 1 (sin resolutor); la fijada en stream-overrides.json manda.
+ * Misma regla que `published_principal_urls` de scripts/measure_backup_quality.py.
+ */
+export function publishedPrincipalUrls(playlist, streams) {
+  const urls = {};
+  let pending = null;
+  for (const raw of String(playlist ?? "").replace(/^\uFEFF/, "").split(/\r?\n/)) {
+    const line = raw.trim();
+    if (line.startsWith("#EXTINF")) {
+      const head = line.split(",", 1)[0];
+      pending = head.includes("x-resolver=") ? null : (head.match(/tvg-id="([^"]*)"/)?.[1] ?? "");
+    } else if (line && !line.startsWith("#") && pending) {
+      if (/^https?:\/\//.test(line) && !(pending in urls)) urls[pending] = line;
+      pending = null;
+    }
+  }
+  const fixed = streams?.channels ?? {};
+  for (const key of Object.keys(urls)) if (fixed[key]?.url) urls[key] = fixed[key].url;
+  return urls;
+}
 const MAX_REQUEST_BYTES = 4096;
 
 /** Valida un pedido; devuelve {rowKey, name} o un texto de error. */
@@ -92,14 +119,14 @@ export function parseRequest(text) {
     return "JSON inválido";
   }
   if (!value || value.schema !== 1) return "esquema no soportado";
-  if (value.action !== "trash" && value.action !== "promote-backup") return `acción no soportada: ${String(value.action)}`;
+  if (!["trash", "promote-backup", "promote-main"].includes(value.action)) return `acción no soportada: ${String(value.action)}`;
   const key = typeof value.rowKey === "string" ? value.rowKey.trim() : "";
   if (!/^(m3u:[^\s]{1,512}|provider:(tvvoo|highfly):[^\s]{1,512})$/.test(key)) return "rowKey inválida";
   const name = typeof value.name === "string" ? value.name.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 120) : "";
   if (value.action === "trash") return { rowKey: key, name };
   const backupTvgId = typeof value.backupTvgId === "string" ? value.backupTvgId.trim() : "";
   if (!key.startsWith("m3u:") || !/^[^\s]{1,512}$/.test(backupTvgId)) return "respaldo inválido";
-  return { rowKey: key, name, backupTvgId };
+  return { rowKey: key, name, backupTvgId, keepOldMain: value.action === "promote-main" };
 }
 
 /** URL que se puede fijar en stream-overrides.json (misma regla que update_m3u.py). */
@@ -173,6 +200,36 @@ function promoteBackup(layout, documents, row, backupTvgId) {
   return {};
 }
 
+/**
+ * «Promover a principal» desde el selector de la app: intercambia la URL de la principal con la del
+ * respaldo y marca `principal_manual`. Devuelve un texto si no se puede, sin haber tocado nada.
+ */
+export function promoteMain(documents, row, backupTvgId, today) {
+  const id = row.tvgId;
+  const entry = documents.backups?.channels?.[id];
+  const copy = entry?.backups?.find((item) => item.tvg_id === backupTvgId);
+  if (!copy) return `${backupTvgId} no es respaldo de ${id}`;
+  const principalUrl = String(documents.principalUrls?.[id] ?? "").trim();
+  if (!isPersistableStreamUrl(principalUrl)) return `la principal de ${id} no tiene URL fija`;
+  if (!isPersistableStreamUrl(copy.url)) return `el respaldo ${backupTvgId} no tiene URL fija`;
+  const newUrl = copy.url.trim();
+  // Igual que _swap del ranking: la principal de hoy toma el lugar (y la medición) de la copia.
+  copy.url = principalUrl;
+  [copy.quality, entry.principal_quality] = [entry.principal_quality, copy.quality];
+  if ("source_name" in entry && "source_name" in copy) {
+    [copy.source_name, entry.source_name] = [entry.source_name, copy.source_name];
+  }
+  for (const field of ["quality", "source_name"]) if (copy[field] === undefined) delete copy[field];
+  if (entry.principal_quality === undefined) delete entry.principal_quality;
+  entry.principal_manual = { url: newUrl, desde: today };
+  delete entry.candidata;
+  documents.backups.updated = today;
+  (documents.streams.channels ??= {})[id] = {
+    url: newUrl, reason: `principal elegida en la app ${today} (antes en ${backupTvgId})`,
+  };
+  return { stream: id };
+}
+
 /** El mismo documento que publica el editor web (layoutDocument). */
 export function editorLayoutDocument(layout) {
   // Igual que el editor: Lista 1 y luego Lista 2, numeradas sin huecos (2026-10-18).
@@ -234,7 +291,9 @@ export async function applyRequests(documents, requests) {
     }
     const name = row.displayName || row.name || parsed.name;
     if (parsed.backupTvgId) {
-      const outcome = promoteBackup(layout, documents, row, parsed.backupTvgId);
+      const outcome = parsed.keepOldMain
+        ? promoteMain(documents, row, parsed.backupTvgId, new Date().toISOString().slice(0, 10))
+        : promoteBackup(layout, documents, row, parsed.backupTvgId);
       if (typeof outcome === "string") {
         skipped.push({ file: request.file, reason: outcome });
         continue;
@@ -281,6 +340,8 @@ async function main() {
   const documents = { layout: read(FILES.layout), selection: read(FILES.selection), presentation: read(FILES.presentation),
     backups: read(PROMOTE_FILES.backups), overrides: read(PROMOTE_FILES.overrides), l2Map: read(PROMOTE_FILES.l2Map),
     streams: existsSync(join(root, PROMOTE_FILES.streams)) ? read(PROMOTE_FILES.streams) : { schema: 1, channels: {} } };
+  documents.principalUrls = publishedPrincipalUrls(
+    existsSync(join(root, PLAYLIST)) ? readFileSync(join(root, PLAYLIST), "utf8") : "", documents.streams);
   const blockPath = join(root, BLOCK_FILES.block);
   documents.blockKeys = existsSync(blockPath) ? blockKeys(readFileSync(blockPath, "utf8")) : new Set();
   const trashPath = join(root, BLOCK_FILES.trash);

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
-import { applyRequests, parseRequest, removeNewBlockEntry } from "../scripts/apply_app_requests.mjs";
+import { applyRequests, parseRequest, publishedPrincipalUrls, removeNewBlockEntry } from "../scripts/apply_app_requests.mjs";
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 
@@ -178,7 +178,7 @@ test("parseRequest exige un respaldo válido para promover y solo en filas M3U",
   assert.equal(parseRequest(promote("provider:tvvoo:x", "B1")), "respaldo inválido");
   assert.equal(parseRequest(promote("m3u:P", "con espacio")), "respaldo inválido");
   assert.equal(parseRequest(JSON.stringify({ schema: 1, action: "promote-backup", rowKey: "m3u:P" })), "respaldo inválido");
-  assert.deepEqual(parseRequest(promote("m3u:P", "B1")), { rowKey: "m3u:P", name: "x", backupTvgId: "B1" });
+  assert.deepEqual(parseRequest(promote("m3u:P", "B1")), { rowKey: "m3u:P", name: "x", backupTvgId: "B1", keepOldMain: false });
 });
 
 test("la papelera de un canal del bloque TvVoo de Lista 2 lo anota sin tocar el layout", async () => {
@@ -261,4 +261,66 @@ test("removeNewBlockEntry no confunde un tvg-id con otro que lo contiene", () =>
   assert.equal(removed.entry, '#EXTINF:-1 tvg-id="Nuevo.a",Y\nhttp://y');
   assert.ok(removed.block.includes("Nuevo.ab") && removed.block.includes("http://x"));
   assert.equal(removeNewBlockEntry(text, "Nuevo.zz"), null);
+});
+
+// «Promover a principal» desde el selector (2026-12-08): intercambio, sin papelera.
+const promoteMainRequest = (rowKey, backupTvgId) =>
+  JSON.stringify({ schema: 1, action: "promote-main", rowKey, name: "x", backupTvgId });
+function promoteMainDocuments() {
+  const base = promoteDocuments();
+  base.backups.channels.P.backups[0].url = "http://45.0.0.1:8000/play/b1/index.m3u8";
+  base.backups.channels.P.backups[1].url = "http://45.0.0.2:8000/play/b2/index.m3u8";
+  base.backups.channels.P.candidata = { url: "http://45.0.0.2:8000/play/b2/index.m3u8", mediciones: 1 };
+  base.principalUrls = { P: "http://45.0.0.9:8000/play/p/index.m3u8" };
+  base.streams = { schema: 1, channels: { OTRO: { url: "http://x/y.m3u8" } } };
+  return base;
+}
+
+test("promover a principal: intercambia, la principal de hoy queda de respaldo y se marca a mano", async () => {
+  const result = await applyRequests(promoteMainDocuments(), [{ file: "a.json", text: promoteMainRequest("m3u:P", "B1") }]);
+  assert.equal(result.skipped.length, 0);
+  assert.deepEqual(result.applied[0], { rowKey: "m3u:P", name: "Canal", number: 2, promoted: "B1", stream: "P" });
+  const row = (id) => result.layout.channels.find((item) => item.tvgId === id);
+  assert.equal(row("P").state, "active", "el canal no va a la papelera");
+  assert.equal(row("B1").state, "deleted");
+  assert.equal(result.streams.channels.P.url, "http://45.0.0.1:8000/play/b1/index.m3u8");
+  assert.ok(result.streams.channels.OTRO);
+  const entry = result.backups.channels.P;
+  assert.deepEqual(entry.backups.map((item) => [item.tvg_id, item.url]), [
+    ["B1", "http://45.0.0.9:8000/play/p/index.m3u8"],
+    ["B2", "http://45.0.0.2:8000/play/b2/index.m3u8"],
+  ], "la principal anterior toma el lugar del respaldo");
+  assert.equal(entry.principal_quality.kbps, 300);
+  assert.equal(entry.backups[0].quality.kbps, 100);
+  assert.equal(entry.source_name, "Fuente B1");
+  assert.equal(entry.backups[0].source_name, "Fuente P");
+  assert.equal(entry.principal_manual.url, "http://45.0.0.1:8000/play/b1/index.m3u8");
+  assert.match(entry.principal_manual.desde, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(entry.candidata, undefined);
+  assert.deepEqual(result.overrides.channels.P, { source: "g", source_id: "1" }, "la guía no se mueve");
+});
+
+test("promover a principal sin URL fija se omite sin tocar nada", async () => {
+  const resolver = promoteMainDocuments();
+  delete resolver.principalUrls.P;
+  const token = promoteMainDocuments();
+  token.backups.channels.P.backups[0].url = "http://x/a.m3u8?token=1";
+  for (const [docs, reason] of [[resolver, /principal de P/], [token, /respaldo B1/]]) {
+    const result = await applyRequests(docs, [{ file: "a.json", text: promoteMainRequest("m3u:P", "B1") }]);
+    assert.equal(result.applied.length, 0);
+    assert.match(result.skipped[0].reason, reason);
+    assert.equal(result.backups.channels.P.principal_manual, undefined);
+    assert.equal(result.streams.channels.P, undefined);
+  }
+});
+
+test("publishedPrincipalUrls: Lista 1 sin resolutores y con la URL fijada encima", () => {
+  const playlist = [
+    "#EXTM3U",
+    '#EXTINF:-1 tvg-id="A",A', "http://a/1.m3u8",
+    '#EXTINF:-1 tvg-id="R" x-resolver="tvn",R', "http://r/1.m3u8",
+    '#EXTINF:-1 tvg-id="F",F', "http://f/vieja.m3u8",
+  ].join("\r\n");
+  assert.deepEqual(publishedPrincipalUrls(playlist, { channels: { F: { url: "http://f/nueva.m3u8" } } }),
+    { A: "http://a/1.m3u8", F: "http://f/nueva.m3u8" });
 });
