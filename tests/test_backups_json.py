@@ -34,7 +34,8 @@ class BackupsJsonTest(unittest.TestCase):
         app_fields = {"tvg_id", "display_name", "url", "group"}
         seen = set()
         for entry in self.doc["channels"].values():
-            for copy in entry["backups"]:
+            # 2026-12-08: la papelera (sin señal 7 días) cumple lo mismo y no repite copias.
+            for copy in entry["backups"] + entry.get("papelera", []):
                 with self.subTest(copy=copy.get("tvg_id")):
                     self.assertTrue(app_fields <= copy.keys(), "faltan campos que lee la app")
                     self.assertTrue({"source_name", "from_list", "from_number"} <= copy.keys())

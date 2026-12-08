@@ -123,5 +123,35 @@ class OrderChannelTest(unittest.TestCase):
         self.assertIn("2026-12-08", streams["channels"]["b"]["reason"])
 
 
+class TrashTest(unittest.TestCase):
+    def failing(self, previous, day):
+        return ranking.carry_quality(previous, q(ok=False, height=0, stable=None), f"2026-12-{day:02d} 09:15 UTC")
+
+    def test_copy_without_signal_for_seven_days_goes_to_trash_and_comes_back(self):
+        dead = copy("a", None)
+        entry = {"backups": [copy("b", q()), dead]}
+        for day in range(1, 7):
+            dead["quality"] = self.failing(dead["quality"], day)
+            ranking.move_dead_copies(entry, f"2026-12-{day:02d} 09:15 UTC")
+            self.assertEqual(["b", "a"], [item["tvg_id"] for item in entry["backups"]])
+        self.assertEqual("2026-12-01", dead["quality"]["sin_senal_desde"])
+        dead["quality"] = self.failing(dead["quality"], 7)
+        self.assertEqual((1, 0), ranking.move_dead_copies(entry, "2026-12-07 09:15 UTC"))
+        self.assertEqual(["b"], [item["tvg_id"] for item in entry["backups"]])
+        self.assertEqual("2026-12-07", entry["papelera"][0]["papelera_desde"])
+        # Una prueba diaria: el día que abre vuelve a los respaldos.
+        entry["papelera"][0]["quality"] = ranking.carry_quality(dead["quality"], q(), "2026-12-09 09:15 UTC")
+        self.assertEqual((0, 1), ranking.move_dead_copies(entry, "2026-12-09 09:15 UTC"))
+        self.assertNotIn("papelera", entry)
+        self.assertNotIn("papelera_desde", entry["backups"][1])
+        self.assertNotIn("sin_senal_desde", entry["backups"][1]["quality"])
+
+    def test_one_good_day_restarts_the_count(self):
+        quality = self.failing(None, 1)
+        quality = ranking.carry_quality(quality, q(), "2026-12-02 09:15 UTC")
+        quality = self.failing(quality, 3)
+        self.assertEqual("2026-12-03", quality["sin_senal_desde"])
+
+
 if __name__ == "__main__":
     unittest.main()

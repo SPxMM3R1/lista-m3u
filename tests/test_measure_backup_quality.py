@@ -79,6 +79,14 @@ class MeasureBackupQualityTest(unittest.TestCase):
         self.assertEqual([0, 0], quality.pop("estabilidad")["dias"])
         self.assertEqual(good, quality)
 
+    def test_trash_copies_are_measured_once_a_day(self):
+        doc = {"channels": {"b": {"display_name": "AXN", "backups": [{"tvg_id": "c", "url": "http://x/c"}],
+                                  "papelera": [{"tvg_id": "d", "display_name": "AXN", "url": "http://x/d"}]}}}
+        self.assertIn(("d", "AXN", "http://x/d"), measure.targets(doc, {}))
+        measure.apply(doc, {"d": {"height": 0, "width": 0, "fps": 0.0, "kbps": 0, "ok": False}},
+                      "2026-12-08 09:15 UTC")
+        self.assertEqual("2026-12-08", doc["channels"]["b"]["papelera"][0]["quality"]["sin_senal_desde"])
+
 
 if __name__ == "__main__":
     unittest.main()

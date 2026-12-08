@@ -122,7 +122,9 @@ function dropBackup(documents, channelId, entry, copy, newId = channelId) {
   // Misma posición en el archivo (diff mínimo); sin más respaldos el canal deja de tener entrada.
   documents.backups.channels = Object.fromEntries(Object.entries(documents.backups.channels).flatMap(([id, value]) => {
     if (id !== channelId) return [[id, value]];
-    return rest.length ? [[newId, { ...entry, source_name: copy.source_name, principal_quality: copy.quality, backups: rest }]] : [];
+    // Con copias en la papelera (sin señal 7 días, 2026-12-08) la entrada se conserva.
+    return rest.length || entry.papelera?.length
+      ? [[newId, { ...entry, source_name: copy.source_name, principal_quality: copy.quality, backups: rest }]] : [];
   }));
   documents.backups.updated = new Date().toISOString().slice(0, 10);
 }

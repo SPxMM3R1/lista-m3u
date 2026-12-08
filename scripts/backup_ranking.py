@@ -15,17 +15,23 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
 - el canal conserve su tvg-id (guía, logo, número): la URL ganadora se fija en
   `stream-overrides.json`, como el «promover respaldo» de la app, y la URL anterior pasa al lugar de
   la copia que ganó;
+- una copia que no abre en 7 días seguidos pase a `papelera` del canal (2026-12-08, «mándala a una
+  papelera especial donde se probarán 1 vez al día; si recuperan señal vuelven»): la app no la
+  prueba, la medición diaria sí, y vuelve a `backups` el día que abre;
 - no se toquen las principales TvVoo/Highfly (no se miden), las URL con token ni un canal con
   `"orden_fijo": true` en backups.json.
 """
 
 from __future__ import annotations
 
+from datetime import date
 from urllib.parse import urlparse
 
 AC3_CODECS = {"ac3", "eac3"}
 RUNS_TO_SWAP = 2
 FAILS_TO_DROP = 2
+# Días seguidos sin abrir para pasar a la papelera: del 1.º al 7.º día de falla hay 6 días.
+DEAD_DAYS = 6
 
 
 def is_persistable_url(url: str) -> bool:
@@ -56,6 +62,7 @@ def effective(quality: dict | None) -> dict | None:
 BITRATE_GAIN_TO_SWAP = 1.5
 STABILITY_DAYS = 7
 STABLE, REGULAR = 90, 60
+STABILITY_VERSION = 2
 
 
 def stability_band(quality: dict | None) -> int:
@@ -99,21 +106,28 @@ def beats(challenger: dict, principal: dict) -> bool:
     return int(challenger.get("kbps") or 0) >= BITRATE_GAIN_TO_SWAP * int(principal.get("kbps") or 0) > 0
 
 
-def carry_quality(previous: dict | None, current: dict) -> dict:
-    """La medición de hoy con su falla seguida (carry_failures) y la estabilidad de 7 días."""
+def carry_quality(previous: dict | None, current: dict, measured_at: str = "") -> dict:
+    """La medición de hoy con su falla seguida (carry_failures), desde cuándo no abre y la
+    estabilidad de 7 días."""
     current = dict(current)
     today = current.pop("estabilidad_hoy", None)
     result = carry_failures(previous, current)
-    days = list(((previous or {}).get("estabilidad") or {}).get("dias") or [])
+    if not current.get("ok") and measured_at:
+        since = (previous or {}).get("sin_senal_desde") if not (previous or {}).get("ok") else None
+        result["sin_senal_desde"] = since or measured_at[:10]
+    earlier = (previous or {}).get("estabilidad") or {}
+    # La 1.ª medición (2026-12-08 05:09 UTC) contó avisos del decodificador como errores: sus
+    # muestras no llevan "v" y no se usan.
+    days = list(earlier.get("dias") or []) if earlier.get("v") == STABILITY_VERSION else []
     if not current.get("ok"):
         today = {"segundos": 0.0, "cortes": 0, "errores": 0, "puntaje": 0}
     elif not today:
         # Abrió pero no se leyó en vivo (medición sin estabilidad): no suma un día.
         if days:
-            result["estabilidad"] = (previous or {})["estabilidad"]
+            result["estabilidad"] = earlier
         return result
     days = (days + [int(today["puntaje"])])[-STABILITY_DAYS:]
-    result["estabilidad"] = {"dias": days, "puntaje": round(sum(days) / len(days)),
+    result["estabilidad"] = {"v": STABILITY_VERSION, "dias": days, "puntaje": round(sum(days) / len(days)),
                              "cortes": int(today.get("cortes") or 0), "errores": int(today.get("errores") or 0)}
     return result
 
@@ -174,11 +188,45 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str) -> d
     return {"url": new_url, "slot": best["tvg_id"], "old_url": principal_url}
 
 
+def days_without_signal(quality: dict | None, measured_at: str) -> int:
+    since = (quality or {}).get("sin_senal_desde")
+    if (quality or {}).get("ok") or not since:
+        return 0
+    try:
+        return (date.fromisoformat(measured_at[:10]) - date.fromisoformat(since)).days
+    except ValueError:
+        return 0
+
+
+def move_dead_copies(entry: dict, measured_at: str) -> tuple[int, int]:
+    """Copias sin señal 7 días → `papelera`; las de la papelera que abrieron → `backups`.
+    Devuelve (a la papelera, de vuelta)."""
+    copies = entry.get("backups", [])
+    trash = entry.get("papelera", [])
+    dead = [copy for copy in copies if days_without_signal(copy.get("quality"), measured_at) >= DEAD_DAYS]
+    back = [copy for copy in trash if (copy.get("quality") or {}).get("ok")]
+    if not dead and not back:
+        return 0, 0
+    for copy in back:
+        copy.pop("papelera_desde", None)
+    for copy in dead:
+        copy["papelera_desde"] = measured_at[:10]
+    dead_ids, back_ids = {id(copy) for copy in dead}, {id(copy) for copy in back}
+    entry["backups"] = [copy for copy in copies if id(copy) not in dead_ids] + back
+    trash = [copy for copy in trash if id(copy) not in back_ids] + dead
+    if trash:
+        entry["papelera"] = trash
+    else:
+        entry.pop("papelera", None)
+    return len(dead), len(back)
+
+
 def order_all(backups: dict, principal_urls: dict[str, str], streams: dict, measured_at: str) -> list[str]:
     """Ordena todos los canales; fija en `streams` (stream-overrides.json) las principales nuevas."""
     changed = []
     day = measured_at[:10]
     for key, entry in backups.get("channels", {}).items():
+        move_dead_copies(entry, measured_at)
         swap = order_channel(entry, principal_urls.get(key), measured_at)
         if swap:
             streams.setdefault("channels", {})[key] = {
