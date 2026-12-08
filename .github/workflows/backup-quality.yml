@@ -22,8 +22,11 @@ permissions:
   contents: write
   actions: write
 
+# 2026-12-08: candado propio. Con el de backup-numbers.yml (que corre tras cada publicador) una
+# corrida en espera quedaba cancelada por la siguiente de ese workflow y cortaba las rondas.
+# publicar igual aplica sobre main fresco con reintentos, así que no pisa los números.
 concurrency:
-  group: backup-numbers
+  group: backup-quality
   cancel-in-progress: false
 
 jobs:
