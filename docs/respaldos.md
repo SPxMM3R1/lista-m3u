@@ -31,8 +31,11 @@
 ## Orden por estabilidad y calidad (2026-12-07; criterio del 2026-12-08, pedido del usuario)
 
 - La medición diaria (`backup-quality.yml`, `scripts/backup_ranking.py`) ordena las copias de cada
-  canal de `backups.json`: estabilidad > alto > Mbps (una sin audio cuenta como inestable y una que
-  no abre dos veces seguidas va al final). AC3 no cuenta
+  canal de `backups.json` por un puntaje donde estabilidad y calidad pesan igual (2026-12-08, «no me
+  sirve buena estabilidad si se ve horrendo»): (estabilidad + calidad) / 2. Calidad = (puntos del
+  alto: 1080 → 100, 720 → 80, 576 → 60, 480 → 50, 360 → 35, menos → 20; + Mbps contra lo que ese alto
+  necesita: 6 Mbps en 1080, 4 en 720, 2,5 abajo, tope 100) / 2. Estabilidad sin medir = 75; sin
+  audio = máx. 40; una que no abre dos veces seguidas va al final. AC3 no cuenta
   («el parámetro ac3 sácalo»); `ac3` se sigue guardando solo para la etiqueta de la app.
 - Estabilidad (`tools/probe_stability.py`): cada versión que abre se lee 30 s en vivo con ffmpeg
   (copia a null, máx. 3 a la vez por servidor). Puntaje del día: 100 − 25 por corte (el video
@@ -48,8 +51,11 @@
   del canal (`papelera_desde`): la app no la prueba, la medición diaria sí, y vuelve a `backups`
   el día que abre. Ojo: GitHub mide desde EE. UU., así que una señal solo de Chile también
   termina en la papelera.
-- Cambio de principal: la mejor copia le gana claro (mejor nivel, o 1,5× el bitrate con el mismo
-  nivel) dos mediciones seguidas (`candidata`). El canal conserva su tvg-id: la URL nueva va a
+- **ESPN** (canal con «ESPN» en el nombre; 2026-12-08, «máx. 1280 y sí o sí progresivo a 60 FPS, lo
+  demás a papelera»): solo valen copias ≤ 1280×720, progresivas y ≥ 59 fps. El resto va a `papelera`
+  con `papelera_motivo: "regla ESPN"` (vuelve si un día mide dentro de la regla). Una principal fuera
+  de regla se cambia en el acto por la mejor copia que cumple; si ninguna cumple, se queda.
+- Cambio de principal: la mejor copia le gana claro (10 puntos o más) dos mediciones seguidas (`candidata`). El canal conserva su tvg-id: la URL nueva va a
   `stream-overrides.json`, se publica con `targeted_update.py --mode stream` y la URL anterior
   ocupa el lugar de la copia que ganó. Unos pocos Mbps más solo ordenan respaldos.
 - No cambian la principal: si no abrió en esa medición (puede ser bloqueo por país), si es

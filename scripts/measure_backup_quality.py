@@ -160,12 +160,14 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
         "(fecha) y last_ok (última medición buena). La app VibeM3U dibuja con esto las barras del selector de respaldos."
     )
     fields["backups[] (orden)"] = (
-        "La medición diaria ordena las copias (scripts/backup_ranking.py): estabilidad (estable ≥90, "
-        "regular ≥60, inestable; sin audio = inestable; si no abre, al final), alto y Mbps."
+        "La medición diaria ordena las copias (scripts/backup_ranking.py) por puntaje = (estabilidad + "
+        "calidad) / 2; calidad = (puntos del alto + Mbps para ese alto) / 2; sin audio = estabilidad "
+        "máx. 40; si no abre, al final. ESPN: solo ≤1280×720 progresivo ≥59 fps."
     )
     fields["papelera"] = (
-        "Copias que no abrieron 7 días seguidos (papelera_desde = fecha). La app no las prueba; la "
-        "medición diaria sí, y vuelven a backups[] el día que abren."
+        "Copias que no abrieron 7 días seguidos o ESPN fuera de regla (papelera_desde = fecha, "
+        "papelera_motivo). La app no las prueba; la medición diaria sí, y vuelven a backups[] el día "
+        "que abren (y, en un ESPN, cumplen la regla)."
     )
     fields["candidata"] = (
         "Copia que le ganó a la principal en la última medición; a la segunda seguida pasa a ser "
