@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-07",
-  "description": "XITE sin feed propio: los 5 apuntaban al mismo playlist generico de Rakuten. Se sacaron de Lista 1; si aparece un feed por canal, restaurar.",
+  "description": "Canales sin feed propio que se sacaron de Lista 1/2. El workflow diario busca, valida dos veces y restaura si abren.",
   "channels": [
     {
       "tvg_id": "XITENuevoLatino.us",
@@ -81,6 +81,36 @@
       "search": [
         "\"XITE Just Chill\" m3u8",
         "\"xite-rakuten.amagi.tv\""
+      ]
+    },
+    {
+      "tvg_id": "M1.ua@SD",
+      "display_name": "M1",
+      "source_name": "M1",
+      "group": "Música",
+      "logo": "logos/m1.png",
+      "old_list": "Lista 1",
+      "old_number": 112,
+      "last_url": "http://stream.mcquack.net/218/index.m3u8",
+      "last_checked": "2026-12-07",
+      "why": "403 en stream.mcquack.net dos veces; sin feed alternativo verificado",
+      "search": [
+        "M1 Ukraine m3u8"
+      ]
+    },
+    {
+      "tvg_id": "M2.ua@SD",
+      "display_name": "M2",
+      "source_name": "M2",
+      "group": "Música",
+      "logo": "logos/m2.png",
+      "old_list": "Lista 1",
+      "old_number": 113,
+      "last_url": "http://stream.mcquack.net/330/index.m3u8",
+      "last_checked": "2026-12-07",
+      "why": "403 en stream.mcquack.net dos veces; sin feed alternativo verificado",
+      "search": [
+        "M2 Ukraine m3u8"
       ]
     }
   ]

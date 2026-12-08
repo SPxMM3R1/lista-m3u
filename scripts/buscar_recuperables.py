@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Busca feeds propios de XITE, los valida y restaura.
+"""Busca feeds propios de canales recuperables, los valida y restaura.
 
 El workflow lo corre a diario. Publica en GitHub una consulta por cada canal
 caído, baja los archivos que las mencionan, prueba las URLs dos veces y llama a
 `restaurar_xite.py` con la primera que abra.
 
-Solo restaura XITE que sigan en `data/xite-recuperables.json`; nunca inventa
+Solo restaura canales que sigan en `data/canales-recuperables.json`; nunca inventa
 canales ni toca Lista 2.
 """
 from __future__ import annotations
@@ -23,9 +23,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import restaurar_xite  # noqa: E402
+import restaurar_canal  # noqa: E402
 
-REGISTRY = ROOT / "data" / "xite-recuperables.json"
+REGISTRY = ROOT / "data" / "canales-recuperables.json"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 SLEEP_SECONDS = 25
 MAX_FILES = 10
@@ -52,11 +52,11 @@ def raw(repo: str, path: str) -> str:
         return response.read(4_000_000).decode("utf-8", errors="replace")
 
 
-def candidates_for(name: str) -> list[str]:
+def candidates_for(name: str, query: str | None = None) -> list[str]:
     if not TOKEN:
         print("Sin GITHUB_TOKEN; no se puede buscar.", file=sys.stderr)
         return []
-    query = f'"{name}" m3u8'
+    query = query or f'"{name}" m3u8'
     try:
         result = api(
             "https://api.github.com/search/code?"
@@ -131,7 +131,8 @@ def main() -> int:
         if not name:
             continue
         print(f"Buscando {name}...")
-        candidates = candidates_for(name)
+        search = entry.get("search") or [f'"{name}" m3u8']
+        candidates = candidates_for(name, search[0])
         if not candidates:
             print("  sin candidatos")
             continue
@@ -142,7 +143,7 @@ def main() -> int:
             print(f"  probando {url[:100]}")
             if opens(url):
                 print(f"  abre: {url}")
-                if restaurar_xite.restore(entry["tvg_id"], url):
+                if restaurar_canal.restore(entry["tvg_id"], url):
                     restored += 1
                     used.add(url)
                 break
