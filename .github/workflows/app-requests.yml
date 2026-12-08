@@ -47,7 +47,8 @@ jobs:
           files=(data/app-requests data/channel-editor-layout.json data/vibem3u-selection.json presentation-overrides.json
                  backups.json epg-overrides.json epg-l2-map.json stream-overrides.json
                  m3u.m3u m3u-externa.m3u 1.m3u 2.m3u resolver-catalog.json
-                 data/lista2-tvvoo-papelera.json data/lista2-tvvoo-bloque.m3u)
+                 data/lista2-tvvoo-papelera.json data/lista2-tvvoo-bloque.m3u
+                 data/lista2-nuevas.m3u data/lista2-nuevas-papelera.m3u)
           for attempt in 1 2 3 4 5; do
             summary=$(node scripts/apply_app_requests.mjs | tail -n 1)
             echo "$summary"

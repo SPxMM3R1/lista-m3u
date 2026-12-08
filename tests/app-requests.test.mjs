@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
-import { applyRequests, parseRequest } from "../scripts/apply_app_requests.mjs";
+import { applyRequests, parseRequest, removeNewBlockEntry } from "../scripts/apply_app_requests.mjs";
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 
@@ -223,4 +223,42 @@ test("respaldo con URL firmada: se usa el cambio de fila", async () => {
   assert.equal(result.applied[0].stream, undefined);
   assert.equal(result.layout.channels.find((item) => item.tvgId === "B1").state, "active");
   assert.deepEqual(result.streams.channels, {});
+});
+
+test("la papelera de una señal nueva de Lista 2 la saca del bloque y la guarda recuperable", async () => {
+  const block = [
+    "#EXTM3U",
+    '#EXTINF:-1 tvg-id="Nuevo.aaa" tvg-name="ZONA TV PLUS" group-title="Nuevas" x-vibem3u-block="nuevas",ZONA TV PLUS',
+    "http://a.example/zona.m3u8",
+    '#EXTINF:-1 tvg-id="Nuevo.bbb" tvg-name="Otra" group-title="Nuevas" x-vibem3u-block="nuevas",Otra',
+    "http://b.example/otra.m3u8",
+    "",
+  ].join("\n");
+  const docs = documents();
+  docs.newBlock = block;
+  docs.newBlockTrash = "";
+  const before = JSON.stringify(docs.layout);
+  const result = await applyRequests(docs, [{ file: "a.json", text: request("m3u:Nuevo.aaa") }]);
+  assert.equal(result.applied.length, 1);
+  assert.equal(result.applied[0].newBlock, true);
+  assert.equal(result.applied[0].block, true, "no regenera layout ni selección");
+  assert.ok(!result.newBlock.includes("Nuevo.aaa"));
+  assert.ok(!result.newBlock.includes("zona.m3u8"));
+  assert.ok(result.newBlock.includes("Nuevo.bbb") && result.newBlock.includes("otra.m3u8"));
+  assert.equal(result.newBlockTrash,
+    "#EXTM3U\n" + block.split("\n").slice(1, 3).join("\n") + "\n");
+  assert.equal(JSON.stringify(result.layout.channels.map((row) => row.state)),
+    JSON.stringify(JSON.parse(before).channels.map((row) => row.state)));
+  const again = await applyRequests({ ...docs, newBlock: result.newBlock, newBlockTrash: result.newBlockTrash },
+    [{ file: "b.json", text: request("m3u:Nuevo.aaa") }]);
+  assert.equal(again.applied.length, 0);
+  assert.match(again.skipped[0].reason, /papelera/);
+});
+
+test("removeNewBlockEntry no confunde un tvg-id con otro que lo contiene", () => {
+  const text = '#EXTINF:-1 tvg-id="Nuevo.ab",X\nhttp://x\n#EXTINF:-1 tvg-id="Nuevo.a",Y\nhttp://y\n';
+  const removed = removeNewBlockEntry(text, "Nuevo.a");
+  assert.equal(removed.entry, '#EXTINF:-1 tvg-id="Nuevo.a",Y\nhttp://y');
+  assert.ok(removed.block.includes("Nuevo.ab") && removed.block.includes("http://x"));
+  assert.equal(removeNewBlockEntry(text, "Nuevo.zz"), null);
 });
