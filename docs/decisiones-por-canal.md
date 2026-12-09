@@ -215,8 +215,10 @@
 - Love Nature (español) `PublicDirect.edc3a37181c9a6915fb578c6`, Love Nature 4K
   `IPTVOrg.LoveNature.ca-4K`, MTV Classic `IPTVOrg.MTVClassic.us-BR`: las señales elegidas.
 - Al Jazeera English: respaldo TvVoo `unitedkingdom|AL JAZEERA` (1080p).
-- RWND: `https://www.rewindmusic.cl/stream/hls/playlist.m3u8`, sin cookies, token ni resolutor. Si
-  Rewind lo retira, pedir el HLS de distribución en `/distribucion`.
+- RWND: `https://www.rewindmusic.cl/senal/m3u/playlist.m3u8` (en `stream-overrides.json`), la señal
+  que Rewind da a las listas M3U (la publica m3u.cl). Media playlist 1080p h264+AAC, sin cookies,
+  token, cabeceras ni resolutor. `/stream/hls/playlist.m3u8` es la del reproductor web: desde
+  2026-12-09 da 502 de Cloudflare a todo cliente que no sea navegador (curl, ffmpeg, la TV).
 - Lista 2: 16 filas que no abren y no se publican (14 «HBO», Telehit Latino, Band Sports).
 
 ### Adultos (Lista 2)
