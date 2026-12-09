@@ -49,7 +49,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   sin faltar guía.
 - es2 (Movistar/Orange en GitHub Pages) está muerto desde el 2026-11-06; sigue configurado para
   DAZN F1 y Eurosport, pero no aporta.
-- **RWND**: falta probar en la TV la URL nueva del reproductor oficial (no probar, pidió el usuario).
+- **RWND**: usa `/senal/m3u/playlist.m3u8` (la de `/stream/hls` da 502 fuera del navegador); falta confirmarla en la TV.
 - **Logos HBO, ESPN y Golden**: familias al píxel (`docs/decisiones-por-canal.md`); Premium con letras
   blancas, caja centrada; HBO Family/Pop/Xtreme: texto de abajo
   con el tamaño y la posición del oficial (mismas medidas de archivo).
