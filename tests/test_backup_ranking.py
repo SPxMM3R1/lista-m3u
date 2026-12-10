@@ -53,11 +53,25 @@ class RankKeyTest(unittest.TestCase):
         # 2026-12-08: «no me sirve buena estabilidad si se ve horrendo».
         self.assertEqual(95.0, ranking.score(q(1080, kbps=6000, stable=90)))   # (90 + 100) / 2
         self.assertEqual(80.0, ranking.score(q(1080, kbps=6000, stable=60)))   # (60 + 100) / 2
-        self.assertEqual(80.0, ranking.score(q(720, kbps=2000, stable=95)))    # (95 + (80 + 50) / 2) / 2
+        self.assertEqual(78.5, ranking.score(q(720, kbps=2000, stable=95)))    # (95 + (80·0,4 + 50·0,6)) / 2
         self.assertGreater(ranking.score(q(1080, kbps=6000, stable=80)), ranking.score(q(360, kbps=600, stable=100)))
         ordered = [q(1080, kbps=6000, stable=100), q(720, kbps=4000, stable=95), q(1080, kbps=9000, stable=70),
                    q(1080, kbps=9000, audio="", stable=100), q(480, kbps=800, stable=60), q(ok=False)]
         self.assertEqual(ordered, sorted(ordered, key=ranking.rank_key, reverse=True))
+
+
+    def test_high_bitrate_720_beats_low_bitrate_1080(self):
+        # Star Channel: 1080p 2.487 kbps contra 720p 3.807 kbps, ambos estables.
+        principal = q(1080, kbps=2487, stable=100)
+        challenger = q(720, kbps=3807, stable=100)
+        self.assertGreater(ranking.score(challenger), ranking.score(principal) + ranking.SWAP_MARGIN)
+        entry = {"display_name": "Star Channel", "principal_quality": principal,
+                 "backups": [copy("a", challenger)]}
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d1"))
+        swap = ranking.order_channel(entry, "http://x/p.m3u8", "d2")
+        self.assertEqual("http://x/a.m3u8", swap["url"])
+        self.assertEqual(720, entry["principal_quality"]["height"])
+        self.assertEqual(3807, entry["principal_quality"]["kbps"])
 
     def test_unmeasured_stability_counts_as_regular(self):
         self.assertEqual(ranking.rank_key(q(1080, stable=None)), ranking.rank_key(q(1080, stable=75)))

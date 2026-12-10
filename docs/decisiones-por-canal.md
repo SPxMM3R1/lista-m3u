@@ -250,3 +250,4 @@
   Universal Premiere IXP y Universal Premiere 2 IXP. ID Channel IXP (sería tras Investigation
   Discovery) no tiene fila en el catálogo: queda en Lista 2 hasta darla de alta. Zona TV Plus no
   es una señal «Z».
+- **Star Channel: 720p por encima del 1080p pobre (2026-12-10)**: la principal 1080p/2.487 kbps pasó a la copia 720p/3.807 kbps; con el nuevo peso 40% resolución / 60% bitrate, el 720p saca 94,6 contra 82,4. Registro `contracts/star-channel-720-20261210.json`.
