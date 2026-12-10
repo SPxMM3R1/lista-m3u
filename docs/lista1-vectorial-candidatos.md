@@ -3,19 +3,16 @@
 54 SVG generados para los logos que solo estaban en PNG. **No aplicados**: `logoPath` sigue
 en `.png` y el layout no está re-sellado. Las hojas de comparación están en el chat.
 
-- Aceptables a simple vista: **46**.
-- Para corregir antes de aplicar: **8** (fondos, halos o caja blanca).
+- Los **54** candidatos quedaron aceptables.
+- Universal, La Red, TVN y DHE se reemplazaron por SVG oficiales.
+- Los cuatro Sky se revisaron contra su PNG: las cajas blancas son parte del logo, no un fondo.
 
-## Para corregir
+## Correcciones aplicadas
 
-- `logos/catalogue/universaltvlatinamerica-us.png`
-- `logos/la-red.png`
-- `logos/lista2/dhe.png`
-- `logos/sky-sports-f1.png`
-- `logos/sky-sports-main-event.png`
-- `logos/sky-sports-premier-league.png`
-- `logos/sky-sports-tennis.png`
-- `logos/tvn.png`
+- `logos/catalogue/universaltvlatinamerica-us.svg`: SVG oficial de Universal TV.
+- `logos/la-red.svg`: SVG oficial de La Red 2021.
+- `logos/tvn.svg`: SVG oficial de TVN.
+- `logos/lista2/dhe.svg`: SVG oficial recoloreado al azul del PNG.
 
 ## Candidatos aceptables
 
