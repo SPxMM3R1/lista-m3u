@@ -3,10 +3,10 @@
 54 SVG generados para los logos que solo estaban en PNG. **No aplicados**: `logoPath` sigue
 en `.png` y el layout no está re-sellado. Las hojas de comparación están en el chat.
 
-- **53** candidatos quedaron aceptables.
+- **54** candidatos disponibles (H2 incluido como aproximación).
 - Universal, La Red, TVN y DHE se reemplazaron por SVG oficiales.
 - Los cuatro Sky se revisaron contra su PNG: las cajas blancas son parte del logo, no un fondo.
-- **H2 no se acepta**: el trazado cambió el H dorado y el 2 rojo por rojos oscuros. Queda en PNG hasta tener un SVG oficial o una reconstrucción exacta.
+- **H2** queda como SVG aproximado; no se declara exacto.
 
 ## Correcciones aplicadas
 
