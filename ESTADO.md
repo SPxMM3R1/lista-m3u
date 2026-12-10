@@ -38,8 +38,8 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   ×2, Qello, Stingray iConcerts, RedBull TV Español, Venus y Brazzers.
 - Red Bull TV Español y World: su fuente publica 16–24 h y se les exigen 12 h
   (`EPG_SOURCE_LIMITED_COVERAGE`); ninguna otra guía coincide (Roku, Pluto, EPGShare).
-- Autentic History: WhaleTV+ (API v2, ~120 h) con Samsung TV Plus GB de respaldo. La oficial de
-  TVN volvió y se mantiene.
+- Autentic History: WhaleTV+ (API v2, ~120 h) con Samsung TV Plus GB de respaldo.
+- **Claro Chile vacío en GitHub** (12-10): TVN3 sin respaldo, ESPN 6 de L2 sin guía (`docs/epg.md`).
 - `epg-alertas.yml` (01:00 y 13:00 UTC) abre la issue «Fuentes EPG caídas» con feeds caídos,
   canales con menos de 6 h y los de una sola fuente.
 
@@ -47,15 +47,14 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 
 - **EPG que depende de la fuente**: La Red no transmite de madrugada: puede figurar con «hueco»
   sin faltar guía.
-- es2 (Movistar/Orange en GitHub Pages) está muerto desde el 2026-11-06; sigue configurado para
-  DAZN F1 y Eurosport, pero no aporta.
+- es2 está muerto desde el 2026-11-06; sigue configurado para DAZN F1 y Eurosport sin aportar.
 - **RWND**: usa `/senal/m3u/playlist.m3u8` (la de `/stream/hls` da 502 fuera del navegador); falta confirmarla en la TV.
 - **Logos HBO, ESPN y Golden**: familias al píxel (`docs/decisiones-por-canal.md`); Premium con letras
   blancas, caja centrada; HBO Family/Pop/Xtreme: texto de abajo
   con el tamaño y la posición del oficial (mismas medidas de archivo).
 - **Logos**: manda el `logoPath` del layout (app ≥0.6.84). 45 PNG nítidos: 16 desde su SVG de
   Wikimedia y 29 retrazados del propio PNG (mismo diseño y caja; degradados intactos).
-- **Logo provisional**: Win Sports (Lista 2) usa `logos/espn-3.png` hasta tener uno propio.
+- **Logo provisional**: Win Sports (Lista 2) usa `logos/espn-3.png`.
 
 ## Cómo trabaja el usuario (ambos proyectos)
 
