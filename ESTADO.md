@@ -53,7 +53,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   Family/Pop/Xtreme: texto de abajo con tamaño y posición del oficial.
 - **Logos**: manda el `logoPath` del layout (app ≥0.6.84). 45 PNG nítidos (16 desde SVG de
   Wikimedia, 29 retrazados; misma caja).
-- Familias con `.svg` calcado junto al PNG (12-10); rutas en `.png` hasta el release de la app.
+- Familias `.svg` revisadas (26, mismo aspect); rutas `.png` hasta 0.7.01 y re-sello aprobado.
 - **Logo provisional**: Win Sports (Lista 2) usa `logos/espn-3.png`.
 
 ## Cómo trabaja el usuario (ambos proyectos)
