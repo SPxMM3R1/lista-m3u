@@ -41,4 +41,5 @@ jobs:
           ls tools/unlimited-svg/salida | wc -l
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add tools/unlimited-svg/salida
-          git commit -m "Unlimited SVG: salida cruda [skip ci]" && git push origin HEAD:${{ github.ref_name }} || echo nada
+          git commit -m "Unlimited SVG: salida cruda [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 10; done
