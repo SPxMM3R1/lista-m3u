@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="501" height="274" viewBox="37.86 251.74 948.29 518.62">
+  <defs>
+    <linearGradient id="upper-arc-shading" x1="262" y1="422" x2="746" y2="322" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff713b"/>
+      <stop offset="1" stop-color="#ff3b60"/>
+    </linearGradient>
+    <linearGradient id="lower-arc-shading" x1="264" y1="600" x2="704" y2="752" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff5b48"/>
+      <stop offset="1" stop-color="#ff3b60"/>
+    </linearGradient>
+  </defs>
+  <g id="background">
+    </g>
+  <g id="orbital-arcs">
+    <path fill="url(#upper-arc-shading)" d="M262 422C298 324 393 253 500 253 612 253 710 325 746 431H736C692 339 604 280 505 280 412 280 331 339 295 422Z"/>
+    <path fill="url(#lower-arc-shading)" d="M264 600H285C321 690 406 755 505 755 579 755 645 722 691 670H704C660 730 586 768 505 768 395 768 300 699 264 600Z"/>
+  </g>
+  <g id="universal-lettering" fill="#ff5b50">
+    <path d="M39 461H70V520C70 540 77 549 90 549 103 549 110 540 110 520V459H140V520C140 553 121 570 90 570 58 570 39 553 39 520Z"/>
+    <path d="M163 456H190L236 517V454H263V567H237L190 505V567H163Z"/>
+    <path d="M285 453H315V567H285Z"/>
+    <path d="M333 453H365L390 527 412 451H444L400 567H373Z"/>
+    <path d="M458 451H545V478H488V500H540V525H488V541H546V567H458Z"/>
+    <path fill-rule="evenodd" d="M565 451H616C644 451 661 467 661 491 661 508 653 520 640 526L665 567H630L610 531H595V567H565ZM595 477V507H614C625 507 631 501 631 492 631 482 625 477 614 477Z"/>
+    <path d="M761 465 746 488C737 481 727 476 717 476 709 476 704 479 704 485 704 491 710 493 725 498 750 505 764 514 764 534 764 556 747 570 721 570 702 570 684 563 671 551L688 530C699 539 710 545 722 545 730 545 735 542 735 536 735 530 729 527 714 523 690 516 675 508 675 487 675 465 692 450 717 450 734 450 749 456 761 465Z"/>
+    <path fill-rule="evenodd" d="M816 453H845L890 567H858L851 546H809L802 567H771ZM818 525H842L830 490Z"/>
+    <path d="M903 453H934V543H985V567H903Z"/>
+  </g>
+  <g id="tv-lettering" fill="#ff5b50">
+    <path d="M648 593H696V601H677V647H668V601H648Z"/>
+    <path d="M705 593H715L732 636 749 593H759L736 647H728Z"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="497" height="299" viewBox="36.30 225.43 949.49 571.22">
+  <defs>
+    <radialGradient id="sphere-shading" gradientUnits="userSpaceOnUse" cx="422" cy="314" r="150">
+      <stop offset="0" stop-color="#ff8b8d"/>
+      <stop offset=".3" stop-color="#ff686c"/>
+      <stop offset=".65" stop-color="#ff3038"/>
+      <stop offset="1" stop-color="#ff1b25"/>
+    </radialGradient>
+    <path id="letter-e" d="M186 682H290V710H226V726H288V752H226V768H290V796H186Q178 796 178 788V690Q178 682 186 682Z"/>
+  </defs>
+  <mask id="usvgm" maskUnits="userSpaceOnUse" x="0.0" y="0.0" width="1024.0" height="1024.0"><g id="sphere">
+    <path fill="#fff" d="M360 282C398 248 446 226 496 226 616 226 710 320 710 438 710 556 616 650 496 650 450 650 406 634 370 606V270L360 282Z"/>
+    <path fill="#fff" d="M348 290V584C310 546 286 494 286 438 286 380 310 328 348 290Z"/>
+  </g>
+  <g id="wordmark" fill="#00a6d5" aria-label="TELEVEN">
+    <path d="M44 682H166Q172 682 172 688V714H126V796H80V714H38V690Q38 682 44 682Z" fill="#fff"/>
+    <use href="#letter-e"/>
+    <path d="M320 682H356Q364 682 364 690V766H422V788Q422 796 414 796H324Q316 796 316 788V690Q316 682 320 682Z" fill="#fff"/>
+    <use href="#letter-e" transform="translate(256)"/>
+    <path d="M556 682H602Q608 682 610 688L634 748 658 688Q660 682 666 682H710L660 794Q658 796 654 796H612L556 682Z" fill="#fff"/>
+    <use href="#letter-e" transform="translate(550)"/>
+    <path d="M854 682H910L940 744V690Q940 682 948 682H982Q986 682 986 688V788Q986 796 978 796H924L892 730V788Q892 796 884 796H850Q846 796 846 790V690Q846 682 854 682Z" fill="#fff"/>
+  </g>
+</mask><g mask="url(#usvgm)"><g id="sphere">
+    <path fill="url(#sphere-shading)" d="M360 282C398 248 446 226 496 226 616 226 710 320 710 438 710 556 616 650 496 650 450 650 406 634 370 606V270L360 282Z"/>
+    <path fill="#ff1b25" d="M348 290V584C310 546 286 494 286 438 286 380 310 328 348 290Z"/>
+  </g>
+  <g id="wordmark" fill="#00a6d5" aria-label="TELEVEN">
+    <path d="M44 682H166Q172 682 172 688V714H126V796H80V714H38V690Q38 682 44 682Z"/>
+    <use href="#letter-e"/>
+    <path d="M320 682H356Q364 682 364 690V766H422V788Q422 796 414 796H324Q316 796 316 788V690Q316 682 320 682Z"/>
+    <use href="#letter-e" transform="translate(256)"/>
+    <path d="M556 682H602Q608 682 610 688L634 748 658 688Q660 682 666 682H710L660 794Q658 796 654 796H612L556 682Z"/>
+    <use href="#letter-e" transform="translate(550)"/>
+    <path d="M854 682H910L940 744V690Q940 682 948 682H982Q986 682 986 688V788Q986 796 978 796H924L892 730V788Q892 796 884 796H850Q846 796 846 790V690Q846 682 854 682Z"/>
+  </g>
+</g></svg>

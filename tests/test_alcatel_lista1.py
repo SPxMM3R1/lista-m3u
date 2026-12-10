@@ -20,7 +20,7 @@ ALCATEL_LISTA1 = {
     },
     "PublicDirect.8da65ba545fa9fd2512f9901": {
         "name": "History Channel",
-        "logo": "logos/catalogue/history-channel-lam.png",
+        "logo": "logos/catalogue/history-channel-lam.svg",
         "trial": False,
     },
     "PublicDirect.9c28a0d10a09856e98930cdc": {
@@ -41,12 +41,12 @@ ALCATEL_LISTA1 = {
     },
     "PublicDirect.12addda8ba8591c579cdebfa": {
         "name": "Telehit",
-        "logo": "logos/catalogue/telehit-mx.png",
+        "logo": "logos/catalogue/telehit-mx.svg",
         "trial": False,
     },
     "PublicDirect.bf407e29eec656d628dfa2d7": {
         "name": "Universal TV",
-        "logo": "logos/catalogue/universaltvlatinamerica-us.png",
+        "logo": "logos/catalogue/universaltvlatinamerica-us.svg",
         "trial": False,
     },
     "PublicDirect.1701b6c4abbcc431fb481536": {
