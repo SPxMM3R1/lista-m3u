@@ -39,7 +39,7 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - Red Bull TV Español y World: su fuente publica 16–24 h y se les exigen 12 h
   (`EPG_SOURCE_LIMITED_COVERAGE`); ninguna otra guía coincide (Roku, Pluto, EPGShare).
 - Autentic History: WhaleTV+ (API v2, ~120 h) con Samsung TV Plus GB de respaldo.
-- **Claro Chile vacío en GitHub** (12-10): TVN3 sin respaldo, ESPN 6 de L2 sin guía (`docs/epg.md`).
+- **Claro Chile vacío en GitHub** (12-10): TVN3 sin respaldo. L2: guía por tandas, van 2 (`docs/epg.md`).
 - `epg-alertas.yml` (01:00 y 13:00 UTC) abre la issue «Fuentes EPG caídas» con feeds caídos,
   canales con menos de 6 h y los de una sola fuente.
 
