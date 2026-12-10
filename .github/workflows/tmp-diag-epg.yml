@@ -6,7 +6,7 @@ on:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,8 +17,11 @@ jobs:
         run: |
           sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
           mkdir f
-          for c in a09n:animal a09o:dhh; do id=${c%%:*}; n=${c##*:}
-            date -u +"$n %H:%M:%SZ"
-            timeout 60 ffmpeg -loglevel error -y -i "http://177.234.218.66:8084/play/$id/index.m3u8" -frames:v 1 -vf scale=800:-1 f/$n.jpg || echo "$n no abre"
+          for i in 1 2 3 4; do
+            for c in a09n:animal a09o:dhh; do id=${c%%:*}; n=${c##*:}; t=$(date -u +%H%M)
+              timeout 60 ffmpeg -loglevel error -y -i "http://177.234.218.66:8084/play/$id/index.m3u8" -frames:v 1 -vf scale=640:-1 -q:v 6 f/$n-$t.jpg || echo "$n no abre"
+            done
+            [ $i -lt 4 ] && sleep 360
           done
-          tar czf - f | base64 -w0 | sed 's/^/BEGINB64/;s/$/ENDB64/'
+          ls f
+          tar czf - f | base64 -w0 > b64.txt; echo; echo "BEGINB64$(cat b64.txt)ENDB64"
