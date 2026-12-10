@@ -49,11 +49,11 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
   sin faltar guía.
 - es2 está muerto desde el 2026-11-06; sigue configurado para DAZN F1 y Eurosport sin aportar.
 - **RWND**: usa `/senal/m3u/playlist.m3u8` (la de `/stream/hls` da 502 fuera del navegador); falta confirmarla en la TV.
-- **Logos HBO, ESPN y Golden**: familias al píxel (`docs/decisiones-por-canal.md`); Premium con letras
-  blancas, caja centrada; HBO Family/Pop/Xtreme: texto de abajo
-  con el tamaño y la posición del oficial (mismas medidas de archivo).
-- **Logos**: manda el `logoPath` del layout (app ≥0.6.84). 45 PNG nítidos: 16 desde su SVG de
-  Wikimedia y 29 retrazados del propio PNG (mismo diseño y caja; degradados intactos).
+- **Logos HBO, ESPN y Golden**: familias al píxel (`docs/decisiones-por-canal.md`); HBO
+  Family/Pop/Xtreme: texto de abajo con tamaño y posición del oficial.
+- **Logos**: manda el `logoPath` del layout (app ≥0.6.84). 45 PNG nítidos (16 desde SVG de
+  Wikimedia, 29 retrazados; misma caja).
+- Familias con `.svg` calcado junto al PNG (12-10); rutas en `.png` hasta el release de la app.
 - **Logo provisional**: Win Sports (Lista 2) usa `logos/espn-3.png`.
 
 ## Cómo trabaja el usuario (ambos proyectos)
