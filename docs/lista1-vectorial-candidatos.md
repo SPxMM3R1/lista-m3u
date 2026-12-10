@@ -3,9 +3,10 @@
 54 SVG generados para los logos que solo estaban en PNG. **No aplicados**: `logoPath` sigue
 en `.png` y el layout no está re-sellado. Las hojas de comparación están en el chat.
 
-- Los **54** candidatos quedaron aceptables.
+- **53** candidatos quedaron aceptables.
 - Universal, La Red, TVN y DHE se reemplazaron por SVG oficiales.
 - Los cuatro Sky se revisaron contra su PNG: las cajas blancas son parte del logo, no un fondo.
+- **H2 no se acepta**: el trazado cambió el H dorado y el 2 rojo por rojos oscuros. Queda en PNG hasta tener un SVG oficial o una reconstrucción exacta.
 
 ## Correcciones aplicadas
 
@@ -21,7 +22,6 @@ en `.png` y el layout no está re-sellado. Las hojas de comparación están en e
 - `logos/canal13.png`
 - `logos/catalogue/axnlatinamerica-us.png`
 - `logos/catalogue/history-channel-lam.png`
-- `logos/catalogue/history2latinamerica-us.png`
 - `logos/catalogue/sonychannelandes-us.png`
 - `logos/catalogue/sonymovieslatinamerica-us.png`
 - `logos/catalogue/telehit-mx.png`
