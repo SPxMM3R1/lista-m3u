@@ -1,0 +1,24 @@
+name: tmp diag epg
+on:
+  push:
+    branches: [claude/project-thread-gjlhlq]
+    paths: [.github/workflows/tmp-diag-epg.yml, tmpdiag/**]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install -q tzdata
+      - run: python tmpdiag/diag.py
+      - name: fotogramas
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          mkdir f
+          for c in a09n:animal a09o:dhh; do id=${c%%:*}; n=${c##*:}
+            date -u +"$n %H:%M:%SZ"
+            timeout 60 ffmpeg -loglevel error -y -i "http://177.234.218.66:8084/play/$id/index.m3u8" -frames:v 1 -vf scale=800:-1 f/$n.jpg || echo "$n no abre"
+          done
+          tar czf - f | base64 -w0 | sed 's/^/BEGINB64/;s/$/ENDB64/'
