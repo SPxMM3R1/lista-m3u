@@ -65,3 +65,15 @@ en `.png` y el layout no está re-sellado. Las hojas de comparación están en e
 
 Aprobar implica: pasar los `logoPath` aceptados a `.svg`, re-sellar el layout y correr las
 pruebas. Los 8 de «Para corregir» se quedan en PNG hasta tener una versión limpia.
+
+## Auditoría estricta (render nativo)
+
+Se renderizó cada SVG a su tamaño nativo y se comparó con el PNG sobre blanco y negro (MAE + IoU de alfa). Con umbral estricto (MAE > 2 o IoU < 0,95):
+
+- **16 pasan** el umbral automático.
+- **37 requieren corrección** antes de aprobar.
+- H2 queda fuera por colores (ya retirado).
+
+Fallos claros: La Red (recorte/forma), Sky F1/Main Event/Premier/Tennis (caja/contorno), AMC (borde blanco), DHE (escala/recorte), Star Channel (estrella/recorte), Real Wild (recorte), History Channel (H sin degradado), Star TVE (recorte), Adult Swim/TNT (borde).
+
+Los 16 que pasan no se declaran aprobados hasta la revisión visual final del usuario.
