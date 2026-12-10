@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="frame-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00ff00"/>
+      <stop offset="1" stop-color="#00e900"/>
+    </linearGradient>
+    <linearGradient id="upper-wave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset=".3" stop-color="#000000"/>
+      <stop offset="1" stop-color="#073b3c"/>
+    </linearGradient>
+    <linearGradient id="lower-wave" gradientUnits="userSpaceOnUse" x1="43" y1="704" x2="981" y2="704">
+      <stop offset="0" stop-color="#0035d9"/>
+      <stop offset=".22" stop-color="#0755d5"/>
+      <stop offset=".55" stop-color="#168fc4"/>
+      <stop offset="1" stop-color="#4bd0d5"/>
+    </linearGradient>
+    <linearGradient id="lower-shadow" gradientUnits="userSpaceOnUse" x1="43" y1="0" x2="43" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".9"/>
+    </linearGradient>
+  </defs>
+  <g id="background">
+    <path fill="url(#frame-light)" d="M0 0H1024V1024H0Z"/>
+  </g>
+  <g id="icon-surface">
+    <path fill="#000000" d="M114 37H905C948 37 981 70 981 114V905C981 948 948 981 905 981H114C70 981 37 948 37 905V114C37 70 70 37 114 37Z"/>
+  </g>
+  <g id="flowing-panel">
+    <path fill="url(#upper-wave)" d="M37 114C37 70 70 37 114 37H905C948 37 981 70 981 114V722C960 603 827 558 649 526 466 494 238 489 125 411 64 370 37 329 37 274Z"/>
+    <path fill="url(#lower-wave)" d="M37 274C37 329 64 370 125 411 238 489 466 494 649 526 827 558 960 603 981 722V905C981 948 948 981 905 981H114C70 981 37 948 37 905Z"/>
+  </g>
+  <g id="surface-shadow">
+    <path fill="url(#lower-shadow)" d="M37 274C37 329 64 370 125 411 238 489 466 494 649 526 827 558 960 603 981 722V905C981 948 948 981 905 981H114C70 981 37 948 37 905Z"/>
+  </g>
+  <g id="sony-lettering" fill="#ffffff">
+    <path d="M293 179V210H270C265 194 248 189 229 189 210 189 199 194 199 204 199 210 210 215 238 219 280 224 304 233 304 259 304 285 274 299 233 299 210 299 189 293 174 285V248H197C202 270 215 279 238 279 259 279 274 274 274 265 274 253 259 253 229 248 189 243 165 233 165 210 165 184 194 171 233 171 253 171 274 174 293 179Z"/>
+    <path fill-rule="evenodd" d="M416 171C466 171 500 194 500 234 500 274 466 299 416 299 366 299 332 274 332 234 332 194 366 171 416 171ZM416 194C387 194 366 210 366 234 366 259 387 274 416 274 446 274 466 259 466 234 466 210 446 194 416 194Z"/>
+    <path d="M512 179H569L649 253V199H626V179H699V199H677V293H649L563 215V274H586V293H512V274H535V199H512Z"/>
+    <path d="M704 179H786V199H768L802 238 832 199H814V179H870V199H853L814 253V274H837V293H754V274H777V253L728 199H704Z"/>
+  </g>
+  <g id="movies-lettering" fill="#ffffff">
+    <path d="M154 745H183L215 800 248 745H276V848H248V791L221 836H209L182 791V848H154Z"/>
+    <path fill-rule="evenodd" d="M366 743C400 743 424 767 424 801 424 834 400 858 366 858 332 858 308 834 308 801 308 767 332 743 366 743ZM366 768C348 768 336 781 336 801 336 820 348 834 366 834 384 834 396 820 396 801 396 781 384 768 366 768Z"/>
+    <path d="M450 745H480L507 820 534 745H563L521 848H492Z"/>
+    <path d="M586 745H614V848H586Z"/>
+    <path d="M660 745H740V768H688V787H735V810H688V825H741V848H660Z"/>
+    <path d="M863 755 850 775C840 769 830 766 820 766 810 766 805 769 805 775 805 781 810 783 828 787 855 793 868 801 868 820 868 841 850 854 823 854 805 854 787 848 773 837L787 818C799 826 811 831 824 831 835 831 840 828 840 822 840 816 835 814 818 810 791 804 777 797 777 777 777 757 794 743 820 743 837 743 852 747 863 755Z"/>
+  </g>
+</svg>
