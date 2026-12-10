@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="letter-s" d="M15 0H44L42 6H15C11 6 9 7 9 9 9 11 11 11 15 11H33C42 11 46 13 44 19 42 26 37 28 28 28H0L2 22H28C33 22 35 21 35 19 35 17 33 17 30 17H13C4 17 0 15 2 9 4 2 7 0 15 0Z"/>
+    <path id="letter-p" fill-rule="evenodd" d="M0 28V0H33C42 0 46 4 44 11 42 19 37 22 28 22H7V28ZM7 6V15H30C35 15 37 13 37 11 37 7 35 6 30 6Z"/>
+    <path id="letter-o" fill-rule="evenodd" d="M15 0H33C44 0 48 4 46 13L44 19C42 26 37 28 28 28H9C0 28-2 24 0 17L2 9C4 2 7 0 15 0ZM17 6C11 6 9 7 7 11L6 17C4 21 6 22 11 22H26C33 22 35 21 37 17L39 11C40 7 37 6 33 6Z"/>
+    <path id="letter-r" d="M0 28V0H35C44 0 48 4 46 9 44 15 40 17 33 17L42 28H31L22 17H7V28ZM7 6V11H31C37 11 39 11 39 9 39 7 37 6 31 6Z"/>
+    <path id="letter-t" d="M0 0H48L46 6H28L20 28H13L20 6H0Z"/>
+    <path id="letter-n" d="M0 28 7 0H19L37 19 42 0H50L44 28H31L15 9 9 28Z"/>
+    <path id="letter-e" d="M0 0H44L42 6H7L6 11H40L39 17H6L4 22H40L39 28H0Z"/>
+    <path id="letter-w" d="M0 0H9L15 19 24 0H33L40 19 48 0H57L44 28H35L28 9 19 28H9Z"/>
+    <path id="letter-k" d="M0 28 7 0H15L11 11 35 0H46L20 13 33 28H22L7 15 6 28Z"/>
+  </defs>
+  <g id="logo-panel">
+    <path fill="#000" d="M0 0H1024V1024H0Z"/>
+  </g>
+  <g id="first-name" fill="#fff">
+    <path fill-rule="evenodd" d="M52 521 106 455H124L155 521H135L128 508H85L74 521ZM95 493H122L111 472Z"/>
+    <path fill-rule="evenodd" d="M165 521 174 455H240C259 455 268 464 264 481L259 501C256 516 247 521 229 521ZM186 508H228C238 508 242 505 243 497L247 480C248 472 245 470 236 470H193Z"/>
+    <path fill-rule="evenodd" d="M264 521 277 455H338C355 455 364 462 360 475 357 486 349 491 336 493L355 521H333L315 495H290L285 521ZM293 481H331C338 481 342 479 344 474 344 470 342 468 335 468H295Z"/>
+    <path d="M364 521 377 455H459L457 470H393L391 480H451L449 493H388L386 508H451L449 521Z"/>
+    <path d="M455 521 468 455H486L536 503 544 455H563L550 521H532L482 472 474 521Z"/>
+    <path fill-rule="evenodd" d="M559 521 612 455H630L661 521H641L634 508H591L580 521ZM601 493H628L617 472Z"/>
+    <path d="M665 521 678 455H697L686 508H748L746 521Z"/>
+    <path d="M754 521 767 455H786L773 521Z"/>
+    <path d="M782 521 795 455H813L863 503 871 455H890L877 521H859L809 472 801 521Z"/>
+    <path fill-rule="evenodd" d="M884 521 937 455H955L986 521H966L959 508H916L905 521ZM926 493H953L942 472Z"/>
+  </g>
+  <g id="divider">
+    <path fill="#fff" d="M39 550H349L347 561H37Z"/>
+  </g>
+  <g id="sports-network-lettering" fill="#fff" transform="translate(357 540)">
+    <use href="#letter-s"/>
+    <use href="#letter-p" x="50"/>
+    <use href="#letter-o" x="99"/>
+    <use href="#letter-r" x="150"/>
+    <use href="#letter-t" x="201"/>
+    <use href="#letter-s" x="252"/>
+    <use href="#letter-n" x="333"/>
+    <use href="#letter-e" x="384"/>
+    <use href="#letter-t" x="431"/>
+    <use href="#letter-w" x="480"/>
+    <use href="#letter-o" x="540"/>
+    <use href="#letter-r" x="591"/>
+    <use href="#letter-k" x="640"/>
+  </g>
+</svg>
