@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import probe_bitrate  # noqa: E402
 import probe_stability  # noqa: E402
+import probe_visual_quality  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import backup_ranking  # noqa: E402
@@ -132,6 +133,16 @@ def measure(items: list[tuple[str, str, str]]) -> dict[str, dict]:
                               readable))
     for row, read in zip(readable, reads):
         results[row["tvg_id"]]["estabilidad_hoy"] = read
+    # Calidad visual sin referencia: 5 s decodificados; si falla, el ranking usa el fallback.
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        visuals = list(pool.map(
+            lambda row: probe_visual_quality.read_visual(
+                row.get("variant_url") or row["url"], results[row["tvg_id"]]),
+            readable,
+        ))
+    for row, visual in zip(readable, visuals):
+        if visual:
+            results[row["tvg_id"]]["visual"] = visual
     return results
 
 
@@ -161,9 +172,10 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
     )
     fields["backups[] (orden)"] = (
         "La medición diaria ordena las copias (scripts/backup_ranking.py) por puntaje = (estabilidad + "
-        "calidad) / 2; calidad = (puntos del alto + Mbps para ese alto) / 2; sin audio = estabilidad "
-        "máx. 40; si no abre, al final; +5 con AC3 y +10 en un servidor donde casi todo trae AC3. "
-        "ESPN: solo ≤1280×720 progresivo ≥59 fps."
+        "calidad) / 2; calidad = 25% alto + 25% Mbps + 50% visual (bpp/bloqueo/desenfoque) cuando hay "
+        "probe visual; si no, 40% alto + 60% Mbps. Sin audio = estabilidad máx. 40; si no abre, al "
+        "final; +5 con AC3 y +10 en un servidor donde casi todo trae AC3. ESPN: solo ≤1280×720 "
+        "progresivo ≥59 fps."
     )
     fields["papelera"] = (
         "Copias que no abrieron 7 días seguidos o ESPN fuera de regla (papelera_desde = fecha, "

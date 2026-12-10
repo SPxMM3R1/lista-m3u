@@ -73,6 +73,12 @@ class RankKeyTest(unittest.TestCase):
         self.assertEqual(720, entry["principal_quality"]["height"])
         self.assertEqual(3807, entry["principal_quality"]["kbps"])
 
+    def test_visual_score_weighs_half_of_quality(self):
+        low = q(1080, kbps=3000, stable=100, visual={"score": 40})
+        high = q(720, kbps=3807, stable=100, visual={"score": 90})
+        self.assertGreater(ranking.score(high), ranking.score(low))
+        self.assertEqual(ranking.quality_points(high), 0.25 * 80 + 0.25 * 95.175 + 0.5 * 90)
+
     def test_unmeasured_stability_counts_as_regular(self):
         self.assertEqual(ranking.rank_key(q(1080, stable=None)), ranking.rank_key(q(1080, stable=75)))
 
