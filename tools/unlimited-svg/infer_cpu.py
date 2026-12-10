@@ -19,8 +19,16 @@ for f in glob.glob(os.path.join(model_path, "*.py")):
         print("parcheado", os.path.basename(f), flush=True)
 torch.set_num_threads(os.cpu_count())
 tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+from safetensors import safe_open
+from safetensors.torch import load_file
+options = {"low_cpu_mem_usage": True}
+weights = list(Path(model_path).glob("model*.safetensors"))
+if len(weights) == 1:
+    with safe_open(weights[0], framework="pt", device="cpu") as shard:
+        if shard.metadata() is None:
+            options = {"low_cpu_mem_usage": False, "state_dict": load_file(weights[0])}
 model = AutoModel.from_pretrained(model_path, trust_remote_code=True, use_safetensors=True,
-    torch_dtype=torch.bfloat16, attn_implementation="eager", low_cpu_mem_usage=True).eval()
+    torch_dtype=torch.bfloat16, attn_implementation="eager", **options).eval()
 orig = model.generate
 def generate(*a, **k):
     k.pop("temperature", None)
