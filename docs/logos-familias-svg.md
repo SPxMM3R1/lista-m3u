@@ -12,6 +12,16 @@ caja/aspecto no encontraron errores de tamaño ni desplazamientos. Diferencias m
 **No aplicado**: todos los `logoPath` activos siguen en `.png`. Pasar las rutas a `.svg`
 requiere el release 0.7.01 en la TV y el re-sellado del layout aprobado por el usuario.
 
+
+## Lista 1 completa
+
+- 102 filas activas, 95 rutas de logo únicas.
+- 17 ya usan `.svg`.
+- 24 usan `.png` y tienen un `.svg` listo en el mismo directorio.
+- 54 siguen solo en `.png`.
+- Prueba de trazado automático (`vtracer`): CNN, Mega y Red Bull quedan aceptables; Sky Sports F1 y Discovery salen con bordes/artefactos. No se aplica a ciegas.
+- Orden: buscar SVG oficial para los 54; si no existe, trazar y revisar uno por uno. Cambiar `logoPath` exige re-sello aprobado y el release 0.7.01.
+
 ## Listos para pasar a .svg
 
 | PNG actual | SVG | Canales |
