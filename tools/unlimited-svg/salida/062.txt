@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="letter-face" x1="0" y1="384" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffef0"/>
+      <stop offset="0.55" stop-color="#f8f7e8"/>
+      <stop offset="1" stop-color="#e9eadb"/>
+    </linearGradient>
+    <path id="first-t" d="M165 384H369V439H300V640H230V439H165Z"/>
+    <path id="c" d="M603 439 556 483C538 457 516 439 486 439 446 439 416 471 416 512 416 553 446 585 486 585 516 585 538 567 556 541L603 585C576 625 538 649 486 649 410 649 352 591 352 512 352 439 410 377 486 377 538 377 576 399 603 439Z"/>
+    <path id="last-m" d="M625 384 744 468 862 384V640H794V505L744 546 693 505V640H625Z"/>
+  </defs>
+  <g id="background">
+    <path fill="#00f000" d="M0 0H1024V1024H0Z"/>
+  </g>
+  <g id="circular-emblem">
+    <circle cx="512" cy="512" r="471" fill="#401039"/>
+  </g>
+  <g id="letter-shadows" fill="#d94b2b" stroke="#d94b2b" stroke-width="14" stroke-linejoin="miter">
+    <use href="#first-t" transform="translate(0 14)"/>
+    <use href="#c" transform="translate(0 14)"/>
+    <use href="#last-m" transform="translate(0 14)"/>
+  </g>
+  <g id="lettering" fill="url(#letter-face)" stroke="#fff9e8" stroke-width="5" stroke-linejoin="miter">
+    <use href="#first-t"/>
+    <use href="#c"/>
+    <use href="#last-m"/>
+  </g>
+</svg>

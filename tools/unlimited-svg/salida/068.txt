@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="letter-metal" x1="0" y1="480" x2="0" y2="549" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f7f7f7"/>
+      <stop offset=".28" stop-color="#e4e4e4"/>
+      <stop offset=".48" stop-color="#a5a5a5"/>
+      <stop offset=".7" stop-color="#d5d5d5"/>
+      <stop offset="1" stop-color="#a9a9a9"/>
+    </linearGradient>
+    <linearGradient id="first-z" x1="0" y1="480" x2="0" y2="549" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd13b"/>
+      <stop offset="1" stop-color="#ffb900"/>
+    </linearGradient>
+    <linearGradient id="second-z" x1="0" y1="480" x2="0" y2="549" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd13b"/>
+      <stop offset="1" stop-color="#ffb900"/>
+    </linearGradient>
+    <path id="letter-r" fill-rule="evenodd" d="M0 0H59C69 0 73 5 73 14V23C73 32 69 37 59 37L78 59H59L41 37H14V59H0ZM14 14V23H55C59 23 59 23 59 19V18C59 14 59 14 55 14Z"/>
+  </defs>
+  <g id="background">
+    <path fill="#00f000" d="M0 0H1024V1024H0Z"/>
+  </g>
+  <g id="logo-panel">
+    <path fill="#191919" d="M37 347H987V677H37Z"/>
+  </g>
+  <g id="brand-lettering" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round">
+    <g id="letter-b">
+      <path fill="url(#letter-metal)" fill-rule="evenodd" d="M151 480H206C219 480 224 485 224 494V498C224 503 222 507 217 510 223 512 226 516 226 522V530C226 542 219 549 206 549H151ZM165 491V504H203C208 504 210 503 210 499V496C210 492 208 491 203 491ZM165 515V537H204C210 537 212 535 212 530V523C212 517 210 515 204 515Z"/>
+    </g>
+    <g id="first-letter-r">
+      <use href="#letter-r" x="247" y="480" fill="url(#letter-metal)"/>
+    </g>
+    <g id="letter-a">
+      <path fill="url(#letter-metal)" fill-rule="evenodd" d="M361 480H402C414 480 421 485 421 498V549H407V521H357V549H343V498C343 485 348 480 361 480ZM361 494C357 494 357 496 357 500V507H407V500C407 496 405 494 400 494Z"/>
+    </g>
+    <g id="double-z">
+      <use href="#first-z" x="443" y="480" fill="url(#first-z)"/>
+      <use href="#second-z" x="539" y="480" fill="url(#second-z)"/>
+    </g>
+    <g id="letter-e">
+      <path fill="url(#letter-metal)" d="M635 480H704V494H649V504H699V517H649V535H704V549H635Z"/>
+    </g>
+    <g id="second-letter-r">
+      <use href="#letter-r" x="727" y="480" fill="url(#letter-metal)"/>
+    </g>
+    <g id="letter-s">
+      <path fill="url(#letter-metal)" d="M841 480H878C891 480 896 485 896 496V501H882V497C882 494 880 492 876 492H844C840 492 839 494 839 498V501C839 504 840 505 844 505H878C891 505 896 510 896 521V530C896 543 891 549 878 549H841C828 549 823 544 823 533V528H837V531C837 535 839 536 843 536H875C880 536 882 535 882 531V523C882 519 880 517 876 517H841C829 517 823 512 823 501V496C823 485 829 480 841 480Z"/>
+    </g>
+  </g>
+</svg>

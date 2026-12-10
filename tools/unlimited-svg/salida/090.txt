@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="emblem-gold" x1="0" y1="371" x2="0" y2="653" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f8d64b"/>
+      <stop offset=".48" stop-color="#e5c15a"/>
+      <stop offset="1" stop-color="#c5a34b"/>
+    </linearGradient>
+    <linearGradient id="flag-gold" x1="0" y1="428" x2="0" y2="468" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff36a"/>
+      <stop offset=".48" stop-color="#ffe52b"/>
+      <stop offset="1" stop-color="#e8b52b"/>
+    </linearGradient>
+    <path id="letter-c" d="M64 9 55 19C49 13 44 9 35 9 22 9 13 20 13 35S22 61 35 61C44 61 49 57 55 51L64 61C57 70 47 74 35 74 15 74 0 57 0 35S15 0 35 0C47 0 57 2 64 9Z"/>
+    <path id="letter-a" fill-rule="evenodd" d="M0 72 28 0H40L68 72H55L47 53H20L13 72ZM24 42H44L34 15Z"/>
+    <path id="letter-n" d="M0 72V0H13L51 49V0H64V72H51L13 22V72Z"/>
+    <path id="letter-l" d="M0 0H13V59H51V72H0Z"/>
+    <path id="letter-o" fill-rule="evenodd" d="M37 0C59 0 74 17 74 37S59 74 37 74 0 57 0 37 15 0 37 0ZM37 11C22 11 13 22 13 37S22 63 37 63 61 51 61 37 51 11 37 11Z"/>
+    <path id="letter-g" d="M68 9 59 19C51 13 46 9 37 9 22 9 13 20 13 35 13 51 22 63 37 63 44 63 51 61 55 57V44H37V33H68V64C59 70 49 74 37 74 15 74 0 57 0 35S15 0 37 0C49 0 59 2 68 9Z"/>
+    <path id="letter-r" fill-rule="evenodd" d="M0 0H33C51 0 61 9 61 22 61 33 55 40 46 44L64 72H49L33 46H13V72H0ZM13 11V35H31C42 35 49 31 49 22S42 11 31 11Z"/>
+    <path id="letter-e" d="M0 0H51V11H13V28H47V40H13V61H51V72H0Z"/>
+  </defs>
+
+  <g id="background">
+    <path fill="#000" d="M0 0H1024V1024H0Z"/>
+  </g>
+
+  <g id="emblem">
+    <g id="flag">
+      <path fill="url(#flag-gold)" d="M163 424C178 430 197 430 216 430V468H163Z"/>
+      <path fill="#fff" d="M163 424C178 430 197 430 216 430V446C197 448 180 446 163 442Z"/>
+      <path fill="#00b9e8" d="M163 442C180 446 197 448 216 446V455C197 457 180 455 163 451Z"/>
+      <path fill="#f000a5" d="M163 451C180 455 197 457 216 455V464C197 466 180 464 163 461Z"/>
+    </g>
+
+    <g id="castle" fill="url(#emblem-gold)">
+      <path d="M44 494H59V483H70V494H85V483H96V494H135V483H146V494H211V483H222V494H246V483H257V494H281V483H292V494H305V486H316V494H320C320 501 320 508 320 516H44Z"/>
+      <path d="M85 461H98V472L115 457 120 470 104 483V494H85Z"/>
+      <path d="M237 457 251 472V461H264V494H246V483L231 470Z"/>
+    </g>
+
+    <g id="gateway">
+      <path fill="url(#emblem-gold)" fill-rule="evenodd" d="M37 494H320C320 501 320 508 320 516 320 592 257 653 180 653S37 592 37 516C37 508 37 501 37 494ZM59 559V570C66 585 77 600 90 611V559L83 553H66ZM111 559V631C120 636 131 640 142 642V559L135 553H118ZM163 559V644C174 645 184 645 195 644V559L188 553H170ZM216 559V642C227 640 237 636 246 631V559L239 553H222ZM268 559V611C281 600 292 585 299 570V559L292 553H275Z"/>
+    </g>
+  </g>
+
+  <g id="upper-rim">
+    <path fill="#ffdf00" d="M40 494C49 426 106 371 178 371V380C111 380 59 430 49 494Z"/>
+    <path fill="#0800f5" d="M178 371C213 371 246 384 272 408L266 415C242 393 211 380 178 380Z"/>
+    <path fill="#ff0800" d="M272 408C299 432 316 463 320 494H311C307 464 292 437 266 415Z"/>
+  </g>
+
+  <g id="canal-name" fill="#d9b65b">
+    <use href="#letter-c" transform="translate(349 432) scale(1 .94)"/>
+    <use href="#letter-a" transform="translate(402 432) scale(1 .94)"/>
+    <use href="#letter-n" transform="translate(468 432) scale(1 .94)"/>
+    <use href="#letter-a" transform="translate(527 432) scale(1 .94)"/>
+    <use href="#letter-l" transform="translate(592 432) scale(1 .94)"/>
+  </g>
+
+  <g id="congreso-name" fill="#d9b65b">
+    <use href="#letter-c" transform="translate(349 508) scale(1 1.02)"/>
+    <use href="#letter-o" transform="translate(426 506) scale(1 1.04)"/>
+    <use href="#letter-n" transform="translate(519 508) scale(1 1.02)"/>
+    <use href="#letter-g" transform="translate(609 506) scale(1 1.04)"/>
+    <use href="#letter-r" transform="translate(699 508) scale(1 1.02)"/>
+    <use href="#letter-e" transform="translate(772 508) scale(1 1.02)"/>
+    <use href="#letter-s" transform="translate(839 506) scale(1 1.04)"/>
+    <use href="#letter-o" transform="translate(899 506) scale(1 1.04)"/>
+  </g>
+
+  <g id="watermark-bars">
+    <path fill="#ffe000" d="M356 600H655V614H356Z"/>
+    <path fill="#0800f5" d="M655 600H824V614H655Z"/>
+    <path fill="#ff0800" d="M824 600H987V614H824Z"/>
+  </g>
+</svg>

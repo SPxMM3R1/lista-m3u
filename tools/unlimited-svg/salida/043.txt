@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="letter-e" d="M0 0H137V41H55V55H110V91H55V105H137V146H0Z"/>
+    <path id="letter-t" d="M0 0H91V41H55V146H23V41H0Z"/>
+    <path id="letter-l" d="M0 0H41V105H123V146H0Z"/>
+  </defs>
+  <g id="background">
+    <path fill="#00f000" d="M0 0H1024V1024H0Z"/>
+  </g>
+  <g id="lettering-shadow" fill="#3b4c35">
+    <use href="#letter-e" x="50" y="448"/>
+    <use href="#letter-t" x="197" y="448"/>
+    <use href="#letter-l" x="347" y="448"/>
+    <use href="#letter-e" x="498" y="448"/>
+    <use href="#letter-t" x="649" y="448"/>
+    <use href="#letter-h" x="731" y="448"/>
+    <use href="#letter-t" x="855" y="448"/>
+    <use href="#letter-l" x="905" y="530"/>
+  </g>
+  <g id="lettering" fill="#f5f5f1">
+    <g id="leading-dots">
+      <path d="M55 448H183V489H55Z"/>
+      <path d="M91 530H137V571H91Z"/>
+    </g>
+    <g id="first-e">
+      <use href="#letter-e" x="201" y="448"/>
+    </g>
+    <g id="first-t">
+      <use href="#letter-t" x="352" y="448"/>
+    </g>
+    <g id="second-e">
+      <use href="#letter-e" x="503" y="448"/>
+    </g>
+    <g id="letter-h">
+      <use href="#letter-h" x="654" y="448"/>
+    </g>
+    <g id="second-t">
+      <use href="#letter-t" x="859" y="448"/>
+    </g>
+    <g id="final-dotted-mark">
+      <path d="M910 530H946V571H910Z"/>
+    </g>
+  </g>
+</svg>

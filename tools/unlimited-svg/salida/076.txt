@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="letter-gold" x1="0" y1="32" x2="0" y2="728" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd34b"/>
+      <stop offset=".5" stop-color="#ffc52e"/>
+      <stop offset="1" stop-color="#ffc12a"/>
+    </linearGradient>
+  </defs>
+  <g id="monogram">
+    <path d="M168 32H456V48C408 48 392 64 392 112V272H624V112C624 64 608 48 560 48V32H848V48C800 48 784 64 784 112V656C784 704 800 720 848 720V736H560V720C608 720 624 704 624 656V440H392V656C392 704 408 720 456 720V736H168V720C216 720 232 704 232 656V112C232 64 216 48 168 48Z" fill="url(#letter-gold)" stroke="#111" stroke-width="8" stroke-linejoin="round"/>
+    <g id="letter-inset-lines" fill="#111">
+      <path d="M304 88H312V680H304Z"/>
+      <path d="M704 88H712V680H704Z"/>
+      <path d="M312 352H704V360H312Z"/>
+    </g>
+  </g>
+  <g id="divider">
+    <path d="M88 776H936V784H88Z" fill="#e52b2b"/>
+  </g>
+  <g id="history-lettering" fill="#fff" aria-label="HISTORY">
+    <path d="M88 840H120V896H176V840H208V976H176V920H120V976H88Z"/>
+    <path d="M232 840H264V976H232Z"/>
+    <path d="M384 856 365 878C355 869 346 864 335 864 325 864 320 869 320 875 320 882 328 885 344 890 371 898 388 908 388 933 388 962 366 979 336 979 315 979 296 970 282 955L302 933C312 944 324 950 336 950 348 950 355 945 355 937 355 930 348 926 331 921 305 913 288 904 288 879 288 854 308 836 336 836 355 836 372 843 384 856Z"/>
+    <path d="M400 840H512V869H472V976H440V869H400Z"/>
+    <path fill-rule="evenodd" d="M592 836C632 836 660 865 660 908 660 950 632 979 592 979 552 979 524 950 524 908 524 865 552 836 592 836ZM592 866C570 866 556 883 556 908 556 933 570 950 592 950 614 950 628 933 628 908 628 883 614 866 592 866Z"/>
+    <path fill-rule="evenodd" d="M680 840H732C764 840 783 857 783 884 783 904 773 917 757 924L788 976H752L725 929H712V976H680ZM712 867V903H730C744 903 751 896 751 885 751 873 744 867 730 867Z"/>
+    <path d="M790 840H826L855 896 884 840H920L870 925V976H838V925Z"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="orbit-gradient" x1="0" y1="251" x2="0" y2="773" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7938"/>
+      <stop offset=".48" stop-color="#ff5b50"/>
+      <stop offset="1" stop-color="#ff365f"/>
+    </linearGradient>
+  </defs>
+  <g id="circular-emblem" fill="url(#orbit-gradient)" stroke="#080808" stroke-width="9" stroke-linejoin="round">
+    <path d="M247 430C288 320 384 247 498 247 617 247 718 325 754 434L727 430C686 334 603 274 503 274 407 274 329 334 293 430Z"/>
+    <path d="M251 594H283C320 690 407 754 503 754 581 754 654 718 695 658L709 672C663 741 585 782 503 782 389 782 288 709 251 594Z"/>
+  </g>
+  <g id="universal-wordmark" fill="#ff5b50" stroke="#080808" stroke-width="9" stroke-linejoin="round">
+    <path d="M28 456H70V521C70 535 75 542 88 542 100 542 105 535 105 521V456H147V523C147 559 125 577 88 577 51 577 28 559 28 523Z"/>
+    <path d="M154 454H193L237 519V454H277V575H237L193 510V575H154Z"/>
+    <path d="M284 454H325V575H284Z"/>
+    <path d="M327 454H371L395 526 419 454H461L414 575H375Z"/>
+    <path d="M456 454H545V484H496V501H540V530H496V545H546V575H456Z"/>
+    <path fill-rule="evenodd" d="M556 454H612C645 454 663 470 663 496 663 514 654 526 640 533L667 575H621L600 540H596V575H556ZM596 483V512H610C620 512 625 507 625 497 625 488 620 483 610 483Z"/>
+    <path d="M670 556 691 530C703 539 715 544 727 544 736 544 741 541 741 536 741 530 737 528 719 523 691 516 674 508 674 485 674 464 692 450 720 450 740 450 756 456 768 466L750 493C739 485 728 481 719 481 712 481 708 484 708 488 708 493 712 495 730 500 758 507 773 516 773 536 773 561 754 576 725 576 704 576 684 569 670 556Z"/>
+    <path fill-rule="evenodd" d="M815 452H850L899 575H858L851 555H812L805 575H765ZM821 527H842L831 496Z"/>
+    <path d="M900 454H940V541H989V575H900Z"/>
+  </g>
+  <g id="tv-caption" fill="#ff365f" font-size="74">
+    <text x="645" y="645" font-family="Arial, Helvetica, sans-serif" font-size="70" data-ocr="TV">TV</text>
+  </g>
+</svg>
