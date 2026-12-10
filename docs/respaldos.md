@@ -32,10 +32,12 @@
 
 - La medición diaria (`backup-quality.yml`, `scripts/backup_ranking.py`) ordena las copias de cada
   canal de `backups.json` por un puntaje donde estabilidad y calidad pesan igual (2026-12-08, «no me
-  sirve buena estabilidad si se ve horrendo»): (estabilidad + calidad) / 2. Calidad = 40% puntos del
-  alto (1080 → 100, 720 → 80, 576 → 60, 480 → 50, 360 → 35, menos → 20) + 60% puntos de Mbps contra
-  lo que ese alto necesita (6 Mbps en 1080, 4 en 720, 2,5 abajo, tope 100). Así un 720p de 3.807 kbps
-  puede superar a un 1080p de 2.487 kbps. Estabilidad sin medir = 75; sin
+  sirve buena estabilidad si se ve horrendo»): (estabilidad + calidad) / 2. Calidad = 25% puntos del
+  alto (1080 → 100, 720 → 80, 576 → 60, 480 → 50, 360 → 35, menos → 20) + 25% puntos de Mbps contra
+  lo que ese alto necesita (6 Mbps en 1080, 4 en 720, 2,5 abajo, tope 100) + 50% probe visual; sin
+  probe visual, 40% alto + 60% Mbps. El probe visual (5 s decodificados) combina 50% bpp, 25%
+  bloqueo (`blockdetect`) y 25% desenfoque (`blurdetect`); es una estimación sin referencia, no VMAF
+  absoluto. Así un 720p de 3.807 kbps puede superar a un 1080p de 2.487 kbps. Estabilidad sin medir = 75; sin
   audio = máx. 40; una que no abre dos veces seguidas va al final. AC3 suma (ver abajo); en la
   mañana del 2026-12-08 no contaba («el parámetro ac3 sácalo»); `ac3` también da la etiqueta de la app.
 - Estabilidad (`tools/probe_stability.py`): cada versión que abre se lee 30 s en vivo con ffmpeg

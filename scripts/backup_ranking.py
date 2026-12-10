@@ -7,7 +7,8 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
   estabilidad y la calidad (resolución y bitrate) tengan la misma jerarquía, no me sirve buena
   estabilidad si se ve horrendo»): puntaje = (estabilidad + calidad) / 2, con estabilidad = promedio
   de 7 días de 30 s en vivo (`tools/probe_stability.py`; sin medir = 75; sin audio = máx. 40) y
-  calidad = 40% puntos del alto + 60% puntos de Mbps para ese alto; lo que no abre va al final;
+  calidad = 25% alto + 25% Mbps + 50% probe visual (bpp/bloqueo/desenfoque) cuando existe;
+  sin probe visual, 40% alto + 60% Mbps; lo que no abre va al final;
 - se prefieran las versiones con AC3 y sus servidores (2026-12-08, «las señales que vengan de la
   misma IP que viene Cartoon Network ahora con AC3, dales preferencia, y en general a las IP con
   AC3»): +5 puntos a una versión con AC3 y +10 a toda versión de un servidor «AC3» (≥80 % de sus
@@ -113,12 +114,17 @@ def stability_points(quality: dict | None) -> float:
 
 
 def quality_points(quality: dict | None) -> float:
-    """40% resolución, 60% bitrate. Así un 720p con bitrate alto puede superar a un 1080p pobre."""
+    """40/60 resolución/bitrate; con probe visual, 25/25/50 (alto/bitrate/visual)."""
     value = effective(quality) or {}
     height = int(value.get("height") or 0)
     kbps = int(value.get("kbps") or 0)
     bitrate = min(100.0, 100.0 * kbps / _table(height, GOOD_KBPS)) if height else 0.0
-    return _table(height, HEIGHT_POINTS) * 0.4 + bitrate * 0.6
+    height_points = _table(height, HEIGHT_POINTS)
+    visual = (value.get("visual") or {}).get("score")
+    if isinstance(visual, (int, float)) and 0 <= visual <= 100:
+        # El probe visual ya incluye bpp, bloqueo y desenfoque.
+        return height_points * 0.25 + bitrate * 0.25 + float(visual) * 0.5
+    return height_points * 0.4 + bitrate * 0.6
 
 
 def host_of(url: str | None) -> str:
