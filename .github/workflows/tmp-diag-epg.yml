@@ -1,0 +1,26 @@
+name: tmp diag epg
+on:
+  push:
+    branches: [claude/project-thread-gjlhlq]
+    paths: [.github/workflows/tmp-diag-epg.yml, tmpdiag/**]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install -q tzdata pillow
+      - run: sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: ronda 1
+        run: echo "T1=$(date -u +%Y-%m-%dT%H:%MZ)" >> $GITHUB_ENV; bash tmpdiag/frames.sh 1
+      - run: sleep 1200
+      - name: ronda 2
+        run: echo "T2=$(date -u +%Y-%m-%dT%H:%MZ)" >> $GITHUB_ENV; bash tmpdiag/frames.sh 2
+      - name: guias
+        run: python tmpdiag/guias.py "$T1" "$T2" > guias.txt; wc -l guias.txt
+      - name: hojas
+        run: |
+          mkdir sheets && python tmpdiag/sheet.py && ls sheets && du -sh sheets
+          tar czf - sheets guias.txt | base64 -w0 > b64.txt; echo; echo "BEGINB64$(cat b64.txt)ENDB64"
