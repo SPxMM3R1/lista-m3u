@@ -15,7 +15,7 @@ jobs:
       - run: sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
       - name: ronda 1
         run: echo "T1=$(date -u +%Y-%m-%dT%H:%MZ)" >> $GITHUB_ENV; bash tmpdiag/frames.sh 1
-      - run: sleep 1200
+      - run: sleep 900
       - name: ronda 2
         run: echo "T2=$(date -u +%Y-%m-%dT%H:%MZ)" >> $GITHUB_ENV; bash tmpdiag/frames.sh 2
       - name: guias
