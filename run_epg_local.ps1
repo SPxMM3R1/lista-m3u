@@ -30,9 +30,17 @@ function Log([string]$Message) {
 function Invoke-Step([string]$Description, [scriptblock]$Action) {
   Log "Inicio: $Description"
   # Sin consola (tarea programada), la salida de los hijos va al log: un pipe
-  # muerto al imprimir aborta el proceso (build imprime miles de líneas).
-  & $Action *>&1 | Tee-Object -FilePath $logPath -Append | Out-Null
-  if ($LASTEXITCODE -ne 0) { throw "$Description falló con código $LASTEXITCODE" }
+  # muerto al imprimir aborta el proceso. Se captura con Continue temporal
+  # porque git/python escriben progreso por stderr sin que sea error.
+  $previousPreference = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  $output = @(& $Action 2>&1)
+  $exitCode = $LASTEXITCODE
+  $ErrorActionPreference = $previousPreference
+  foreach ($entry in $output) {
+    Add-Content -LiteralPath $logPath -Value ([string]$entry) -Encoding UTF8
+  }
+  if ($exitCode -ne 0) { throw "$Description falló con código $exitCode" }
   Log "OK: $Description"
 }
 
