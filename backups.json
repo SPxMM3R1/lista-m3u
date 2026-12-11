@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "description": "Copias (casi todas de Lista 2) que respaldan a un canal de Lista 1: misma señal, confirmada con captura. Esas copias ya no se publican en Lista 2; la app las prueba en orden si la señal principal falla.",
   "fields": {
     "channels.<clave>": "tvg-id del canal principal en Lista 1 (la identidad estable; el número puede cambiar).",
@@ -2792,7 +2792,7 @@
         "source": "claro-guia",
         "source_id": "claro:paraguay:952450"
       },
-      "verified": "2026-10-25 (2.ª búsqueda): ESPN 5 HD [IP 45.173.231.22] · señal 2 misma señal por audio (0.736); 2026-10-25 (2.ª búsqueda): ESPN 5 HD [IP 190.60.46.228] misma señal por audio (0.618); 2026-10-25 (2.ª búsqueda): L3E2 - ESPN 5 [IP 190.128.214.97] misma señal por audio (0.963); 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.",
+      "verified": "2026-10-25 (2.ª búsqueda): ESPN 5 HD [IP 45.173.231.22] · señal 2 misma señal por audio (0.736); 2026-10-25 (2.ª búsqueda): ESPN 5 HD [IP 190.60.46.228] misma señal por audio (0.618); 2026-10-25 (2.ª búsqueda): L3E2 - ESPN 5 [IP 190.128.214.97] misma señal por audio (0.963); 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-11 (pedido del usuario «los clones sean backups, no eliminarlos»): fotogramas idénticos (distancia aHash 0) de Nuevo.41c39214897e1c1c y Nuevo.4eb1d5c4b4f50915 contra la principal (misma ruta a032 en espejo 190.108.83.69 y copia 181.224.200.5); Nuevo.387f2f5f479f5bd5 era la misma URL de la principal y se retiró del bloque sin duplicar la copia.",
       "backups": [
         {
           "tvg_id": "PublicDirect.c89ec6435039defded0a1de2",
@@ -3189,6 +3189,34 @@
               "cortes": 0,
               "errores": 0
             }
+          }
+        },
+        {
+          "tvg_id": "Nuevo.41c39214897e1c1c",
+          "display_name": "ESPN 5",
+          "source_name": "ESPN 5HD [IP 190.108.83.69]",
+          "from_list": "Lista 2",
+          "from_number": 163,
+          "group": "Deportes",
+          "logo": "logos/espn-5.png",
+          "url": "http://190.108.83.69:8000/play/a032/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:728273"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.4eb1d5c4b4f50915",
+          "display_name": "ESPN 5",
+          "source_name": "ESPN 5HD [IP 181.224.200.5]",
+          "from_list": "Lista 2",
+          "from_number": 161,
+          "group": "Deportes",
+          "logo": "logos/espn-5.png",
+          "url": "http://181.224.200.5:2277/play/a02k/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:728273"
           }
         }
       ],

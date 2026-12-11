@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-11",
+  "pedido": "«la idea es que los clones sean backups, no eliminarlos» (usuario, 2026-12-11); «Haz todo»",
+  "metodo": "Fotogramas simultáneos (aHash 16x16) de cada copia contra su par y, cuando hay principal en Lista 1, contra la señal publicada; audio corrido solo para descartar (ESPN4 espejo vs Lista 1: correlación 0,182, no es la misma señal).",
+  "grupos": [
+    {
+      "canal": "ESPN 5HD",
+      "principal": "WinPlusFutbol.co@Direct181 (Lista 1 #25, a032@190.108.91.206)",
+      "evidencia": "Fotogramas idénticos (distancia aHash 0) de la principal contra Nuevo.41c39214897e1c1c (a032@190.108.83.69) y Nuevo.4eb1d5c4b4f50915 (a02k@181.224.200.5), 2026-12-11.",
+      "accion": "Copias en backups.json (la app las prueba en orden si la principal falla). Nuevo.387f2f5f479f5bd5 tenía la misma URL que la principal: fila retirada del bloque sin copia duplicada. Las tres salen de data/lista2-nuevas.m3u."
+    },
+    {
+      "canal": "ESPN 4HD",
+      "principal": "Nuevo.65ae2f5cda238689 (ingresa al layout, Lista 2)",
+      "evidencia": "Espejo a04h en 190.108.83.69 y 190.108.91.206 con fotogramas idénticos (distancia 0, dos rondas). Audio vs ESPN 4 de Lista 1: correlación 0,182 (otra señal; por eso no va a backups.json de Lista 1).",
+      "accion": "Principal en layout con backupm3u=[Nuevo.bb66a416ca9401f1]; ambas filas salen del bloque de nuevas."
+    },
+    {
+      "canal": "ESPN 6HD",
+      "principal": "Nuevo.e62ea2458b0db5f7 (ingresa al layout, Lista 2)",
+      "evidencia": "Espejo a02w en ambos servidores con fotogramas idénticos en la primera ronda (distancia 0); la segunda ronda difiere por desfase entre servidores.",
+      "accion": "Principal en layout con backupm3u=[Nuevo.af62ae600b79e1a3]; ambas filas salen del bloque de nuevas."
+    },
+    {
+      "canal": "ESPN 7HD",
+      "principal": "Nuevo.c4a8dc71584a053c (ingresa al layout, Lista 2)",
+      "evidencia": "Espejo a049 en ambos servidores con fotogramas idénticos (distancia 0).",
+      "accion": "Principal en layout con backupm3u=[Nuevo.9e21de94050003dc]; ambas filas salen del bloque de nuevas."
+    }
+  ],
+  "no_convertidos": "El resto de los nombres repetidos de Lista 2 (AMC, Cinecanal, ESPN, HBO Family, ID, Space, Europa Europa, TNT Sports Premium HD, etc.) no mostró fotogramas idénticos contra un principal: pueden ser versiones regionales o copias desfasadas. Quedan como filas independientes hasta verificarlos con audio corrido."
+}
