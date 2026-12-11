@@ -24,7 +24,7 @@ jobs:
       - name: Instalar OCR
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa
+          sudo apt-get install -y -qq ffmpeg tesseract-ocr tesseract-ocr-spa
       - name: Capturar fotogramas de TVN3 (12 min, uno cada 20 s)
         run: |
           mkdir -p frames
@@ -41,6 +41,7 @@ jobs:
           done
           wc -l ocr/*.txt | tail -5
       - name: Subir fotogramas y OCR
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: tvn3-parrilla-${{ github.run_id }}
