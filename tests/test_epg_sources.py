@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from unittest.mock import patch
 
 import update_m3u
-from epg_sources import red_bull, tnt_sports
+from epg_sources import red_bull, tnt_sports, zapping
 
 NOW = datetime(2026, 9, 27, 12, tzinfo=timezone.utc)
 
@@ -177,6 +177,56 @@ class RedBullWorldTest(unittest.TestCase):
             ("pluto", "5e7cb84a172a0f0007da69e4"),
             update_m3u.epg_source_chain(update_m3u.RED_BULL_WORLD_ID),
         )
+
+class ZappingNewMarkupTest(unittest.TestCase):
+    """Guia Zapping rediseñada (2026-12): zp-onair + zp-schedule-item, hoy y mañana."""
+
+    PAGE = """
+    <section class="zp-onair">
+      <h1 class="zp-onair__title">El día menos pensado</h1>
+      <p class="zp-onair__desc">Historias paranormales recreadas con testimonios.</p>
+      <a href="/tvn3/info/1796958000/">Más información</a>
+    </section>
+    <h2 class="zp-section-title">Programación de hoy</h2>
+    <div class="zp-schedule">
+      <a href="/tvn3/info/1796961600/" class="zp-schedule-item">
+        <span class="zp-tag-time">A las 01:00</span>
+        <h3 class="zp-schedule-item__title">Mea Culpa</h3>
+        <p class="zp-schedule-item__desc">Crímenes reales de la historia policial chilena.</p>
+      </a>
+    </div>
+    <h2 class="zp-section-title">Programación para mañana</h2>
+    <div class="zp-schedule">
+      <a href="/tvn3/info/1797048000/" class="zp-schedule-item">
+        <span class="zp-tag-time">A las 01:00</span>
+        <h3 class="zp-schedule-item__title">Aquelarre</h3>
+        <p class="zp-schedule-item__desc">Telenovela de un pueblo donde solo nacen mujeres.</p>
+      </a>
+    </div>
+    """
+
+    def test_rows_include_current_today_and_tomorrow(self) -> None:
+        rows = zapping.zapping_schedule_rows(self.PAGE)
+        self.assertEqual(
+            [
+                (datetime.fromtimestamp(1796958000, timezone.utc), "El día menos pensado"),
+                (datetime.fromtimestamp(1796961600, timezone.utc), "Mea Culpa"),
+                (datetime.fromtimestamp(1797048000, timezone.utc), "Aquelarre"),
+            ],
+            rows,
+        )
+
+    def test_descriptions_include_current_and_items(self) -> None:
+        descriptions = zapping.zapping_schedule_descriptions(self.PAGE)
+        self.assertEqual(
+            "Historias paranormales recreadas con testimonios.",
+            descriptions[datetime.fromtimestamp(1796958000, timezone.utc)],
+        )
+        self.assertEqual(
+            "Crímenes reales de la historia policial chilena.",
+            descriptions[datetime.fromtimestamp(1796961600, timezone.utc)],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

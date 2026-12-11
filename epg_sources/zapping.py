@@ -43,8 +43,66 @@ def zapping_html_text(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
 
 
+def _zp_schedule_items(page_html: str) -> list[tuple[int, str, str]] | None:
+    """Estructura nueva de la guia Zapping (2026-12): seccion zp-onair y tarjetas
+    zp-schedule-item (hoy y manana) con el inicio en el href /info/<epoch>/.
+    Devuelve (epoch, titulo, descripcion) en orden de pagina, o None si no calza."""
+    items: list[tuple[int, str, str]] = []
+    item_pattern = re.compile(
+        r'<a\b(?=[^>]*\bhref="[^"]*/info/(\d+)/")(?=[^>]*\bclass="[^"]*'
+        r'\bzp-schedule-item\b)[^>]*>(.*?)</a\s*>',
+        re.IGNORECASE | re.DOTALL,
+    )
+    title_pattern = re.compile(
+        r'class=["\'][^"\']*\bzp-schedule-item__title\b[^"\']*["\'][^>]*>(.*?)</h3\s*>',
+        re.IGNORECASE | re.DOTALL,
+    )
+    desc_pattern = re.compile(
+        r'class=["\'][^"\']*\bzp-schedule-item__desc\b[^"\']*["\'][^>]*>(.*?)</p\s*>',
+        re.IGNORECASE | re.DOTALL,
+    )
+    first_item_start = -1
+    for match in item_pattern.finditer(page_html):
+        if first_item_start < 0:
+            first_item_start = match.start()
+        title_match = title_pattern.search(match.group(2))
+        if not title_match:
+            continue
+        title = zapping_html_text(title_match.group(1))
+        if not title:
+            continue
+        desc_match = desc_pattern.search(match.group(2))
+        desc = zapping_html_text(desc_match.group(1)) if desc_match else ""
+        items.append((int(match.group(1)), title, desc))
+    if not items:
+        return None
+    # Programa al aire: seccion zp-onair antes de la primera lista (sin incluir
+    # el href del primer item, que comparte el corte si se busca por clase).
+    section = page_html[:first_item_start] if first_item_start > 0 else ""
+    title_match = re.search(
+        r'class=["\'][^"\']*\bzp-onair__title\b[^"\']*["\'][^>]*>(.*?)</h1\s*>',
+        section, re.IGNORECASE | re.DOTALL,
+    )
+    epochs = re.findall(r'href="[^"]*/info/(\d+)/"', section, re.IGNORECASE)
+    if title_match and epochs:
+        desc_match = re.search(
+            r'class=["\'][^"\']*\bzp-onair__desc\b[^"\']*["\'][^>]*>(.*?)</p\s*>',
+            section, re.IGNORECASE | re.DOTALL,
+        )
+        desc = zapping_html_text(desc_match.group(1)) if desc_match else ""
+        items.insert(0, (int(epochs[-1]),
+                         zapping_html_text(title_match.group(1)), desc))
+    return items
+
+
 def zapping_schedule_rows(page_html: str) -> list[tuple[datetime, str]]:
     """Extract absolute-start programmes from a public Zapping guide page."""
+    zp_items = _zp_schedule_items(page_html)
+    if zp_items is not None:
+        unique: dict[datetime, str] = {}
+        for epoch, title, _desc in zp_items:
+            unique.setdefault(datetime.fromtimestamp(epoch, timezone.utc), title)
+        return sorted(unique.items())
     today_marker = re.search(
         r'<div\b[^>]*class=["\'][^"\']*\btoday-schedule\b[^"\']*["\']',
         page_html,
@@ -99,6 +157,19 @@ def zapping_schedule_descriptions(page_html: str) -> dict[datetime, str]:
     aire viene recortada con «...»: se conserva solo hasta la última oración
     completa, o se descarta si no queda ninguna.
     """
+    zp_items = _zp_schedule_items(page_html)
+    if zp_items is not None:
+        descriptions: dict[datetime, str] = {}
+        for epoch, _title, desc in zp_items:
+            text = desc
+            if text.endswith(("...", "…")):
+                cut = max(text.rfind(". "), text.rfind("! "), text.rfind("? "))
+                text = text[: cut + 1] if cut > 0 else ""
+            if len(text) < 20:
+                continue
+            start = datetime.fromtimestamp(epoch, timezone.utc)
+            descriptions.setdefault(start, text)
+        return descriptions
     descriptions: dict[datetime, str] = {}
     block_pattern = re.compile(
         r'href=["\']info/(\d+)["\'](.*?)(?=href=["\']info/\d+["\']|$)',
