@@ -1,0 +1,50 @@
+name: TVN3 parrilla 3 AM (captura y OCR)
+
+# TVN3 muestra su parrilla del día en pantalla de madrugada (~03:00 Chile).
+# Este workflow captura fotogramas de la señal en esa ventana (05:55 y 06:55 UTC
+# cubren el horario de verano UTC-3 y de invierno UTC-4) y corre OCR sobre
+# cada uno, dejando imágenes y texto como artefactos para revisar el formato
+# antes de publicar guía desde ahí. No publica EPG todavía.
+on:
+  schedule:
+    - cron: "55 5 * * *"
+    - cron: "55 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  captura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+      - name: Instalar OCR
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa
+      - name: Capturar fotogramas de TVN3 (12 min, uno cada 20 s)
+        run: |
+          mkdir -p frames
+          URL=$(grep -A1 'tvg-id="1437"' 1.m3u | tail -1)
+          echo "Stream TVN3: $URL"
+          ffmpeg -hide_banner -loglevel error -i "$URL" -t 720 -vf "fps=1/20,scale=1280:-1" frames/f_%03d.png
+          ls -la frames | head -40
+          test "$(ls frames/*.png 2>/dev/null | wc -l)" -ge 3
+      - name: OCR de los fotogramas
+        run: |
+          mkdir -p ocr
+          for f in frames/*.png; do
+            tesseract "$f" "ocr/$(basename "$f" .png)" -l spa --psm 6 2>/dev/null || true
+          done
+          wc -l ocr/*.txt | tail -5
+      - name: Subir fotogramas y OCR
+        uses: actions/upload-artifact@v4
+        with:
+          name: tvn3-parrilla-${{ github.run_id }}
+          path: |
+            frames/
+            ocr/
+          retention-days: 14
