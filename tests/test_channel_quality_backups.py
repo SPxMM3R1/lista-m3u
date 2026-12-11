@@ -37,10 +37,20 @@ class ExplicitDirectBackupLinksTest(unittest.TestCase):
     def test_former_direct_backups_are_independent_list_2_channels(self):
         # 2026-10-22, pedido del usuario: «Pasa todos los respaldos directos a la lista 2. Deja
         # solo los respaldos que sean de TvVoo» / «pásalos como canales independientes».
+        # 2026-12-11, pedido del usuario («los clones sean backups, no eliminarlos»): excepción
+        # acotada — los pares espejo confirmados ESPN 4HD/6HD/7HD (contracts/
+        # clones-a-respaldo-esphd-20261211.json) sí llevan backupm3u; ningún otro activo puede.
         layout = json.loads((ROOT / "data/channel-editor-layout.json").read_text(encoding="utf-8"))
         rows = {row["tvgId"]: row for row in layout["channels"] if row.get("tvgId")}
         active = [row for row in layout["channels"] if row.get("state") == "active"]
-        self.assertFalse([row["tvgId"] for row in active if row.get("backupm3u")])
+        self.assertEqual(
+            {
+                "Nuevo.65ae2f5cda238689": ["Nuevo.bb66a416ca9401f1"],
+                "Nuevo.e62ea2458b0db5f7": ["Nuevo.af62ae600b79e1a3"],
+                "Nuevo.c4a8dc71584a053c": ["Nuevo.9e21de94050003dc"],
+            },
+            {row["tvgId"]: row["backupm3u"] for row in active if row.get("backupm3u")},
+        )
         self.assertFalse([row["tvgId"] for row in active if row.get("preferredM3u")])
         main_ids = {channel.tvg_id for channel in runner.parse_channels(
             (ROOT / "m3u.m3u").read_text(encoding="utf-8").splitlines())}
