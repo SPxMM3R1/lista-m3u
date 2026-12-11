@@ -51,9 +51,9 @@ Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana: `SPxMM3R1/vibem3u
 - **RWND**: usa `/senal/m3u/playlist.m3u8` (la de `/stream/hls` da 502 fuera del navegador); falta confirmarla en la TV.
 - **Logos HBO, ESPN y Golden**: familias al píxel (`docs/decisiones-por-canal.md`); HBO
   Family/Pop/Xtreme: texto de abajo con tamaño y posición del oficial.
-- **Logos**: manda el `logoPath` del layout (app ≥0.6.84). 45 PNG nítidos (16 desde SVG de
-  Wikimedia, 29 retrazados; misma caja).
-- Familias `.svg` revisadas (26, mismo aspect); rutas `.png` hasta 0.7.01 y re-sello aprobado.
+- **Logos**: manda `logoPath` (app ≥0.6.84). Lista 1: 95 SVG para 101 filas; 31/37 revisados.
+  Faltan Sky x4, Real Wild y RedBull; H2 aproximado. Rutas en PNG, sin re-sello ni release;
+  ver `docs/lista1-vectorial-candidatos.md`.
 - **Logo provisional**: Win Sports (Lista 2) usa `logos/espn-3.png`.
 
 ## Cómo trabaja el usuario (ambos proyectos)
