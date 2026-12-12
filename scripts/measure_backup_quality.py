@@ -167,13 +167,15 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
         "Medición de la señal (variante HLS mayor): height, width, fps, kbps, ok (abrió y se "
         "midió), audio (códec de la primera pista), ac3 (alguna pista AC3/E-AC3; solo la muestra la "
         "app), estabilidad (dias: puntaje de 30 s en vivo de los últimos 7 días; puntaje: su "
-        "promedio; cortes y errores de hoy); si no abrió, fails (fallas seguidas), sin_senal_desde "
+        "promedio; cortes y errores de hoy); calidad (dias: puntaje de calidad de las últimas "
+        "mediciones buenas, una por fecha; puntaje: su promedio); si no abrió, fails (fallas seguidas), sin_senal_desde "
         "(fecha) y last_ok (última medición buena). La app VibeM3U dibuja con esto las barras del selector de respaldos."
     )
     fields["backups[] (orden)"] = (
         "La medición diaria ordena las copias (scripts/backup_ranking.py) por puntaje = (estabilidad + "
         "calidad) / 2; calidad = 25% alto + 25% Mbps + 50% visual (bpp/bloqueo/desenfoque) cuando hay "
-        "probe visual; si no, 40% alto + 60% Mbps. Sin audio = estabilidad máx. 40; si no abre, al "
+        "probe visual; si no, 40% alto + 60% Mbps; con historial manda el promedio de calidad "
+        "de las últimas 4 mediciones buenas. Sin audio = estabilidad máx. 40; si no abre, al "
         "final; +5 con AC3 y +10 en un servidor donde casi todo trae AC3. ESPN: solo ≤1280×720 "
         "progresivo ≥59 fps."
     )

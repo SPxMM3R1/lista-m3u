@@ -77,6 +77,8 @@ class MeasureBackupQualityTest(unittest.TestCase):
         quality = dict(doc["channels"]["b"]["principal_quality"])
         # Las dos fallas cuentan 0 en la estabilidad; un día sin lectura en vivo no suma.
         self.assertEqual([0, 0], quality.pop("estabilidad")["dias"])
+        # La medición buena de hoy estrena el historial de calidad promediada.
+        self.assertEqual({"dias": [59.0], "puntaje": 59.0, "hasta": "2026-12-09"}, quality.pop("calidad"))
         self.assertEqual(good, quality)
 
     def test_trash_copies_are_measured_once_a_day(self):

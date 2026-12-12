@@ -104,6 +104,27 @@ class RankKeyTest(unittest.TestCase):
         self.assertEqual(0, failed["estabilidad"]["dias"][-1])
         self.assertNotIn("estabilidad", failed["last_ok"])
 
+    def test_quality_is_the_average_of_the_last_good_days(self):
+        # 2026-12-11: una ventana de 8 s salta mucho entre días; se promedia como la estabilidad.
+        quality = None
+        for day, kbps in ((1, 6000), (2, 3000), (3, 6000), (4, 1000), (5, 4000)):
+            quality = ranking.carry_quality(quality, q(1080, kbps=kbps, stable=None),
+                                            f"2026-12-{day:02d} 09:15 UTC")
+        # Ultimas 4 buenas (3000→70, 6000→100, 1000→50, 4000→80): promedio 75.
+        self.assertEqual([70.0, 100.0, 50.0, 80.0], quality["calidad"]["dias"])
+        self.assertEqual(75.0, quality["calidad"]["puntaje"])
+        self.assertEqual(75.0, ranking.quality_points(quality))
+        # Re-correr el mismo día reemplaza la muestra del día, no la duplica.
+        quality = ranking.carry_quality(quality, q(1080, kbps=6000, stable=None), "2026-12-05 22:00 UTC")
+        self.assertEqual([70.0, 100.0, 50.0, 100.0], quality["calidad"]["dias"])
+        # Una falla no suma muestra: manda el promedio guardado en last_ok.
+        failed = ranking.carry_quality(quality, q(ok=False, height=0, stable=None), "2026-12-06 09:15 UTC")
+        self.assertEqual(quality["calidad"]["dias"], failed["last_ok"]["calidad"]["dias"])
+        self.assertEqual(80.0, ranking.quality_points(failed))
+        # Al volver a abrir, el historial se retoma desde last_ok, no parte de cero.
+        back = ranking.carry_quality(failed, q(1080, kbps=6000, stable=None), "2026-12-07 09:15 UTC")
+        self.assertEqual([100.0, 50.0, 100.0, 100.0], back["calidad"]["dias"])
+
     def test_persistable_matches_update_m3u_rule(self):
         self.assertTrue(ranking.is_persistable_url("http://1.2.3.4:8000/play/a0/index.m3u8"))
         for url in ("tvvoo://channel/x", "https://x/a.m3u8?token=1", "https://x/sunshine/a.m3u8", ""):
@@ -148,6 +169,30 @@ class OrderChannelTest(unittest.TestCase):
         self.assertEqual("a", entry["source_name"])
         self.assertEqual(["b", "a"], [item["tvg_id"] for item in entry["backups"]])
         self.assertEqual("http://x/p.m3u8", entry["backups"][1]["url"])
+
+    def test_candidate_needs_two_distinct_days(self):
+        # Dos corridas el mismo día son la misma evidencia (contenido de esa noche).
+        entry = self.entry(q(720, kbps=800), copy("a", q(1080, kbps=5000)))
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-08 05:09 UTC"))
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-08 07:31 UTC"))
+        self.assertEqual(1, entry["candidata"]["mediciones"])
+        swap = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-09 05:09 UTC")
+        self.assertEqual("http://x/a.m3u8", swap["url"])
+
+    def test_principal_with_two_failures_can_be_replaced(self):
+        # Con una falla se la respeta (bloqueo de país); con dos seguidas, la copia que le
+        # gana claro a su última medición buena le quita el puesto en dos fechas distintas.
+        principal = q(720, kbps=800)
+        principal["ok"] = False
+        principal["fails"] = 2
+        principal["last_ok"] = q(720, kbps=800)
+        principal["estabilidad"] = {"dias": [50], "puntaje": 50, "cortes": 2, "errores": 0}
+        entry = {"display_name": "AXN", "source_name": "p", "principal_quality": principal,
+                 "backups": [copy("a", q(1080, kbps=6000))]}
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-08 09:15 UTC"))
+        self.assertEqual(1, entry["candidata"]["mediciones"])
+        swap = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-09 09:15 UTC")
+        self.assertEqual("http://x/a.m3u8", swap["url"])
 
     def test_challenger_resets_when_another_wins(self):
         entry = self.entry(q(720, kbps=800), copy("a", q(1080)))

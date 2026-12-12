@@ -37,7 +37,9 @@
   lo que ese alto necesita (6 Mbps en 1080, 4 en 720, 2,5 abajo, tope 100) + 50% probe visual; sin
   probe visual, 40% alto + 60% Mbps. El probe visual (5 s decodificados) combina 50% bpp, 25%
   bloqueo (`blockdetect`) y 25% desenfoque (`blurdetect`); es una estimación sin referencia, no VMAF
-  absoluto. Así un 720p de 3.807 kbps puede superar a un 1080p de 2.487 kbps. Estabilidad sin medir = 75; sin
+  absoluto. La calidad que ordena es el promedio de las últimas 4 mediciones buenas (una por
+  fecha; auditoría 2026-12-11), porque una ventana de 8 s y un probe de 5 s saltan mucho
+  entre días. Así un 720p de 3.807 kbps puede superar a un 1080p de 2.487 kbps. Estabilidad sin medir = 75; sin
   audio = máx. 40; una que no abre dos veces seguidas va al final. AC3 suma (ver abajo); en la
   mañana del 2026-12-08 no contaba («el parámetro ac3 sácalo»); `ac3` también da la etiqueta de la app.
 - Estabilidad (`tools/probe_stability.py`): cada versión que abre se lee 30 s en vivo con ffmpeg
@@ -62,10 +64,11 @@
   demás a papelera»): solo valen copias ≤ 1280×720, progresivas y ≥ 59 fps. El resto va a `papelera`
   con `papelera_motivo: "regla ESPN"` (vuelve si un día mide dentro de la regla). Una principal fuera
   de regla se cambia en el acto por la mejor copia que cumple; si ninguna cumple, se queda.
-- Cambio de principal: la mejor copia le gana claro (10 puntos o más) dos mediciones seguidas (`candidata`). El canal conserva su tvg-id: la URL nueva va a
+- Cambio de principal: la mejor copia le gana claro (10 puntos o más) en dos fechas distintas (`candidata`; dos corridas el mismo día cuentan una). El canal conserva su tvg-id: la URL nueva va a
   `stream-overrides.json`, se publica con `targeted_update.py --mode stream` y la URL anterior
   ocupa el lugar de la copia que ganó. Unos pocos Mbps más solo ordenan respaldos.
-- No cambian la principal: si no abrió en esa medición (puede ser bloqueo por país), si es
+- No cambian la principal: si no abrió una vez (puede ser bloqueo por país; con dos fallas
+  seguidas sí se la puede reemplazar por quien le gane a su última medición buena), si es
   TvVoo/Highfly o tiene token, si es de Lista 2 o si el canal lleva `"orden_fijo": true`.
 - **Principal elegida en la app** (2026-12-08, «si en la app yo elijo una señal a mano, que exista
   un botón de promover a principal»): la app deja un pedido `promote-main` en `data/app-requests/`;

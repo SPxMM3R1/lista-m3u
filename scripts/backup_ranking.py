@@ -8,7 +8,11 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
   estabilidad si se ve horrendo»): puntaje = (estabilidad + calidad) / 2, con estabilidad = promedio
   de 7 días de 30 s en vivo (`tools/probe_stability.py`; sin medir = 75; sin audio = máx. 40) y
   calidad = 25% alto + 25% Mbps + 50% probe visual (bpp/bloqueo/desenfoque) cuando existe;
-  sin probe visual, 40% alto + 60% Mbps; lo que no abre va al final;
+  sin probe visual, 40% alto + 60% Mbps; lo que no abre va al final. La calidad se promedia en
+  las últimas 4 mediciones buenas por fecha (`calidad` en cada medición): una sola ventana de
+  8 s y un probe de 5 s saltan mucho entre días (2026-12-11: 5 de 42 principales se movieron
+  20+ puntos de calidad en un día, contra mediana 4,4; la estabilidad, al promediar 7 días,
+  casi no se mueve),
 - se prefieran las versiones con AC3 y sus servidores (2026-12-08, «las señales que vengan de la
   misma IP que viene Cartoon Network ahora con AC3, dales preferencia, y en general a las IP con
   AC3»): +5 puntos a una versión con AC3 y +10 a toda versión de un servidor «AC3» (≥80 % de sus
@@ -20,9 +24,10 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
   mejor copia que sí cumple;
 - una versión que no abre una vez conserve su lugar con su última medición buena; desde la segunda
   falla seguida baja al final (GitHub mide desde EE. UU. y a veces no abre lo que en Chile sí);
-- la principal cambie solo cuando la misma versión le gana claro (10 puntos o más) dos mediciones
-  seguidas y la principal
-  abrió en esta medición (si no abre desde EE. UU. puede ser bloqueo por país: no se cambia);
+- la principal cambie solo cuando la misma versión le gana claro (10 puntos o más) en dos
+  fechas distintas (dos corridas el mismo día cuentan una); si la principal no abre una vez
+  se la respeta (puede ser bloqueo desde EE. UU.), pero con dos fallas seguidas sí se la puede
+  reemplazar por quien le gane a su última medición buena;
 - el canal conserve su tvg-id (guía, logo, número): la URL ganadora se fija en
   `stream-overrides.json`, como el «promover respaldo» de la app, y la URL anterior pasa al lugar de
   la copia que ganó;
@@ -77,6 +82,7 @@ def effective(quality: dict | None) -> dict | None:
 
 SWAP_MARGIN = 10
 STABILITY_DAYS = 7
+QUALITY_DAYS = 4
 STABLE, REGULAR = 90, 60
 STABILITY_VERSION = 2
 UNMEASURED_STABILITY = 75
@@ -113,9 +119,8 @@ def stability_points(quality: dict | None) -> float:
     return points
 
 
-def quality_points(quality: dict | None) -> float:
-    """40/60 resolución/bitrate; con probe visual, 25/25/50 (alto/bitrate/visual)."""
-    value = effective(quality) or {}
+def _quality_points_base(value: dict) -> float:
+    """Puntaje de calidad de una sola medición: 40/60 resolución/bitrate; con probe visual, 25/25/50."""
     height = int(value.get("height") or 0)
     kbps = int(value.get("kbps") or 0)
     bitrate = min(100.0, 100.0 * kbps / _table(height, GOOD_KBPS)) if height else 0.0
@@ -125,6 +130,22 @@ def quality_points(quality: dict | None) -> float:
         # El probe visual ya incluye bpp, bloqueo y desenfoque.
         return height_points * 0.25 + bitrate * 0.25 + float(visual) * 0.5
     return height_points * 0.4 + bitrate * 0.6
+
+
+def quality_points(quality: dict | None) -> float:
+    """Calidad con la que se ordena: promedio de las últimas mediciones buenas (`calidad`).
+
+    Una ventana de 8 s y un probe de 5 s saltan mucho entre días; promediar 4 como la
+    estabilidad promedia 7 evita que el ruido del día fabrique o borre un «gana por 10».
+    Sin historial (mediciones viejas o de prueba) se usa la fórmula del día.
+    """
+    value = effective(quality)
+    if not value:
+        return 0.0
+    averaged = (value.get("calidad") or {}).get("puntaje")
+    if isinstance(averaged, (int, float)):
+        return float(averaged)
+    return _quality_points_base(value)
 
 
 def host_of(url: str | None) -> str:
@@ -197,14 +218,29 @@ def allowed(entry: dict, quality: dict | None) -> bool:
 
 
 def carry_quality(previous: dict | None, current: dict, measured_at: str = "") -> dict:
-    """La medición de hoy con su falla seguida (carry_failures), desde cuándo no abre y la
-    estabilidad de 7 días."""
+    """La medición de hoy con su falla seguida (carry_failures), desde cuándo no abre, la
+    estabilidad de 7 días y el promedio de calidad de las últimas QUALITY_DAYS mediciones
+    buenas (una por fecha: dos corridas el mismo día reemplazan la del día, no suman)."""
     current = dict(current)
     today = current.pop("estabilidad_hoy", None)
     result = carry_failures(previous, current)
     if not current.get("ok") and measured_at:
         since = (previous or {}).get("sin_senal_desde") if not (previous or {}).get("ok") else None
         result["sin_senal_desde"] = since or measured_at[:10]
+    if current.get("ok"):
+        points = _quality_points_base(current)
+        # Tras una falla el historial vive en last_ok, no en el dict del día.
+        history = (previous or {}).get("calidad") or ((previous or {}).get("last_ok") or {}).get("calidad") or {}
+        days = list(history.get("dias") or [])
+        day = measured_at[:10]
+        if day and history.get("hasta") == day and days:
+            days[-1] = points
+        else:
+            days.append(points)
+        days = days[-QUALITY_DAYS:]
+        result["calidad"] = {"dias": [round(p, 1) for p in days],
+                              "puntaje": round(sum(days) / len(days), 1),
+                              "hasta": day or history.get("hasta", "")}
     earlier = (previous or {}).get("estabilidad") or {}
     # La 1.ª medición (2026-12-08 05:09 UTC) contó avisos del decodificador como errores: sus
     # muestras no llevan "v" y no se usan.
@@ -267,21 +303,36 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str,
                      and meets_espn_rule(copy["quality"]) and is_persistable_url(copy.get("url"))), None)
         entry.pop("candidata", None)
         return _swap(entry, best, principal_url, TRASH_ESPN, hosts) if best else None
-    if manual_pin(entry, principal_url) or not (entry.get("principal_quality") or {}).get("ok"):
+    principal_quality = entry.get("principal_quality") or {}
+    if manual_pin(entry, principal_url):
         entry.pop("candidata", None)
         return None
+    if not principal_quality.get("ok") and int(principal_quality.get("fails") or 0) < FAILS_TO_DROP:
+        # Una sola falla: puede ser bloqueo de país desde EE. UU.; se respeta su lugar.
+        entry.pop("candidata", None)
+        return None
+    # Referencia para ganarle el puesto: la principal de hoy, o su última medición buena si
+    # ya falló dos veces seguidas (con la estabilidad que trae hoy puesta encima).
+    reference = principal_quality
+    if not principal_quality.get("ok"):
+        reference = {**(principal_quality.get("last_ok") or {}),
+                     "estabilidad": principal_quality.get("estabilidad")}
+        if not reference.get("height"):
+            entry.pop("candidata", None)
+            return None
 
     best = next((copy for copy in copies
                  if (copy.get("quality") or {}).get("ok") and is_persistable_url(copy.get("url"))), None)
     if not best or not beats(score(best["quality"], best["url"], hosts),
-                             score(entry["principal_quality"], principal_url, hosts)):
+                             score(reference, principal_url, hosts)):
         entry.pop("candidata", None)
         return None
 
     state = entry.get("candidata") or {}
     if state.get("url") == best["url"]:
         runs = int(state.get("mediciones") or 1)
-        if state.get("ultima") != measured_at:
+        # Dos corridas el mismo día son la misma evidencia: cuentan una sola fecha.
+        if (state.get("ultima") or "")[:10] != measured_at[:10]:
             runs += 1
     else:
         runs = 1
