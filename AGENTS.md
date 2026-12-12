@@ -12,7 +12,9 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
 - Con cada cambio, en el mismo commit: `ESTADO.md` (estado y pendientes), este archivo si cambió
   la forma de trabajar, un comando o una prueba esperada, y `REGLAS.md` si cambió una regla.
 - **Sin diario**: la historia la cuentan los commits. Se reemplaza lo que dejó de ser cierto; no
-  se agregan bitácoras, fechas ni mediciones que no sean una regla. Lo de un canal puntual va a
+  se agregan fechas ni mediciones que no sean una regla. Excepción: `docs/bitacora/AAAA-MM.md`
+  registra en pocas líneas los hitos operativos que un commit no cuenta (cortes de señal,
+  renovaciones fuera de Actions, verificaciones pedidas en el chat); nada más entra ahí. Lo de
   `docs/decisiones-por-canal.md`; lo de EPG a `docs/epg.md`; respaldos a `docs/respaldos.md`;
   TvVoo a `docs/tvvoo.md`. `tests/test_docs_size.py` falla si estos archivos pasan su tope.
 - `CLAUDE.md`, `GEMINI.md` y `.github/copilot-instructions.md` solo apuntan aquí; `opencode.json`
@@ -51,8 +53,8 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
 
 ## Pruebas y commits
 
-- Antes de commitear: `python -m unittest discover -s tests -p "test_*.py"` (535 pruebas, 6
-  omitidas) y `node --test tests/*.mjs` (71 pruebas). Las pruebas solo usan la biblioteca estándar
+- Antes de commitear: `python -m unittest discover -s tests -p "test_*.py"` y
+  `node --test tests/*.mjs` (sin conteos acá: envejecen solos). Las pruebas solo usan la biblioteca estándar
   (el CI no instala PIL ni otras).
 - Validar el editor sin tocar el repo: `python scripts/build_site_data.py --output <carpeta temp>`.
 - Commits en español con prefijo: `feat(editor)`, `fix(resolvers)`, `feat(epg)`, `fix(catalogo)`,
@@ -148,6 +150,7 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
 - `docs/epg.md` (fuentes, overrides, alertas), `docs/respaldos.md`, `docs/tvvoo.md`.
 - `VIBEM3U_ID_CONTRACT_EPG_LOGOS.md`, `RESOLVER_RECIPE_CONTRACT.md`, `TVVOO_UK_EQUIVALENCIAS.md`,
   `LOCAL_CATALOG_EDITOR.md`, `PRODUCT.md`, `README.md`.
-- Historia (contexto, no reglas; no se actualiza): `docs/historial-operativo.md`,
-  `docs/estado-anterior.md`, `docs/bitacora/` y `docs/archivo/` (incluye las versiones de
-  `AGENTS.md`, `REGLAS.md` y `ESTADO.md` hasta el 2026-11-29).
+- Historia (contexto, no reglas): `docs/historial-operativo.md`,
+  `docs/estado-anterior.md` y `docs/archivo/` (incluye las versiones de
+  `AGENTS.md`, `REGLAS.md` y `ESTADO.md` hasta el 2026-11-29); `docs/bitacora/` va viva, solo
+  hitos operativos (ver «Sin diario»).
