@@ -414,7 +414,11 @@ export function buildPresentationOverrides(layout, original) {
   const directActive = notPurged.filter((row) => row.kind === "m3u" && row.state === "active");
   // Filas TvVoo/Highfly (2026-10-18): van en el orden de su lista con su catalogKey; el runner
   // las traduce a la entrada del catálogo que les corresponde y las escribe en ese archivo.
-  const listed = notPurged.filter((row) => row.state === "active" && (row.kind === "m3u" || row.kind === "provider"));
+  // Señales nuevas de Lista 2 (tvg-id «Nuevo.…», 2026-12-11): se publican desde
+  // data/lista2-nuevas.m3u, no desde el catálogo, así que no van en las órdenes web (el runner
+  // rechaza IDs fuera del catálogo). Su fila activa en el layout solo guarda posición y backupm3u.
+  const listed = notPurged.filter((row) => row.state === "active" && (row.kind === "m3u" || row.kind === "provider")
+    && !String(stableId(row)).startsWith("Nuevo."));
   const directMain = listed.filter((row) => row.sourceList === "1.m3u").map(stableId);
   const directExternal = listed.filter((row) => row.sourceList === "2.m3u").map(stableId);
   root.orders["m3u.m3u"] = [...new Set(directMain)];

@@ -8,7 +8,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git: los escritores ya no commitean esos archivos y
-  `datos-generados.yml` sube el snapshot. Pendiente: quitar las copias de git (ver PR).
+  `datos-generados.yml` sube el snapshot; ya no hay copias en git.
 - **Lista 1**: 102 canales sin huecos (5 TvVoo, clave en `orders`); nombre sin coletilla de
   país salvo ESPN Premium Chile/Argentina; 16 clones ZX/Z/IXP volvieron a `backups.json` y
   quedan 4 bases Z. Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales,
@@ -22,13 +22,15 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   Bloque TvVoo apagado (`docs/tvvoo.md`). Señales nuevas de paneles (sin ZX/Z/IXP, ya en
   Lista 1) en `data/lista2-nuevas.m3u`, al final con `x-vibem3u-block="nuevas"` (los
   publicadores las conservan; la papelera de la app las pasa a
-  `data/lista2-nuevas-papelera.m3u`), con logo sin marca (`lista2/texto-*`).
+  `data/lista2-nuevas-papelera.m3u`), con logo sin marca (`lista2/texto-*`). Sus filas activas
+  del layout (espejos ESPN 4/6/7HD) no entran en las órdenes web: el editor las omite.
 - Respaldos que no son canales: CHV HD (IP 91.206 y 83.69) y Adult Swim IXP. Sin audio por
   pedido: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - **Mejor versión**: estabilidad/calidad 50/50; calidad 25% alto +25% bitrate +50% visual o
   40/60 sin probe (+AC3), promedio 4 días. Gana (+10) en 2 fechas, salvo a mano; a `papelera`,
   lo que no abre 7 días y ESPN fuera de 720p60 (`docs/respaldos.md`).
-- **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits y Rock siguen.
+- **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits sigue en Lista 1.
+  XITE Rock x Metal fue a papelera desde la app (2026-12-12).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública
   retirada); Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (Premium se
   pega en cada TV). Nauta y M6Foot no existen.
