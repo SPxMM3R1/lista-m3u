@@ -5,6 +5,9 @@ name: TVN3 parrilla 3 AM (captura y OCR)
 # cubren el horario de verano UTC-3 y de invierno UTC-4) y corre OCR sobre
 # cada uno, dejando imágenes y texto como artefactos para revisar el formato
 # antes de publicar guía desde ahí. No publica EPG todavía.
+# El schedule de GitHub es best-effort y puede perder corridas sin registro
+# (pasó el 2026-12-12); tvn3-parrilla-dispatch.yml revisa a los 8 min si esta
+# corrida existe y la dispara por API si falta.
 on:
   schedule:
     - cron: "55 5 * * *"

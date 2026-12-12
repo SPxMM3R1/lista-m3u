@@ -44,7 +44,9 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Red Bull TV Español y World: fuente de 16–24 h, exigencia 12 h
   (`EPG_SOURCE_LIMITED_COVERAGE`); ninguna otra coincide (Roku, Pluto, EPGShare).
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
-- **TVN3**: parser Zapping nuevo (bitácora 2026-12); Claro Chile vacío.
+- **TVN3**: parser Zapping nuevo (bitácora 2026-12); Claro Chile vacío. Sin corrida local
+  desde 2026-12-12 (tarea deshabilitada por pedido): solo captura 03:00 por Actions, con
+  disparador redundante (`tvn3-parrilla-dispatch.yml`).
 - `epg-alertas.yml` (01:00 y 13:00 UTC) abre «Fuentes EPG caídas» con feeds caídos, canales
   <6 h y los de una sola fuente.
 

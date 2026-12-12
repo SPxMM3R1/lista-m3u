@@ -1,0 +1,40 @@
+name: TVN3 parrilla 3 AM (disparador redundante)
+
+# El schedule de GitHub es best-effort: con carga alta puede retrasar o perder
+# corridas sin dejar registro (pasó el 2026-12-12: los dos slots de tvn3-parrilla
+# no quedaron ni siquiera intentados, mientras otros workflows programados sí
+# corrieron). Por eso este workflow, en horarios distintos, revisa si la captura
+# ya existe en los últimos 30 min y la dispara por API solo si falta.
+on:
+  schedule:
+    - cron: "3 6 * * *"
+    - cron: "3 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  dispara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Disparar la captura solo si falta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(date -u +%s)
+          latest=$(gh run list --workflow tvn3-parrilla.yml --limit 1 --json createdAt --jq '.[0].createdAt // ""')
+          age=999999
+          if [ -n "$latest" ]; then
+            age=$(( now - $(date -u -d "$latest" +%s) ))
+          fi
+          echo "Ultima corrida de tvn3-parrilla hace ${age}s ($latest)"
+          if [ "$age" -lt 1800 ]; then
+            echo "Ya hay una corrida reciente: no disparo otra."
+            exit 0
+          fi
+          gh workflow run tvn3-parrilla.yml --ref main
+          echo "Captura disparada."
