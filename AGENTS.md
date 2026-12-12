@@ -67,6 +67,8 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
 
 ## Cómo hacer cambios editoriales
 
+Secuencias paso a paso de estas tareas: `docs/recetas.md`.
+
 - `order` del layout = posición de la fila (1..N, sin repetir ni huecos; incluye borradas y
   ocultas): al mover o activar filas, renumerar todo y volver a sellar.
 - Layout, selección y presentación se generan con `editor-core` y se publican en un solo commit;
@@ -148,6 +150,8 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
 - Canales recuperables (XITE, M1/M2): `data/canales-recuperables.json` y `docs/canales-recuperables.md`; el workflow
   `restaurar-recuperables.yml` busca, verifica dos veces y auto-mergea con pruebas; a mano, igual.
 - `docs/epg.md` (fuentes, overrides, alertas), `docs/respaldos.md`, `docs/tvvoo.md`.
+- `docs/recetas.md` (secuencias editoriales paso a paso), `docs/entorno.md` (setup de ambos
+  repos) y `docs/glosario.md` (términos de la operación diaria).
 - `VIBEM3U_ID_CONTRACT_EPG_LOGOS.md`, `RESOLVER_RECIPE_CONTRACT.md`, `TVVOO_UK_EQUIVALENCIAS.md`,
   `LOCAL_CATALOG_EDITOR.md`, `PRODUCT.md`, `README.md`.
 - Historia (contexto, no reglas): `docs/historial-operativo.md`,
