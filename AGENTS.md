@@ -82,6 +82,14 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   en `info_lines` y revisar que `content_category_for` no lo mande a otra categoría por el nombre.
   Si cambia de identidad o proveedor, su línea vieja va a `excludedM3u` (si no, la app la muestra
   como canal suelto). Actualizar `backups.json` (`scripts/refresh_backup_numbers.py`).
+  Un merge que toca docs además difiere la publicación dirigida («Cambio amplio diferido»): lanzar
+  `targeted-changes.yml` a mano (`mode=stream` + `channel_ids`, o `mode=presentation` sin ids para
+  Lista 2) y verificar con `git show origin/main:2.m3u`.
+- **Señal del bloque de nuevas a Lista 1** (PR #108): las `Nuevo.…` no sirven de id. Ficha nueva
+  `PublicDirect.<sha1(url)[:24]>` subida antes al `channel-catalog.m3u` del release `datos` (workflow
+  temporal en la rama, `concurrency: m3u-publisher`, borrado antes del merge); luego fila `trial`
+  re-sellada (chat), id en `orders["channel-catalog.m3u"]`, `info_lines`, `epg-overrides`, fuera de
+  `data/lista2-nuevas.m3u` y `epg-l2-map.json`, y `--mode presentation`.
 - **Números que da el usuario**: ubicar siempre por nombre y vecinos; la TV puede ocultar adultos o
   tener filas borradas y su número no coincide con el del catálogo.
 - **Canal en prueba** (`trial: true`, botón «Oficializar»): se publica en Lista 1 pero queda fuera
@@ -121,6 +129,14 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   `backup-quality.yml` escribe `quality` en `backups.json`: no borrar esos campos a mano. Desde
   2026-12-07 también ordena las copias y puede cambiar la principal (`scripts/backup_ranking.py`;
   estabilidad con `tools/probe_stability.py`, ver `docs/respaldos.md`); `"orden_fijo": true` en un canal lo deja como está.
+  Tope de tiempo por señal (apertura 60 s, estabilidad 75 s, visual 35 s), no por corrida: el job
+  tiene 4 h de red y el log de «Medir» imprime cuánto tardó cada fase. A la papelera por no abrir
+  solo va lo que abrió alguna vez desde GitHub (`last_ok`); lo que solo abre desde Chile queda al
+  final. El cron de 09:15 UTC GitHub lo larga ~15 h tarde (de noche en Chile).
+- Clones de Lista 2 medidos desde Chile (2026-12-13, PR #104/#107): pasan a `backups.json` con
+  imagen simultánea y audio en español ≥ 0,6 (o misma URL); los distintos (otro feed, doble audio)
+  van a Lista 1 en prueba tras su canal. Quedan 21 pares sin medir en
+  `contracts/clones-lista2-desde-chile-20261213.json` (`sin_medir`).
 
 ## Automatización (workflows)
 
