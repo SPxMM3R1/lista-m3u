@@ -9,14 +9,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git: los escritores ya no commitean esos archivos y
   `datos-generados.yml` sube el snapshot; ya no hay copias en git.
-- **Lista 1**: 170 canales sin huecos (5 TvVoo, clave en `orders`); nombre sin coletilla de
-  país salvo ESPN Premium Chile/Argentina. 2026-12-13: clones de Lista 2 y B/C/D/Dual de ESPN 2, AXN, Sony,
-  Universal TV y Cartoon Network a `backups.json`; CNN en Español oficial (guía CO1 y Claro). Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales,
-  Internacional, Deportes, Cine, Series, Documentales, Infantil, Música, Adultos; español
-  primero en cada grupo. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho: logo propio, guía
-  EPGShare US2, evento como título por `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT
-  Sports Premium; luego Sky, TNT Sports, DAZN F1, Eurosport y Red Bull.
-- **Lista 2**: vacía desde 2026-12-13 («Pasa toda la lista 2 a la lista 1, ordena»): sus 52 señales
+- **Lista 1**: 221 canales sin huecos (5 TvVoo, clave en `orders`). 2026-12-13: las 54 filas ocultas de Lista 2 pasaron a definitivas, junto a su canal con letra o al final de su grupo; A&E y la copia oculta de Playboy a la papelera, así que Playboy sigue activo una sola vez. Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine, Series, Documentales, Infantil, Música, Adultos; español
+- **Lista 2**: vacía: 0 activas y 0 ocultas desde 2026-12-13. Bloque TvVoo apagado.
   pasaron a Lista 1 (finales desde 2026-12-13), tras su canal con letra (FX, FX B…) o al final de su grupo; 10 nuevas
   repetían una URL ya publicada (`contracts/lista2-a-lista1-completa-20261213.json`). Las 17 filas
   que no se publicaban (13 HBO, Band Sports, ESPN Deportes, Telehit Latino) también. Bloque TvVoo apagado.

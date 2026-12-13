@@ -991,7 +991,7 @@ class PlaylistOrderTests(unittest.TestCase):
 
         self.assertEqual(
             [update_m3u.playlist_key_for(item) for item in channels],
-            ["main", "external"],
+            ["main", "main"],
         )
         principal = update_m3u.filter_playlist_to_channel_ids(
             lines, channels, {"0104"}
@@ -1213,7 +1213,7 @@ class PlaylistOrderTests(unittest.TestCase):
 
         self.assertEqual(
             [update_m3u.playlist_key_for(item) for item in selected],
-            ["main", "main", "external", "main", "main", "main"],
+            ["main", "main", "main", "main", "main", "main"],
         )
 
     def test_all_catalogue_f1_variants_are_assigned_to_main(self) -> None:
