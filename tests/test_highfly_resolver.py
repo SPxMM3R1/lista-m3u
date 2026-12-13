@@ -366,3 +366,23 @@ class HighflyPublicUrlTests(unittest.TestCase):
     def test_runner_never_uses_tv_code(self):
         tv_code = update_m3u.HIGHFLY_MANIFEST_URL.rsplit("/", 2)[1]
         self.assertNotIn(tv_code, update_m3u.HIGHFLY_STREAM_API_TEMPLATE)
+
+
+class HighflyRunnerDoesNotAskTests(unittest.TestCase):
+    def _channel(self, url):
+        info = ('#EXTINF:-1 tvg-id="SkySportsTennis.uk" x-resolver="highfly" '
+                'x-resolver-id="now-sky-sports-tennis",Sky Sports Tennis')
+        return update_m3u.parse_channels(["#EXTM3U", info, url])[0]
+
+    def test_check_channel_never_contacts_highfly(self):
+        channel = self._channel("https://papacito.cfd/m3u/now-sky-sports-tennis/live.m3u8")
+        with patch.object(update_m3u, "fetch_channel_bytes", side_effect=AssertionError("red")):
+            result = update_m3u.check_channel(channel)
+        self.assertTrue(result.ok)
+
+    def test_skipped_highfly_keeps_url(self):
+        channel = self._channel("https://papacito.cfd/m3u/now-sky-sports-tennis/live.m3u8")
+        current = update_m3u.check_channel(channel)
+        outcome = update_m3u.skipped_highfly_channel(channel, current)
+        self.assertFalse(outcome.changed)
+        self.assertEqual(outcome.resolved_url, channel.url)

@@ -223,8 +223,10 @@ def main() -> int:
         print(f"  [--] catálogo Highfly no disponible: {error}")
     for change in sync_files(current):
         print(f"  [ID] {change}")
-    layout = json.loads(LAYOUT_PATH.read_text(encoding="utf-8"))
-    document = build_document(active_highfly_rows(layout), probe=direct_link_opens)
+    # 2026-12-13: ya no se pregunta la señal a Highfly desde GitHub (expuso el código y
+    # Highfly lo bloqueó; los enlaces sin token tampoco abren desde 2026-12). Se publica
+    # la lista vacía con fecha al día y la app resuelve cada canal con el código de la TV.
+    document = build_document([])
     changed = write_if_changed(document, args.output)
     print(f"Enlaces Highfly: {len(document['channels'])} publicados · "
           f"{'actualizado' if changed else 'sin cambios'}")
