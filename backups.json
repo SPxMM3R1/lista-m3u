@@ -30930,6 +30930,155 @@
         }
       }
     },
+    "PublicDirect.a52c913a30233f55dc54d10c": {
+      "display_name": "TCM",
+      "list": "Lista 2",
+      "number": 101,
+      "group": "Películas",
+      "source_name": "TCM Latin America Chile (1080p)",
+      "guide": {
+        "source": "uy1",
+        "source_id": "TCM.uy"
+      },
+      "verified": "2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - TCM HD [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,79; tramos 0,82-0,84).",
+      "backups": [
+        {
+          "tvg_id": "IPTVOrg.TCMLatinAmerica.us-Chile",
+          "display_name": "TCM",
+          "source_name": "Z TCM [IP 177.234.218.66]",
+          "from_list": "Lista 2",
+          "from_number": 269,
+          "group": "Sin categoría",
+          "logo": "",
+          "url": "http://177.234.218.66:8084/play/a09f/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 1901,
+            "ok": true,
+            "interlaced": true,
+            "audio": "ac3",
+            "ac3": true,
+            "visual": {
+              "bpp": 0.03059,
+              "block": 1.835,
+              "blur": 8.915,
+              "score": 53.8
+            },
+            "calidad": {
+              "dias": [
+                65.4,
+                59.8
+              ],
+              "puntaje": 62.6,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "audio_corr": 0.927
+        },
+        {
+          "tvg_id": "PublicDirect.f5ff1fc4a352eef23ab8b2de",
+          "display_name": "TCM",
+          "source_name": "@DIG - TCM HD [IP 181.78.14.26]",
+          "from_list": "Lista 2",
+          "from_number": 267,
+          "group": "Películas",
+          "logo": "logos/lista2/9857f32f74d4.png",
+          "url": "http://181.78.14.26:4000/play/a04d/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "TCM.uy"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 4077,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "calidad": {
+              "dias": [
+                59.1,
+                80.8
+              ],
+              "puntaje": 69.9,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                20,
+                100
+              ],
+              "puntaje": 89,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "audio_corr": 0.692
+        }
+      ],
+      "principal_quality": {
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 4271,
+        "ok": true,
+        "interlaced": false,
+        "audio": "mp2",
+        "ac3": false,
+        "calidad": {
+          "dias": [
+            82.1,
+            82.7
+          ],
+          "puntaje": 82.4,
+          "hasta": "2026-12-13"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "puntaje": 100,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
+    },
     "PublicDirect.ea6278a3b9f88ecd64a19d76": {
       "display_name": "Discovery Home & Health",
       "list": "Lista 1",
@@ -31171,155 +31320,6 @@
           "audio_corr": 0.86
         }
       ]
-    },
-    "PublicDirect.a52c913a30233f55dc54d10c": {
-      "display_name": "TCM",
-      "list": "Lista 2",
-      "number": 103,
-      "group": "Películas",
-      "source_name": "TCM Latin America Chile (1080p)",
-      "guide": {
-        "source": "uy1",
-        "source_id": "TCM.uy"
-      },
-      "verified": "2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - TCM HD [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,79; tramos 0,82-0,84).",
-      "backups": [
-        {
-          "tvg_id": "IPTVOrg.TCMLatinAmerica.us-Chile",
-          "display_name": "TCM",
-          "source_name": "Z TCM [IP 177.234.218.66]",
-          "from_list": "Lista 2",
-          "from_number": 269,
-          "group": "Sin categoría",
-          "logo": "",
-          "url": "http://177.234.218.66:8084/play/a09f/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1901,
-            "ok": true,
-            "interlaced": true,
-            "audio": "ac3",
-            "ac3": true,
-            "visual": {
-              "bpp": 0.03059,
-              "block": 1.835,
-              "blur": 8.915,
-              "score": 53.8
-            },
-            "calidad": {
-              "dias": [
-                65.4,
-                59.8
-              ],
-              "puntaje": 62.6,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "audio_corr": 0.927
-        },
-        {
-          "tvg_id": "PublicDirect.f5ff1fc4a352eef23ab8b2de",
-          "display_name": "TCM",
-          "source_name": "@DIG - TCM HD [IP 181.78.14.26]",
-          "from_list": "Lista 2",
-          "from_number": 267,
-          "group": "Películas",
-          "logo": "logos/lista2/9857f32f74d4.png",
-          "url": "http://181.78.14.26:4000/play/a04d/index.m3u8",
-          "guide": {
-            "source": "uy1",
-            "source_id": "TCM.uy"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 4077,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "calidad": {
-              "dias": [
-                59.1,
-                80.8
-              ],
-              "puntaje": 69.9,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                20,
-                100
-              ],
-              "puntaje": 89,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "audio_corr": 0.692
-        }
-      ],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.97,
-        "kbps": 4271,
-        "ok": true,
-        "interlaced": false,
-        "audio": "mp2",
-        "ac3": false,
-        "calidad": {
-          "dias": [
-            82.1,
-            82.7
-          ],
-          "puntaje": 82.4,
-          "hasta": "2026-12-13"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100
-          ],
-          "puntaje": 100,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
     },
     "PublicDirect.b5c10ae93889080ac26771f2": {
       "display_name": "History",
