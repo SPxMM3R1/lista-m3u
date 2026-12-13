@@ -60,7 +60,7 @@ Mejoras del 2026-12-13 (pedido del usuario «Sí, aplica las propuestas»):
 - audio: si las pistas traen idioma y ninguna es español, −15 puntos (`audio_langs`).
 
 Informe de la TV (VibeM3U 0.7.04, 2026-12-13, «Haz solo la primera»): `tv` en cada copia y
-`principal_tv` en el canal (`scripts/apply_tv_reports.py`) cuentan por día cuántas veces abrió y
+`principal_tv` en el canal (cargados al vuelo desde el resumen cifrado, `scripts/apply_tv_reports.py`) cuentan por día cuántas veces abrió y
 falló cada versión en la casa. Lo que abrió en la TV en esos días no va a la papelera ni al final
 aunque GitHub no lo abra; lo que en la TV solo falló (2 o más, ninguna apertura) pierde 25 puntos;
 el tiempo hasta la imagen medido en la TV reemplaza al de GitHub.
