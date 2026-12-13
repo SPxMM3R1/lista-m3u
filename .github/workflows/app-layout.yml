@@ -18,12 +18,15 @@ on:
       - Publicar cambios dirigidos
       - Actualizar canales M3U
       - Actualizar enlaces Highfly
+      - Medir calidad de respaldos
+      - Restaurar canales recuperables
     types:
       - completed
     branches:
       - main
   schedule:
-    - cron: "10,40 * * * *"
+    # Red de seguridad: los que escriben las listas ya lo disparan al terminar.
+    - cron: "10 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -35,6 +38,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

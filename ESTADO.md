@@ -9,7 +9,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git: los escritores ya no commitean esos archivos y
   `datos-generados.yml` sube el snapshot; ya no hay copias en git.
-- **Lista 1**: 102 canales sin huecos (5 TvVoo, clave en `orders`); nombre sin coletilla de
+- **Lista 1**: 101 canales sin huecos (5 TvVoo, clave en `orders`); nombre sin coletilla de
   país salvo ESPN Premium Chile/Argentina; 16 clones ZX/Z/IXP volvieron a `backups.json` y
   quedan 4 bases Z. Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales,
   Internacional, Deportes, Cine, Series, Documentales, Infantil, Música, Adultos; español
@@ -47,11 +47,15 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Red Bull TV Español y World: fuente de 16–24 h, exigencia 12 h
   (`EPG_SOURCE_LIMITED_COVERAGE`); ninguna otra coincide (Roku, Pluto, EPGShare).
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
-- **TVN3**: parser Zapping nuevo (bitácora 2026-12); Claro Chile vacío. Sin corrida local
-  desde 2026-12-12 (tarea deshabilitada por pedido): solo captura 03:00 por Actions, con
-  disparador redundante (`tvn3-parrilla-dispatch.yml`).
+- **TVN3**: parser Zapping nuevo; Claro Chile vacío. Solo Actions desde
+  2026-12-12: captura 03:00 + OCR con respaldo `tvn3-parrilla-dispatch.yml`.
 - `epg-alertas.yml` (01:00 y 13:00 UTC) abre «Fuentes EPG caídas» con feeds caídos, canales
   <6 h y los de una sola fuente.
+
+## Robots (Actions)
+
+- Pruebas sin total fijo de Lista 1 (la papelera de la app lo cambia); nada corre tras un
+  pedido cancelado.
 
 ## Pendientes y decisiones abiertas
 
