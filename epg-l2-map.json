@@ -2,7 +2,7 @@
   "schema": 2,
   "generatedAt": "2026-10-24",
   "source": "Lista 2: guía Claro Video por familia (una por canal real) + EPGShare de respaldo; nombres exactos + alias manuales",
-  "count": 703,
+  "count": 662,
   "bySource": {
     "claro-guia": 902,
     "mx1": 29,
@@ -22,30 +22,6 @@
     "ar1": 1
   },
   "channels": {
-    "Cinecanal.co@Direct181": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773940",
-      "source_name": "CINECANAL (Claro colombia)",
-      "l2_name": "Cinecanal",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.Cinecanal.(México).mx"
-      }
-    },
-    "FX.co@Direct181": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
-      }
-    },
     "GoldenEdge.co@Direct181": {
       "source": "claro-guia",
       "source_id": "claro:colombia:1068913",
@@ -158,18 +134,6 @@
       "backup": {
         "source": "co1",
         "source_id": "ATRES.SERIES.HD.co"
-      }
-    },
-    "PublicDirect.06fafa1952788d9a686057f3": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
       }
     },
     "PublicDirect.07595a53d0527c27f68b4e29": {
@@ -288,18 +252,6 @@
       "backup": {
         "source": "co1",
         "source_id": "ESPN.4.co"
-      }
-    },
-    "PublicDirect.0b5e8040a0735347fac00e2c": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
       }
     },
     "PublicDirect.0c771b659f8c5acc963919db": {
@@ -440,18 +392,6 @@
       "futureHours": 66.4,
       "screenshot": "a-e-100-6e7e3545.jpg"
     },
-    "PublicDirect.1102eb11b008a30834083357": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:792165",
-      "source_name": "HBO FAMILY CHANNEL (Claro colombia)",
-      "l2_name": "HBO Family",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "co1",
-        "source_id": "HBO.Family.co"
-      }
-    },
     "PublicDirect.1162bcbccc1aa298b25757a3": {
       "source": "claro-guia",
       "source_id": "claro:colombia:927652",
@@ -577,18 +517,6 @@
       "confidence": "exact",
       "futureHours": 66.4,
       "screenshot": "antena-3-101-712abb9c.jpg"
-    },
-    "PublicDirect.166cc3d84088ab3f418abb07": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
-      }
     },
     "PublicDirect.178aedd9b3775b11e67551fd": {
       "source": "claro-guia",
@@ -802,14 +730,6 @@
         "source_id": "Canal.A&E.(México).mx"
       }
     },
-    "PublicDirect.1fff9caea3983eb723fefd11": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927634",
-      "source_name": "ESPN 6 (claro-guia)",
-      "l2_name": "ESPN 6",
-      "group": "Deportes",
-      "confidence": "respaldo-espn-1080i-20261108"
-    },
     "PublicDirect.200ddeb59e2afbda8a8c7ee0": {
       "source": "claro-guia",
       "source_id": "claro:colombia:927625",
@@ -820,18 +740,6 @@
       "backup": {
         "source": "pl",
         "source_id": "HISTORY2.pl"
-      }
-    },
-    "PublicDirect.20e481bb0ccf56a4d00a307e": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773940",
-      "source_name": "CINECANAL (Claro colombia)",
-      "l2_name": "Cinecanal",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.Cinecanal.(México).mx"
       }
     },
     "PublicDirect.214a06af16ca70f6e6e912a4": {
@@ -1092,30 +1000,6 @@
       "backup": {
         "source": "ar1",
         "source_id": "Canal.ESPN.2.(Bolivia).ar"
-      }
-    },
-    "PublicDirect.305177fef9fa178063075ed3": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:739490",
-      "source_name": "DISCOVERY WORLD HD (Claro colombia)",
-      "l2_name": "Discovery World",
-      "group": "Misceláneos",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "uy1",
-        "source_id": "DISCOVERY.WORLD.HD.uy"
-      }
-    },
-    "PublicDirect.31521a831e4592cb7a30f2bf": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
       }
     },
     "PublicDirect.327e9ab763116e155724246d": {
@@ -2638,18 +2522,6 @@
       "futureHours": 62.6,
       "screenshot": "warner-bros-05b9c400.jpg"
     },
-    "PublicDirect.796d7cfd281fd3e29ee128c2": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
-      }
-    },
     "PublicDirect.7af273823473ac60f6ed4a64": {
       "source": "claro-guia",
       "source_id": "claro:colombia:773894",
@@ -2829,13 +2701,6 @@
         "source": "mx1",
         "source_id": "Canal.A&E.(México).mx"
       }
-    },
-    "PublicDirect.842dc61bbcd6d62333fa322e": {
-      "source": "mx1",
-      "source_id": "Canal.Investigation.Discovery.(México).mx",
-      "l2_name": "Investigation Discovery",
-      "confidence": "fotograma-20261107",
-      "verified": "2026-11-07: fotograma comparado con la guía a la misma hora (outputs/lista2-revision-20261107): «Cuando el mal se disfraza»"
     },
     "PublicDirect.853a40a707cc09dae16e8205": {
       "source": "claro-guia",
@@ -3162,18 +3027,6 @@
       "backup": {
         "source": "cl",
         "source_id": "Canal.Star.Channel.(Chile).cl"
-      }
-    },
-    "PublicDirect.941ee56bf19a78260d3aa16e": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:820471",
-      "source_name": "HBO XTREME (Claro colombia)",
-      "l2_name": "HBO Xtreme",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.HBO.Xtreme.mx"
       }
     },
     "PublicDirect.9421f4402be4dfd6801392c3": {
@@ -3711,18 +3564,6 @@
         "source_id": "Canal.HBO.Plus.mx"
       }
     },
-    "PublicDirect.a64804cc9dc0bbbbc32e3d4c": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX Colombia (FX28)",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
-      }
-    },
     "PublicDirect.a689397f534ba9034e7d54be": {
       "source": "nl",
       "source_id": "E!.nl",
@@ -3853,18 +3694,6 @@
         "source_id": "Canal.Star.Channel.(Chile).cl"
       }
     },
-    "PublicDirect.a90b6470c5abcd5d43a21f04": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
-      }
-    },
     "PublicDirect.a965a2a6458c3beaa3eb3eab": {
       "source": "co1",
       "source_id": "STAR.CHANNEL.co",
@@ -3908,18 +3737,6 @@
       "l2_name": "ESPN 6",
       "group": "Deportes",
       "confidence": "respaldo-espn-1080i-20261108"
-    },
-    "PublicDirect.abd5d76187fe52c734955712": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
-      }
     },
     "PublicDirect.ac15fd46592927f450780284": {
       "source": "claro-guia",
@@ -4523,18 +4340,6 @@
         "source_id": "Canal.TCM.(México).mx"
       }
     },
-    "PublicDirect.c80f80f9f6eeb6c4f4858673": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
-      }
-    },
     "PublicDirect.c811d38531ca517ef70a50ed": {
       "source": "claro-guia",
       "source_id": "claro:mexico:1028928",
@@ -4697,18 +4502,6 @@
       "futureHours": 0,
       "screenshot": "sextreme-4b5a3f62.jpg"
     },
-    "PublicDirect.cf36488d740e875013704461": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
-      }
-    },
     "PublicDirect.cf9734a38c69016d0cf13193": {
       "source": "co1",
       "source_id": "TNT.co",
@@ -4801,18 +4594,6 @@
       "backup": {
         "source": "mx1",
         "source_id": "FOX.SPORTS.mx"
-      }
-    },
-    "PublicDirect.d2dc72bfbf2b29e0ef803cdb": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
       }
     },
     "PublicDirect.d30ff94217cc1ff6ba74dcc5": {
@@ -5051,18 +4832,6 @@
         "source_id": "Canal.ESPN.(Argentina).ar"
       }
     },
-    "PublicDirect.dc6df14e63198830ae420bec": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
-      }
-    },
     "PublicDirect.dc6e0b858cd050a0ba64b515": {
       "source": "claro-guia",
       "source_id": "claro:colombia:1194071",
@@ -5131,18 +4900,6 @@
       "backup": {
         "source": "ar1",
         "source_id": "Canal.ESPN.3.(Argentina).ar"
-      }
-    },
-    "PublicDirect.df377bed91bcc7f1121a637a": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:792165",
-      "source_name": "HBO FAMILY CHANNEL (Claro colombia)",
-      "l2_name": "HBO Family",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "co1",
-        "source_id": "HBO.Family.co"
       }
     },
     "PublicDirect.df5ee9b3dfa88577ec01a3f3": {
@@ -5324,18 +5081,6 @@
       "l2_name": "ESPN 4",
       "group": "Deportes",
       "confidence": "respaldo-espn-1080i-20261108"
-    },
-    "PublicDirect.e7779f4004ee39604c66fe6a": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (Claro colombia)",
-      "l2_name": "FX",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.FX.(México).mx"
-      }
     },
     "PublicDirect.e784484328dae82c294d41e7": {
       "source": "claro-guia",
@@ -6847,32 +6592,6 @@
       "confidence": "fotograma-20261107",
       "verified": "2026-11-07: fotograma comparado con la guía a la misma hora (outputs/lista2-revision-20261107): «Mainz–Bayern»"
     },
-    "Nuevo.6b32d35d94288f21": {
-      "source": "co1",
-      "source_id": "A&E.co",
-      "source_name": "A&E (co1)",
-      "l2_name": "@DIG - A&E HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Secretos de Playboy 15:46 y 16:06 UTC.",
-      "backup": {
-        "source": "cl",
-        "source_id": "Canal.A&E.(Chile).cl"
-      }
-    },
-    "Nuevo.26c5c383bf734026": {
-      "source": "co1",
-      "source_id": "A&E.co",
-      "source_name": "A&E (co1)",
-      "l2_name": "SRT A&E",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Secretos de Playboy 15:46 y 16:06 UTC.",
-      "backup": {
-        "source": "cl",
-        "source_id": "Canal.A&E.(Chile).cl"
-      }
-    },
     "Nuevo.4a981c4307d3a857": {
       "source": "co1",
       "source_id": "History.2.co",
@@ -7003,32 +6722,6 @@
         "source_id": "Canal.USA.Network.(Argentina).ar"
       }
     },
-    "Nuevo.3d27c0f7bb500305": {
-      "source": "mx1",
-      "source_id": "Canal.USA.Network.(México).mx",
-      "source_name": "USA (mx1)",
-      "l2_name": "SYFY (USA  TRANSCODIFICADO)",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Suits; logo USA.",
-      "backup": {
-        "source": "ar1",
-        "source_id": "Canal.USA.Network.(Argentina).ar"
-      }
-    },
-    "Nuevo.852e521d51edf963": {
-      "source": "mx1",
-      "source_id": "Canal.USA.Network.(México).mx",
-      "source_name": "USA (mx1)",
-      "l2_name": "SYFY (USA)",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Suits; logo USA.",
-      "backup": {
-        "source": "ar1",
-        "source_id": "Canal.USA.Network.(Argentina).ar"
-      }
-    },
     "Nuevo.d43d612b549c2b8a": {
       "source": "co1",
       "source_id": "Universal.TV.co",
@@ -7107,32 +6800,6 @@
         "source_id": "claro:colombia:927559"
       }
     },
-    "Nuevo.0b2f280e2746aac7": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773940",
-      "source_name": "Cinecanal (claro-guia)",
-      "l2_name": "@DIG - CINE CANAL HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: La delgada línea roja.",
-      "backup": {
-        "source": "co1",
-        "source_id": "Cinecanal.co"
-      }
-    },
-    "Nuevo.8518bc6f0a3c8c74": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773940",
-      "source_name": "Cinecanal (claro-guia)",
-      "l2_name": "CANAL 73 CINECANAL HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: La delgada línea roja.",
-      "backup": {
-        "source": "co1",
-        "source_id": "Cinecanal.co"
-      }
-    },
     "Nuevo.524f7273f08148a5": {
       "source": "co1",
       "source_id": "Animal.Planet.co",
@@ -7170,19 +6837,6 @@
       "backup": {
         "source": "co1",
         "source_id": "AXN.co"
-      }
-    },
-    "Nuevo.baadf861aa2dfa58": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773893",
-      "source_name": "FX (claro-guia)",
-      "l2_name": "@DIG - FX HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Un don excepcional (Gifted).",
-      "backup": {
-        "source": "cl",
-        "source_id": "Canal.FX.(Chile).cl"
       }
     },
     "Nuevo.3912737287a88d71": {
@@ -7229,102 +6883,6 @@
       "group": "Nuevas",
       "confidence": "fotograma-20261210",
       "verified": "2026-12-10: fotograma de la señal: Journey to Bethlehem."
-    },
-    "PublicDirect.2beeea3de6952cc8ea889299": {
-      "source": "co1",
-      "source_id": "DHE.HD.co",
-      "source_name": "DHE (co1)",
-      "l2_name": "DHE",
-      "group": "Películas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: 55 pasos.",
-      "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:colombia:778928"
-      }
-    },
-    "Nuevo.a606f04610688706": {
-      "source": "co1",
-      "source_id": "Discovery.Theater.co",
-      "source_name": "Discovery Theater (co1)",
-      "l2_name": "7 DISCOVERY THEATHER HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Pesca mortal 16:06 UTC.",
-      "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:colombia:739491"
-      }
-    },
-    "Nuevo.46381d27ee0019e0": {
-      "source": "co1",
-      "source_id": "Discovery.Theater.co",
-      "source_name": "Discovery Theater (co1)",
-      "l2_name": "DISC THEATHER HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Pesca mortal 16:06 UTC.",
-      "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:colombia:739491"
-      }
-    },
-    "Nuevo.883a241836b45bb0": {
-      "source": "co1",
-      "source_id": "Discovery.Theater.co",
-      "source_name": "Discovery Theater (co1)",
-      "l2_name": "DISC THEATHER HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Pesca mortal 16:06 UTC.",
-      "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:colombia:739491"
-      }
-    },
-    "Nuevo.7df0770424bc43a5": {
-      "source": "co1",
-      "source_id": "Discovery.Theater.co",
-      "source_name": "Discovery Theater (co1)",
-      "l2_name": "DISC THEATHER HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Pesca mortal 16:06 UTC.",
-      "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:colombia:739491"
-      }
-    },
-    "Nuevo.760683798ef6e5f6": {
-      "source": "co1",
-      "source_id": "Discovery.Theater.co",
-      "source_name": "Discovery Theater (co1)",
-      "l2_name": "DISC THEATHER HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Pesca mortal 16:06 UTC.",
-      "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:colombia:739491"
-      }
-    },
-    "Nuevo.8beecfb8677a1fe6": {
-      "source": "claro-guia",
-      "source_id": "claro:guatemala:889255",
-      "source_name": "Universal Premiere Oeste (claro-guia)",
-      "l2_name": "UNIVERSAL PREMIER 2-IXP",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: FBI."
-    },
-    "Nuevo.c2537dfff54bd222": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:1193454",
-      "source_name": "Universal Premiere (claro-guia)",
-      "l2_name": "UNIVERSAL PREMIER-IXP",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: The Hunting Party."
     },
     "Nuevo.b97e9eda0683a278": {
       "source": "mx1",
@@ -7443,19 +7001,6 @@
         "source_id": "ESPN.5.mx"
       }
     },
-    "Nuevo.92007e09beefc788": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927622",
-      "source_name": "ESPN 7 (claro-guia)",
-      "l2_name": "ESPN 7HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: NFL Seahawks 15:46, Bundesliga 16:06 UTC.",
-      "backup": {
-        "source": "co1",
-        "source_id": "ESPN.7.HD.co"
-      }
-    },
     "Nuevo.980a1137c1acdc30": {
       "source": "claro-guia",
       "source_id": "claro:colombia:927634",
@@ -7558,19 +7103,6 @@
       "backup": {
         "source": "uy1",
         "source_id": "CARTOON.NETWORK.HD.uy"
-      }
-    },
-    "Nuevo.efe6204b2640be6b": {
-      "source": "uy1",
-      "source_id": "[CGTNE].CGTN.Español.uy",
-      "source_name": "CGTN Español (uy1)",
-      "l2_name": "@DIG - CGTN HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal (16:50 y 17:10 UTC): película del bloque El Proyector.",
-      "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:dominicana:1107006"
       }
     },
     "Nuevo.26bc267c23b095b6": {
@@ -7770,19 +7302,6 @@
         "source_id": "[DEPEL].De.Película.uy"
       }
     },
-    "Nuevo.06bc6c2a6d040b2a": {
-      "source": "co1",
-      "source_id": "Discovery.Theater.co",
-      "source_name": "Discovery Theater (co1)",
-      "l2_name": "DISC THEATHER HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal (16:50 y 17:10 UTC): Pesca mortal 17:10 UTC.",
-      "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:colombia:739491"
-      }
-    },
     "Nuevo.9d55316501bd8504": {
       "source": "co1",
       "source_id": "DISNEY.JUNIOR.co",
@@ -7969,15 +7488,6 @@
         "source": "cl",
         "source_id": "Canal.A&E.(Chile).cl"
       }
-    },
-    "Nuevo.29a372b67405c808": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:1191161",
-      "source_name": "Sony Movies (claro-guia)",
-      "l2_name": "OLE 2.2",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal (16:50 y 17:10 UTC): Peter Rabbit: conejo en fuga, logo Sony Movies."
     },
     "Nuevo.28c8565fa1916bc1": {
       "source": "co1",
