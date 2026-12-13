@@ -43,12 +43,10 @@ class ExplicitDirectBackupLinksTest(unittest.TestCase):
         layout = json.loads((ROOT / "data/channel-editor-layout.json").read_text(encoding="utf-8"))
         rows = {row["tvgId"]: row for row in layout["channels"] if row.get("tvgId")}
         active = [row for row in layout["channels"] if row.get("state") == "active"]
+        # 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): los espejos ESPN 4HD/6HD/7HD
+        # confirmados por audio contra Lista 1 pasaron a backups.json; ya no queda ningún par.
         self.assertEqual(
-            {
-                "Nuevo.65ae2f5cda238689": ["Nuevo.bb66a416ca9401f1"],
-                "Nuevo.e62ea2458b0db5f7": ["Nuevo.af62ae600b79e1a3"],
-                "Nuevo.c4a8dc71584a053c": ["Nuevo.9e21de94050003dc"],
-            },
+            {},
             {row["tvgId"]: row["backupm3u"] for row in active if row.get("backupm3u")},
         )
         self.assertFalse([row["tvgId"] for row in active if row.get("preferredM3u")])
@@ -100,7 +98,8 @@ class EspnChilePlacementTest(unittest.TestCase):
         # TNT Sports 4 pasa a 42.
         # 2026-12-08: el editor numera Lista 1 sin huecos (1..102) al aplicar la papelera de la
         # app y vuelven los 5 TvVoo: TNT Sports 4 queda en 39.
-        self.assertEqual(39, tnt4["number"])
+        # 2026-12-13: entran ESPN 2 B, ESPN 2 C y ESPN 2 EE. UU. tras ESPN 2: TNT Sports 4 en 42.
+        self.assertEqual(42, tnt4["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed (pedido del usuario).
         self.assertEqual("ESPN", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
@@ -198,8 +197,10 @@ class Espn4PlacementTest(unittest.TestCase):
         # 2026-11-22: reorden aprobado.
         # 2026-12-06: corrido +1 por ESPN IXP tras ESPN (pedido del usuario).
         # 2026-12-08: numeración sin huecos (editor): ESPN 3 es el 23 y ESPN 4 el 24.
-        self.assertEqual(24, target["number"])
-        self.assertEqual(23, espn3["number"])
+        # 2026-12-13: ESPN 2 B, ESPN 2 C y ESPN 2 EE. UU. entran tras ESPN 2 (pedido del usuario
+        # «Pasa los que no son a la lista 1, al lado de los originales»): ESPN 3 26, ESPN 4 27.
+        self.assertEqual(27, target["number"])
+        self.assertEqual(26, espn3["number"])
         self.assertEqual("ESPN 4", target["displayName"])
         self.assertEqual(target, ordered[ordered.index(espn3) + 1])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))

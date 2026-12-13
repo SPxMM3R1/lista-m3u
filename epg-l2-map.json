@@ -2,7 +2,7 @@
   "schema": 2,
   "generatedAt": "2026-10-24",
   "source": "Lista 2: guía Claro Video por familia (una por canal real) + EPGShare de respaldo; nombres exactos + alias manuales",
-  "count": 753,
+  "count": 724,
   "bySource": {
     "claro-guia": 902,
     "mx1": 29,
@@ -22,18 +22,6 @@
     "ar1": 1
   },
   "channels": {
-    "AMC.co@Direct181": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:728275",
-      "source_name": "AMC (Claro colombia)",
-      "l2_name": "AMC",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.AMC.(México).mx"
-      }
-    },
     "Cinecanal.co@Direct181": {
       "source": "claro-guia",
       "source_id": "claro:colombia:773940",
@@ -68,18 +56,6 @@
       "backup": {
         "source": "mx1",
         "source_id": "Canal.Golden.Edge.mx"
-      }
-    },
-    "ID.co@Direct181": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927658",
-      "source_name": "DISCOVERY ID HD (Claro colombia)",
-      "l2_name": "Investigation Discovery",
-      "group": "Misceláneos",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.Investigation.Discovery.(México).mx"
       }
     },
     "NatGeo.co@Direct181": {
@@ -302,18 +278,6 @@
         "source_id": "Canal.AXN.(México).mx"
       }
     },
-    "PublicDirect.0b08745e3db22dec9d49648a": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:788718",
-      "source_name": "ESPN 2 NEW (Claro colombia)",
-      "l2_name": "ESPN 2",
-      "group": "Deportes",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "ar1",
-        "source_id": "Canal.ESPN.2.(Bolivia).ar"
-      }
-    },
     "PublicDirect.0b415cceb2511f87c9bd6438": {
       "source": "claro-guia",
       "source_id": "claro:argentina:888068",
@@ -512,14 +476,6 @@
         "source_id": "Canal.Cartoon.Network.(México).mx"
       }
     },
-    "PublicDirect.11ec3e5f7504067ab1ffdd8b": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927634",
-      "source_name": "ESPN 6 (claro-guia)",
-      "l2_name": "ESPN 6",
-      "group": "Deportes",
-      "confidence": "respaldo-espn-1080i-20261108"
-    },
     "PublicDirect.121c2647ee3cd6e1c97890c7": {
       "source": "co1",
       "source_id": "STAR.CHANNEL.co",
@@ -542,18 +498,6 @@
       "backup": {
         "source": "co1",
         "source_id": "ESPN.4.co"
-      }
-    },
-    "PublicDirect.12644c1ea4d4abcc32706d76": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:788650",
-      "source_name": "ESPN NEW (Claro colombia)",
-      "l2_name": "ESPN",
-      "group": "Deportes",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "ar1",
-        "source_id": "Canal.ESPN.(Argentina).ar"
       }
     },
     "PublicDirect.12b506da9e065d804bd11833": {
@@ -1068,18 +1012,6 @@
         "source_id": "ATRES.SERIES.HD.co"
       }
     },
-    "PublicDirect.2e30d57b3f3172aa472e0e6f": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773894",
-      "source_name": "SPACE (Claro colombia)",
-      "l2_name": "Space",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.Space.(México).mx"
-      }
-    },
     "PublicDirect.2e59bf26349e165bc2624b50": {
       "source": "claro-guia",
       "source_id": "claro:argentina:762204",
@@ -1196,18 +1128,6 @@
       "backup": {
         "source": "us2",
         "source_id": "HBO2.HD.us2"
-      }
-    },
-    "PublicDirect.3396e925c9e9d6c0690a1a81": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927636",
-      "source_name": "SONY HD COLOMBIA (Claro colombia)",
-      "l2_name": "Sony Channel",
-      "group": "Películas",
-      "confidence": "claro-familia · verificada con fotograma 2026-10-24",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.Sony.(México).mx"
       }
     },
     "PublicDirect.33a21eccdf20cedfe1f28230": {
@@ -2181,18 +2101,6 @@
         "source_id": "Canal.AXN.(México).mx"
       }
     },
-    "PublicDirect.5dd94287df6823b27b81f2c0": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773649",
-      "source_name": "CARTOON NETWORK (Claro colombia)",
-      "l2_name": "Cartoon Network",
-      "group": "Misceláneos",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.Cartoon.Network.(México).mx"
-      }
-    },
     "PublicDirect.5dfceb64af27c574205b251c": {
       "source": "claro-guia",
       "source_id": "claro:colombia:773894",
@@ -2376,18 +2284,6 @@
         "source_id": "Canal.Studio.Universal.(México).mx"
       }
     },
-    "PublicDirect.68f85dd0f314a681d7a5e4d5": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:1191161",
-      "source_name": "SONY MOVIES HD (Claro colombia)",
-      "l2_name": "Sony Movies",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "us2",
-        "source_id": "Sony.Movie.Channel.HD.us2"
-      }
-    },
     "PublicDirect.69012de99c76e56342a01748": {
       "source": "claro-guia",
       "source_id": "claro:colombia:927626",
@@ -2446,18 +2342,6 @@
       "backup": {
         "source": "mx1",
         "source_id": "Canal.HBO.(México).mx"
-      }
-    },
-    "PublicDirect.6bb2e0bae21024129f9acec5": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927652",
-      "source_name": "AXN CHANNEL (Claro colombia)",
-      "l2_name": "AXN",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.AXN.(México).mx"
       }
     },
     "PublicDirect.6c182eaa0b8c9140888a86eb": {
@@ -3420,18 +3304,6 @@
         "source_id": "Canal.ESPN.(Argentina).ar"
       }
     },
-    "PublicDirect.9804e88ad6f7543a377ed3c1": {
-      "source": "co1",
-      "source_id": "STAR.CHANNEL.co",
-      "source_name": "STAR CHANNEL (CO1)",
-      "l2_name": "Star Channel",
-      "group": "Películas",
-      "confidence": "co1-fotograma",
-      "backup": {
-        "source": "cl",
-        "source_id": "Canal.Star.Channel.(Chile).cl"
-      }
-    },
     "PublicDirect.994f86b7b290b1f04ae45c52": {
       "source": "es",
       "source_id": "Playboy.TV.es",
@@ -4117,18 +3989,6 @@
         "source_id": "Canal.Space.(México).mx"
       }
     },
-    "PublicDirect.af76ff6e42d192f1ecb51aab": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:773894",
-      "source_name": "SPACE (Claro colombia)",
-      "l2_name": "Space",
-      "group": "Películas",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "mx1",
-        "source_id": "Canal.Space.(México).mx"
-      }
-    },
     "PublicDirect.afa5fbaa663b126f3dd2a07f": {
       "source": "claro-guia",
       "source_id": "claro:colombia:927562",
@@ -4233,18 +4093,6 @@
       "backup": {
         "source": "mx1",
         "source_id": "Canal.History.(México).mx"
-      }
-    },
-    "PublicDirect.b20da956a2c6d668c329f1b7": {
-      "source": "claro-guia",
-      "source_id": "claro:argentina:888068",
-      "source_name": "ESPN 4 (Claro argentina)",
-      "l2_name": "ESPN 4",
-      "group": "Deportes",
-      "confidence": "claro-familia · verificada con fotograma 2026-10-24",
-      "backup": {
-        "source": "co1",
-        "source_id": "ESPN.4.co"
       }
     },
     "PublicDirect.b226cd30905712f81234f76f": {
@@ -4757,18 +4605,6 @@
       "backup": {
         "source": "uy1",
         "source_id": "[VNUS].Venus.uy"
-      }
-    },
-    "PublicDirect.cb15627abb48f22217500563": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:788650",
-      "source_name": "ESPN NEW (Claro colombia)",
-      "l2_name": "ESPN",
-      "group": "Deportes",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "ar1",
-        "source_id": "Canal.ESPN.(Argentina).ar"
       }
     },
     "PublicDirect.cb6ae1755e0980018131d0b1": {
@@ -5703,16 +5539,6 @@
         "source_id": "CNN.Español.co"
       }
     },
-    "PublicDirect.edc269661002034a20f26c0b": {
-      "source": "us2",
-      "source_id": "Once.us2",
-      "source_name": "Once",
-      "l2_name": "Stingray Concerts",
-      "group": "Misceláneos",
-      "confidence": "alias",
-      "futureHours": 66.3,
-      "screenshot": "stingray-concerts-02bcf263.jpg"
-    },
     "PublicDirect.edc3a37181c9a6915fb578c6": {
       "source": "claro-guia",
       "source_id": "claro:chile:1029498",
@@ -6303,18 +6129,6 @@
         "source_id": "Canal.ESPN.(Chile).cl"
       }
     },
-    "PublicDirect.815fbeb4ed050a21a53444ed": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:788650",
-      "source_name": "ESPN NEW (Claro colombia)",
-      "l2_name": "ESPN",
-      "group": "Deportes",
-      "confidence": "claro-familia",
-      "backup": {
-        "source": "cl",
-        "source_id": "Canal.ESPN.(Chile).cl"
-      }
-    },
     "PublicDirect.dcd8868ec2ff980d13c48e61": {
       "source": "cl",
       "source_id": "Canal.ESPN.(Chile).cl",
@@ -6860,27 +6674,7 @@
       "confidence": "fotograma-20261107",
       "verified": "2026-11-07: fotograma comparado con la guía a la misma hora (outputs/lista2-revision-20261107): «una sola parrilla en todas las regiones; fotograma no concluyente»"
     },
-    "PublicDirect.d6cca6d4aa23a69d50439c22": {
-      "source": "cl",
-      "source_id": "Canal.ESPN.2.(Chile).cl",
-      "l2_name": "ESPN 2",
-      "group": "Deportes",
-      "confidence": "intercambio-20261107",
-      "verified": "2026-11-07: la señal 181.224.200.5 baja de Lista 1 (35) a Lista 2 (97) por pedido del usuario («intercambiar el espn2 que está en lista 1 con el 094… con backups y todo») y conserva la guía que tenía en Lista 1 (epg-overrides.json: EPGShare CL Chile, Claro Chile de respaldo).",
-      "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:chile:793494"
-      }
-    },
     "PublicDirect.34cd2b1d090a4239326b9dd9": {
-      "source": "uy1",
-      "source_id": "ESPN.6.HD.uy",
-      "source_name": "ESPN 6 (uy1)",
-      "l2_name": "ESPN 6",
-      "group": "Deportes",
-      "confidence": "respaldo-espn-1080i-20261108"
-    },
-    "PublicDirect.88d47183663dc09dcf151949": {
       "source": "uy1",
       "source_id": "ESPN.6.HD.uy",
       "source_name": "ESPN 6 (uy1)",
@@ -6901,14 +6695,6 @@
       "source_id": "claro:chile:793440",
       "source_name": "ESPN 6 (claro-guia)",
       "l2_name": "ESPN 6",
-      "group": "Deportes",
-      "confidence": "respaldo-espn-1080i-20261108"
-    },
-    "PublicDirect.200b6a8c8b13286206245c7d": {
-      "source": "claro-guia",
-      "source_id": "claro:chile:793440",
-      "source_name": "ESPN 6 4k (claro-guia)",
-      "l2_name": "ESPN 6 4k",
       "group": "Deportes",
       "confidence": "respaldo-espn-1080i-20261108"
     },
@@ -7564,32 +7350,6 @@
         "source_id": "Canal.TCM.(México).mx"
       }
     },
-    "PublicDirect.8918c13cf06dc2f7416879f2": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:728275",
-      "source_name": "AMC (claro-guia)",
-      "l2_name": "AMC",
-      "group": "Películas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Rocky.",
-      "backup": {
-        "source": "co1",
-        "source_id": "AMC.co"
-      }
-    },
-    "PublicDirect.463a3cbd127eb31ba30b0f4c": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:728275",
-      "source_name": "AMC (claro-guia)",
-      "l2_name": "AMC",
-      "group": "Películas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Rocky.",
-      "backup": {
-        "source": "co1",
-        "source_id": "AMC.co"
-      }
-    },
     "PublicDirect.2beeea3de6952cc8ea889299": {
       "source": "co1",
       "source_id": "DHE.HD.co",
@@ -7699,15 +7459,6 @@
         "source_id": "claro:mexico:780486"
       }
     },
-    "IPTVOrg.ESPN2.us-HD": {
-      "source": "us2",
-      "source_id": "ESPN2.HD.us2",
-      "source_name": "ESPN2 EE. UU. (us2)",
-      "l2_name": "ESPN 2 EE. UU.",
-      "group": "Deportes",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: Get Up 16:06 UTC."
-    },
     "Nuevo.9efa212f794372cc": {
       "source": "claro-guia",
       "source_id": "claro:colombia:788650",
@@ -7812,32 +7563,6 @@
         "source_id": "ESPN.4.co"
       }
     },
-    "Nuevo.65ae2f5cda238689": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927643",
-      "source_name": "ESPN 4 (claro-guia)",
-      "l2_name": "ESPN 4HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: NHL Detroit vs New Jersey 16:06 UTC.",
-      "backup": {
-        "source": "co1",
-        "source_id": "ESPN.4.co"
-      }
-    },
-    "Nuevo.bb66a416ca9401f1": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927643",
-      "source_name": "ESPN 4 (claro-guia)",
-      "l2_name": "ESPN 4HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: NHL Detroit vs New Jersey 16:06 UTC.",
-      "backup": {
-        "source": "co1",
-        "source_id": "ESPN.4.co"
-      }
-    },
     "Nuevo.4eb1d5c4b4f50915": {
       "source": "claro-guia",
       "source_id": "claro:colombia:728273",
@@ -7890,19 +7615,6 @@
         "source_id": "ESPN.5.mx"
       }
     },
-    "PublicDirect.e909c3249ae9d6531e728bb8": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927622",
-      "source_name": "ESPN 7 (claro-guia)",
-      "l2_name": "ESPN 7",
-      "group": "Deportes",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: NFL Seahawks 15:46, Bundesliga 16:06 UTC.",
-      "backup": {
-        "source": "co1",
-        "source_id": "ESPN.7.HD.co"
-      }
-    },
     "Nuevo.92007e09beefc788": {
       "source": "claro-guia",
       "source_id": "claro:colombia:927622",
@@ -7914,45 +7626,6 @@
       "backup": {
         "source": "co1",
         "source_id": "ESPN.7.HD.co"
-      }
-    },
-    "Nuevo.c4a8dc71584a053c": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927622",
-      "source_name": "ESPN 7 (claro-guia)",
-      "l2_name": "ESPN 7HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: NFL Seahawks 15:46, Bundesliga 16:06 UTC.",
-      "backup": {
-        "source": "co1",
-        "source_id": "ESPN.7.HD.co"
-      }
-    },
-    "Nuevo.9e21de94050003dc": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927622",
-      "source_name": "ESPN 7 (claro-guia)",
-      "l2_name": "ESPN 7HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal: NFL Seahawks 15:46, Bundesliga 16:06 UTC.",
-      "backup": {
-        "source": "co1",
-        "source_id": "ESPN.7.HD.co"
-      }
-    },
-    "PublicDirect.d3559ff15bb1becec77a851e": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927634",
-      "source_name": "ESPN 6 (claro-guia)",
-      "l2_name": "ESPN 6",
-      "group": "Deportes",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal (16:50 y 17:10 UTC): Premier Padel México Major 16:50 y 17:10 UTC.",
-      "backup": {
-        "source": "co1",
-        "source_id": "ESPN.6.HD.co"
       }
     },
     "Nuevo.980a1137c1acdc30": {
@@ -7982,19 +7655,6 @@
       }
     },
     "Nuevo.e62ea2458b0db5f7": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:927634",
-      "source_name": "ESPN 6 (claro-guia)",
-      "l2_name": "ESPN 6HD",
-      "group": "Nuevas",
-      "confidence": "fotograma-20261210",
-      "verified": "2026-12-10: fotograma de la señal (16:50 y 17:10 UTC): Premier Padel México Major 16:50 y 17:10 UTC.",
-      "backup": {
-        "source": "co1",
-        "source_id": "ESPN.6.HD.co"
-      }
-    },
-    "Nuevo.af62ae600b79e1a3": {
       "source": "claro-guia",
       "source_id": "claro:colombia:927634",
       "source_name": "ESPN 6 (claro-guia)",

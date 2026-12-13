@@ -9,21 +9,21 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git: los escritores ya no commitean esos archivos y
   `datos-generados.yml` sube el snapshot; ya no hay copias en git.
-- **Lista 1**: 101 canales sin huecos (5 TvVoo, clave en `orders`); nombre sin coletilla de
-  país salvo ESPN Premium Chile/Argentina; 16 clones ZX/Z/IXP volvieron a `backups.json` y
-  quedan 4 bases Z. Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales,
+- **Lista 1**: 115 canales sin huecos (5 TvVoo, clave en `orders`); nombre sin coletilla de
+  país salvo ESPN Premium Chile/Argentina. 2026-12-13: 14 señales distintas de Lista 2 tras su
+  canal («B/C», «Dual», ESPN 2 EE. UU., Golden Premiere 2) y 59 clones a `backups.json`
+  (`contracts/clones-lista2-a-lista1-20261213.json`, faltan 43). Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales,
   Internacional, Deportes, Cine, Series, Documentales, Infantil, Música, Adultos; español
   primero en cada grupo. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho: logo propio, guía
   EPGShare US2, evento como título por `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT
   Sports Premium; luego Sky, TNT Sports, DAZN F1, Eurosport y Red Bull.
 - **Lista 2**: 250 canales que abren y miden ≥1280×720 (A–Z con calidad, logo de la familia
-  ESPN). El 2026-12-02 fueron a papelera las que no abrieron en dos pruebas desde EE. UU. o
-  medían menos, y volvieron feeds de Lista 1 en 720p (`contracts/lista2-*-20261202.json`).
+  ESPN); el 2026-12-02 salieron las que no abrían desde EE. UU. o medían menos.
   Bloque TvVoo apagado (`docs/tvvoo.md`). Señales nuevas de paneles (sin ZX/Z/IXP, ya en
   Lista 1) en `data/lista2-nuevas.m3u`, al final con `x-vibem3u-block="nuevas"` (los
   publicadores las conservan; la papelera de la app las pasa a
-  `data/lista2-nuevas-papelera.m3u`), con logo sin marca (`lista2/texto-*`). Sus filas activas
-  del layout (espejos ESPN 4/6/7HD) no entran en las órdenes web: el editor las omite.
+  `data/lista2-nuevas-papelera.m3u`), con logo sin marca (`lista2/texto-*`). Su fila activa
+  del layout (espejo ESPN 6HD) no entra en las órdenes web.
 - Respaldos que no son canales: CHV HD (IP 91.206 y 83.69) y Adult Swim IXP. Sin audio por
   pedido: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - **Mejor versión**: estabilidad/calidad 50/50; calidad 25% alto +25% bitrate +50% visual o
