@@ -11346,7 +11346,7 @@
     "PublicDirect.ef0023b214fe77f7918ee36f": {
       "display_name": "TNT",
       "list": "Lista 1",
-      "number": 56,
+      "number": 55,
       "group": "Cine",
       "source_name": "TNT [IP 177.234.218.66]",
       "guide": {
@@ -11863,7 +11863,7 @@
     "PublicDirect.7af273823473ac60f6ed4a64": {
       "display_name": "Space",
       "list": "Lista 1",
-      "number": 57,
+      "number": 56,
       "group": "Cine",
       "source_name": "SPACE [IP 177.234.218.66]",
       "guide": {
@@ -12684,7 +12684,7 @@
     "PublicDirect.de3e91d7c885d797352686e1": {
       "display_name": "Warner Channel",
       "list": "Lista 1",
-      "number": 58,
+      "number": 57,
       "group": "Cine",
       "source_name": "WARNER [IP 177.234.218.66]",
       "guide": {
@@ -13184,7 +13184,7 @@
     "PublicDirect.376c74e4d0452f743fd2c811": {
       "display_name": "Sony Movies",
       "list": "Lista 1",
-      "number": 59,
+      "number": 58,
       "group": "Cine",
       "source_name": "ALCATEL SONY MOVIE MD1 [IP 177.234.218.66]",
       "guide": {
@@ -14151,7 +14151,7 @@
     "PublicDirect.b8d68bcc53d0374118476dfc": {
       "display_name": "AMC",
       "list": "Lista 1",
-      "number": 60,
+      "number": 59,
       "group": "Cine",
       "source_name": "AMC HD [IP 181.78.197.59]",
       "guide": {
@@ -14829,7 +14829,7 @@
     "PublicDirect.2f668b9b183e85d1f177f70d": {
       "display_name": "Golden",
       "list": "Lista 1",
-      "number": 61,
+      "number": 60,
       "group": "Cine",
       "source_name": "ALCATEL GOLDEN [IP 177.234.218.66]",
       "guide": {
@@ -15475,7 +15475,7 @@
     "PublicDirect.d232b1eca5d8562c42007165": {
       "display_name": "Golden Edge",
       "list": "Lista 1",
-      "number": 62,
+      "number": 61,
       "group": "Cine",
       "source_name": "ALCATEL GOLDEN EDGE MD2 [IP 177.234.218.66]",
       "guide": {
@@ -15771,6 +15771,295 @@
             100.0
           ],
           "puntaje": 93.8,
+          "hasta": "2026-12-13"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "puntaje": 100,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
+    },
+    "PublicDirect.2abd3aff445429e27097a124": {
+      "display_name": "Golden Premiere",
+      "list": "Lista 2",
+      "number": 62,
+      "group": "Deportes",
+      "source_name": "GOLDEN PREMIER-IXP [IP 138.59.177.78]",
+      "guide": {
+        "source": "gatotv",
+        "source_id": "gatotv:golden_premier"
+      },
+      "verified": "2026-11-03 (tercera ronda, «Da otra pasada de búsqueda de clones»; regla: «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261103c); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.2bb3242fa5e8a4c0a55a024b",
+          "display_name": "Golden Premiere",
+          "source_name": "Golden Premiere HD [IP 138.59.177.78]",
+          "from_list": "Lista 2",
+          "from_number": 145,
+          "group": "Deportes",
+          "logo": "logos/lista2/brand_golden_premier.png",
+          "url": "http://138.59.177.78:9999/play/a0l8/index.m3u8",
+          "guide": {
+            "source": "gatotv",
+            "source_id": "gatotv:golden_premier"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 1522,
+            "ok": true,
+            "interlaced": true,
+            "audio": "aac",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.02449,
+              "block": 1.661,
+              "blur": 6.386,
+              "score": 56.7
+            },
+            "calidad": {
+              "dias": [
+                54.3,
+                59.7
+              ],
+              "puntaje": 57.0,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.1a8a9b8421fc9c3022d637af",
+          "display_name": "Golden Premiere",
+          "source_name": "Golden Premiere HD [IP 45.166.93.156]",
+          "from_list": "Lista 2",
+          "from_number": 155,
+          "group": "Deportes",
+          "logo": "logos/lista2/brand_golden_premier.png",
+          "url": "http://45.166.93.156:9999/play/a0g3/index.m3u8",
+          "guide": {
+            "source": "gatotv",
+            "source_id": "gatotv:golden_premier"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 1522,
+            "ok": true,
+            "interlaced": true,
+            "audio": "aac",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.02449,
+              "block": 3.277,
+              "blur": 6.714,
+              "score": 47.9
+            },
+            "calidad": {
+              "dias": [
+                53.8,
+                55.3
+              ],
+              "puntaje": 54.5,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.7a76028ef1f1332cfc470ca7",
+          "display_name": "Golden Premiere",
+          "source_name": "Golden Premiere HD [IP 181.78.197.59]",
+          "from_list": "Lista 2",
+          "from_number": 153,
+          "group": "Deportes",
+          "logo": "logos/lista2/brand_golden_premier.png",
+          "url": "http://181.78.197.59:8000/play/a079/index.m3u8",
+          "guide": {
+            "source": "gatotv",
+            "source_id": "gatotv:golden_premier"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 1476,
+            "ok": true,
+            "interlaced": true,
+            "audio": "aac",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.02375,
+              "block": 1.892,
+              "blur": 4.543,
+              "score": 58.8
+            },
+            "calidad": {
+              "dias": [
+                54.5,
+                60.5
+              ],
+              "puntaje": 57.5,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                25,
+                100,
+                100,
+                100,
+                100,
+                80
+              ],
+              "puntaje": 86,
+              "cortes": 0,
+              "errores": 4
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.d01d668ac09f663e88c002f3",
+          "display_name": "Golden Premiere",
+          "source_name": "Golden Premiere HD [IP 167.249.23.102]",
+          "from_list": "Lista 2",
+          "from_number": 151,
+          "group": "Deportes",
+          "logo": "logos/lista2/brand_golden_premier.png",
+          "url": "http://167.249.23.102:8000/play/GoldenPremiereHD/index.m3u8",
+          "guide": {
+            "source": "gatotv",
+            "source_id": "gatotv:golden_premier"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "fails": 21,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.3f1646d62fd252dd11f4cb3b",
+          "display_name": "Golden Premiere",
+          "source_name": "Golden Premiere HD [IP 72.1.184.5]",
+          "from_list": "Lista 2",
+          "from_number": 193,
+          "group": "Deportes",
+          "logo": "logos/lista2/brand_golden_premier.png",
+          "url": "http://72.1.184.5:8089/play/a07d/index.m3u8",
+          "guide": {
+            "source": "gatotv",
+            "source_id": "gatotv:golden_premier"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "fails": 21,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "audio_corr": 0.993
+        }
+      ],
+      "principal_quality": {
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 1535,
+        "ok": true,
+        "interlaced": true,
+        "audio": "aac",
+        "ac3": false,
+        "calidad": {
+          "dias": [
+            53.8,
+            55.3
+          ],
+          "puntaje": 54.6,
           "hasta": "2026-12-13"
         },
         "estabilidad": {
@@ -16556,299 +16845,10 @@
         }
       ]
     },
-    "PublicDirect.2abd3aff445429e27097a124": {
-      "display_name": "Golden Premiere",
-      "list": "Lista 2",
-      "number": 63,
-      "group": "Deportes",
-      "source_name": "GOLDEN PREMIER-IXP [IP 138.59.177.78]",
-      "guide": {
-        "source": "gatotv",
-        "source_id": "gatotv:golden_premier"
-      },
-      "verified": "2026-11-03 (tercera ronda, «Da otra pasada de búsqueda de clones»; regla: «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261103c); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.2bb3242fa5e8a4c0a55a024b",
-          "display_name": "Golden Premiere",
-          "source_name": "Golden Premiere HD [IP 138.59.177.78]",
-          "from_list": "Lista 2",
-          "from_number": 145,
-          "group": "Deportes",
-          "logo": "logos/lista2/brand_golden_premier.png",
-          "url": "http://138.59.177.78:9999/play/a0l8/index.m3u8",
-          "guide": {
-            "source": "gatotv",
-            "source_id": "gatotv:golden_premier"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1522,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.02449,
-              "block": 1.661,
-              "blur": 6.386,
-              "score": 56.7
-            },
-            "calidad": {
-              "dias": [
-                54.3,
-                59.7
-              ],
-              "puntaje": 57.0,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.1a8a9b8421fc9c3022d637af",
-          "display_name": "Golden Premiere",
-          "source_name": "Golden Premiere HD [IP 45.166.93.156]",
-          "from_list": "Lista 2",
-          "from_number": 155,
-          "group": "Deportes",
-          "logo": "logos/lista2/brand_golden_premier.png",
-          "url": "http://45.166.93.156:9999/play/a0g3/index.m3u8",
-          "guide": {
-            "source": "gatotv",
-            "source_id": "gatotv:golden_premier"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1522,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.02449,
-              "block": 3.277,
-              "blur": 6.714,
-              "score": 47.9
-            },
-            "calidad": {
-              "dias": [
-                53.8,
-                55.3
-              ],
-              "puntaje": 54.5,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.7a76028ef1f1332cfc470ca7",
-          "display_name": "Golden Premiere",
-          "source_name": "Golden Premiere HD [IP 181.78.197.59]",
-          "from_list": "Lista 2",
-          "from_number": 153,
-          "group": "Deportes",
-          "logo": "logos/lista2/brand_golden_premier.png",
-          "url": "http://181.78.197.59:8000/play/a079/index.m3u8",
-          "guide": {
-            "source": "gatotv",
-            "source_id": "gatotv:golden_premier"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1476,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.02375,
-              "block": 1.892,
-              "blur": 4.543,
-              "score": 58.8
-            },
-            "calidad": {
-              "dias": [
-                54.5,
-                60.5
-              ],
-              "puntaje": 57.5,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                25,
-                100,
-                100,
-                100,
-                100,
-                80
-              ],
-              "puntaje": 86,
-              "cortes": 0,
-              "errores": 4
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.d01d668ac09f663e88c002f3",
-          "display_name": "Golden Premiere",
-          "source_name": "Golden Premiere HD [IP 167.249.23.102]",
-          "from_list": "Lista 2",
-          "from_number": 151,
-          "group": "Deportes",
-          "logo": "logos/lista2/brand_golden_premier.png",
-          "url": "http://167.249.23.102:8000/play/GoldenPremiereHD/index.m3u8",
-          "guide": {
-            "source": "gatotv",
-            "source_id": "gatotv:golden_premier"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "fails": 21,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.3f1646d62fd252dd11f4cb3b",
-          "display_name": "Golden Premiere",
-          "source_name": "Golden Premiere HD [IP 72.1.184.5]",
-          "from_list": "Lista 2",
-          "from_number": 193,
-          "group": "Deportes",
-          "logo": "logos/lista2/brand_golden_premier.png",
-          "url": "http://72.1.184.5:8089/play/a07d/index.m3u8",
-          "guide": {
-            "source": "gatotv",
-            "source_id": "gatotv:golden_premier"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "fails": 21,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "audio_corr": 0.993
-        }
-      ],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.97,
-        "kbps": 1535,
-        "ok": true,
-        "interlaced": true,
-        "audio": "aac",
-        "ac3": false,
-        "calidad": {
-          "dias": [
-            53.8,
-            55.3
-          ],
-          "puntaje": 54.6,
-          "hasta": "2026-12-13"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100
-          ],
-          "puntaje": 100,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
-    },
     "PublicDirect.4d0e0db3fdae2beb2450408b": {
       "display_name": "DHE",
       "list": "Lista 2",
-      "number": 65,
+      "number": 64,
       "group": "Películas",
       "source_name": "DHE [IP 38.87.224.19]",
       "guide": {
@@ -17678,7 +17678,7 @@
     "PublicDirect.549107ff20f3eafa0f8c9580": {
       "display_name": "Europa Europa (1080p)",
       "list": "Lista 2",
-      "number": 66,
+      "number": 65,
       "group": "Series",
       "source_name": "Europa HD [IP 181.78.106.127]",
       "guide": {
@@ -18018,7 +18018,7 @@
     "PublicDirect.a247897d9a490d19fa633661": {
       "display_name": "AXN",
       "list": "Lista 1",
-      "number": 67,
+      "number": 66,
       "group": "Series",
       "source_name": "ALCATEL AXN MD2 [IP 177.234.218.66]",
       "guide": {
@@ -19058,7 +19058,7 @@
     "PublicDirect.9c28a0d10a09856e98930cdc": {
       "display_name": "Sony Channel",
       "list": "Lista 1",
-      "number": 69,
+      "number": 68,
       "group": "Series",
       "source_name": "ALCATEL SONY CHANNEL MD1 [IP 177.234.218.66]",
       "guide": {
@@ -20050,7 +20050,7 @@
     "PublicDirect.bf407e29eec656d628dfa2d7": {
       "display_name": "Universal TV",
       "list": "Lista 1",
-      "number": 71,
+      "number": 70,
       "group": "Series",
       "source_name": "ALCATEL UNIVERSAL [IP 177.234.218.66]",
       "guide": {
@@ -20588,7 +20588,7 @@
     "PublicDirect.1701b6c4abbcc431fb481536": {
       "display_name": "USA Network",
       "list": "Lista 1",
-      "number": 72,
+      "number": 71,
       "group": "Series",
       "source_name": "ALCATEL USA [IP 177.234.218.66]",
       "guide": {
@@ -20983,7 +20983,7 @@
     "PublicDirect.1e188ecfa187cff642af518c": {
       "display_name": "TNT Series",
       "list": "Lista 1",
-      "number": 73,
+      "number": 72,
       "group": "Series",
       "source_name": "Z TNT SERIES [IP 177.234.218.66]",
       "guide": {
@@ -21834,7 +21834,7 @@
     "PublicDirect.5dcc9d45e7f72f13df740d70": {
       "display_name": "Adult Swim",
       "list": "Lista 1",
-      "number": 74,
+      "number": 73,
       "group": "Series",
       "source_name": "Z ADULT SWIM [IP 177.234.218.66]",
       "guide": {
@@ -22108,7 +22108,7 @@
     "PublicDirect.76f85d8e18ca914171dde970": {
       "display_name": "Discovery Channel",
       "list": "Lista 2",
-      "number": 75,
+      "number": 74,
       "group": "Misceláneos",
       "source_name": "Z DISCOVERY CHANNEL [IP 177.234.218.66]",
       "guide": {
@@ -22745,7 +22745,7 @@
     "PublicDirect.c4712375281c919db4593df8": {
       "display_name": "Discovery World",
       "list": "Lista 2",
-      "number": 76,
+      "number": 75,
       "group": "Misceláneos",
       "source_name": "Discovery World HD [IP 181.78.82.130]",
       "guide": {
@@ -23544,7 +23544,7 @@
     "PublicDirect.375a0c2e7f0b6d3d1fb8c5c4": {
       "display_name": "Discovery Science",
       "list": "Lista 2",
-      "number": 77,
+      "number": 76,
       "group": "Misceláneos",
       "source_name": "Z DISCOVERY SCIENCE [IP 177.234.218.66]",
       "guide": {
@@ -23703,7 +23703,7 @@
     "PublicDirect.3c96353d8e3bf508d2157d81": {
       "display_name": "Discovery Theater",
       "list": "Lista 2",
-      "number": 78,
+      "number": 77,
       "group": "Misceláneos",
       "source_name": "Discovery Theater HD [IP 38.87.224.19]",
       "guide": {
@@ -24491,7 +24491,7 @@
     "PublicDirect.7e4fe7ff47c91a001130c27b": {
       "display_name": "Discovery Turbo",
       "list": "Lista 2",
-      "number": 79,
+      "number": 78,
       "group": "Misceláneos",
       "source_name": "Z DISCOVERY TURBO [IP 177.234.218.66]",
       "guide": {
@@ -24646,7 +24646,7 @@
     "PublicDirect.d56376275161ef53614ac137": {
       "display_name": "Investigation Discovery",
       "list": "Lista 1",
-      "number": 80,
+      "number": 79,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "Z DISCOVERY INVESTIGATION [IP 177.234.218.66]",
       "guide": {
@@ -25646,7 +25646,7 @@
     "PublicDirect.5fa93eee31589e2105958c0e": {
       "display_name": "National Geographic",
       "list": "Lista 2",
-      "number": 81,
+      "number": 80,
       "group": "Misceláneos",
       "source_name": "Nat Geo HD [IP 138.59.177.78]",
       "guide": {
@@ -26606,7 +26606,7 @@
     "PublicDirect.8da65ba545fa9fd2512f9901": {
       "display_name": "History Channel",
       "list": "Lista 1",
-      "number": 82,
+      "number": 81,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "ALCATEL HISTORY MD1 [IP 177.234.218.66]",
       "guide": {
@@ -27467,7 +27467,7 @@
     "PublicDirect.39057ce89326a34e33998e2e": {
       "display_name": "History Channel 2",
       "list": "Lista 1",
-      "number": 83,
+      "number": 82,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "ALCATEL HISTORY 2 [IP 177.234.218.66]",
       "guide": {
@@ -27866,7 +27866,7 @@
     "IPTVOrg.LoveNature.ca-4K": {
       "display_name": "Love Nature 4K (2160p) [Geo-blocked]",
       "list": "Lista 1",
-      "number": 86,
+      "number": 85,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "Love Nature 4K (2160p) [Geo-blocked]",
       "guide": {
@@ -28057,7 +28057,7 @@
     "PublicDirect.11e2d6f2d20ea8500bc4a261": {
       "display_name": "Cartoon Network",
       "list": "Lista 1",
-      "number": 89,
+      "number": 88,
       "group": "Infantil y familiar",
       "source_name": "Z CARTOON NETWORK [IP 177.234.218.66]",
       "guide": {
@@ -28539,7 +28539,7 @@
     "PublicDirect.12addda8ba8591c579cdebfa": {
       "display_name": "Telehit",
       "list": "Lista 1",
-      "number": 93,
+      "number": 92,
       "group": "Música",
       "source_name": "ALCATEL TELEHIT MD 2 [IP 177.234.218.66]",
       "guide": {
@@ -28792,7 +28792,7 @@
     "TelehitMusica.mx@SD": {
       "display_name": "Telehit Música",
       "list": "Lista 1",
-      "number": 94,
+      "number": 93,
       "group": "Música",
       "source_name": "Telehit Música",
       "guide": {
@@ -28984,6 +28984,239 @@
           }
         }
       ]
+    },
+    "PublicDirect.650a768cd537cb17d491e369": {
+      "display_name": "Stingray iConcerts",
+      "list": "Lista 1",
+      "number": 99,
+      "group": "Música",
+      "source_name": "Stingray Concerts HD [IP 190.108.91.206]",
+      "guide": {
+        "source": "us2",
+        "source_id": "Once.us2"
+      },
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (tercera ronda, «Da otra pasada de búsqueda de clones»; regla: «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261103c); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): Stingray Concerts [IP 181.78.211.244] misma señal por fotograma simultáneo y audio en español (audio 1.00).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): Stingray iConcerts HD [IP dash4.antik.sk] misma señal por fotograma simultáneo y audio en español (audio 0.98).",
+      "backups": [
+        {
+          "tvg_id": "IPTVOrg.StingrayiConcerts.ca-HD",
+          "display_name": "Stingray iConcerts",
+          "source_name": "Stingray iConcerts HD [IP dash4.antik.sk]",
+          "from_list": "Lista 2",
+          "from_number": 35,
+          "group": "Música",
+          "logo": "logos/stingray-iconcerts.png",
+          "url": "https://dash4.antik.sk/live/test_stingray_iconcerts_hd_hevc50/playlist.m3u8",
+          "guide": {
+            "source": "us2",
+            "source_id": "Once.us2"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 49.66,
+            "kbps": 3897,
+            "ok": true,
+            "interlaced": false,
+            "audio": "aac",
+            "ac3": false,
+            "calidad": {
+              "dias": [
+                79.0
+              ],
+              "puntaje": 79.0,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.d9735f07ce1285d213866db2",
+          "display_name": "Stingray Concerts",
+          "source_name": "Stingray Concerts HD [IP 190.108.83.69]",
+          "from_list": "Lista 2",
+          "from_number": 457,
+          "group": "Música",
+          "logo": "logos/stingray-concerts.png",
+          "url": "http://190.108.83.69:8000/play/a00d/index.m3u8",
+          "guide": {
+            "source": "us2",
+            "source_id": "Once.us2"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 25.0,
+            "kbps": 2229,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.043,
+              "block": 3.018,
+              "blur": 5.53,
+              "score": 60.8
+            },
+            "calidad": {
+              "dias": [
+                66.2,
+                64.7
+              ],
+              "puntaje": 65.4,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                25,
+                0,
+                0,
+                100,
+                100,
+                100,
+                0
+              ],
+              "puntaje": 46,
+              "cortes": 2,
+              "errores": 30
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.edc269661002034a20f26c0b",
+          "display_name": "Stingray iConcerts",
+          "source_name": "Stingray Concerts [IP 181.78.211.244]",
+          "from_list": "Lista 2",
+          "from_number": 34,
+          "group": "Música",
+          "logo": "logos/stingray-iconcerts.png",
+          "url": "http://181.78.211.244:8000/play/a0bq/index.m3u8",
+          "guide": {
+            "source": "us2",
+            "source_id": "Once.us2"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 25.0,
+            "kbps": 1991,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.03841,
+              "block": 3.005,
+              "blur": 7.7,
+              "score": 54.3
+            },
+            "calidad": {
+              "dias": [
+                60.4
+              ],
+              "puntaje": 60.4,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                25
+              ],
+              "puntaje": 25,
+              "cortes": 1,
+              "errores": 26
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.f062bfebe10dacb434511352",
+          "display_name": "Stingray Concerts",
+          "source_name": "Stingray Concerts HD [IP 200.7.99.59]",
+          "from_list": "Lista 2",
+          "from_number": 288,
+          "group": "Música",
+          "logo": "logos/stingray-concerts.png",
+          "url": "http://200.7.99.59:8000/play/a0h6/index.m3u8",
+          "guide": {
+            "source": "us2",
+            "source_id": "Once.us2"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "fails": 21,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ],
+      "principal_quality": {
+        "height": 1080,
+        "width": 1920,
+        "fps": 25.0,
+        "kbps": 2244,
+        "ok": true,
+        "interlaced": true,
+        "audio": "mp2",
+        "ac3": false,
+        "visual": {
+          "bpp": 0.04329,
+          "block": 3.038,
+          "blur": 4.884,
+          "score": 62.2
+        },
+        "calidad": {
+          "dias": [
+            68.8,
+            65.5
+          ],
+          "puntaje": 67.1,
+          "hasta": "2026-12-13"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "puntaje": 100,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
     },
     "PublicDirect.d30ff94217cc1ff6ba74dcc5": {
       "display_name": "Film & Arts",
@@ -29582,243 +29815,10 @@
         }
       ]
     },
-    "PublicDirect.650a768cd537cb17d491e369": {
-      "display_name": "Stingray iConcerts",
-      "list": "Lista 1",
-      "number": 100,
-      "group": "Música",
-      "source_name": "Stingray Concerts HD [IP 190.108.91.206]",
-      "guide": {
-        "source": "us2",
-        "source_id": "Once.us2"
-      },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (tercera ronda, «Da otra pasada de búsqueda de clones»; regla: «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261103c); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): Stingray Concerts [IP 181.78.211.244] misma señal por fotograma simultáneo y audio en español (audio 1.00).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): Stingray iConcerts HD [IP dash4.antik.sk] misma señal por fotograma simultáneo y audio en español (audio 0.98).",
-      "backups": [
-        {
-          "tvg_id": "IPTVOrg.StingrayiConcerts.ca-HD",
-          "display_name": "Stingray iConcerts",
-          "source_name": "Stingray iConcerts HD [IP dash4.antik.sk]",
-          "from_list": "Lista 2",
-          "from_number": 35,
-          "group": "Música",
-          "logo": "logos/stingray-iconcerts.png",
-          "url": "https://dash4.antik.sk/live/test_stingray_iconcerts_hd_hevc50/playlist.m3u8",
-          "guide": {
-            "source": "us2",
-            "source_id": "Once.us2"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 49.66,
-            "kbps": 3897,
-            "ok": true,
-            "interlaced": false,
-            "audio": "aac",
-            "ac3": false,
-            "calidad": {
-              "dias": [
-                79.0
-              ],
-              "puntaje": 79.0,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.d9735f07ce1285d213866db2",
-          "display_name": "Stingray Concerts",
-          "source_name": "Stingray Concerts HD [IP 190.108.83.69]",
-          "from_list": "Lista 2",
-          "from_number": 457,
-          "group": "Música",
-          "logo": "logos/stingray-concerts.png",
-          "url": "http://190.108.83.69:8000/play/a00d/index.m3u8",
-          "guide": {
-            "source": "us2",
-            "source_id": "Once.us2"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 25.0,
-            "kbps": 2229,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.043,
-              "block": 3.018,
-              "blur": 5.53,
-              "score": 60.8
-            },
-            "calidad": {
-              "dias": [
-                66.2,
-                64.7
-              ],
-              "puntaje": 65.4,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                25,
-                0,
-                0,
-                100,
-                100,
-                100,
-                0
-              ],
-              "puntaje": 46,
-              "cortes": 2,
-              "errores": 30
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.edc269661002034a20f26c0b",
-          "display_name": "Stingray iConcerts",
-          "source_name": "Stingray Concerts [IP 181.78.211.244]",
-          "from_list": "Lista 2",
-          "from_number": 34,
-          "group": "Música",
-          "logo": "logos/stingray-iconcerts.png",
-          "url": "http://181.78.211.244:8000/play/a0bq/index.m3u8",
-          "guide": {
-            "source": "us2",
-            "source_id": "Once.us2"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 25.0,
-            "kbps": 1991,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.03841,
-              "block": 3.005,
-              "blur": 7.7,
-              "score": 54.3
-            },
-            "calidad": {
-              "dias": [
-                60.4
-              ],
-              "puntaje": 60.4,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                25
-              ],
-              "puntaje": 25,
-              "cortes": 1,
-              "errores": 26
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.f062bfebe10dacb434511352",
-          "display_name": "Stingray Concerts",
-          "source_name": "Stingray Concerts HD [IP 200.7.99.59]",
-          "from_list": "Lista 2",
-          "from_number": 288,
-          "group": "Música",
-          "logo": "logos/stingray-concerts.png",
-          "url": "http://200.7.99.59:8000/play/a0h6/index.m3u8",
-          "guide": {
-            "source": "us2",
-            "source_id": "Once.us2"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "fails": 21,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 25.0,
-        "kbps": 2244,
-        "ok": true,
-        "interlaced": true,
-        "audio": "mp2",
-        "ac3": false,
-        "visual": {
-          "bpp": 0.04329,
-          "block": 3.038,
-          "blur": 4.884,
-          "score": 62.2
-        },
-        "calidad": {
-          "dias": [
-            68.8,
-            65.5
-          ],
-          "puntaje": 67.1,
-          "hasta": "2026-12-13"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100
-          ],
-          "puntaje": 100,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
-    },
     "PublicDirect.a4e711feeaae6c78b06460eb": {
       "display_name": "Playboy",
       "list": "Lista 1",
-      "number": 101,
+      "number": 100,
       "group": "Adultos",
       "source_name": "Playboy HD [IP 190.108.83.69]",
       "guide": {
@@ -30112,7 +30112,7 @@
     "PublicDirect.942f65e48445596971fc7249": {
       "display_name": "Venus",
       "list": "Lista 1",
-      "number": 102,
+      "number": 101,
       "group": "Adultos",
       "source_name": "VENUS [IP 181.78.106.127]",
       "guide": {
@@ -30785,7 +30785,7 @@
     "PublicDirect.5914629f04aa0a50b078495a": {
       "display_name": "Animal Planet",
       "list": "Lista 1",
-      "number": 104,
+      "number": 103,
       "group": "Documentales",
       "source_name": "Animal Planet [IP 177.234.218.66]",
       "guide": {
@@ -30963,7 +30963,7 @@
     "PublicDirect.f9e1ffa26fdc6d876cf201ad": {
       "display_name": "Cartoonito",
       "list": "Lista 1",
-      "number": 105,
+      "number": 104,
       "group": "Infantil",
       "source_name": "Cartoonito [IP 177.234.218.66]",
       "guide": {
@@ -31039,6 +31039,98 @@
             67.9
           ],
           "puntaje": 67.9,
+          "hasta": "2026-12-13"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            100
+          ],
+          "puntaje": 100,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
+    },
+    "PublicDirect.ea6278a3b9f88ecd64a19d76": {
+      "display_name": "Discovery Home & Health",
+      "list": "Lista 1",
+      "number": 105,
+      "group": "Documentales",
+      "source_name": "Discovery Home & Health [IP 177.234.218.66]",
+      "guide": {
+        "source": "co1",
+        "source_id": "Discovery.H&H.co"
+      },
+      "verified": "2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - DISCOVERY H&H [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,79; tramos 0,996-1,0).",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.6f2f492171886bf4",
+          "display_name": "Discovery Home & Health",
+          "source_name": "@DIG - DISCOVERY H&H [IP 181.78.14.26]",
+          "from_list": "Lista 2",
+          "from_number": 65,
+          "group": "Documentales",
+          "logo": "logos/lista2/6b09d2171545.png",
+          "url": "http://181.78.14.26:4000/play/a02u/index.m3u8",
+          "guide": {
+            "source": "co1",
+            "source_id": "Discovery.H&H.co"
+          },
+          "quality": {
+            "height": 720,
+            "width": 1280,
+            "fps": 29.97,
+            "kbps": 4760,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.17234,
+              "block": 1.61,
+              "blur": 6.573,
+              "score": 94.3
+            },
+            "calidad": {
+              "dias": [
+                92.2
+              ],
+              "puntaje": 92.2,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ],
+      "principal_quality": {
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 4593,
+        "ok": true,
+        "interlaced": true,
+        "audio": "ac3",
+        "ac3": true,
+        "visual": {
+          "bpp": 0.07391,
+          "block": 1.553,
+          "blur": 6.867,
+          "score": 81.0
+        },
+        "calidad": {
+          "dias": [
+            84.6
+          ],
+          "puntaje": 84.6,
           "hasta": "2026-12-13"
         },
         "estabilidad": {
@@ -31361,102 +31453,10 @@
         }
       ]
     },
-    "PublicDirect.ea6278a3b9f88ecd64a19d76": {
-      "display_name": "Discovery Home & Health",
-      "list": "Lista 1",
-      "number": 106,
-      "group": "Documentales",
-      "source_name": "Discovery Home & Health [IP 177.234.218.66]",
-      "guide": {
-        "source": "co1",
-        "source_id": "Discovery.H&H.co"
-      },
-      "verified": "2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - DISCOVERY H&H [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,79; tramos 0,996-1,0).",
-      "backups": [
-        {
-          "tvg_id": "Nuevo.6f2f492171886bf4",
-          "display_name": "Discovery Home & Health",
-          "source_name": "@DIG - DISCOVERY H&H [IP 181.78.14.26]",
-          "from_list": "Lista 2",
-          "from_number": 65,
-          "group": "Documentales",
-          "logo": "logos/lista2/6b09d2171545.png",
-          "url": "http://181.78.14.26:4000/play/a02u/index.m3u8",
-          "guide": {
-            "source": "co1",
-            "source_id": "Discovery.H&H.co"
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 29.97,
-            "kbps": 4760,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.17234,
-              "block": 1.61,
-              "blur": 6.573,
-              "score": 94.3
-            },
-            "calidad": {
-              "dias": [
-                92.2
-              ],
-              "puntaje": 92.2,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.97,
-        "kbps": 4593,
-        "ok": true,
-        "interlaced": true,
-        "audio": "ac3",
-        "ac3": true,
-        "visual": {
-          "bpp": 0.07391,
-          "block": 1.553,
-          "blur": 6.867,
-          "score": 81.0
-        },
-        "calidad": {
-          "dias": [
-            84.6
-          ],
-          "puntaje": 84.6,
-          "hasta": "2026-12-13"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            100
-          ],
-          "puntaje": 100,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
-    },
     "PublicDirect.a52c913a30233f55dc54d10c": {
       "display_name": "TCM",
       "list": "Lista 2",
-      "number": 107,
+      "number": 106,
       "group": "Películas",
       "source_name": "TCM Latin America Chile (1080p)",
       "guide": {
