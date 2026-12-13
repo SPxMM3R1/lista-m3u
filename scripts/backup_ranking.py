@@ -33,7 +33,10 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
   la copia que ganó;
 - una copia que no abre en 7 días seguidos pase a `papelera` del canal (2026-12-08, «mándala a una
   papelera especial donde se probarán 1 vez al día; si recuperan señal vuelven»): la app no la
-  prueba, la medición diaria sí, y vuelve a `backups` el día que abre;
+  prueba, la medición diaria sí, y vuelve a `backups` el día que abre. Solo si alguna vez abrió
+  desde GitHub (`last_ok`): una que nunca abrió desde EE. UU. puede ser solo bloqueo por país
+  (2026-12-13, «evita que se caigan si no abren solo desde GitHub»), así que se queda en
+  `backups`, al final;
 - una principal elegida a mano en la app (2026-12-08, «promover a principal»; `principal_manual` en
   backups.json, la escribe scripts/apply_app_requests.mjs) no se cambie por puntaje; la marca se
   suelta si la principal falla 2 mediciones seguidas o si su URL ya no es la publicada, y la regla
@@ -367,15 +370,22 @@ def days_without_signal(quality: dict | None, measured_at: str) -> int:
         return 0
 
 
+def opened_from_here(quality: dict | None) -> bool:
+    """¿Abrió alguna vez desde GitHub? Sin `last_ok` nunca abrió en esta medición: puede ser una
+    señal que solo funciona desde Chile, y no se la manda a la papelera por no abrir."""
+    return bool((quality or {}).get("last_ok"))
+
+
 def move_dead_copies(entry: dict, measured_at: str) -> tuple[int, int]:
-    """Copias sin señal 7 días o ESPN fuera de regla → `papelera` (con `papelera_motivo`); las de la
-    papelera que abren (y, en un ESPN, cumplen la regla) → `backups`. Devuelve (a la papelera, de
-    vuelta)."""
+    """Copias sin señal 7 días que alguna vez abrieron desde GitHub, o ESPN fuera de regla →
+    `papelera` (con `papelera_motivo`); las de la papelera que abren (y, en un ESPN, cumplen la
+    regla) → `backups`. Devuelve (a la papelera, de vuelta)."""
     copies = entry.get("backups", [])
     trash = entry.get("papelera", [])
     out = []
     for copy in copies:
-        if days_without_signal(copy.get("quality"), measured_at) >= DEAD_DAYS:
+        if (days_without_signal(copy.get("quality"), measured_at) >= DEAD_DAYS
+                and opened_from_here(copy.get("quality"))):
             out.append((copy, TRASH_NO_SIGNAL))
         elif not allowed(entry, copy.get("quality")):
             out.append((copy, TRASH_ESPN))
