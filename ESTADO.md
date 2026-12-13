@@ -32,9 +32,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits sigue en Lista 1.
   XITE Rock x Metal fue a papelera desde la app (2026-12-12).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública
-  retirada); Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (cambiado el
-  2026-12-13: el anterior quedó bloqueado). El runner ya no consulta la señal Highfly: la
-  app la consulta al abrir el canal (Premium se pega en cada TV). Nauta y M6Foot no existen.
+  retirada); Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL`. El runner
+  ya no consulta la señal Highfly: la app la consulta al abrir el canal (Premium se pega en cada TV). Nauta y M6Foot no existen.
 - La app lee `data/app-layout.json` (activas y ocultas); el layout completo tiene ~16.000
   filas casi todas borradas, `order` 1..N sin repetir.
 
@@ -60,6 +59,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 ## Pendientes y decisiones abiertas
 
 - **EPG según fuente**: La Red de madrugada puede figurar con «hueco» sin faltar guía.
+- **Clones**: 21 pares de Lista 2 sin medir (`AGENTS.md`).
 - es2 muerto desde 2026-11-06; sigue configurado para DAZN F1 y Eurosport sin aportar.
 - **RWND**: usa `/senal/m3u/playlist.m3u8` (`/stream/hls` da 502 fuera del navegador); falta
   confirmarla en la TV.
