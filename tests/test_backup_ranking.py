@@ -14,7 +14,8 @@ def q(height=1080, fps=29.97, kbps=3000, ok=True, audio="aac", ac3=False, interl
     value = {"height": height, "width": height * 16 // 9, "fps": fps, "kbps": kbps, "ok": ok,
              "interlaced": interlaced, "audio": audio, "ac3": ac3, **extra}
     if stable is not None:
-        value["estabilidad"] = {"dias": [stable], "puntaje": stable, "cortes": 0, "errores": 0}
+        # Tres muestras: desde ahí manda lo medido (2026-12-13).
+        value["estabilidad"] = {"dias": [stable] * 3, "puntaje": stable, "cortes": 0, "errores": 0}
     return value
 
 
@@ -80,7 +81,11 @@ class RankKeyTest(unittest.TestCase):
         self.assertEqual(ranking.quality_points(high), 0.25 * 80 + 0.25 * 95.175 + 0.5 * 90)
 
     def test_unmeasured_stability_counts_as_regular(self):
-        self.assertEqual(ranking.rank_key(q(1080, stable=None)), ranking.rank_key(q(1080, stable=75)))
+        # 2026-12-13: sin medir vale 65 (antes 75) y una sola muestra se acerca de a poco.
+        self.assertEqual(ranking.rank_key(q(1080, stable=None)), ranking.rank_key(q(1080, stable=65)))
+        one = q(1080, stable=None)
+        one["estabilidad"] = {"dias": [95], "puntaje": 95}
+        self.assertEqual(75.0, ranking.stability_points(one))
 
     def test_one_failure_keeps_place_two_drop(self):
         good = q(1080)
@@ -97,8 +102,9 @@ class RankKeyTest(unittest.TestCase):
         for points in (100, 100, 75, 100, 100, 100, 100, 50):
             quality = ranking.carry_quality(quality, {**q(stable=None), "estabilidad_hoy": {
                 "segundos": 30.0, "cortes": 1, "errores": 0, "puntaje": points}})
-        self.assertEqual([100, 75, 100, 100, 100, 100, 50], quality["estabilidad"]["dias"])
-        self.assertEqual(89, quality["estabilidad"]["puntaje"])
+        # 2026-12-13: tres mediciones al día; se guardan las últimas 21 muestras.
+        self.assertEqual([100, 100, 75, 100, 100, 100, 100, 50], quality["estabilidad"]["dias"])
+        self.assertEqual(91, quality["estabilidad"]["puntaje"])
         self.assertNotIn("estabilidad_hoy", quality)
         failed = ranking.carry_quality(quality, q(ok=False, height=0, stable=None))
         self.assertEqual(0, failed["estabilidad"]["dias"][-1])
@@ -329,6 +335,48 @@ class EspnRuleTest(unittest.TestCase):
         entry = {"display_name": "AXN", "principal_quality": q(720), "backups": [copy("a", q(1080, 29.97, interlaced=True))]}
         ranking.move_dead_copies(entry, "2026-12-08 15:00 UTC")
         self.assertEqual(["a"], [item["tvg_id"] for item in entry["backups"]])
+
+
+class ImprovementsTest(unittest.TestCase):
+    """Mejoras del 2026-12-13 (pedido del usuario «Sí, aplica las propuestas»)."""
+
+    def test_backups_alternate_servers_starting_away_from_the_principal(self):
+        entry = {"display_name": "AXN", "group": "Cine", "principal_quality": q(1080),
+                 "backups": [copy("a1", q(1080, kbps=6000), "http://a/1.m3u8"),
+                             copy("a2", q(1080, kbps=5900), "http://a/2.m3u8"),
+                             copy("b1", q(720, kbps=4000), "http://b/1.m3u8"),
+                             copy("x", q(ok=False), "http://b/x.m3u8")]}
+        ranking.order_channel(entry, "http://a/p.m3u8", "d1")
+        # La principal está en «a»: primero el mejor de otro servidor, luego se alterna.
+        self.assertEqual(["b1", "a1", "a2", "x"], [item["tvg_id"] for item in entry["backups"]])
+
+    def test_winner_is_chosen_by_score_not_by_server_order(self):
+        entry = {"display_name": "AXN", "group": "Cine", "principal_quality": q(480, kbps=900, stable=60),
+                 "backups": [copy("b1", q(720, kbps=4000), "http://b/1.m3u8"),
+                             copy("a1", q(1080, kbps=6000), "http://a/1.m3u8")]}
+        ranking.order_channel(entry, "http://a/p.m3u8", "d1")
+        self.assertEqual("a1", entry["candidata"]["tvg_id"])
+
+    def test_interlaced_1080_sits_between_720_and_1080(self):
+        progressive = ranking.quality_points(q(1080, kbps=6000))
+        interlaced = ranking.quality_points(q(1080, kbps=6000, interlaced=True))
+        hd = ranking.quality_points(q(720, kbps=4000))
+        self.assertGreater(progressive, interlaced)
+        self.assertGreater(interlaced, hd)
+
+    def test_sports_reward_60_fps(self):
+        smooth, choppy = q(720, fps=59.94, kbps=4000), q(720, fps=25, kbps=4000)
+        self.assertGreater(ranking.score(smooth, sports=True), ranking.score(choppy, sports=True))
+        self.assertEqual(ranking.score(smooth), ranking.score(choppy))
+
+    def test_slow_opening_costs_points(self):
+        self.assertEqual(ranking.score(q()) - 10, ranking.score(q(abre_ms=12_000)))
+        self.assertEqual(ranking.score(q()), ranking.score(q(abre_ms=2_000)))
+
+    def test_audio_without_spanish_costs_points(self):
+        self.assertEqual(ranking.score(q()) - 15, ranking.score(q(audio_langs=["eng"])))
+        self.assertEqual(ranking.score(q()), ranking.score(q(audio_langs=["eng", "spa"])))
+        self.assertEqual(ranking.score(q()), ranking.score(q(audio_langs=["und"])))
 
 
 if __name__ == "__main__":

@@ -78,7 +78,14 @@ def published_principal_urls(path: Path = PLAYLIST_PATH, streams: dict | None = 
 def audio_fields(result: dict) -> dict:
     codecs = [str(codec).lower() for codec in result.get("audio_codecs") or [] if codec]
     first = str(result.get("audio_codec") or (codecs[0] if codecs else "")).lower()
-    return {"audio": first, "ac3": any(codec in backup_ranking.AC3_CODECS for codec in codecs + [first])}
+    fields = {"audio": first, "ac3": any(codec in backup_ranking.AC3_CODECS for codec in codecs + [first])}
+    # 2026-12-13: idiomas de las pistas (solo si alguna trae etiqueta) y tiempo de apertura.
+    langs = [str(lang).lower() for lang in result.get("audio_langs") or []]
+    if any(langs):
+        fields["audio_langs"] = langs
+    if isinstance(result.get("abre_ms"), (int, float)):
+        fields["abre_ms"] = int(result["abre_ms"])
+    return fields
 
 
 def summary(result: dict) -> dict:

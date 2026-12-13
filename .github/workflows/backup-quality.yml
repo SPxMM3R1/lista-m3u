@@ -9,6 +9,10 @@ name: Medir calidad de respaldos
 on:
   schedule:
     - cron: "15 9 * * *"
+    # 2026-12-13 («Sí, aplica las propuestas»): también en la noche de Chile, cuando se ve tele y
+    # los servidores van más cargados (20:30 y 22:30 en horario de verano, UTC−3).
+    - cron: "30 23 * * *"
+    - cron: "30 1 * * *"
   workflow_dispatch:
     inputs:
       rondas:

@@ -43,6 +43,21 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
   ESPN manda igual;
 - no se toquen las principales TvVoo/Highfly (no se miden), las URL con token ni un canal con
   `"orden_fijo": true` en backups.json.
+
+Mejoras del 2026-12-13 (pedido del usuario «Sí, aplica las propuestas»):
+
+- respaldos repartidos por servidor: el primer respaldo es el mejor de otro servidor que la
+  principal, y cada copia siguiente evita el servidor de la anterior; si se cae un servidor la
+  app no prueba seguidas varias copias del mismo (`diversify`);
+- tres mediciones al día, dos en la noche de Chile, y la estabilidad promedia las últimas 21
+  (`STABILITY_SAMPLES`);
+- lo que tarda en abrir cuenta: −3 / −6 / −10 puntos sobre 3 / 6 / 10 s (`abre_ms`);
+- un 1080i vale 88 puntos de alto (entre 720p y 1080p) y en Deportes los 50/60 fps suman 10
+  puntos de alto y menos de 30 fps restan 10;
+- la estabilidad se fía de a poco: sin medir vale 65 y cada muestra la acerca a lo medido
+  (con menos de 3 muestras se promedia con 2 muestras ficticias de 65), así una copia nueva
+  no salta sobre una medida;
+- audio: si las pistas traen idioma y ninguna es español, −15 puntos (`audio_langs`).
 """
 
 from __future__ import annotations
@@ -84,14 +99,31 @@ def effective(quality: dict | None) -> dict | None:
 
 
 SWAP_MARGIN = 10
-STABILITY_DAYS = 7
+# Muestras de estabilidad que se promedian: 3 mediciones al día ≈ 7 días (2026-12-13).
+STABILITY_SAMPLES = 21
+STABILITY_DAYS = STABILITY_SAMPLES
 QUALITY_DAYS = 4
 STABLE, REGULAR = 90, 60
 STABILITY_VERSION = 2
-UNMEASURED_STABILITY = 75
+# Sin medir vale 65 y cada muestra acerca a lo medido: media con STABILITY_PRIOR_WEIGHT muestras
+# ficticias de STABILITY_PRIOR (2026-12-13). Antes «sin medir = 75» dejaba a una copia nueva
+# sobre otra medida varios días en 70.
+STABILITY_PRIOR = 65
+STABILITY_PRIOR_WEIGHT = 2
+STABILITY_TRUSTED = 3
+UNMEASURED_STABILITY = STABILITY_PRIOR
 NO_AUDIO_STABILITY = 40
 # Puntos por alto y Mbps con los que ese alto se ve bien (100 puntos de bitrate).
 HEIGHT_POINTS = ((1080, 100), (720, 80), (576, 60), (480, 50), (360, 35), (1, 20))
+# 1080i: en movimiento se ve más cerca de un 720p que de un 1080p (2026-12-13).
+INTERLACED_1080_POINTS = 88
+# Deportes: los 50/60 fps suman y menos de 30 resta, en puntos de alto (2026-12-13).
+SPORTS_FPS_BONUS, SPORTS_LOW_FPS_PENALTY = 10, 10
+# Lo que tarda en abrir (ms, desde GitHub) resta puntos: cambiar de canal se siente.
+OPEN_PENALTIES = ((10_000, 10), (6_000, 6), (3_000, 3))
+# Pistas con idioma y ninguna en español (2026-12-13).
+NO_SPANISH_PENALTY = 15
+SPANISH_LANGS = {"spa", "es", "esp", "spanish", "español", "espanol", "cas", "lat"}
 GOOD_KBPS = ((1080, 6000), (720, 4000), (1, 2500))
 ESPN_MAX_WIDTH, ESPN_MAX_HEIGHT, ESPN_MIN_FPS = 1280, 720, 59
 AC3_BONUS, AC3_HOST_BONUS = 5, 10
@@ -115,7 +147,12 @@ def _table(height: int, table: tuple) -> int:
 def stability_points(quality: dict | None) -> float:
     value = effective(quality) or {}
     measured = (quality or {}).get("estabilidad") or {}
-    points = float(measured["puntaje"]) if "puntaje" in measured else UNMEASURED_STABILITY
+    samples = [float(p) for p in measured.get("dias") or [] if isinstance(p, (int, float))]
+    if not samples and "puntaje" in measured:
+        samples = [float(measured["puntaje"])]
+    # Con pocas muestras se acerca de a poco; desde STABILITY_TRUSTED manda lo medido.
+    prior = STABILITY_PRIOR_WEIGHT if len(samples) < STABILITY_TRUSTED else 0
+    points = (sum(samples) + STABILITY_PRIOR * prior) / (len(samples) + prior)
     # Sin el campo «audio» (mediciones anteriores a 2026-12-07) no se castiga.
     if "audio" in value and not value.get("audio"):
         points = min(points, NO_AUDIO_STABILITY)
@@ -128,6 +165,8 @@ def _quality_points_base(value: dict) -> float:
     kbps = int(value.get("kbps") or 0)
     bitrate = min(100.0, 100.0 * kbps / _table(height, GOOD_KBPS)) if height else 0.0
     height_points = _table(height, HEIGHT_POINTS)
+    if value.get("interlaced") and height >= 1080:
+        height_points = INTERLACED_1080_POINTS
     visual = (value.get("visual") or {}).get("score")
     if isinstance(visual, (int, float)) and 0 <= visual <= 100:
         # El probe visual ya incluye bpp, bloqueo y desenfoque.
@@ -171,13 +210,46 @@ def ac3_hosts(versions) -> frozenset[str]:
                      if total >= AC3_HOST_MIN and ac3 >= AC3_HOST_SHARE * total)
 
 
-def score(quality: dict | None, url: str | None = None, hosts: frozenset[str] = frozenset()) -> float | None:
-    """Estabilidad y calidad con el mismo peso, más la preferencia por AC3; None si no hay
-    medición útil."""
+def sports_points(value: dict) -> float:
+    """Ajuste de Deportes en puntos de alto (pesa como el alto dentro de la calidad)."""
+    fps = float(value.get("fps") or 0)
+    if fps >= 49:
+        return SPORTS_FPS_BONUS
+    if 0 < fps < 29:
+        return -SPORTS_LOW_FPS_PENALTY
+    return 0.0
+
+
+def open_penalty(value: dict) -> float:
+    opening = value.get("abre_ms")
+    if not isinstance(opening, (int, float)):
+        return 0.0
+    return next((points for limit, points in OPEN_PENALTIES if opening > limit), 0.0)
+
+
+def lacks_spanish(value: dict) -> bool:
+    """Las pistas traen idioma y ninguna es español (sin etiquetas no se juzga)."""
+    langs = [str(lang).strip().casefold() for lang in value.get("audio_langs") or []]
+    known = [lang for lang in langs if lang and lang not in {"und", "unknown", "mis"}]
+    return bool(known) and not any(lang in SPANISH_LANGS for lang in known)
+
+
+def score(quality: dict | None, url: str | None = None, hosts: frozenset[str] = frozenset(),
+          sports: bool = False) -> float | None:
+    """Estabilidad y calidad con el mismo peso, más AC3 y los ajustes de 2026-12-13 (Deportes,
+    apertura, audio sin español); None si no hay medición útil."""
     value = effective(quality)
     if not value:
         return None
-    points = (stability_points(quality) + quality_points(quality)) / 2
+    quality_part = quality_points(quality)
+    if sports:
+        # El alto pesa 25 % de la calidad con probe visual y 40 % sin él.
+        weight = 0.25 if isinstance((value.get("visual") or {}).get("score"), (int, float)) else 0.4
+        quality_part = max(0.0, min(100.0, quality_part + weight * sports_points(value)))
+    points = (stability_points(quality) + quality_part) / 2
+    points -= open_penalty(value)
+    if lacks_spanish(value):
+        points -= NO_SPANISH_PENALTY
     if value.get("ac3"):
         points += AC3_BONUS
     if url and host_of(url) in hosts:
@@ -185,14 +257,40 @@ def score(quality: dict | None, url: str | None = None, hosts: frozenset[str] = 
     return round(points, 1)
 
 
-def rank_key(quality: dict | None, url: str | None = None, hosts: frozenset[str] = frozenset()) -> tuple:
+def rank_key(quality: dict | None, url: str | None = None, hosts: frozenset[str] = frozenset(),
+             sports: bool = False) -> tuple:
     """Orden de las copias: puntaje; lo que no abre (dos veces seguidas) al final."""
-    points = score(quality, url, hosts)
+    points = score(quality, url, hosts, sports)
     return (0,) if points is None else (1, points)
 
 
-def copy_key(hosts: frozenset[str]):
-    return lambda copy: rank_key(copy.get("quality"), copy.get("url"), hosts)
+def copy_key(hosts: frozenset[str], sports: bool = False):
+    return lambda copy: rank_key(copy.get("quality"), copy.get("url"), hosts, sports)
+
+
+def is_sports(entry: dict) -> bool:
+    return str(entry.get("group") or "").casefold() == "deportes" or is_espn(entry)
+
+
+def diversify(copies: list, avoid_host: str = "") -> list:
+    """Reparte por servidor las copias que abren, ya ordenadas por puntaje: cada una es la mejor
+    que queda en otro servidor que la anterior (la primera, distinto de la principal). Si solo
+    quedan del mismo servidor, siguen en su orden. Las que no abren quedan al final como estaban."""
+    usable = [copy for copy in copies if effective(copy.get("quality"))]
+    rest = [copy for copy in copies if not effective(copy.get("quality"))]
+    ordered, last = [], (avoid_host or "").casefold()
+    while usable:
+        pick = next((copy for copy in usable if host_of(copy.get("url")) != last), usable[0])
+        usable.remove(pick)
+        ordered.append(pick)
+        last = host_of(pick.get("url"))
+    return ordered + rest
+
+
+def sort_copies(entry: dict, principal_url: str | None, hosts: frozenset[str]) -> None:
+    copies = entry.get("backups", [])
+    copies.sort(key=copy_key(hosts, is_sports(entry)), reverse=True)
+    entry["backups"] = diversify(copies, host_of(principal_url))
 
 
 def beats(challenger: float | None, principal: float | None) -> bool:
@@ -294,16 +392,17 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str,
     `principal_url` es la URL publicada de la principal; None si no se puede cambiar
     (resolutor, Lista 2, sin URL fija).
     """
+    # Orden estable: a igual medición se respeta el orden actual; luego, repartido por servidor.
+    sort_copies(entry, principal_url, hosts)
     copies = entry.get("backups", [])
-    # Orden estable: a igual medición se respeta el orden actual.
-    copies.sort(key=copy_key(hosts), reverse=True)
     if entry.get("orden_fijo") or not principal_url or not is_persistable_url(principal_url):
         entry.pop("candidata", None)
         return None
     if not allowed(entry, entry.get("principal_quality")):
         # Regla ESPN: sin esperar dos mediciones; si ninguna copia cumple, la principal se queda.
-        best = next((copy for copy in copies if (copy.get("quality") or {}).get("ok")
-                     and meets_espn_rule(copy["quality"]) and is_persistable_url(copy.get("url"))), None)
+        best = max((copy for copy in copies if (copy.get("quality") or {}).get("ok")
+                    and meets_espn_rule(copy["quality"]) and is_persistable_url(copy.get("url"))),
+                   key=copy_key(hosts, is_sports(entry)), default=None)
         entry.pop("candidata", None)
         return _swap(entry, best, principal_url, TRASH_ESPN, hosts) if best else None
     principal_quality = entry.get("principal_quality") or {}
@@ -324,10 +423,13 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str,
             entry.pop("candidata", None)
             return None
 
-    best = next((copy for copy in copies
-                 if (copy.get("quality") or {}).get("ok") and is_persistable_url(copy.get("url"))), None)
-    if not best or not beats(score(best["quality"], best["url"], hosts),
-                             score(reference, principal_url, hosts)):
+    sports = is_sports(entry)
+    # El ganador se elige por puntaje, no por el orden repartido por servidor.
+    best = max((copy for copy in copies
+                if (copy.get("quality") or {}).get("ok") and is_persistable_url(copy.get("url"))),
+               key=copy_key(hosts, sports), default=None)
+    if not best or not beats(score(best["quality"], best["url"], hosts, sports),
+                             score(reference, principal_url, hosts, sports)):
         entry.pop("candidata", None)
         return None
 
@@ -355,7 +457,7 @@ def _swap(entry: dict, best: dict, principal_url: str, why: str, hosts: frozense
     best["quality"], entry["principal_quality"] = entry["principal_quality"], best["quality"]
     if "source_name" in entry and "source_name" in best:
         best["source_name"], entry["source_name"] = entry["source_name"], best["source_name"]
-    copies.sort(key=copy_key(hosts), reverse=True)
+    sort_copies(entry, new_url, hosts)
     entry.pop("principal_manual", None)
     return {"url": new_url, "slot": best["tvg_id"], "old_url": principal_url, "why": why}
 
