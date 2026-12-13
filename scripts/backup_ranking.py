@@ -58,6 +58,12 @@ Mejoras del 2026-12-13 (pedido del usuario «Sí, aplica las propuestas»):
   (con menos de 3 muestras se promedia con 2 muestras ficticias de 65), así una copia nueva
   no salta sobre una medida;
 - audio: si las pistas traen idioma y ninguna es español, −15 puntos (`audio_langs`).
+
+Informe de la TV (VibeM3U 0.7.04, 2026-12-13, «Haz solo la primera»): `tv` en cada copia y
+`principal_tv` en el canal (`scripts/apply_tv_reports.py`) cuentan por día cuántas veces abrió y
+falló cada versión en la casa. Lo que abrió en la TV en esos días no va a la papelera ni al final
+aunque GitHub no lo abra; lo que en la TV solo falló (2 o más, ninguna apertura) pierde 25 puntos;
+el tiempo hasta la imagen medido en la TV reemplaza al de GitHub.
 """
 
 from __future__ import annotations
@@ -123,6 +129,8 @@ SPORTS_FPS_BONUS, SPORTS_LOW_FPS_PENALTY = 10, 10
 OPEN_PENALTIES = ((10_000, 10), (6_000, 6), (3_000, 3))
 # Pistas con idioma y ninguna en español (2026-12-13).
 NO_SPANISH_PENALTY = 15
+# Informe de la TV: falló al menos esto sin abrir ninguna vez → «no abre en Chile».
+TV_FAILS_TO_PENALIZE, TV_FAIL_PENALTY = 2, 25
 SPANISH_LANGS = {"spa", "es", "esp", "spanish", "español", "espanol", "cas", "lat"}
 GOOD_KBPS = ((1080, 6000), (720, 4000), (1, 2500))
 ESPN_MAX_WIDTH, ESPN_MAX_HEIGHT, ESPN_MIN_FPS = 1280, 720, 59
@@ -220,8 +228,29 @@ def sports_points(value: dict) -> float:
     return 0.0
 
 
-def open_penalty(value: dict) -> float:
-    opening = value.get("abre_ms")
+def tv_stats(tv: dict | None) -> tuple[int, int, int | None]:
+    """(aperturas, fallas, ms promedio hasta la imagen) de los días guardados del informe de la TV."""
+    opened = failed = ms_total = 0
+    for value in ((tv or {}).get("dias") or {}).values():
+        count = int(value.get("abre") or 0)
+        opened += count
+        failed += int(value.get("falla") or 0)
+        ms_total += int(value.get("ms") or 0) * count
+    return opened, failed, (round(ms_total / opened) if opened else None)
+
+
+def opens_on_tv(tv: dict | None) -> bool:
+    return tv_stats(tv)[0] > 0
+
+
+def fails_on_tv(tv: dict | None) -> bool:
+    opened, failed, _ = tv_stats(tv)
+    return opened == 0 and failed >= TV_FAILS_TO_PENALIZE
+
+
+def open_penalty(value: dict, tv: dict | None = None) -> float:
+    tv_ms = tv_stats(tv)[2]
+    opening = tv_ms if tv_ms is not None else value.get("abre_ms")
     if not isinstance(opening, (int, float)):
         return 0.0
     return next((points for limit, points in OPEN_PENALTIES if opening > limit), 0.0)
@@ -235,7 +264,7 @@ def lacks_spanish(value: dict) -> bool:
 
 
 def score(quality: dict | None, url: str | None = None, hosts: frozenset[str] = frozenset(),
-          sports: bool = False) -> float | None:
+          sports: bool = False, tv: dict | None = None) -> float | None:
     """Estabilidad y calidad con el mismo peso, más AC3 y los ajustes de 2026-12-13 (Deportes,
     apertura, audio sin español); None si no hay medición útil."""
     value = effective(quality)
@@ -247,7 +276,9 @@ def score(quality: dict | None, url: str | None = None, hosts: frozenset[str] = 
         weight = 0.25 if isinstance((value.get("visual") or {}).get("score"), (int, float)) else 0.4
         quality_part = max(0.0, min(100.0, quality_part + weight * sports_points(value)))
     points = (stability_points(quality) + quality_part) / 2
-    points -= open_penalty(value)
+    points -= open_penalty(value, tv)
+    if fails_on_tv(tv):
+        points -= TV_FAIL_PENALTY
     if lacks_spanish(value):
         points -= NO_SPANISH_PENALTY
     if value.get("ac3"):
@@ -258,14 +289,22 @@ def score(quality: dict | None, url: str | None = None, hosts: frozenset[str] = 
 
 
 def rank_key(quality: dict | None, url: str | None = None, hosts: frozenset[str] = frozenset(),
-             sports: bool = False) -> tuple:
-    """Orden de las copias: puntaje; lo que no abre (dos veces seguidas) al final."""
-    points = score(quality, url, hosts, sports)
-    return (0,) if points is None else (1, points)
+             sports: bool = False, tv: dict | None = None) -> tuple:
+    """Orden de las copias: puntaje; lo que GitHub no abre pero sí la TV, después; lo que no abre
+    en ninguna parte (dos veces seguidas en GitHub), al final."""
+    points = score(quality, url, hosts, sports, tv)
+    if points is not None:
+        return (1, points)
+    return (0.5, tv_stats(tv)[0]) if opens_on_tv(tv) else (0,)
 
 
 def copy_key(hosts: frozenset[str], sports: bool = False):
-    return lambda copy: rank_key(copy.get("quality"), copy.get("url"), hosts, sports)
+    return lambda copy: rank_key(copy.get("quality"), copy.get("url"), hosts, sports, copy.get("tv"))
+
+
+def usable(copy: dict) -> bool:
+    """Abre en GitHub (o abrió hace poco) o en la TV."""
+    return bool(effective(copy.get("quality"))) or opens_on_tv(copy.get("tv"))
 
 
 def is_sports(entry: dict) -> bool:
@@ -276,12 +315,12 @@ def diversify(copies: list, avoid_host: str = "") -> list:
     """Reparte por servidor las copias que abren, ya ordenadas por puntaje: cada una es la mejor
     que queda en otro servidor que la anterior (la primera, distinto de la principal). Si solo
     quedan del mismo servidor, siguen en su orden. Las que no abren quedan al final como estaban."""
-    usable = [copy for copy in copies if effective(copy.get("quality"))]
-    rest = [copy for copy in copies if not effective(copy.get("quality"))]
+    working = [copy for copy in copies if usable(copy)]
+    rest = [copy for copy in copies if not usable(copy)]
     ordered, last = [], (avoid_host or "").casefold()
-    while usable:
-        pick = next((copy for copy in usable if host_of(copy.get("url")) != last), usable[0])
-        usable.remove(pick)
+    while working:
+        pick = next((copy for copy in working if host_of(copy.get("url")) != last), working[0])
+        working.remove(pick)
         ordered.append(pick)
         last = host_of(pick.get("url"))
     return ordered + rest
@@ -428,8 +467,8 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str,
     best = max((copy for copy in copies
                 if (copy.get("quality") or {}).get("ok") and is_persistable_url(copy.get("url"))),
                key=copy_key(hosts, sports), default=None)
-    if not best or not beats(score(best["quality"], best["url"], hosts, sports),
-                             score(reference, principal_url, hosts, sports)):
+    if not best or not beats(score(best["quality"], best["url"], hosts, sports, best.get("tv")),
+                             score(reference, principal_url, hosts, sports, entry.get("principal_tv"))):
         entry.pop("candidata", None)
         return None
 
@@ -487,7 +526,7 @@ def move_dead_copies(entry: dict, measured_at: str) -> tuple[int, int]:
     out = []
     for copy in copies:
         if (days_without_signal(copy.get("quality"), measured_at) >= DEAD_DAYS
-                and opened_from_here(copy.get("quality"))):
+                and opened_from_here(copy.get("quality")) and not opens_on_tv(copy.get("tv"))):
             out.append((copy, TRASH_NO_SIGNAL))
         elif not allowed(entry, copy.get("quality")):
             out.append((copy, TRASH_ESPN))

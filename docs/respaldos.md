@@ -96,3 +96,13 @@
 - **1080i** vale 88 puntos de alto (1080p 100, 720p 80). En Deportes y ESPN, ≥ 50 fps suman 10 puntos de alto y
   < 30 fps restan 10.
 - **Audio** (`audio_langs`): si las pistas traen idioma y ninguna es español, −15 puntos.
+
+## Informe de la TV (2026-12-13, «Haz solo la primera»)
+
+- VibeM3U 0.7.04+ (`SignalReports`): por día y por URL directa pública (sin token, no local), cuántas veces abrió
+  y falló cada versión en la TV, ms promedio hasta la imagen y cortes. Una vez al día, si la TV está vinculada a
+  GitHub, sube los días cerrados a `data/tv-reports/` (repo público: solo conteos por día, sin horas ni datos de la TV).
+- `tv-reports.yml` → `scripts/apply_tv_reports.py`: empareja cada URL con la principal publicada o una copia de
+  `backups.json`, guarda `principal_tv` / `tv` (`dias`, últimas 7 fechas) y borra los informes.
+- Ranking: lo que abrió en la TV no va a la papelera ni al final aunque GitHub no lo abra; lo que en la TV solo
+  falló (≥ 2, ninguna apertura) pierde 25 puntos; el tiempo hasta la imagen de la TV reemplaza al de GitHub.
