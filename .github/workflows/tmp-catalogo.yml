@@ -1,0 +1,32 @@
+name: Temporal - fichas nuevas en el catálogo
+on:
+  push:
+    branches: [claude/project-thread-jnravz]
+    paths: [".github/workflows/tmp-catalogo.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: m3u-publisher
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python datos_release.py pull
+      - run: grep -c '^#EXTINF' channel-catalog.m3u
+      - run: python .github/tmp-catalogo/plan.py . catalog .github/tmp-catalogo/nuevas.json
+      - run: |
+          for id in b52e1a7f76aa31bc38c1ea43 96b43251fbbb4641637f9067 b9ff7cc0774ed060172486fd f0d777fe01b541337da338ac ec728b6fb3c48e1626ba8bdb a951c74df2827d37b775211e; do
+            grep -c "tvg-id=\"PublicDirect.$id\"" channel-catalog.m3u
+          done
+      - run: python datos_release.py push channel-catalog.m3u
+      - run: |
+          sleep 10
+          curl -sL "https://github.com/${{ github.repository }}/releases/download/datos/channel-catalog.m3u" | grep -c 'PublicDirect.b52e1a7f76aa31bc38c1ea43'
