@@ -454,14 +454,23 @@ RESOLVER_ATTRIBUTE_NAMES = (
 # lista («es de la instancia free, no veo la necesidad de dejarlo como secreto») para que ninguna
 # TV tenga que pegarlo. Si Highfly lo bloquea, se saca otro en /configure y se cambia aquí.
 # 2026-12-05: el usuario pasó un código nuevo (también en las M3U, overrides y resolver-catalog).
+# 2026-12-13: Highfly bloqueó ese código (papacito entrega en bucle el video «This stream could
+# not be verified»), muy probablemente porque el runner lo usaba cada 30 min desde IP de GitHub y
+# además se publicaban URL firmadas con él. Código nuevo SOLO para las TV.
 HIGHFLY_MANIFEST_URL = (
+    "https://sports.highfly.to/"
+    "5f7381e4-5b0f-428a-83a9-7763f625e321.58af5eec92638265/manifest.json"
+)
+# El runner NUNCA pregunta con el código de las TV: usa el código viejo ya bloqueado, que sigue
+# respondiendo la API (hojas, «Unavailable», bloqueo Premium) aunque papacito no dé la señal.
+HIGHFLY_RUNNER_MANIFEST_URL = (
     "https://sports.highfly.to/"
     "2b4b3dc8-18d2-422f-a9f4-844792cb8017.654e49a7cde18e6d/manifest.json"
 )
-# Señal de cada hoja, preguntada con el código del usuario (2026-12-05): la API pública
+# Señal de cada hoja, preguntada con un código (2026-12-05): la API pública
 # (sin código) responde «Please reinstall the addon» y hacía ver todo «sin señal».
 HIGHFLY_STREAM_API_TEMPLATE = (
-    HIGHFLY_MANIFEST_URL.rsplit("/", 1)[0] + "/stream/sport/leaf:{slug}.json"
+    HIGHFLY_RUNNER_MANIFEST_URL.rsplit("/", 1)[0] + "/stream/sport/leaf:{slug}.json"
 )
 # El manifiesto público sigue respondiendo y sirve solo para saber si el servicio está arriba.
 HIGHFLY_PUBLIC_MANIFEST_URL = "https://sports.highfly.to/manifest.json"
@@ -5624,6 +5633,18 @@ def highfly_fallback_url(slug: str) -> str:
     if not HIGHFLY_LEAF_ID_PATTERN.fullmatch(f"leaf:{slug}"):
         raise ValueError("slug Highfly invalido")
     return f"https://papacito.cfd/m3u/{slug}/live.m3u8"
+
+
+def public_playlist_url(url: str) -> str:
+    """Quita la firma ``ft`` de un enlace Highfly antes de escribirlo en una M3U pública.
+
+    La firma va atada a la IP del runner y al código del addon: publicarla no le sirve a
+    ninguna TV y deja el código expuesto. La app vuelve a resolver la hoja al reproducir.
+    """
+    parsed = urlparse(url)
+    if (parsed.hostname or "").lower() in HIGHFLY_STREAM_ALLOWED_HOSTS and parsed.query:
+        return parsed._replace(query="", fragment="").geturl()
+    return url
 
 
 def is_highfly_leaf_url(url: str) -> bool:
@@ -12306,7 +12327,7 @@ def main() -> int:
         if outcome.check_result is not None:
             results_by_name[channel.name] = outcome.check_result
         if outcome.changed and outcome.resolved_url:
-            lines[channel.url_line] = outcome.resolved_url
+            lines[channel.url_line] = public_playlist_url(outcome.resolved_url)
             refreshed_channels.append(channel.name)
 
     highfly_variant_changed = sync_highfly_runtime_fallbacks(lines)

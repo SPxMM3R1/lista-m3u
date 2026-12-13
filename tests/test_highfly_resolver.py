@@ -349,3 +349,20 @@ class HighflyResolverTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HighflyPublicUrlTests(unittest.TestCase):
+    def test_signed_highfly_url_is_published_without_token(self):
+        url = "https://papacito.cfd/m3u/now-sky-sports-tennis/live.m3u8?ft=abc.def.ghi"
+        self.assertEqual(
+            update_m3u.public_playlist_url(url),
+            "https://papacito.cfd/m3u/now-sky-sports-tennis/live.m3u8",
+        )
+
+    def test_other_hosts_keep_their_query(self):
+        url = "https://example.com/live.m3u8?token=1"
+        self.assertEqual(update_m3u.public_playlist_url(url), url)
+
+    def test_runner_never_uses_tv_code(self):
+        tv_code = update_m3u.HIGHFLY_MANIFEST_URL.rsplit("/", 2)[1]
+        self.assertNotIn(tv_code, update_m3u.HIGHFLY_STREAM_API_TEMPLATE)

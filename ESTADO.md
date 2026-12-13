@@ -32,7 +32,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits sigue en Lista 1.
   XITE Rock x Metal fue a papelera desde la app (2026-12-12).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública
-  retirada); Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (Premium se
+  retirada); Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL` (cambiado el
+  2026-12-13: el anterior quedó bloqueado; el runner usa ese viejo y no el de las TV; Premium se
   pega en cada TV). Nauta y M6Foot no existen.
 - La app lee `data/app-layout.json` (activas y ocultas); el layout completo tiene ~16.000
   filas casi todas borradas, `order` 1..N sin repetir.
