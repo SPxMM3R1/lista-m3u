@@ -9,16 +9,15 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git: los escritores ya no commitean esos archivos y
   `datos-generados.yml` sube el snapshot; ya no hay copias en git.
-- **Lista 1**: 121 canales sin huecos (5 TvVoo, clave en `orders`); nombre sin coletilla de
-  país salvo ESPN Premium Chile/Argentina. 2026-12-13: 20 señales distintas de Lista 2
-  tras su canal («B/C/D», «Dual», «Norte», CNN en Español; las del bloque de nuevas con ficha
-  nueva en el catálogo) y 77 clones a `backups.json` (`contracts/*-20261213.json`). Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales,
+- **Lista 1**: 108 canales sin huecos (5 TvVoo, clave en `orders`); nombre sin coletilla de
+  país salvo ESPN Premium Chile/Argentina. 2026-12-13: clones de Lista 2 y B/C/D de ESPN 2,
+  Universal TV y Cartoon Network a `backups.json`; CNN en Español oficial (guía CO1 y Claro). Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales,
   Internacional, Deportes, Cine, Series, Documentales, Infantil, Música, Adultos; español
   primero en cada grupo. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho: logo propio, guía
   EPGShare US2, evento como título por `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT
   Sports Premium; luego Sky, TNT Sports, DAZN F1, Eurosport y Red Bull.
-- **Lista 2**: A–Z con calidad, logo de la familia ESPN; desde 2026-12-13 incluye 44 señales
-  FX de la papelera sin probar (`docs/decisiones-por-canal.md`).
+- **Lista 2**: A–Z con calidad, logo de la familia ESPN; incluye señales FX de la
+  papelera (2026-12-13) (`docs/decisiones-por-canal.md`).
   Bloque TvVoo apagado (`docs/tvvoo.md`). Señales nuevas de paneles (sin ZX/Z/IXP, ya en
   Lista 1) en `data/lista2-nuevas.m3u`, al final con `x-vibem3u-block="nuevas"` (los
   publicadores las conservan; la papelera de la app las pasa a
@@ -30,7 +29,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   (+AC3), promedio 4 días. Gana (+10) en 2 fechas, salvo a mano. Papelera: 7
   días sin abrir si abrió alguna vez desde GitHub, ESPN fuera de 720p60 (`docs/respaldos.md`).
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits sigue en Lista 1.
-  XITE Rock x Metal fue a papelera desde la app (2026-12-12).
+  Rock x Metal en papelera (app).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública
   retirada); Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL`. El runner
   ya no consulta la señal Highfly: la app la consulta al abrir el canal (Premium se pega en cada TV). Nauta y M6Foot no existen.
