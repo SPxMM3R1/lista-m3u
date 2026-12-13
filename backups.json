@@ -2047,7 +2047,7 @@
         "source": "claro-guia",
         "source_id": "claro:chile:907763"
       },
-      "verified": "2026-10-25 (2.ª búsqueda): ESPN 3 HD [IP 45.173.231.22] · señal 2 misma señal por audio (0.972); 2026-10-25 (2.ª búsqueda): ESPN 3 [IP 38.87.224.19] misma señal por audio (0.801); 2026-10-25: ESPN 3 HD [IP 181.78.211.244] audio dudoso (0.578), respaldo por decisión del usuario; 2026-10-25: ESPN 3 HD [IP 190.60.46.228] audio dudoso (0.522), respaldo por decisión del usuario; 2026-10-25: ESPN 3 HD [IP 181.224.200.5] audio dudoso (0.516), respaldo por decisión del usuario; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.",
+      "verified": "2026-10-25 (2.ª búsqueda): ESPN 3 HD [IP 45.173.231.22] · señal 2 misma señal por audio (0.972); 2026-10-25 (2.ª búsqueda): ESPN 3 [IP 38.87.224.19] misma señal por audio (0.801); 2026-10-25: ESPN 3 HD [IP 181.78.211.244] audio dudoso (0.578), respaldo por decisión del usuario; 2026-10-25: ESPN 3 HD [IP 190.60.46.228] audio dudoso (0.522), respaldo por decisión del usuario; 2026-10-25: ESPN 3 HD [IP 181.224.200.5] audio dudoso (0.516), respaldo por decisión del usuario; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): ESPN 3 [IP 38.134.250.110] misma señal por audio en español medido desde Chile (audio tramo continuo de 101 s 0,96).",
       "backups": [
         {
           "tvg_id": "PublicDirect.01a707099056fe8688ce5d0b",
@@ -2569,6 +2569,20 @@
               "cortes": 0,
               "errores": 0
             }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.b012cef742d548680a5d702f",
+          "display_name": "ESPN 3",
+          "source_name": "ESPN 3 [IP 38.134.250.110]",
+          "from_list": "Lista 2",
+          "from_number": 6,
+          "group": "Deportes",
+          "logo": "logos/espn-3.png",
+          "url": "http://38.134.250.110:8000/play/a015/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:chile:907763"
           }
         }
       ],
@@ -3991,7 +4005,7 @@
         "source": "claro-guia",
         "source_id": "claro:chile:793440"
       },
-      "verified": "2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 190.61.90.17] misma señal por audio (0.878); 2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 181.78.197.59] misma señal por audio (0.628); 2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 72.1.184.5] misma señal por audio (0.843); 2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 181.119.177.253] misma señal por audio (0.998); 2026-10-25 (2.ª búsqueda): ESPN-6HD [IP 167.249.23.102] misma señal por audio (0.93); 2026-10-25: ESPN 6 [IP 38.134.250.110] audio dudoso (0.483), respaldo por decisión del usuario; 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (tercera ronda, «Da otra pasada de búsqueda de clones»; regla: «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261103c); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 [IP 181.78.106.127] misma señal por fotograma simultáneo y audio en español (audio 0.71).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 [IP 181.119.177.253] misma señal por fotograma simultáneo y audio en español (audio 0.75).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 [IP 187.245.231.226] misma señal por fotograma simultáneo y audio en español (audio 0.74).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 4k [IP 138.59.177.78] misma señal por fotograma simultáneo y audio en español (audio 0.74).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6HD [IP 181.224.200.5] misma señal por fotograma simultáneo y audio en español (audio 0.83).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6HD [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.76).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6HD [IP 190.108.91.206] misma señal por fotograma simultáneo y audio en español (audio 0.89).",
+      "verified": "2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 190.61.90.17] misma señal por audio (0.878); 2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 181.78.197.59] misma señal por audio (0.628); 2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 72.1.184.5] misma señal por audio (0.843); 2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 181.119.177.253] misma señal por audio (0.998); 2026-10-25 (2.ª búsqueda): ESPN-6HD [IP 167.249.23.102] misma señal por audio (0.93); 2026-10-25: ESPN 6 [IP 38.134.250.110] audio dudoso (0.483), respaldo por decisión del usuario; 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (tercera ronda, «Da otra pasada de búsqueda de clones»; regla: «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261103c); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 [IP 181.78.106.127] misma señal por fotograma simultáneo y audio en español (audio 0.71).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 [IP 181.119.177.253] misma señal por fotograma simultáneo y audio en español (audio 0.75).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 [IP 187.245.231.226] misma señal por fotograma simultáneo y audio en español (audio 0.74).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 4k [IP 138.59.177.78] misma señal por fotograma simultáneo y audio en español (audio 0.74).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6HD [IP 181.224.200.5] misma señal por fotograma simultáneo y audio en español (audio 0.83).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6HD [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.76).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6HD [IP 190.108.91.206] misma señal por fotograma simultáneo y audio en español (audio 0.89).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): ESPN 6 [IP 45.171.64.30] misma señal por audio en español medido desde Chile (audio 0,80; tramos 0,80 y 0,95).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): ESPN 6HD [IP 190.108.83.69] misma señal por audio en español medido desde Chile (audio 0,72; tramos 0,90 y 0,97).",
       "backups": [
         {
           "tvg_id": "PublicDirect.653d7e741c58b405a643122c",
@@ -4472,6 +4486,20 @@
             "source": "claro-guia",
             "source_id": "claro:chile:793440"
           }
+        },
+        {
+          "tvg_id": "PublicDirect.68696bca1787ea6c42d08166",
+          "display_name": "ESPN 6",
+          "source_name": "ESPN 6 [IP 45.171.64.30]",
+          "from_list": "Lista 2",
+          "from_number": 7,
+          "group": "Deportes",
+          "logo": "logos/espn-6.png",
+          "url": "http://45.171.64.30:6060/play/a05n/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:chile:793440"
+          }
         }
       ],
       "principal_quality": {
@@ -4673,7 +4701,7 @@
         "source": "claro-guia",
         "source_id": "claro:paraguay:953254"
       },
-      "verified": "Captura 2026-10-24 (2.ª): mismo partido Charlton 1-2 Norwich, min 73, logo ESPN 7 en 7 copias.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 7 [IP 177.234.218.66] misma señal por fotograma simultáneo y audio en español (audio 0.78).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 7HD [IP 190.108.83.69] misma señal por fotograma simultáneo y audio en español (audio 0.80).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 7HD [IP 190.108.91.206] misma señal por fotograma simultáneo y audio en español (audio 0.83).",
+      "verified": "Captura 2026-10-24 (2.ª): mismo partido Charlton 1-2 Norwich, min 73, logo ESPN 7 en 7 copias.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 7 [IP 177.234.218.66] misma señal por fotograma simultáneo y audio en español (audio 0.78).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 7HD [IP 190.108.83.69] misma señal por fotograma simultáneo y audio en español (audio 0.80).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 7HD [IP 190.108.91.206] misma señal por fotograma simultáneo y audio en español (audio 0.83).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): ESPN 7 [IP 181.78.12.119] misma señal por audio en español medido desde Chile (audio 0,70).",
       "backups": [
         {
           "tvg_id": "PublicDirect.846158e9de0c9b067fc3a8fe",
@@ -5025,6 +5053,20 @@
           "group": "Deportes",
           "logo": "logos/espn-7.png",
           "url": "http://177.234.218.66:8084/play/a00h/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:paraguay:953254"
+          }
+        },
+        {
+          "tvg_id": "ESPN6.co@Direct181",
+          "display_name": "ESPN 7",
+          "source_name": "ESPN 7 [IP 181.78.12.119]",
+          "from_list": "Lista 2",
+          "from_number": 10,
+          "group": "Deportes",
+          "logo": "logos/espn-7.png",
+          "url": "http://181.78.12.119:16123/play/ch20/index.m3u8",
           "guide": {
             "source": "claro-guia",
             "source_id": "claro:paraguay:953254"
@@ -5508,7 +5550,7 @@
         "source": "tecnocentro",
         "source_id": "LCH546"
       },
-      "verified": "2026-10-25: TNT Sports Premiun HD [IP 190.108.83.69] respaldo por pedido del usuario (237 de Lista 2), sin prueba de audio.; 2026-10-25: TNT Sports Premium SD [IP 45.173.231.22] respaldo por pedido del usuario (269 de Lista 2, en el 265 al momento del cambio), sin prueba de audio. | 2026-10-28: detector de clones sobre toda Lista 2; pasan solo copias estables (abren al primer intento y graban 60 s), misma resolución y fps que la de Lista 1, audio igual (correlación 731 0,687).; 2026-11-03 (tercera ronda, «Da otra pasada de búsqueda de clones»; regla: «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261103c); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (pedido del usuario «Prueba esas 2 ahora» → «Okas hazlo»): 30 s a ritmo real al mismo tiempo: IP 190.60.46.228 fluida y limpia (1080i, ~1,5–2,2 Mbps); IP 190.108.91.206 trabada (119 cuadros en 30 s) y con imagen rota. La primera pasa a principal; la segunda queda primera en los respaldos.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): TNT Sports Premiun HD [IP 190.108.83.69] misma señal por fotograma simultáneo y audio en español (audio 1.00).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): TNT Sports Premiun HD [IP 190.108.91.206] misma señal por fotograma simultáneo y audio en español (audio 1.00).",
+      "verified": "2026-10-25: TNT Sports Premiun HD [IP 190.108.83.69] respaldo por pedido del usuario (237 de Lista 2), sin prueba de audio.; 2026-10-25: TNT Sports Premium SD [IP 45.173.231.22] respaldo por pedido del usuario (269 de Lista 2, en el 265 al momento del cambio), sin prueba de audio. | 2026-10-28: detector de clones sobre toda Lista 2; pasan solo copias estables (abren al primer intento y graban 60 s), misma resolución y fps que la de Lista 1, audio igual (correlación 731 0,687).; 2026-11-03 (tercera ronda, «Da otra pasada de búsqueda de clones»; regla: «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261103c); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (pedido del usuario «Prueba esas 2 ahora» → «Okas hazlo»): 30 s a ritmo real al mismo tiempo: IP 190.60.46.228 fluida y limpia (1080i, ~1,5–2,2 Mbps); IP 190.108.91.206 trabada (119 cuadros en 30 s) y con imagen rota. La primera pasa a principal; la segunda queda primera en los respaldos.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): TNT Sports Premiun HD [IP 190.108.83.69] misma señal por fotograma simultáneo y audio en español (audio 1.00).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): TNT Sports Premiun HD [IP 190.108.91.206] misma señal por fotograma simultáneo y audio en español (audio 1.00).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): TNT Sports Premiun HD [IP 200.7.99.59] misma señal por audio en español medido desde Chile (audio 0,63 y fotograma idéntico).",
       "backups": [
         {
           "tvg_id": "PublicDirect.b5751130732e4a7c272ee53d",
@@ -14155,7 +14197,7 @@
         "source": "co1",
         "source_id": "GOLDEN.HD.co"
       },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (pedido del usuario «¿Por qué los Golden no los pusiste como backup del Golden que ya está en la lista 1? Si yo los veo transmitiendo lo mismo»): fotogramas simultáneos con la misma película (Forrest Gump en Golden; misma escena en Golden Edge); las capturas de 40 s no llegaban a 0,85 por imagen oscura y quieta.",
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (pedido del usuario «¿Por qué los Golden no los pusiste como backup del Golden que ya está en la lista 1? Si yo los veo transmitiendo lo mismo»): fotogramas simultáneos con la misma película (Forrest Gump en Golden; misma escena en Golden Edge); las capturas de 40 s no llegaban a 0,85 por imagen oscura y quieta.; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - GOLDEN HD [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,70; tramos 0,98-1,0).",
       "backups": [
         {
           "tvg_id": "PublicDirect.e93d9df92d6b959495a0b810",
@@ -14824,7 +14866,7 @@
         "source": "uy1",
         "source_id": "GOLDEN.EDGE.HD.uy"
       },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (pedido del usuario «¿Por qué los Golden no los pusiste como backup del Golden que ya está en la lista 1? Si yo los veo transmitiendo lo mismo»): fotogramas simultáneos con la misma película (Forrest Gump en Golden; misma escena en Golden Edge); las capturas de 40 s no llegaban a 0,85 por imagen oscura y quieta.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (pedido del usuario «¿Por qué los Golden no los pusiste como backup del Golden que ya está en la lista 1? Si yo los veo transmitiendo lo mismo»): fotogramas simultáneos con la misma película (Forrest Gump en Golden; misma escena en Golden Edge); las capturas de 40 s no llegaban a 0,85 por imagen oscura y quieta.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - GOLDEN EDGE HD [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,65; tramos 0,97-0,98).",
       "backups": [
         {
           "tvg_id": "PublicDirect.876e0605afb2c221254832b4",
@@ -19035,7 +19077,7 @@
         "source": "claro-guia",
         "source_id": "claro:chile:1030254"
       },
-      "verified": "Captura 2026-10-24: mismo programa (Blue Bloods) y logo USA en las 6 copias.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): @DIG - USA HD [IP 181.78.14.26] misma señal por fotograma simultáneo y audio en español (audio 0.72).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): SRT USA [IP 181.78.12.119] misma señal por fotograma simultáneo y audio en español (audio 1.00).",
+      "verified": "Captura 2026-10-24: mismo programa (Blue Bloods) y logo USA en las 6 copias.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): @DIG - USA HD [IP 181.78.14.26] misma señal por fotograma simultáneo y audio en español (audio 0.72).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): SRT USA [IP 181.78.12.119] misma señal por fotograma simultáneo y audio en español (audio 1.00).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - USA HD IN [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,62; tramos 0,93-1,0).",
       "backups": [
         {
           "tvg_id": "PublicDirect.cb6b043f6cbeea7c9ec9fe1c",
@@ -23839,7 +23881,7 @@
         "source": "co1",
         "source_id": "NAT.GEO.co"
       },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden. 2026-11-15 (pedido del usuario «¿Por qué los Natgeo no están como backups entre ellos?», aplicado con «aplícalas»): fotogramas simultáneos del 2026-11-14 muestran que los 4 National Geographic de Lista 2 son la misma señal con segundos de desfase; se suman como respaldos f753ad9e, 8a5d0371 y 956ee9e1 con sus copias. Principal: 200.7.99.59 (1080p 59,94, AC3).",
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden. 2026-11-15 (pedido del usuario «¿Por qué los Natgeo no están como backups entre ellos?», aplicado con «aplícalas»): fotogramas simultáneos del 2026-11-14 muestran que los 4 National Geographic de Lista 2 son la misma señal con segundos de desfase; se suman como respaldos f753ad9e, 8a5d0371 y 956ee9e1 con sus copias. Principal: 200.7.99.59 (1080p 59,94, AC3).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - NATGEO HD [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,64; tramo 0,98).",
       "backups": [
         {
           "tvg_id": "PublicDirect.04af4fb36023746d7905e70c",
@@ -24813,7 +24855,7 @@
         "source": "claro-guia",
         "source_id": "claro:colombia:927653"
       },
-      "verified": "2026-10-25 (2.ª búsqueda): History HD [IP 181.119.177.253] · señal 2 misma señal por audio (0.931); 2026-10-25 (2.ª búsqueda): History HD [IP 45.171.64.30] misma señal por audio (0.912); 2026-10-25 (2.ª búsqueda): History HD [IP 72.1.184.5] misma señal por audio (0.979); 2026-10-25 (2.ª búsqueda): History HD [IP 181.78.197.59] misma señal por audio (0.679); 2026-10-25 (2.ª búsqueda): History HD [IP 181.119.177.253] misma señal por audio (0.647); 2026-10-25: HISTORY-IXP [IP 138.59.177.78] audio dudoso (0.55), respaldo por decisión del usuario; 2026-10-27: copias de Lista 2 (582, 583, 590, 593, 594 y 595) pasan a respaldo por pedido del usuario (sin prueba de audio).; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): @DIG - HISTORY HD [IP 181.78.14.26] misma señal por fotograma simultáneo y audio en español (audio 1.00).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): SRT HISTORY [IP 181.78.12.119] misma señal por fotograma simultáneo y audio en español (audio 0.98).",
+      "verified": "2026-10-25 (2.ª búsqueda): History HD [IP 181.119.177.253] · señal 2 misma señal por audio (0.931); 2026-10-25 (2.ª búsqueda): History HD [IP 45.171.64.30] misma señal por audio (0.912); 2026-10-25 (2.ª búsqueda): History HD [IP 72.1.184.5] misma señal por audio (0.979); 2026-10-25 (2.ª búsqueda): History HD [IP 181.78.197.59] misma señal por audio (0.679); 2026-10-25 (2.ª búsqueda): History HD [IP 181.119.177.253] misma señal por audio (0.647); 2026-10-25: HISTORY-IXP [IP 138.59.177.78] audio dudoso (0.55), respaldo por decisión del usuario; 2026-10-27: copias de Lista 2 (582, 583, 590, 593, 594 y 595) pasan a respaldo por pedido del usuario (sin prueba de audio).; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): @DIG - HISTORY HD [IP 181.78.14.26] misma señal por fotograma simultáneo y audio en español (audio 1.00).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): SRT HISTORY [IP 181.78.12.119] misma señal por fotograma simultáneo y audio en español (audio 0.98).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): HISTORY 1 (PRINCIPAL) [IP 181.78.8.199] misma señal por audio en español medido desde Chile (audio 0,998).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): HISTORY1 [IP 181.78.8.199] misma señal por audio en español medido desde Chile (audio 1,0).",
       "backups": [
         {
           "tvg_id": "PublicDirect.d8019e295311857b84d26f70",
@@ -25480,6 +25522,34 @@
             "source": "claro-guia",
             "source_id": "claro:colombia:927653"
           }
+        },
+        {
+          "tvg_id": "Nuevo.bcdd79bf647e877e",
+          "display_name": "History Channel",
+          "source_name": "HISTORY 1 (PRINCIPAL) [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 97,
+          "group": "Documentales, cultura, historia y naturaleza",
+          "logo": "logos/catalogue/history-channel-lam.png",
+          "url": "http://181.78.8.199:8000/play/a0k3/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:927653"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.409ce88faab54078",
+          "display_name": "History Channel",
+          "source_name": "HISTORY1 [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 98,
+          "group": "Documentales, cultura, historia y naturaleza",
+          "logo": "logos/catalogue/history-channel-lam.png",
+          "url": "http://181.78.8.199:8000/play/a0an/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:927653"
+          }
         }
       ],
       "principal_quality": {
@@ -25526,7 +25596,7 @@
         "source": "claro-guia",
         "source_id": "claro:argentina:762263"
       },
-      "verified": "2026-10-25 (2.ª búsqueda): SRT H2 [IP 181.78.12.119] misma señal por audio (0.7); 2026-10-25 (2.ª búsqueda): @DIG - HISTORY 2 HD [IP 181.78.14.26] misma señal por audio (0.973); 2026-10-25: HISTORY 2-IXP [IP 138.59.177.78] audio dudoso (0.442), respaldo por decisión del usuario; 2026-10-27: copias de Lista 2 (600, 601 y 602) pasan a respaldo por pedido del usuario (sin prueba de audio).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): HISTORY2 INTERNO [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 1.00).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): SRT H2 [IP 181.78.12.119] misma señal por fotograma simultáneo y audio en español (audio 0.99).",
+      "verified": "2026-10-25 (2.ª búsqueda): SRT H2 [IP 181.78.12.119] misma señal por audio (0.7); 2026-10-25 (2.ª búsqueda): @DIG - HISTORY 2 HD [IP 181.78.14.26] misma señal por audio (0.973); 2026-10-25: HISTORY 2-IXP [IP 138.59.177.78] audio dudoso (0.442), respaldo por decisión del usuario; 2026-10-27: copias de Lista 2 (600, 601 y 602) pasan a respaldo por pedido del usuario (sin prueba de audio).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): HISTORY2 INTERNO [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 1.00).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): SRT H2 [IP 181.78.12.119] misma señal por fotograma simultáneo y audio en español (audio 0.99).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - HISTORY 2 HD [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio tramos 0,97-1,0 con el mismo desfase).",
       "backups": [
         {
           "tvg_id": "PublicDirect.884cc634ac5a76547d201cbb",
@@ -27072,7 +27142,7 @@
         "source": "claro-guia",
         "source_id": "claro:colombia:778863"
       },
-      "verified": "Captura 2026-10-24: logo Telehit y misma escena en 4 copias. Se excluyó 894661 (otro logo y otra imagen).",
+      "verified": "Captura 2026-10-24: logo Telehit y misma escena en 4 copias. Se excluyó 894661 (otro logo y otra imagen).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - TELEHIT [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,86; tramos 0,95-1,0).",
       "backups": [
         {
           "tvg_id": "PublicDirect.c2fbb4cca191466b22cac3cf",
@@ -27307,7 +27377,7 @@
         "source": "claro-guia",
         "source_id": "claro:guatemala:1413182"
       },
-      "verified": "Captura 2026-10-24: mismo logo Telehit Música; la escena de la copia es otra.; 2026-12-04: CANAL 43 Telehit [IP 45.5.118.152] respaldo de Telehit Música por pedido del usuario (186 de Lista 2 en el catálogo; el 183 de la TV), sin prueba de audio.",
+      "verified": "Captura 2026-10-24: mismo logo Telehit Música; la escena de la copia es otra.; 2026-12-04: CANAL 43 Telehit [IP 45.5.118.152] respaldo de Telehit Música por pedido del usuario (186 de Lista 2 en el catálogo; el 183 de la TV), sin prueba de audio.; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): CANAL 43 Telehit [IP 45.5.118.152] misma señal por audio en español medido desde Chile (audio 0,98).",
       "backups": [
         {
           "tvg_id": "PublicDirect.9be6822a5c250724d0894661",
@@ -29034,7 +29104,7 @@
         "source": "co1",
         "source_id": "Animal.Planet.co"
       },
-      "verified": "2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): Animal Planet HD AMAZONAS [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.98).",
+      "verified": "2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): Animal Planet HD AMAZONAS [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.98).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - ANIMAL PLANET HD [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,65; tramos 0,86-0,98).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): CANAL 52 Animal Planet HD [IP 45.5.118.152] misma señal por audio en español medido desde Chile (audio 0,99).",
       "backups": [
         {
           "tvg_id": "Nuevo.524f7273f08148a5",
@@ -29045,6 +29115,34 @@
           "group": "Documentales",
           "logo": "logos/lista2/13eaac796ca0.png",
           "url": "http://181.78.8.199:8000/play/a06w/index.m3u8",
+          "guide": {
+            "source": "co1",
+            "source_id": "Animal.Planet.co"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.93197bdea9346ed6",
+          "display_name": "Animal Planet",
+          "source_name": "@DIG - ANIMAL PLANET HD [IP 181.78.14.26]",
+          "from_list": "Lista 2",
+          "from_number": 61,
+          "group": "Documentales",
+          "logo": "logos/lista2/13eaac796ca0.png",
+          "url": "http://181.78.14.26:4000/play/a02l/index.m3u8",
+          "guide": {
+            "source": "co1",
+            "source_id": "Animal.Planet.co"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.8bfb2e38af2c09e3",
+          "display_name": "Animal Planet",
+          "source_name": "CANAL 52 Animal Planet HD [IP 45.5.118.152]",
+          "from_list": "Lista 2",
+          "from_number": 79,
+          "group": "Documentales",
+          "logo": "logos/lista2/13eaac796ca0.png",
+          "url": "http://45.5.118.152:8000/play/a09l/index.m3u8",
           "guide": {
             "source": "co1",
             "source_id": "Animal.Planet.co"
@@ -29157,7 +29255,7 @@
         "source": "uy1",
         "source_id": "TCM.uy"
       },
-      "verified": "2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
+      "verified": "2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - TCM HD [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,79; tramos 0,82-0,84).",
       "backups": [
         {
           "tvg_id": "IPTVOrg.TCMLatinAmerica.us-Chile",
@@ -32659,6 +32757,34 @@
               "cortes": 0,
               "errores": 0
             }
+          }
+        }
+      ]
+    },
+    "PublicDirect.ea6278a3b9f88ecd64a19d76": {
+      "display_name": "Discovery Home & Health",
+      "list": "Lista 1",
+      "number": 114,
+      "group": "Documentales",
+      "source_name": "Discovery Home & Health [IP 177.234.218.66]",
+      "guide": {
+        "source": "co1",
+        "source_id": "Discovery.H&H.co"
+      },
+      "verified": "2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - DISCOVERY H&H [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,79; tramos 0,996-1,0).",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.6f2f492171886bf4",
+          "display_name": "Discovery Home & Health",
+          "source_name": "@DIG - DISCOVERY H&H [IP 181.78.14.26]",
+          "from_list": "Lista 2",
+          "from_number": 65,
+          "group": "Documentales",
+          "logo": "logos/lista2/6b09d2171545.png",
+          "url": "http://181.78.14.26:4000/play/a02u/index.m3u8",
+          "guide": {
+            "source": "co1",
+            "source_id": "Discovery.H&H.co"
           }
         }
       ]
