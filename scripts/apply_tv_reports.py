@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
-"""Suma a backups.json los informes de señales que sube la TV (VibeM3U 0.7.04, 2026-12-13).
+"""Suma los informes cifrados de la TV al resumen cifrado (VibeM3U 0.7.04, 2026-12-13).
 
-Pedido del usuario: «Haz solo la primera» (que la tele mida). GitHub mide los respaldos desde
-EE. UU. y muchos paneles solo abren desde Chile; la TV cuenta por día y por URL cuántas veces abrió
-cada versión, cuántas falló, cuánto tardó hasta la imagen y los cortes, y sube cada día cerrado a
-``data/tv-reports/<día>-<sufijo>.json``. Este script:
+Pedidos del usuario: «Haz solo la primera» (que la tele mida) y «Haz que la info vaya
+encriptada». La TV cuenta por día y por URL cuántas veces abrió cada versión, cuántas falló, ms
+hasta la imagen y cortes; cifra el día cerrado con la llave pública y lo sube a
+``data/tv-reports/<al azar>.json``. Este script (en Actions, con ``TV_REPORTS_PRIVATE_KEY``):
 
-- empareja cada URL con la principal publicada o con una copia (``backups`` o ``papelera``) de
-  ``backups.json``; las que no son de ningún canal con respaldos se ignoran;
-- guarda en la principal ``principal_tv`` y en la copia ``tv``: ``{"dias": {fecha: {abre, falla,
-  ms, cortes}}}`` con las últimas ``TV_DAYS`` fechas (dos TV o dos informes del mismo día se suman);
-- borra los informes procesados (``--keep`` los deja, para pruebas).
+- descifra los informes y el resumen ``data/tv-stats.enc.json``;
+- suma por URL (``{"urls": {url: {"dias": {fecha: {abre, falla, ms, cortes}}}}}``), deja las
+  últimas ``TV_DAYS`` fechas y solo URL de ``backups.json`` (principal publicada o copia);
+- vuelve a cifrar el resumen y borra los informes procesados.
 
-``tv`` vive fuera de ``quality`` porque la medición diaria reescribe ``quality`` entera. El
-ranking (``scripts/backup_ranking.py``) lo usa: lo que abre en la TV no va a la papelera aunque
-GitHub no lo abra, y lo que solo falla en la TV pierde puntos.
+Nada de esto queda en claro en el repo público: ``backups.json`` no lleva datos de la TV y el
+ranking los carga al vuelo (``load_tv_into``) en la medición diaria.
 
 Uso: python scripts/apply_tv_reports.py [--keep]
 """
@@ -29,9 +27,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import measure_backup_quality  # noqa: E402
+import tv_crypto  # noqa: E402
 
 REPORTS_DIR = ROOT / "data" / "tv-reports"
+STATS_PATH = ROOT / "data" / "tv-stats.enc.json"
 BACKUPS_PATH = ROOT / "backups.json"
 STREAMS_PATH = ROOT / "stream-overrides.json"
 TV_DAYS = 7
@@ -42,16 +41,13 @@ def read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def url_index(backups: dict, principal_urls: dict[str, str]) -> dict[str, tuple[str, dict | None]]:
-    """URL → (clave del canal, copia o None si es la principal)."""
-    index: dict[str, tuple[str, dict | None]] = {}
-    for key, entry in backups.get("channels", {}).items():
-        if principal_urls.get(key):
-            index.setdefault(principal_urls[key], (key, None))
+def known_urls(backups: dict, principal_urls: dict[str, str]) -> set[str]:
+    urls = {url for key, url in principal_urls.items() if key in backups.get("channels", {}) and url}
+    for entry in backups.get("channels", {}).values():
         for copy in entry.get("backups", []) + entry.get("papelera", []):
             if copy.get("url"):
-                index.setdefault(copy["url"], (key, copy))
-    return index
+                urls.add(copy["url"])
+    return urls
 
 
 def merge_day(target: dict, day: str, value: dict) -> None:
@@ -72,23 +68,54 @@ def merge_day(target: dict, day: str, value: dict) -> None:
         del days[old]
 
 
-def apply(backups: dict, reports: list[dict], principal_urls: dict[str, str]) -> int:
-    """Suma los informes; devuelve cuántas señales se emparejaron."""
-    index = url_index(backups, principal_urls)
+def apply(stats: dict, reports: list[dict], urls: set[str]) -> int:
+    """Suma los informes (ya descifrados) al resumen; devuelve cuántas señales sumó."""
+    table = stats.setdefault("urls", {})
     matched = 0
     for report in reports:
         day = str(report.get("fecha") or "")
         if not DAY.match(day):
             continue
         for url, value in (report.get("senales") or {}).items():
-            if not isinstance(value, dict) or url not in index:
-                continue
-            key, copy = index[url]
-            entry = backups["channels"][key]
-            target = copy.setdefault("tv", {}) if copy is not None else entry.setdefault("principal_tv", {})
-            merge_day(target, day, value)
-            matched += 1
+            if isinstance(value, dict) and url in urls:
+                merge_day(table.setdefault(url, {}), day, value)
+                matched += 1
+    # Lo que ya no es de ningún canal con respaldos se olvida.
+    for url in [url for url in table if url not in urls]:
+        del table[url]
     return matched
+
+
+def load_stats(private_pem: bytes) -> dict:
+    if not STATS_PATH.is_file():
+        return {"urls": {}}
+    return tv_crypto.decrypt(read_json(STATS_PATH), private_pem)
+
+
+def load_tv_into(backups: dict, principal_urls: dict[str, str], private_pem: bytes | None = None) -> int:
+    """Pone al vuelo `principal_tv` / `tv` en las entradas para el ranking (no se guardan:
+    `strip_tv` los quita antes de escribir backups.json). Sin llave o sin resumen, nada."""
+    private_pem = private_pem or tv_crypto.private_key_from_env()
+    if not private_pem or not STATS_PATH.is_file() or not tv_crypto.available():
+        return 0
+    table = load_stats(private_pem).get("urls", {})
+    count = 0
+    for key, entry in backups.get("channels", {}).items():
+        if principal_urls.get(key) in table:
+            entry["principal_tv"] = table[principal_urls[key]]
+            count += 1
+        for copy in entry.get("backups", []) + entry.get("papelera", []):
+            if copy.get("url") in table:
+                copy["tv"] = table[copy["url"]]
+                count += 1
+    return count
+
+
+def strip_tv(backups: dict) -> None:
+    for entry in backups.get("channels", {}).values():
+        entry.pop("principal_tv", None)
+        for copy in entry.get("backups", []) + entry.get("papelera", []):
+            copy.pop("tv", None)
 
 
 def main() -> int:
@@ -99,25 +126,27 @@ def main() -> int:
     if not files:
         print("Sin informes de la TV.")
         return 0
+    private_pem = tv_crypto.private_key_from_env()
+    if not private_pem:
+        print(f"Falta el secreto {tv_crypto.SECRET_ENV}: los informes esperan.")
+        return 1
+    import measure_backup_quality  # noqa: E402 (solo aquí: trae los medidores)
     reports = []
     for path in files:
         try:
-            reports.append(read_json(path))
-        except (OSError, ValueError):
-            print(f"  [--] {path.name}: no es JSON; se descarta")
+            reports.append(tv_crypto.decrypt(read_json(path), private_pem))
+        except Exception as error:  # noqa: BLE001 - un informe roto no frena los demás
+            print(f"  [--] {path.name}: no se pudo descifrar ({type(error).__name__}); se descarta")
     backups = read_json(BACKUPS_PATH)
     streams = read_json(STREAMS_PATH) if STREAMS_PATH.is_file() else {}
-    urls = measure_backup_quality.published_principal_urls(streams=streams)
-    matched = apply(backups, reports, urls)
-    backups.setdefault("fields", {})["principal_tv / backups[].tv"] = (
-        "Informe de la TV (VibeM3U 0.7.04, scripts/apply_tv_reports.py): por fecha, cuántas veces abrió "
-        "(abre) y falló (falla) esa versión en la TV del usuario, ms promedio hasta la imagen y cortes; "
-        "últimas 7 fechas. Lo que abre en la TV no va a la papelera; lo que solo falla en la TV baja.")
-    measure_backup_quality.write(backups)
+    urls = known_urls(backups, measure_backup_quality.published_principal_urls(streams=streams))
+    stats = load_stats(private_pem)
+    matched = apply(stats, reports, urls)
+    STATS_PATH.write_text(json.dumps(tv_crypto.encrypt(stats), indent=1) + "\n", encoding="utf-8")
     if not args.keep:
         for path in files:
             path.unlink()
-    print(f"Informes de la TV: {len(files)} archivos, {matched} señales sumadas a backups.json")
+    print(f"Informes de la TV: {len(files)} archivos, {matched} señales sumadas (resumen cifrado)")
     return 0
 
 

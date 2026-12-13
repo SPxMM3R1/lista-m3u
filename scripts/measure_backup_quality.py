@@ -258,7 +258,13 @@ def main() -> int:
                 encoding="utf-8",
             )
     written = apply(backups, results, measured_at)
+    # Informe de la TV (cifrado): se carga al vuelo para el ranking y no se guarda en claro.
+    import apply_tv_reports
+    loaded = apply_tv_reports.load_tv_into(backups, urls)
+    if loaded:
+        print(f"Informe de la TV: {loaded} señales con datos de la casa")
     changed = backup_ranking.order_all(backups, urls, streams, measured_at)
+    apply_tv_reports.strip_tv(backups)
     write(backups)
     if changed:
         write_streams(streams)

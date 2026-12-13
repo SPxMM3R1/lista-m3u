@@ -1,9 +1,9 @@
 name: Informes de señales de la TV
 
 # 2026-12-13 (pedido del usuario «Haz solo la primera»: que la tele mida): VibeM3U 0.7.04+ sube
-# una vez al día, si la TV está vinculada, cuántas veces abrió y falló cada versión
-# (data/tv-reports/<día>-<sufijo>.json). Se suman a backups.json (`tv` / `principal_tv`) y se
-# borran; el ranking de respaldos los usa (scripts/backup_ranking.py).
+# una vez al día, si la TV está vinculada, cuántas veces abrió y falló cada versión, cifrado con
+# data/tv-reports-public.pem («Haz que la info vaya encriptada»). Se suman al resumen cifrado
+# data/tv-stats.enc.json y se borran; el ranking lo descifra en la medición diaria.
 on:
   push:
     branches: [main]
@@ -31,19 +31,23 @@ jobs:
         with:
           python-version: "3.12"
 
+      - run: python -m pip install --disable-pip-version-check --no-input cryptography
+
       - name: Sumar y publicar
         shell: bash
+        env:
+          TV_REPORTS_PRIVATE_KEY: ${{ secrets.TV_REPORTS_PRIVATE_KEY }}
         run: |
           git config user.name "Informes de la TV"
           git config user.email "m3u-bot@users.noreply.github.com"
           for attempt in 1 2 3; do
             python scripts/apply_tv_reports.py
-            if [ -z "$(git status --porcelain -- backups.json data/tv-reports)" ]; then
+            if [ -z "$(git status --porcelain -- data/tv-stats.enc.json data/tv-reports)" ]; then
               echo "Sin cambios."
               exit 0
             fi
-            git add -A -- backups.json data/tv-reports
-            git commit -q -m "Suma los informes de señales de la TV a backups.json [skip ci]"
+            git add -A -- data/tv-stats.enc.json data/tv-reports
+            git commit -q -m "Suma los informes de la TV al resumen cifrado [skip ci]"
             if git push origin HEAD:main; then exit 0; fi
             git fetch origin main
             git reset -q --hard origin/main

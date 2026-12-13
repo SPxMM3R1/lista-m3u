@@ -97,12 +97,17 @@
   < 30 fps restan 10.
 - **Audio** (`audio_langs`): si las pistas traen idioma y ninguna es español, −15 puntos.
 
-## Informe de la TV (2026-12-13, «Haz solo la primera»)
+## Informe de la TV (2026-12-13, «Haz solo la primera» y «Haz que la info vaya encriptada»)
 
 - VibeM3U 0.7.04+ (`SignalReports`): por día y por URL directa pública (sin token, no local), cuántas veces abrió
   y falló cada versión en la TV, ms promedio hasta la imagen y cortes. Una vez al día, si la TV está vinculada a
-  GitHub, sube los días cerrados a `data/tv-reports/` (repo público: solo conteos por día, sin horas ni datos de la TV).
-- `tv-reports.yml` → `scripts/apply_tv_reports.py`: empareja cada URL con la principal publicada o una copia de
-  `backups.json`, guarda `principal_tv` / `tv` (`dias`, últimas 7 fechas) y borra los informes.
-- Ranking: lo que abrió en la TV no va a la papelera ni al final aunque GitHub no lo abra; lo que en la TV solo
-  falló (≥ 2, ninguna apertura) pierde 25 puntos; el tiempo hasta la imagen de la TV reemplaza al de GitHub.
+  GitHub, sube los días cerrados a `data/tv-reports/` **cifrados** (`TvReportCrypto`: AES-256-GCM con la llave
+  envuelta en RSA-OAEP SHA-256 con `data/tv-reports-public.pem`; nombre al azar, sin fecha).
+- `tv-reports.yml` → `scripts/apply_tv_reports.py` (con el secreto `TV_REPORTS_PRIVATE_KEY`): descifra, suma por URL
+  al resumen cifrado `data/tv-stats.enc.json` (últimas 7 fechas, solo URL de `backups.json`) y borra los informes.
+  Nada queda en claro: `backups.json` no lleva datos de la TV.
+- Ranking: la medición diaria descifra el resumen y lo pone al vuelo (`load_tv_into`, `strip_tv` antes de escribir).
+  Lo que abrió en la TV no va a la papelera ni al final aunque GitHub no lo abra; lo que en la TV solo falló (≥ 2,
+  ninguna apertura) pierde 25 puntos; el tiempo hasta la imagen de la TV reemplaza al de GitHub.
+- Rotar la llave: nuevo par RSA 3072, la pública en `data/tv-reports-public.pem` y `TvReportCrypto.PUBLIC_KEY` (app),
+  la privada en el secreto; el resumen viejo se borra.

@@ -1,7 +1,9 @@
 """Informe de señales de la TV (VibeM3U 0.7.04, 2026-12-13): suma a backups.json y uso en el ranking."""
 
 import importlib.util
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -36,19 +38,21 @@ def backups():
 
 
 class ApplyTest(unittest.TestCase):
-    def test_reports_go_to_principal_and_copies_and_add_up(self):
-        data = backups()
-        matched = reports.apply(data, [
+    URLS = {"http://p/1.m3u8", "http://a/1.m3u8", "http://b/1.m3u8", "http://c/1.m3u8"}
+
+    def test_reports_add_up_per_url_and_unknown_urls_are_dropped(self):
+        stats = {"urls": {"http://viejo/x.m3u8": {"dias": {}}}}
+        matched = reports.apply(stats, [
             {"fecha": "2026-12-13", "senales": {"http://p/1.m3u8": {"abre": 2, "falla": 0, "ms": 1000, "cortes": 1},
                                                 "http://b/1.m3u8": {"abre": 1, "falla": 1, "ms": 3000},
                                                 "http://otro/x.m3u8": {"abre": 5}}},
             {"fecha": "2026-12-13", "senales": {"http://p/1.m3u8": {"abre": 2, "falla": 1, "ms": 3000}}},
             {"fecha": "mal", "senales": {"http://p/1.m3u8": {"abre": 9}}},
-        ], {"P": "http://p/1.m3u8"})
+        ], self.URLS)
         self.assertEqual(3, matched)
-        principal = data["channels"]["P"]["principal_tv"]["dias"]["2026-12-13"]
-        self.assertEqual({"abre": 4, "falla": 1, "cortes": 1, "ms": 2000}, principal)
-        self.assertEqual(1, data["channels"]["P"]["backups"][1]["tv"]["dias"]["2026-12-13"]["abre"])
+        self.assertEqual({"abre": 4, "falla": 1, "cortes": 1, "ms": 2000},
+                         stats["urls"]["http://p/1.m3u8"]["dias"]["2026-12-13"])
+        self.assertNotIn("http://viejo/x.m3u8", stats["urls"])
 
     def test_only_the_last_seven_dates_are_kept(self):
         target = {}
@@ -56,6 +60,53 @@ class ApplyTest(unittest.TestCase):
             reports.merge_day(target, f"2026-12-0{day}", {"abre": 1})
         self.assertEqual(7, len(target["dias"]))
         self.assertNotIn("2026-12-01", target["dias"])
+
+
+tv_crypto = load("tv_crypto", "scripts/tv_crypto.py")
+
+
+@unittest.skipUnless(tv_crypto.available(), "sin la librería cryptography")
+class CryptoTest(unittest.TestCase):
+    """2026-12-13: «Haz que la info vaya encriptada»."""
+
+    @classmethod
+    def setUpClass(cls):
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric import rsa
+        key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        cls.private = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                        serialization.NoEncryption())
+        cls.public = key.public_key().public_bytes(serialization.Encoding.PEM,
+                                                   serialization.PublicFormat.SubjectPublicKeyInfo)
+
+    def test_round_trip_and_nothing_in_clear(self):
+        report = {"fecha": "2026-12-13", "senales": {"http://p/1.m3u8": {"abre": 1}}}
+        document = tv_crypto.encrypt(report, self.public)
+        self.assertNotIn("http://p", json.dumps(document))
+        self.assertEqual(report, tv_crypto.decrypt(document, self.private))
+
+    def test_published_public_key_is_rsa(self):
+        from cryptography.hazmat.primitives import serialization
+        key = serialization.load_pem_public_key(tv_crypto.PUBLIC_KEY_PATH.read_bytes())
+        self.assertGreaterEqual(key.key_size, 3072)
+
+    def test_tv_data_is_loaded_for_ranking_and_never_written(self):
+        data = backups()
+        stats = {"urls": {"http://p/1.m3u8": {"dias": {"2026-12-13": {"abre": 1}}},
+                          "http://b/1.m3u8": {"dias": {"2026-12-13": {"abre": 2}}}}}
+        original = reports.STATS_PATH
+        with tempfile.TemporaryDirectory() as folder:
+            reports.STATS_PATH = Path(folder) / "tv-stats.enc.json"
+            reports.STATS_PATH.write_text(json.dumps(tv_crypto.encrypt(stats, self.public)), encoding="utf-8")
+            try:
+                self.assertEqual(2, reports.load_tv_into(data, {"P": "http://p/1.m3u8"}, self.private))
+            finally:
+                reports.STATS_PATH = original
+        self.assertIn("principal_tv", data["channels"]["P"])
+        self.assertEqual(2, data["channels"]["P"]["backups"][1]["tv"]["dias"]["2026-12-13"]["abre"])
+        reports.strip_tv(data)
+        self.assertNotIn("principal_tv", data["channels"]["P"])
+        self.assertNotIn("tv", data["channels"]["P"]["backups"][1])
 
 
 class RankingTest(unittest.TestCase):
