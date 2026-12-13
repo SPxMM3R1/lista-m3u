@@ -42,6 +42,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Red Bull TV Español y World: fuente de 16–24 h, exigencia 12 h
   (`EPG_SOURCE_LIMITED_COVERAGE`); ninguna otra coincide (Roku, Pluto, EPGShare).
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
+- Nuevos de Lista 1 (2026-12-13): Studio Universal ×3 y TVMAX (PA1), Win Sports ×3 (CO1), Universal
+  Cinema (MX1 −120 min). Sin guía aún: Claro Sports 2, Win Sports+, Atrescine y los que no abren.
 - **TVN3**: parser Zapping nuevo; Claro Chile vacío. Solo Actions desde
   2026-12-12: captura 03:00 + OCR con respaldo `tvn3-parrilla-dispatch.yml`.
 - `epg-alertas.yml` (01:00 y 13:00 UTC) abre «Fuentes EPG caídas» con feeds caídos, canales
