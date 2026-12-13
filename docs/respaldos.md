@@ -83,3 +83,16 @@
   desde}. El ranking no la cambia por puntaje; la marca se suelta si falla 2 mediciones seguidas o si
   la URL publicada ya no es esa. La regla ESPN manda igual. Sin URL fija (resolutor, token) se omite.
   El `promote-backup` de la Papelera de la app (0.6.57) sigue igual: manda la principal a la papelera.
+
+## Mejoras del ranking (2026-12-13, «Sí, aplica las propuestas»)
+
+- **Respaldos repartidos por servidor** (`diversify`): tras ordenar por puntaje, el primer respaldo es el mejor de
+  otro servidor que la principal y cada copia siguiente evita el servidor de la anterior. Si se cae un servidor, la
+  app no prueba seguidas varias copias del mismo. El ganador para cambiar la principal se elige por puntaje.
+- **Tres mediciones al día**: 09:15, 23:30 y 01:30 UTC (20:30 y 22:30 en Chile en verano). La estabilidad promedia
+  las últimas 21 muestras (`STABILITY_SAMPLES`).
+- **Confianza**: sin medir vale 65; con menos de 3 muestras se promedia con 2 muestras ficticias de 65.
+- **Apertura** (`abre_ms`, lista maestra + primera lectura): −3 / −6 / −10 puntos sobre 3 / 6 / 10 s.
+- **1080i** vale 88 puntos de alto (1080p 100, 720p 80). En Deportes y ESPN, ≥ 50 fps suman 10 puntos de alto y
+  < 30 fps restan 10.
+- **Audio** (`audio_langs`): si las pistas traen idioma y ninguna es español, −15 puntos.

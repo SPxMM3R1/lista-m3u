@@ -79,7 +79,8 @@ def best_variant(url: str) -> tuple[str, int]:
 def probe(item):
     tvg_id, name, url = item
     result = {"tvg_id": tvg_id, "name": name, "url": url, "ok": False}
-    deadline = time.monotonic() + SIGNAL_BUDGET
+    started = time.monotonic()
+    deadline = started + SIGNAL_BUDGET
     try:
         url, result["variantes"] = best_variant(url)
         result["variant_url"] = url
@@ -87,6 +88,8 @@ def probe(item):
                                "-analyzeduration", "4000000", "-probesize", "2000000", url], deadline) or "{}")
         video = next((s for s in info.get("streams", []) if s.get("codec_type") == "video"), None)
         audio = next((s for s in info.get("streams", []) if s.get("codec_type") == "audio"), None)
+        # 2026-12-13: lo que tardó en abrir (lista maestra + primera lectura) para el ranking.
+        result["abre_ms"] = round((time.monotonic() - started) * 1000)
         if not info.get("streams"):
             # No abrió: no se gastan dos lecturas más en una señal muerta.
             result["error"] = "no abre"
@@ -96,6 +99,9 @@ def probe(item):
                           fps=video.get("avg_frame_rate"), video_codec=video.get("codec_name"))
         if audio:
             result.update(audio_codec=audio.get("codec_name"), audio_channels=audio.get("channels"))
+        # 2026-12-13: idioma de cada pista de audio (el ranking castiga si ninguna es español).
+        result["audio_langs"] = [str((s.get("tags") or {}).get("language") or "").lower()
+                                 for s in info.get("streams", []) if s.get("codec_type") == "audio"]
         # 2026-12-07: todas las pistas de audio (una versión con AC3 va primero en backups.json).
         result["audio_codecs"] = sorted({s.get("codec_name") for s in info.get("streams", [])
                                          if s.get("codec_type") == "audio" and s.get("codec_name")})
