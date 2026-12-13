@@ -251,3 +251,9 @@
   Discovery) no tiene fila en el catálogo: queda en Lista 2 hasta darla de alta. Zona TV Plus no
   es una señal «Z».
 - **Star Channel: 720p por encima del 1080p pobre (2026-12-10)**: la principal 1080p/2.487 kbps pasó a la copia 720p/3.807 kbps; con el nuevo peso 40% resolución / 60% bitrate, el 720p saca 94,6 contra 82,4. Registro `contracts/star-channel-720-20261210.json`.
+- **FX: todas las señales a Lista 2 (2026-12-13)**: por pedido del chat («Pasa todas esas a la
+  lista 2») 44 de las 45 filas FX de la papelera quedaron activas en Lista 2 (grupo Películas), sin
+  filtrar por si abren. Incluye FX [IP 181] (`FX.co@Direct181`, ex Lista 1, sin abrir desde el
+  2026-10-17; se quitó su estado de salud viejo para que el validador la publique) y sus 22 ex
+  respaldos (se borró su entrada de `backups.json`), más FX 1/FX 2 (Irán), FX EE. UU. y FX Latin America
+  (logo FX). Fuera: FX Turquía (baja permanente del runner, `lista2-iptvorg-no-abren`), Radio Fx Net (radio) y la fila oculta FX [IP 181.119.66.28].

@@ -17,8 +17,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   primero en cada grupo. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho: logo propio, guía
   EPGShare US2, evento como título por `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT
   Sports Premium; luego Sky, TNT Sports, DAZN F1, Eurosport y Red Bull.
-- **Lista 2**: 250 canales que abren y miden ≥1280×720 (A–Z con calidad, logo de la familia
-  ESPN); el 2026-12-02 salieron las que no abrían desde EE. UU. o medían menos.
+- **Lista 2**: A–Z con calidad, logo de la familia ESPN; desde 2026-12-13 incluye 44 señales
+  FX de la papelera sin probar (`docs/decisiones-por-canal.md`).
   Bloque TvVoo apagado (`docs/tvvoo.md`). Señales nuevas de paneles (sin ZX/Z/IXP, ya en
   Lista 1) en `data/lista2-nuevas.m3u`, al final con `x-vibem3u-block="nuevas"` (los
   publicadores las conservan; la papelera de la app las pasa a
