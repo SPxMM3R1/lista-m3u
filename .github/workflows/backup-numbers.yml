@@ -9,7 +9,6 @@ on:
       - Pedidos de la app
       - Publicar cambios dirigidos
       - Actualizar canales M3U
-      - Publicar editor del catálogo
     types: [completed]
   schedule:
     - cron: "40 5 * * *"
@@ -25,6 +24,8 @@ concurrency:
 
 jobs:
   refresh:
+    # Un pedido cancelado (lo reemplazó uno más nuevo) no cambió nada: no hay que renumerar.
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -36,7 +37,7 @@ jobs:
         run: |
           for attempt in $(seq 1 40); do
             busy=0
-            for wf in app-requests.yml targeted-changes.yml update-channels.yml deploy-site.yml; do
+            for wf in app-requests.yml targeted-changes.yml update-channels.yml; do
               n=$(gh run list -R "$REPO" --workflow "$wf" --limit 10 --json status \
                   -q '[.[] | select(.status != "completed")] | length')
               busy=$((busy + n))
