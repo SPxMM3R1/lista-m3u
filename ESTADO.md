@@ -17,7 +17,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   EPGShare US2, evento como título por `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT
   Sports Premium; luego Sky, TNT Sports, DAZN F1, Eurosport y Red Bull.
 - **Lista 2**: vacía desde 2026-12-13 («Pasa toda la lista 2 a la lista 1, ordena»): sus 52 señales
-  pasaron a Lista 1 en prueba, tras su canal con letra (FX, FX B…) o al final de su grupo; 10 nuevas
+  pasaron a Lista 1 (finales desde 2026-12-13), tras su canal con letra (FX, FX B…) o al final de su grupo; 10 nuevas
   repetían una URL ya publicada (`contracts/lista2-a-lista1-completa-20261213.json`). Las 17 filas
   que no se publicaban (13 HBO, Band Sports, ESPN Deportes, Telehit Latino) también. Bloque TvVoo apagado.
 - Respaldos que no son canales: CHV HD (IP 91.206 y 83.69) y Adult Swim IXP. Sin audio por
