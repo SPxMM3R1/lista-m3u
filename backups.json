@@ -30127,7 +30127,7 @@
     "PublicDirect.650a768cd537cb17d491e369": {
       "display_name": "Stingray iConcerts",
       "list": "Lista 1",
-      "number": 109,
+      "number": 108,
       "group": "Música",
       "source_name": "Stingray Concerts HD [IP 190.108.91.206]",
       "guide": {
@@ -30360,7 +30360,7 @@
     "PublicDirect.a4e711feeaae6c78b06460eb": {
       "display_name": "Playboy",
       "list": "Lista 1",
-      "number": 110,
+      "number": 109,
       "group": "Adultos",
       "source_name": "Playboy HD [IP 190.108.83.69]",
       "guide": {
@@ -30654,7 +30654,7 @@
     "PublicDirect.942f65e48445596971fc7249": {
       "display_name": "Venus",
       "list": "Lista 1",
-      "number": 111,
+      "number": 110,
       "group": "Adultos",
       "source_name": "VENUS [IP 181.78.106.127]",
       "guide": {
@@ -31244,7 +31244,7 @@
     "PublicDirect.5914629f04aa0a50b078495a": {
       "display_name": "Animal Planet",
       "list": "Lista 1",
-      "number": 113,
+      "number": 112,
       "group": "Documentales",
       "source_name": "Animal Planet [IP 177.234.218.66]",
       "guide": {
@@ -31419,77 +31419,10 @@
         }
       }
     },
-    "IPTVOrg.MTVBiggestPop.us-US": {
-      "display_name": "MTV Biggest Pop (1080p)",
-      "list": "Lista 2",
-      "number": 114,
-      "group": "Música",
-      "source_name": "MTV Biggest Pop (1080p)",
-      "guide": {
-        "source": "",
-        "source_id": ""
-      },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
-      "backups": [
-        {
-          "tvg_id": "IPTVOrg.MTVBiggestPop.us-LatAm",
-          "display_name": "MTV Biggest Pop LatAm (1080p)",
-          "source_name": "MTV Biggest Pop LatAm (1080p)",
-          "from_list": "Lista 2",
-          "from_number": 445,
-          "group": "Música",
-          "logo": "",
-          "url": "https://jmp2.uk/plu-6047fabfce6e8e00070bcc9f.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 30.0,
-            "kbps": 2422,
-            "ok": true,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.0876,
-              "block": 1.853,
-              "blur": 5.902,
-              "score": 88.2
-            },
-            "calidad": {
-              "dias": [
-                49.3,
-                79.2
-              ],
-              "puntaje": 64.3,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                75,
-                75,
-                75,
-                100,
-                50,
-                75
-              ],
-              "puntaje": 64,
-              "cortes": 1,
-              "errores": 0
-            }
-          }
-        }
-      ]
-    },
     "PublicDirect.f9e1ffa26fdc6d876cf201ad": {
       "display_name": "Cartoonito",
       "list": "Lista 1",
-      "number": 114,
+      "number": 113,
       "group": "Infantil",
       "source_name": "Cartoonito [IP 177.234.218.66]",
       "guide": {
@@ -31565,6 +31498,165 @@
             67.9
           ],
           "puntaje": 67.9,
+          "hasta": "2026-12-13"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            100
+          ],
+          "puntaje": 100,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
+    },
+    "IPTVOrg.MTVBiggestPop.us-US": {
+      "display_name": "MTV Biggest Pop (1080p)",
+      "list": "Lista 2",
+      "number": 114,
+      "group": "Música",
+      "source_name": "MTV Biggest Pop (1080p)",
+      "guide": {
+        "source": "",
+        "source_id": ""
+      },
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
+      "backups": [
+        {
+          "tvg_id": "IPTVOrg.MTVBiggestPop.us-LatAm",
+          "display_name": "MTV Biggest Pop LatAm (1080p)",
+          "source_name": "MTV Biggest Pop LatAm (1080p)",
+          "from_list": "Lista 2",
+          "from_number": 445,
+          "group": "Música",
+          "logo": "",
+          "url": "https://jmp2.uk/plu-6047fabfce6e8e00070bcc9f.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 720,
+            "width": 1280,
+            "fps": 30.0,
+            "kbps": 2422,
+            "ok": true,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.0876,
+              "block": 1.853,
+              "blur": 5.902,
+              "score": 88.2
+            },
+            "calidad": {
+              "dias": [
+                49.3,
+                79.2
+              ],
+              "puntaje": 64.3,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                75,
+                75,
+                75,
+                100,
+                50,
+                75
+              ],
+              "puntaje": 64,
+              "cortes": 1,
+              "errores": 0
+            }
+          }
+        }
+      ]
+    },
+    "PublicDirect.ea6278a3b9f88ecd64a19d76": {
+      "display_name": "Discovery Home & Health",
+      "list": "Lista 1",
+      "number": 114,
+      "group": "Documentales",
+      "source_name": "Discovery Home & Health [IP 177.234.218.66]",
+      "guide": {
+        "source": "co1",
+        "source_id": "Discovery.H&H.co"
+      },
+      "verified": "2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - DISCOVERY H&H [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,79; tramos 0,996-1,0).",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.6f2f492171886bf4",
+          "display_name": "Discovery Home & Health",
+          "source_name": "@DIG - DISCOVERY H&H [IP 181.78.14.26]",
+          "from_list": "Lista 2",
+          "from_number": 65,
+          "group": "Documentales",
+          "logo": "logos/lista2/6b09d2171545.png",
+          "url": "http://181.78.14.26:4000/play/a02u/index.m3u8",
+          "guide": {
+            "source": "co1",
+            "source_id": "Discovery.H&H.co"
+          },
+          "quality": {
+            "height": 720,
+            "width": 1280,
+            "fps": 29.97,
+            "kbps": 4760,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.17234,
+              "block": 1.61,
+              "blur": 6.573,
+              "score": 94.3
+            },
+            "calidad": {
+              "dias": [
+                92.2
+              ],
+              "puntaje": 92.2,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ],
+      "principal_quality": {
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 4593,
+        "ok": true,
+        "interlaced": true,
+        "audio": "ac3",
+        "ac3": true,
+        "visual": {
+          "bpp": 0.07391,
+          "block": 1.553,
+          "blur": 6.867,
+          "score": 81.0
+        },
+        "calidad": {
+          "dias": [
+            84.6
+          ],
+          "puntaje": 84.6,
           "hasta": "2026-12-13"
         },
         "estabilidad": {
@@ -31713,198 +31805,10 @@
         }
       ]
     },
-    "PublicDirect.ea6278a3b9f88ecd64a19d76": {
-      "display_name": "Discovery Home & Health",
-      "list": "Lista 1",
-      "number": 115,
-      "group": "Documentales",
-      "source_name": "Discovery Home & Health [IP 177.234.218.66]",
-      "guide": {
-        "source": "co1",
-        "source_id": "Discovery.H&H.co"
-      },
-      "verified": "2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - DISCOVERY H&H [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,79; tramos 0,996-1,0).",
-      "backups": [
-        {
-          "tvg_id": "Nuevo.6f2f492171886bf4",
-          "display_name": "Discovery Home & Health",
-          "source_name": "@DIG - DISCOVERY H&H [IP 181.78.14.26]",
-          "from_list": "Lista 2",
-          "from_number": 65,
-          "group": "Documentales",
-          "logo": "logos/lista2/6b09d2171545.png",
-          "url": "http://181.78.14.26:4000/play/a02u/index.m3u8",
-          "guide": {
-            "source": "co1",
-            "source_id": "Discovery.H&H.co"
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 29.97,
-            "kbps": 4760,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.17234,
-              "block": 1.61,
-              "blur": 6.573,
-              "score": 94.3
-            },
-            "calidad": {
-              "dias": [
-                92.2
-              ],
-              "puntaje": 92.2,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.97,
-        "kbps": 4593,
-        "ok": true,
-        "interlaced": true,
-        "audio": "ac3",
-        "ac3": true,
-        "visual": {
-          "bpp": 0.07391,
-          "block": 1.553,
-          "blur": 6.867,
-          "score": 81.0
-        },
-        "calidad": {
-          "dias": [
-            84.6
-          ],
-          "puntaje": 84.6,
-          "hasta": "2026-12-13"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            100
-          ],
-          "puntaje": 100,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
-    },
-    "PublicDirect.b944cbda127f265385bb249c": {
-      "display_name": "TNT",
-      "list": "Lista 2",
-      "number": 116,
-      "group": "Películas",
-      "source_name": "TNT ENVIO [IP 138.94.3.106]",
-      "guide": {
-        "source": "claro-guia",
-        "source_id": "claro:colombia:773875"
-      },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.f553b5e40a98fe0541bb7a9a",
-          "display_name": "TNT",
-          "source_name": "TNT [IP 190.61.47.54]",
-          "from_list": "Lista 2",
-          "from_number": 674,
-          "group": "Películas",
-          "logo": "logos/lista2/ffdb88d6fb18.png",
-          "url": "http://190.61.47.54:8000/play/a01s/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:773875"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "fails": 21,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.1c5997c7377eb743c31ffa2c",
-          "display_name": "TNT",
-          "source_name": "TNT ENVIO [IP 181.79.86.130]",
-          "from_list": "Lista 2",
-          "from_number": 673,
-          "group": "Películas",
-          "logo": "logos/lista2/ffdb88d6fb18.png",
-          "url": "http://181.79.86.130:8000/play/a02j/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:773875"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "fails": 21,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ]
-    },
     "PublicDirect.a52c913a30233f55dc54d10c": {
       "display_name": "TCM",
       "list": "Lista 2",
-      "number": 116,
+      "number": 115,
       "group": "Películas",
       "source_name": "TCM Latin America Chile (1080p)",
       "guide": {
@@ -32049,6 +31953,102 @@
           "errores": 0
         }
       }
+    },
+    "PublicDirect.b944cbda127f265385bb249c": {
+      "display_name": "TNT",
+      "list": "Lista 2",
+      "number": 116,
+      "group": "Películas",
+      "source_name": "TNT ENVIO [IP 138.94.3.106]",
+      "guide": {
+        "source": "claro-guia",
+        "source_id": "claro:colombia:773875"
+      },
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.f553b5e40a98fe0541bb7a9a",
+          "display_name": "TNT",
+          "source_name": "TNT [IP 190.61.47.54]",
+          "from_list": "Lista 2",
+          "from_number": 674,
+          "group": "Películas",
+          "logo": "logos/lista2/ffdb88d6fb18.png",
+          "url": "http://190.61.47.54:8000/play/a01s/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:773875"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "fails": 21,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.1c5997c7377eb743c31ffa2c",
+          "display_name": "TNT",
+          "source_name": "TNT ENVIO [IP 181.79.86.130]",
+          "from_list": "Lista 2",
+          "from_number": 673,
+          "group": "Películas",
+          "logo": "logos/lista2/ffdb88d6fb18.png",
+          "url": "http://181.79.86.130:8000/play/a02j/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:773875"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "fails": 21,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ]
     },
     "PublicDirect.fd9760d46756a2caf2496601": {
       "display_name": "ESPN 5",
