@@ -9,7 +9,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git: los escritores ya no commitean esos archivos y
   `datos-generados.yml` sube el snapshot; ya no hay copias en git.
-- **Lista 1**: 153 canales sin huecos (5 TvVoo, clave en `orders`); nombre sin coletilla de
+- **Lista 1**: 170 canales sin huecos (5 TvVoo, clave en `orders`); nombre sin coletilla de
   país salvo ESPN Premium Chile/Argentina. 2026-12-13: clones de Lista 2 y B/C/D/Dual de ESPN 2, AXN, Sony,
   Universal TV y Cartoon Network a `backups.json`; CNN en Español oficial (guía CO1 y Claro). Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales,
   Internacional, Deportes, Cine, Series, Documentales, Infantil, Música, Adultos; español
@@ -18,8 +18,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   Sports Premium; luego Sky, TNT Sports, DAZN F1, Eurosport y Red Bull.
 - **Lista 2**: vacía desde 2026-12-13 («Pasa toda la lista 2 a la lista 1, ordena»): sus 52 señales
   pasaron a Lista 1 en prueba, tras su canal con letra (FX, FX B…) o al final de su grupo; 10 nuevas
-  repetían una URL ya publicada (`contracts/lista2-a-lista1-completa-20261213.json`). Quedan 17 filas
-  activas sin publicar (13 HBO, Band Sports, ESPN Deportes, Telehit Latino). Bloque TvVoo apagado.
+  repetían una URL ya publicada (`contracts/lista2-a-lista1-completa-20261213.json`). Las 17 filas
+  que no se publicaban (13 HBO, Band Sports, ESPN Deportes, Telehit Latino) también. Bloque TvVoo apagado.
 - Respaldos que no son canales: CHV HD (IP 91.206 y 83.69) y Adult Swim IXP. Sin audio por
   pedido: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - **Mejor versión**: estabilidad/calidad 50/50, AC3, apertura, 1080i, fps, audio
