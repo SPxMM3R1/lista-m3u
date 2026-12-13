@@ -89,6 +89,12 @@ class MeasureBackupQualityTest(unittest.TestCase):
                       "2026-12-08 09:15 UTC")
         self.assertEqual("2026-12-08", doc["channels"]["b"]["papelera"][0]["quality"]["sin_senal_desde"])
 
+    def test_signals_take_turns_by_server(self):
+        # 2026-12-13: muchas copias seguidas del mismo servidor dejaban a los hilos esperando turno.
+        rows = [{"url": f"http://a/{i}"} for i in range(3)] + [{"url": "http://b/0"}, {"url": "http://c/0"}]
+        self.assertEqual(["http://a/0", "http://b/0", "http://c/0", "http://a/1", "http://a/2"],
+                         [row["url"] for row in measure.by_host_turns(rows)])
+
 
 if __name__ == "__main__":
     unittest.main()

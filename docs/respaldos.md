@@ -54,8 +54,14 @@
 - Una copia que no abre una vez conserva su lugar con `last_ok`; desde la segunda falla seguida
   (`fails`) baja al final. Si no abre en 7 días seguidos (`sin_senal_desde`) pasa a `papelera`
   del canal (`papelera_desde`): la app no la prueba, la medición diaria sí, y vuelve a `backups`
-  el día que abre. Ojo: GitHub mide desde EE. UU., así que una señal solo de Chile también
-  termina en la papelera.
+  el día que abre. Solo va a la papelera por no abrir una copia que alguna vez abrió desde GitHub
+  (`last_ok`): GitHub mide desde EE. UU. y una que nunca abrió desde ahí puede funcionar solo en
+  Chile, así que se queda en `backups`, al final (2026-12-13, «evita que se caigan si no abren solo
+  desde GitHub»).
+- Tiempo (2026-12-13, «que el tiempo se mida por señal y no por el proceso total»): cada señal
+  tiene su tope (apertura y medición 60 s en total, `probe_bitrate.SIGNAL_BUDGET`; estabilidad
+  75 s; visual 35 s) y una que no abre no gasta las otras lecturas. Las lecturas se intercalan por
+  servidor. El job tiene 4 h solo como red; el log imprime cuánto tardó cada fase.
 - **AC3** (2026-12-08, «las señales que vengan de la misma IP que viene Cartoon Network ahora con
   AC3, dales preferencia, y en general a las IP con AC3»): +5 puntos a una versión con AC3 y +10 a
   toda versión de un servidor «AC3» (de sus versiones que abren, ≥ 80 % traen AC3, mínimo 3; se

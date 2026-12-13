@@ -26,9 +26,9 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   del layout (espejo ESPN 6HD) no entra en las órdenes web.
 - Respaldos que no son canales: CHV HD (IP 91.206 y 83.69) y Adult Swim IXP. Sin audio por
   pedido: TVN, Telehit, Mega (3 IP, Movistar), Warner.
-- **Mejor versión**: estabilidad/calidad 50/50; calidad 25% alto +25% bitrate +50% visual o
-  40/60 sin probe (+AC3), promedio 4 días. Gana (+10) en 2 fechas, salvo a mano; a `papelera`,
-  lo que no abre 7 días y ESPN fuera de 720p60 (`docs/respaldos.md`).
+- **Mejor versión**: estabilidad/calidad 50/50; calidad 25% alto +25% Mbps +50% visual
+  (+AC3), promedio 4 días. Gana (+10) en 2 fechas, salvo a mano. Papelera: 7
+  días sin abrir si abrió alguna vez desde GitHub, ESPN fuera de 720p60 (`docs/respaldos.md`).
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits sigue en Lista 1.
   XITE Rock x Metal fue a papelera desde la app (2026-12-12).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública

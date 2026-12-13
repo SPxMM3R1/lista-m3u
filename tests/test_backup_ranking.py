@@ -255,7 +255,8 @@ class TrashTest(unittest.TestCase):
         return ranking.carry_quality(previous, q(ok=False, height=0, stable=None), f"2026-12-{day:02d} 09:15 UTC")
 
     def test_copy_without_signal_for_seven_days_goes_to_trash_and_comes_back(self):
-        dead = copy("a", None)
+        # Abrió alguna vez desde GitHub (tiene last_ok): sí puede ir a la papelera.
+        dead = copy("a", ranking.carry_quality(None, q(), "2026-11-30 09:15 UTC"))
         entry = {"backups": [copy("b", q()), dead]}
         for day in range(1, 7):
             dead["quality"] = self.failing(dead["quality"], day)
@@ -272,6 +273,17 @@ class TrashTest(unittest.TestCase):
         self.assertNotIn("papelera", entry)
         self.assertNotIn("papelera_desde", entry["backups"][1])
         self.assertNotIn("sin_senal_desde", entry["backups"][1]["quality"])
+
+    def test_copy_that_never_opened_from_github_stays(self):
+        # 2026-12-13: «evita que se caigan si no abren solo desde GitHub». Sin last_ok nunca abrió
+        # desde EE. UU. (puede funcionar solo en Chile): se queda al final, no va a la papelera.
+        dead = copy("a", None)
+        entry = {"backups": [copy("b", q()), dead]}
+        for day in range(1, 15):
+            dead["quality"] = self.failing(dead["quality"], day)
+            self.assertEqual((0, 0), ranking.move_dead_copies(entry, f"2026-12-{day:02d} 09:15 UTC"))
+        self.assertEqual(["b", "a"], [item["tvg_id"] for item in entry["backups"]])
+        self.assertNotIn("papelera", entry)
 
     def test_one_good_day_restarts_the_count(self):
         quality = self.failing(None, 1)

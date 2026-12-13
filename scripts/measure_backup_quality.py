@@ -26,10 +26,12 @@ import argparse
 import json
 import re
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from fractions import Fraction
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -122,18 +124,42 @@ def targets(backups: dict, urls: dict[str, str]) -> list[tuple[str, str, str]]:
     return items
 
 
+def by_host_turns(rows: list[dict]) -> list[dict]:
+    """Intercala las señales por servidor (una de cada uno por vuelta). Cada servidor acepta pocas
+    lecturas a la vez (`probe_stability.MAX_PER_HOST`): en orden de backups.json, 40 copias seguidas
+    del mismo servidor dejaban a casi todos los hilos esperando turno y la medición rozaba la hora
+    (2026-12-13)."""
+    queues: dict[str, list[dict]] = {}
+    for row in rows:
+        queues.setdefault(urlparse(row.get("variant_url") or row["url"]).netloc, []).append(row)
+    ordered = []
+    while queues:
+        for host in list(queues):
+            ordered.append(queues[host].pop(0))
+            if not queues[host]:
+                del queues[host]
+    return ordered
+
+
 def measure(items: list[tuple[str, str, str]]) -> dict[str, dict]:
+    started = time.monotonic()
     with ThreadPoolExecutor(max_workers=12) as pool:
         rows = list(pool.map(probe_bitrate.probe, items))
     results = {row["tvg_id"]: summary(row) for row in rows}
+    print(f"Apertura: {len(rows)} señales en {time.monotonic() - started:.0f} s "
+          f"(tope {probe_bitrate.SIGNAL_BUDGET} s por señal)", flush=True)
     # 2026-12-08: estabilidad (30 s en vivo) solo de las que abrieron; las demás puntúan 0.
-    readable = [row for row in rows if results[row["tvg_id"]]["ok"]]
+    readable = by_host_turns([row for row in rows if results[row["tvg_id"]]["ok"]])
+    started = time.monotonic()
     with ThreadPoolExecutor(max_workers=16) as pool:
         reads = list(pool.map(lambda row: probe_stability.read_live(row.get("variant_url") or row["url"]),
                               readable))
     for row, read in zip(readable, reads):
         results[row["tvg_id"]]["estabilidad_hoy"] = read
+    print(f"Estabilidad: {len(readable)} señales en {time.monotonic() - started:.0f} s "
+          f"(tope {probe_stability.STABILITY_TIMEOUT} s por señal)", flush=True)
     # Calidad visual sin referencia: 5 s decodificados; si falla, el ranking usa el fallback.
+    started = time.monotonic()
     with ThreadPoolExecutor(max_workers=8) as pool:
         visuals = list(pool.map(
             lambda row: probe_visual_quality.read_visual(
@@ -143,6 +169,8 @@ def measure(items: list[tuple[str, str, str]]) -> dict[str, dict]:
     for row, visual in zip(readable, visuals):
         if visual:
             results[row["tvg_id"]]["visual"] = visual
+    print(f"Calidad visual: {len(readable)} señales en {time.monotonic() - started:.0f} s "
+          f"(tope {probe_visual_quality.TIMEOUT} s por señal)", flush=True)
     return results
 
 

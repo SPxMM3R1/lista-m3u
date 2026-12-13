@@ -32,7 +32,10 @@ concurrency:
 jobs:
   medir:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # 2026-12-13 («que el tiempo se mida por señal y no por el proceso total»): cada señal tiene su
+    # tope (apertura 60 s, estabilidad 75 s, visual 35 s) y la medición ya no corta por la hora
+    # total; estas 4 h son solo una red por si algo se cuelga (con ~770 señales tardaba ~58 min).
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:

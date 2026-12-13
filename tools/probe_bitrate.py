@@ -10,6 +10,7 @@ import argparse
 import json
 import re
 import subprocess
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -19,6 +20,10 @@ SECONDS = 8
 # Cuadros decodificados para medir los fps reales (decodificar es más caro que leer paquetes).
 FRAME_SECONDS = 3
 TIMEOUT = 25
+# Tope de tiempo por señal (2026-12-13, pedido del usuario: «que el tiempo se mida por señal y no
+# por el proceso total»): las tres lecturas de una señal comparten SIGNAL_BUDGET segundos; una
+# señal lenta o muerta se corta sola sin alargar la medición entera.
+SIGNAL_BUDGET = 60
 ATTR = re.compile(r'(\S+?)="([^"]*)"')
 
 
@@ -37,8 +42,13 @@ def entries(path: Path):
             pending = None
 
 
-def run(args: list[str]) -> str:
-    return subprocess.run(args, capture_output=True, text=True, timeout=TIMEOUT).stdout
+def run(args: list[str], deadline: float | None = None) -> str:
+    timeout = TIMEOUT
+    if deadline is not None:
+        timeout = min(TIMEOUT, deadline - time.monotonic())
+        if timeout <= 0:
+            raise subprocess.TimeoutExpired(args, 0)
+    return subprocess.run(args, capture_output=True, text=True, timeout=timeout).stdout
 
 
 STREAM_INF = re.compile(r"#EXT-X-STREAM-INF:([^\n]*)\n\s*([^#\s][^\n]*)")
@@ -69,13 +79,18 @@ def best_variant(url: str) -> tuple[str, int]:
 def probe(item):
     tvg_id, name, url = item
     result = {"tvg_id": tvg_id, "name": name, "url": url, "ok": False}
+    deadline = time.monotonic() + SIGNAL_BUDGET
     try:
         url, result["variantes"] = best_variant(url)
         result["variant_url"] = url
         info = json.loads(run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams",
-                               "-analyzeduration", "4000000", "-probesize", "2000000", url]) or "{}")
+                               "-analyzeduration", "4000000", "-probesize", "2000000", url], deadline) or "{}")
         video = next((s for s in info.get("streams", []) if s.get("codec_type") == "video"), None)
         audio = next((s for s in info.get("streams", []) if s.get("codec_type") == "audio"), None)
+        if not info.get("streams"):
+            # No abrió: no se gastan dos lecturas más en una señal muerta.
+            result["error"] = "no abre"
+            return result
         if video:
             result.update(width=video.get("width"), height=video.get("height"),
                           fps=video.get("avg_frame_rate"), video_codec=video.get("codec_name"))
@@ -86,7 +101,7 @@ def probe(item):
                                          if s.get("codec_type") == "audio" and s.get("codec_name")})
         packets = json.loads(run(["ffprobe", "-v", "error", "-read_intervals", f"%+{SECONDS}",
                                   "-show_entries", "packet=size,pts_time",
-                                  "-of", "json", url]) or "{}").get("packets", [])
+                                  "-of", "json", url], deadline) or "{}").get("packets", [])
         sizes, times = [], []
         # Algunas filas traen pts N/A: se descartan.
         for packet in packets:
@@ -104,7 +119,7 @@ def probe(item):
             result["ok"] = True
         frames = json.loads(run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-read_intervals",
                                  f"%+{FRAME_SECONDS}", "-show_entries", "frame=pts_time,interlaced_frame", "-of", "json",
-                                 url]) or "{}").get("frames", [])
+                                 url], deadline) or "{}").get("frames", [])
         frame_times = []
         # Entrelazada (2026-11-02, VibeM3U 0.6.55 muestra «1080i»): la mayoría de los cuadros
         # decodificados vienen marcados interlaced_frame = 1.
