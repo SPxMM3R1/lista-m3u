@@ -1,0 +1,142 @@
+{
+  "fecha": "2026-12-13",
+  "pedido": [
+    "«Los 83 pasalos a clones»",
+    "«Si» (comparar desde su PC en Chile los que faltaban)"
+  ],
+  "metodo": "Desde el PC del usuario en Chile, un par a la vez: 120 s de audio en español simultáneo, envolvente con desfase ±90 s, clon ≥ 0,6; con servidores lentos se midió cada tramo continuo ≥ 15 s (clon si da ≥ 0,8 con el mismo desfase); fotograma simultáneo en los casos al límite. Informe: /mnt/project-files/clones-lista2/revision-clones.md.",
+  "clones_a_respaldo": [
+    {
+      "lista2": "ESPN 3",
+      "url": "http://38.134.250.110:8000/play/a015/index.m3u8",
+      "canal_lista1": "ESPN 3",
+      "evidencia": "audio tramo continuo de 101 s 0,96"
+    },
+    {
+      "lista2": "ESPN 6",
+      "url": "http://45.171.64.30:6060/play/a05n/index.m3u8",
+      "canal_lista1": "ESPN 6",
+      "evidencia": "audio 0,80; tramos 0,80 y 0,95"
+    },
+    {
+      "lista2": "ESPN 7",
+      "url": "http://181.78.12.119:16123/play/ch20/index.m3u8",
+      "canal_lista1": "ESPN 7",
+      "evidencia": "audio 0,70"
+    },
+    {
+      "lista2": "@DIG - ANIMAL PLANET HD",
+      "url": "http://181.78.14.26:4000/play/a02l/index.m3u8",
+      "canal_lista1": "Animal Planet",
+      "evidencia": "audio 0,65; tramos 0,86-0,98"
+    },
+    {
+      "lista2": "@DIG - DISCOVERY H&H",
+      "url": "http://181.78.14.26:4000/play/a02u/index.m3u8",
+      "canal_lista1": "Discovery Home & Health",
+      "evidencia": "audio 0,79; tramos 0,996-1,0"
+    },
+    {
+      "lista2": "@DIG - GOLDEN EDGE HD",
+      "url": "http://181.78.14.26:4000/play/a079/index.m3u8",
+      "canal_lista1": "Golden Edge",
+      "evidencia": "audio 0,65; tramos 0,97-0,98"
+    },
+    {
+      "lista2": "@DIG - GOLDEN HD",
+      "url": "http://181.78.14.26:4000/play/a078/index.m3u8",
+      "canal_lista1": "Golden",
+      "evidencia": "audio 0,70; tramos 0,98-1,0"
+    },
+    {
+      "lista2": "@DIG - HISTORY 2 HD",
+      "url": "http://181.78.14.26:4000/play/a07g/index.m3u8",
+      "canal_lista1": "History Channel 2",
+      "evidencia": "audio tramos 0,97-1,0 con el mismo desfase"
+    },
+    {
+      "lista2": "@DIG - NATGEO HD",
+      "url": "http://181.78.14.26:4000/play/a04p/index.m3u8",
+      "canal_lista1": "National Geographic",
+      "evidencia": "audio 0,64; tramo 0,98"
+    },
+    {
+      "lista2": "@DIG - TCM HD",
+      "url": "http://181.78.14.26:4000/play/a04d/index.m3u8",
+      "canal_lista1": "TCM",
+      "evidencia": "audio 0,79; tramos 0,82-0,84"
+    },
+    {
+      "lista2": "@DIG - TELEHIT",
+      "url": "http://181.78.14.26:4000/play/a0ap/index.m3u8",
+      "canal_lista1": "Telehit",
+      "evidencia": "audio 0,86; tramos 0,95-1,0"
+    },
+    {
+      "lista2": "@DIG - USA HD IN",
+      "url": "http://181.78.14.26:4000/play/a09p/index.m3u8",
+      "canal_lista1": "USA Network",
+      "evidencia": "audio 0,62; tramos 0,93-1,0"
+    },
+    {
+      "lista2": "CANAL 43 Telehit",
+      "url": "http://45.5.118.152:8000/play/a08r/index.m3u8",
+      "canal_lista1": "Telehit Música",
+      "evidencia": "audio 0,98"
+    },
+    {
+      "lista2": "CANAL 52 Animal Planet HD",
+      "url": "http://45.5.118.152:8000/play/a09l/index.m3u8",
+      "canal_lista1": "Animal Planet",
+      "evidencia": "audio 0,99"
+    },
+    {
+      "lista2": "HISTORY 1 (PRINCIPAL)",
+      "url": "http://181.78.8.199:8000/play/a0k3/index.m3u8",
+      "canal_lista1": "History Channel",
+      "evidencia": "audio 0,998"
+    },
+    {
+      "lista2": "HISTORY1",
+      "url": "http://181.78.8.199:8000/play/a0an/index.m3u8",
+      "canal_lista1": "History Channel",
+      "evidencia": "audio 1,0"
+    },
+    {
+      "lista2": "TNT Sports Premiun HD",
+      "url": "http://200.7.99.59:8000/play/a0k9/index.m3u8",
+      "canal_lista1": "TNT Sports Premium",
+      "evidencia": "audio 0,63 y fotograma idéntico"
+    },
+    {
+      "lista2": "ESPN 6HD",
+      "url": "http://190.108.83.69:8000/play/a02w/index.m3u8",
+      "canal_lista1": "ESPN 6",
+      "evidencia": "audio 0,72; tramos 0,90 y 0,97"
+    }
+  ],
+  "no_clones_quedan_en_lista2": [
+    {
+      "lista2": "ESPN 1>TLVVD",
+      "motivo": "ESPN Norte (fotograma); el ESPN de Lista 1 es ESPN Sur"
+    },
+    {
+      "lista2": "ESPN_COL",
+      "motivo": "ESPN Norte (fotograma)"
+    },
+    {
+      "lista2": "@DIG - ESPN HD",
+      "motivo": "ESPN Norte (fotograma)"
+    },
+    {
+      "lista2": "ESPN 2>TLVVD",
+      "motivo": "otro feed: a la misma hora Lista 1 daba NBA y Lista 2 LaLiga"
+    },
+    {
+      "lista2": "MUSICA HITS",
+      "motivo": "otro canal (MiMúsica Hits), no XITE Hits"
+    }
+  ],
+  "nota_no_clones": "Las 5 son del bloque de nuevas (tvg-id Nuevo.…), sin fila en el catálogo: no pueden pasar a Lista 1 y siguen en Lista 2.",
+  "sin_medir": "21 pares: 14 con la señal de Lista 1 en 38.87.224.19 y 181.78.82.130 sin conexión también desde Chile (Cinecanal, DHE, Discovery World, HBO Family, Discovery Theater), 4 con 168.196.127.137 sin segmentos (ESPN 6, Europa Europa, HBO Xtreme, Investigation Discovery), 2 con 181.78.14.26 caído como Lista 1 (ESPN 6, ESPN 7) e ID Channel (138.59.177.78 no abre). Siguen en Lista 2."
+}
