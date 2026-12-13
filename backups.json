@@ -18025,7 +18025,7 @@
         "source": "claro-guia",
         "source_id": "claro:argentina:762275"
       },
-      "verified": "2026-10-25: misma señal por audio con desfase (coincidencia 0.833, 1.0, 0.795). 2026-10-25 (pedido del usuario): también 686 (0.606), 745 (0.606), 746 (0.444), 765 (0.436), 812 (0.568), 842 (0.475), al límite o dudosas por audio.; 2026-10-25 (2.ª búsqueda): AXN HD [IP 181.78.82.130] misma señal por audio (0.78); 2026-10-25 (2.ª búsqueda): AXN HD [IP 45.166.93.156] misma señal por audio (0.954); 2026-10-25 (2.ª búsqueda): AXN HD [IP 181.78.197.59] misma señal por audio (0.74); 2026-10-25 (2.ª búsqueda): AXN HD [IP 190.60.46.228] misma señal por audio (0.844); 2026-10-25: AXN [IP 181.78.8.199] audio dudoso (0.534), respaldo por decisión del usuario; 2026-10-25: @DIG - AXN HD [IP 181.78.14.26] audio dudoso (0.408), respaldo por decisión del usuario; 2026-10-31 (pedido del usuario «los AXN que están juntos en la lista dos… déjalos todos como backup del AXN que está en la lista 1»): se suman las 6 copias de Lista 2 (101–106), todas abren en 1080p ese día.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): SRT AXN [IP 181.78.12.119] misma señal por fotograma simultáneo y audio en español (audio 0.98).",
+      "verified": "2026-10-25: misma señal por audio con desfase (coincidencia 0.833, 1.0, 0.795). 2026-10-25 (pedido del usuario): también 686 (0.606), 745 (0.606), 746 (0.444), 765 (0.436), 812 (0.568), 842 (0.475), al límite o dudosas por audio.; 2026-10-25 (2.ª búsqueda): AXN HD [IP 181.78.82.130] misma señal por audio (0.78); 2026-10-25 (2.ª búsqueda): AXN HD [IP 45.166.93.156] misma señal por audio (0.954); 2026-10-25 (2.ª búsqueda): AXN HD [IP 181.78.197.59] misma señal por audio (0.74); 2026-10-25 (2.ª búsqueda): AXN HD [IP 190.60.46.228] misma señal por audio (0.844); 2026-10-25: AXN [IP 181.78.8.199] audio dudoso (0.534), respaldo por decisión del usuario; 2026-10-25: @DIG - AXN HD [IP 181.78.14.26] audio dudoso (0.408), respaldo por decisión del usuario; 2026-10-31 (pedido del usuario «los AXN que están juntos en la lista dos… déjalos todos como backup del AXN que está en la lista 1»): se suman las 6 copias de Lista 2 (101–106), todas abren en 1080p ese día.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): SRT AXN [IP 181.78.12.119] misma señal por fotograma simultáneo y audio en español (audio 0.98).; 2026-12-13: AXN Dual (@DIG - AXN HD [IP 181.78.14.26]) pasa de Lista 1 a respaldo de AXN por pedido del usuario («en la lista 1 también había unos que decían dual, a esos había que hacer lo mismo»).",
       "backups": [
         {
           "tvg_id": "PublicDirect.5a22443a3f672adf92312ddb",
@@ -19013,6 +19013,20 @@
               "errores": 0
             }
           }
+        },
+        {
+          "tvg_id": "PublicDirect.6bb2e0bae21024129f9acec5",
+          "display_name": "AXN",
+          "source_name": "@DIG - AXN HD [IP 181.78.14.26]",
+          "from_list": "Lista 1",
+          "from_number": 66,
+          "group": "Series",
+          "logo": "logos/catalogue/axnlatinamerica-us.png",
+          "url": "http://181.78.14.26:4000/play/a07d/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:927652"
+          }
         }
       ],
       "principal_quality": {
@@ -19058,14 +19072,14 @@
     "PublicDirect.9c28a0d10a09856e98930cdc": {
       "display_name": "Sony Channel",
       "list": "Lista 1",
-      "number": 67,
+      "number": 66,
       "group": "Series",
       "source_name": "ALCATEL SONY CHANNEL MD1 [IP 177.234.218.66]",
       "guide": {
         "source": "claro-guia",
         "source_id": "claro:colombia:927636"
       },
-      "verified": "Captura 2026-10-24: logo Sony en 20 copias. Se excluyó 473103 (anuncio «Doná ahora», sin logo). Captura 2026-10-24 (2.ª): …473103 con logo Sony Channel.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): SRT SONY [IP 181.78.12.119] misma señal por fotograma simultáneo y audio en español (audio 0.98).",
+      "verified": "Captura 2026-10-24: logo Sony en 20 copias. Se excluyó 473103 (anuncio «Doná ahora», sin logo). Captura 2026-10-24 (2.ª): …473103 con logo Sony Channel.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): SRT SONY [IP 181.78.12.119] misma señal por fotograma simultáneo y audio en español (audio 0.98).; 2026-12-13: Sony Channel Dual (@DIG - SONY CHANNEL HD [IP 181.78.14.26]) pasa de Lista 1 a respaldo de Sony Channel por pedido del usuario («en la lista 1 también había unos que decían dual, a esos había que hacer lo mismo»).",
       "backups": [
         {
           "tvg_id": "PublicDirect.ccfcedc43b8e75dd468cc7be",
@@ -20005,6 +20019,20 @@
               "errores": 0
             }
           }
+        },
+        {
+          "tvg_id": "PublicDirect.3396e925c9e9d6c0690a1a81",
+          "display_name": "Sony Channel",
+          "source_name": "@DIG - SONY CHANNEL HD [IP 181.78.14.26]",
+          "from_list": "Lista 1",
+          "from_number": 68,
+          "group": "Series",
+          "logo": "logos/catalogue/sonychannelandes-us.png",
+          "url": "http://181.78.14.26:4000/play/a076/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:927636"
+          }
         }
       ],
       "principal_quality": {
@@ -20050,7 +20078,7 @@
     "PublicDirect.bf407e29eec656d628dfa2d7": {
       "display_name": "Universal TV",
       "list": "Lista 1",
-      "number": 69,
+      "number": 67,
       "group": "Series",
       "source_name": "ALCATEL UNIVERSAL [IP 177.234.218.66]",
       "guide": {
@@ -20588,7 +20616,7 @@
     "PublicDirect.1701b6c4abbcc431fb481536": {
       "display_name": "USA Network",
       "list": "Lista 1",
-      "number": 70,
+      "number": 68,
       "group": "Series",
       "source_name": "ALCATEL USA [IP 177.234.218.66]",
       "guide": {
@@ -20983,7 +21011,7 @@
     "PublicDirect.1e188ecfa187cff642af518c": {
       "display_name": "TNT Series",
       "list": "Lista 1",
-      "number": 71,
+      "number": 69,
       "group": "Series",
       "source_name": "Z TNT SERIES [IP 177.234.218.66]",
       "guide": {
@@ -21834,7 +21862,7 @@
     "PublicDirect.5dcc9d45e7f72f13df740d70": {
       "display_name": "Adult Swim",
       "list": "Lista 1",
-      "number": 72,
+      "number": 70,
       "group": "Series",
       "source_name": "Z ADULT SWIM [IP 177.234.218.66]",
       "guide": {
@@ -22108,7 +22136,7 @@
     "PublicDirect.76f85d8e18ca914171dde970": {
       "display_name": "Discovery Channel",
       "list": "Lista 2",
-      "number": 73,
+      "number": 71,
       "group": "Misceláneos",
       "source_name": "Z DISCOVERY CHANNEL [IP 177.234.218.66]",
       "guide": {
@@ -22745,7 +22773,7 @@
     "PublicDirect.c4712375281c919db4593df8": {
       "display_name": "Discovery World",
       "list": "Lista 2",
-      "number": 74,
+      "number": 72,
       "group": "Misceláneos",
       "source_name": "Discovery World HD [IP 181.78.82.130]",
       "guide": {
@@ -23544,7 +23572,7 @@
     "PublicDirect.375a0c2e7f0b6d3d1fb8c5c4": {
       "display_name": "Discovery Science",
       "list": "Lista 2",
-      "number": 75,
+      "number": 73,
       "group": "Misceláneos",
       "source_name": "Z DISCOVERY SCIENCE [IP 177.234.218.66]",
       "guide": {
@@ -23703,7 +23731,7 @@
     "PublicDirect.3c96353d8e3bf508d2157d81": {
       "display_name": "Discovery Theater",
       "list": "Lista 2",
-      "number": 76,
+      "number": 74,
       "group": "Misceláneos",
       "source_name": "Discovery Theater HD [IP 38.87.224.19]",
       "guide": {
@@ -24491,7 +24519,7 @@
     "PublicDirect.7e4fe7ff47c91a001130c27b": {
       "display_name": "Discovery Turbo",
       "list": "Lista 2",
-      "number": 77,
+      "number": 75,
       "group": "Misceláneos",
       "source_name": "Z DISCOVERY TURBO [IP 177.234.218.66]",
       "guide": {
@@ -24646,7 +24674,7 @@
     "PublicDirect.d56376275161ef53614ac137": {
       "display_name": "Investigation Discovery",
       "list": "Lista 1",
-      "number": 78,
+      "number": 76,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "Z DISCOVERY INVESTIGATION [IP 177.234.218.66]",
       "guide": {
@@ -25646,7 +25674,7 @@
     "PublicDirect.5fa93eee31589e2105958c0e": {
       "display_name": "National Geographic",
       "list": "Lista 2",
-      "number": 79,
+      "number": 77,
       "group": "Misceláneos",
       "source_name": "Nat Geo HD [IP 138.59.177.78]",
       "guide": {
@@ -26606,7 +26634,7 @@
     "PublicDirect.8da65ba545fa9fd2512f9901": {
       "display_name": "History Channel",
       "list": "Lista 1",
-      "number": 80,
+      "number": 78,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "ALCATEL HISTORY MD1 [IP 177.234.218.66]",
       "guide": {
@@ -27467,7 +27495,7 @@
     "PublicDirect.39057ce89326a34e33998e2e": {
       "display_name": "History Channel 2",
       "list": "Lista 1",
-      "number": 81,
+      "number": 79,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "ALCATEL HISTORY 2 [IP 177.234.218.66]",
       "guide": {
@@ -27866,7 +27894,7 @@
     "IPTVOrg.LoveNature.ca-4K": {
       "display_name": "Love Nature 4K (2160p) [Geo-blocked]",
       "list": "Lista 1",
-      "number": 84,
+      "number": 82,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "Love Nature 4K (2160p) [Geo-blocked]",
       "guide": {
@@ -28001,7 +28029,7 @@
     "PublicDirect.11e2d6f2d20ea8500bc4a261": {
       "display_name": "Cartoon Network",
       "list": "Lista 1",
-      "number": 87,
+      "number": 85,
       "group": "Infantil y familiar",
       "source_name": "Z CARTOON NETWORK [IP 177.234.218.66]",
       "guide": {
@@ -28539,7 +28567,7 @@
     "PublicDirect.12addda8ba8591c579cdebfa": {
       "display_name": "Telehit",
       "list": "Lista 1",
-      "number": 91,
+      "number": 89,
       "group": "Música",
       "source_name": "ALCATEL TELEHIT MD 2 [IP 177.234.218.66]",
       "guide": {
@@ -28792,7 +28820,7 @@
     "TelehitMusica.mx@SD": {
       "display_name": "Telehit Música",
       "list": "Lista 1",
-      "number": 92,
+      "number": 90,
       "group": "Música",
       "source_name": "Telehit Música",
       "guide": {
@@ -28988,7 +29016,7 @@
     "PublicDirect.650a768cd537cb17d491e369": {
       "display_name": "Stingray iConcerts",
       "list": "Lista 1",
-      "number": 98,
+      "number": 96,
       "group": "Música",
       "source_name": "Stingray Concerts HD [IP 190.108.91.206]",
       "guide": {
@@ -29221,7 +29249,7 @@
     "PublicDirect.a4e711feeaae6c78b06460eb": {
       "display_name": "Playboy",
       "list": "Lista 1",
-      "number": 99,
+      "number": 97,
       "group": "Adultos",
       "source_name": "Playboy HD [IP 190.108.83.69]",
       "guide": {
@@ -29493,6 +29521,529 @@
             58.8
           ],
           "puntaje": 58.8,
+          "hasta": "2026-12-13"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "puntaje": 100,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
+    },
+    "PublicDirect.942f65e48445596971fc7249": {
+      "display_name": "Venus",
+      "list": "Lista 1",
+      "number": 98,
+      "group": "Adultos",
+      "source_name": "VENUS [IP 181.78.106.127]",
+      "guide": {
+        "source": "",
+        "source_id": ""
+      },
+      "verified": "2026-10-24: todas abren; copias con la misma imagen que la principal primero. No se compararon a la vista (contenido para adultos).",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.1cc6641870409844b01474cb",
+          "display_name": "Venus",
+          "source_name": "Venus [IP 190.108.91.206]",
+          "from_list": "Lista 1",
+          "from_number": 68,
+          "group": "Adultos",
+          "logo": "logos/lista2/eb4a659dba75.png",
+          "url": "http://190.108.91.206:9050/play/a013/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 480,
+            "width": 720,
+            "fps": 29.97,
+            "kbps": 1111,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.10726,
+              "block": 1.442,
+              "blur": 6.351,
+              "score": 95.3
+            },
+            "calidad": {
+              "dias": [
+                67.3,
+                71.3
+              ],
+              "puntaje": 69.3,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.6cc86d805e848a8aab92080b",
+          "display_name": "Venus",
+          "source_name": "Venus [IP 190.108.83.69]",
+          "from_list": "Lista 1",
+          "from_number": 63,
+          "group": "Adultos",
+          "logo": "logos/lista2/eb4a659dba75.png",
+          "url": "http://190.108.83.69:8000/play/a013/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 480,
+            "width": 720,
+            "fps": 29.97,
+            "kbps": 1111,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.10726,
+              "block": 1.267,
+              "blur": 5.849,
+              "score": 96.3
+            },
+            "calidad": {
+              "dias": [
+                66.7,
+                71.8
+              ],
+              "puntaje": 69.2,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.f81f0f930c0b480d25ab9d50",
+          "display_name": "Venus",
+          "source_name": "Venus [IP 158.172.217.18] · señal 2",
+          "from_list": "Lista 1",
+          "from_number": 62,
+          "group": "Adultos",
+          "logo": "logos/lista2/eb4a659dba75.png",
+          "url": "http://158.172.217.18:8000/play/a0nc/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 480,
+            "width": 720,
+            "fps": 29.97,
+            "kbps": 1545,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.14917,
+              "block": 2.925,
+              "blur": 8.852,
+              "score": 83.2
+            },
+            "calidad": {
+              "dias": [
+                47.9,
+                69.5
+              ],
+              "puntaje": 58.7,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.13bc86f5819ddef61e19ef7d",
+          "display_name": "Venus",
+          "source_name": "Venus [IP 158.172.217.18]",
+          "from_list": "Lista 1",
+          "from_number": 57,
+          "group": "Adultos",
+          "logo": "logos/lista2/eb4a659dba75.png",
+          "url": "http://158.172.217.18:8000/play/a0ni/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 480,
+            "width": 720,
+            "fps": 29.97,
+            "kbps": 1545,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.14917,
+              "block": 3.826,
+              "blur": 9.169,
+              "score": 78.0
+            },
+            "calidad": {
+              "dias": [
+                47.9,
+                67.0
+              ],
+              "puntaje": 57.4,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.0d06221d837f42c1f97a784b",
+          "display_name": "Venus",
+          "source_name": "Venus [IP 158.172.217.18] · señal 3",
+          "from_list": "Lista 1",
+          "from_number": 70,
+          "group": "Adultos",
+          "logo": "logos/lista2/eb4a659dba75.png",
+          "url": "http://158.172.217.18:8000/play/a0nd/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 480,
+            "width": 720,
+            "fps": 29.97,
+            "kbps": 1545,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.14917,
+              "block": 3.69,
+              "blur": 9.957,
+              "score": 77.1
+            },
+            "calidad": {
+              "dias": [
+                47.9,
+                66.5
+              ],
+              "puntaje": 57.2,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.b6b110f275657279140ca3c9",
+          "display_name": "Venus",
+          "source_name": "VENUS [IP 138.59.177.78]",
+          "from_list": "Lista 1",
+          "from_number": 67,
+          "group": "Adultos",
+          "logo": "logos/lista2/eb4a659dba75.png",
+          "url": "http://138.59.177.78:9999/play/a0dj/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "fails": 21,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.3b9696889c9ccac61b59b352",
+          "display_name": "Venus",
+          "source_name": "VENUS [IP 167.249.23.102]",
+          "from_list": "Lista 1",
+          "from_number": 64,
+          "group": "Adultos",
+          "logo": "logos/lista2/eb4a659dba75.png",
+          "url": "http://167.249.23.102:8000/play/a09n/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "fails": 21,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.eeea0cc27070456815837fff",
+          "display_name": "Venus",
+          "source_name": "VENUS [IP 72.1.184.5]",
+          "from_list": "Lista 1",
+          "from_number": 65,
+          "group": "Adultos",
+          "logo": "logos/lista2/eb4a659dba75.png",
+          "url": "http://72.1.184.5:8089/play/a091/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "fails": 21,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.e15290d8e25caaef20afd0ec",
+          "display_name": "Venus",
+          "source_name": "VENUS [IP 190.61.90.17]",
+          "from_list": "Lista 1",
+          "from_number": 66,
+          "group": "Adultos",
+          "logo": "logos/lista2/eb4a659dba75.png",
+          "url": "http://190.61.90.17:40000/play/a02u/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "fails": 21,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.ca762e0a46507ebc0f31b7ce",
+          "display_name": "Venus",
+          "source_name": "Venus [IP 138.59.227.20]",
+          "from_list": "Lista 1",
+          "from_number": 69,
+          "group": "Adultos",
+          "logo": "logos/lista2/eb4a659dba75.png",
+          "url": "http://138.59.227.20:8000/play/a078/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "fails": 21,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ],
+      "principal_quality": {
+        "height": 480,
+        "width": 544,
+        "fps": 29.97,
+        "kbps": 1076,
+        "ok": true,
+        "interlaced": true,
+        "audio": "aac",
+        "ac3": false,
+        "visual": {
+          "bpp": 0.13749,
+          "block": 1.282,
+          "blur": 8.632,
+          "score": 90.7
+        },
+        "calidad": {
+          "dias": [
+            68.8,
+            68.6
+          ],
+          "puntaje": 68.7,
           "hasta": "2026-12-13"
         },
         "estabilidad": {
@@ -30109,533 +30660,10 @@
         }
       ]
     },
-    "PublicDirect.942f65e48445596971fc7249": {
-      "display_name": "Venus",
-      "list": "Lista 1",
-      "number": 100,
-      "group": "Adultos",
-      "source_name": "VENUS [IP 181.78.106.127]",
-      "guide": {
-        "source": "",
-        "source_id": ""
-      },
-      "verified": "2026-10-24: todas abren; copias con la misma imagen que la principal primero. No se compararon a la vista (contenido para adultos).",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.1cc6641870409844b01474cb",
-          "display_name": "Venus",
-          "source_name": "Venus [IP 190.108.91.206]",
-          "from_list": "Lista 1",
-          "from_number": 68,
-          "group": "Adultos",
-          "logo": "logos/lista2/eb4a659dba75.png",
-          "url": "http://190.108.91.206:9050/play/a013/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 480,
-            "width": 720,
-            "fps": 29.97,
-            "kbps": 1111,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.10726,
-              "block": 1.442,
-              "blur": 6.351,
-              "score": 95.3
-            },
-            "calidad": {
-              "dias": [
-                67.3,
-                71.3
-              ],
-              "puntaje": 69.3,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.6cc86d805e848a8aab92080b",
-          "display_name": "Venus",
-          "source_name": "Venus [IP 190.108.83.69]",
-          "from_list": "Lista 1",
-          "from_number": 63,
-          "group": "Adultos",
-          "logo": "logos/lista2/eb4a659dba75.png",
-          "url": "http://190.108.83.69:8000/play/a013/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 480,
-            "width": 720,
-            "fps": 29.97,
-            "kbps": 1111,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.10726,
-              "block": 1.267,
-              "blur": 5.849,
-              "score": 96.3
-            },
-            "calidad": {
-              "dias": [
-                66.7,
-                71.8
-              ],
-              "puntaje": 69.2,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.f81f0f930c0b480d25ab9d50",
-          "display_name": "Venus",
-          "source_name": "Venus [IP 158.172.217.18] · señal 2",
-          "from_list": "Lista 1",
-          "from_number": 62,
-          "group": "Adultos",
-          "logo": "logos/lista2/eb4a659dba75.png",
-          "url": "http://158.172.217.18:8000/play/a0nc/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 480,
-            "width": 720,
-            "fps": 29.97,
-            "kbps": 1545,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.14917,
-              "block": 2.925,
-              "blur": 8.852,
-              "score": 83.2
-            },
-            "calidad": {
-              "dias": [
-                47.9,
-                69.5
-              ],
-              "puntaje": 58.7,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.13bc86f5819ddef61e19ef7d",
-          "display_name": "Venus",
-          "source_name": "Venus [IP 158.172.217.18]",
-          "from_list": "Lista 1",
-          "from_number": 57,
-          "group": "Adultos",
-          "logo": "logos/lista2/eb4a659dba75.png",
-          "url": "http://158.172.217.18:8000/play/a0ni/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 480,
-            "width": 720,
-            "fps": 29.97,
-            "kbps": 1545,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.14917,
-              "block": 3.826,
-              "blur": 9.169,
-              "score": 78.0
-            },
-            "calidad": {
-              "dias": [
-                47.9,
-                67.0
-              ],
-              "puntaje": 57.4,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.0d06221d837f42c1f97a784b",
-          "display_name": "Venus",
-          "source_name": "Venus [IP 158.172.217.18] · señal 3",
-          "from_list": "Lista 1",
-          "from_number": 70,
-          "group": "Adultos",
-          "logo": "logos/lista2/eb4a659dba75.png",
-          "url": "http://158.172.217.18:8000/play/a0nd/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 480,
-            "width": 720,
-            "fps": 29.97,
-            "kbps": 1545,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.14917,
-              "block": 3.69,
-              "blur": 9.957,
-              "score": 77.1
-            },
-            "calidad": {
-              "dias": [
-                47.9,
-                66.5
-              ],
-              "puntaje": 57.2,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.b6b110f275657279140ca3c9",
-          "display_name": "Venus",
-          "source_name": "VENUS [IP 138.59.177.78]",
-          "from_list": "Lista 1",
-          "from_number": 67,
-          "group": "Adultos",
-          "logo": "logos/lista2/eb4a659dba75.png",
-          "url": "http://138.59.177.78:9999/play/a0dj/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "fails": 21,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.3b9696889c9ccac61b59b352",
-          "display_name": "Venus",
-          "source_name": "VENUS [IP 167.249.23.102]",
-          "from_list": "Lista 1",
-          "from_number": 64,
-          "group": "Adultos",
-          "logo": "logos/lista2/eb4a659dba75.png",
-          "url": "http://167.249.23.102:8000/play/a09n/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "fails": 21,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.eeea0cc27070456815837fff",
-          "display_name": "Venus",
-          "source_name": "VENUS [IP 72.1.184.5]",
-          "from_list": "Lista 1",
-          "from_number": 65,
-          "group": "Adultos",
-          "logo": "logos/lista2/eb4a659dba75.png",
-          "url": "http://72.1.184.5:8089/play/a091/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "fails": 21,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.e15290d8e25caaef20afd0ec",
-          "display_name": "Venus",
-          "source_name": "VENUS [IP 190.61.90.17]",
-          "from_list": "Lista 1",
-          "from_number": 66,
-          "group": "Adultos",
-          "logo": "logos/lista2/eb4a659dba75.png",
-          "url": "http://190.61.90.17:40000/play/a02u/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "fails": 21,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.ca762e0a46507ebc0f31b7ce",
-          "display_name": "Venus",
-          "source_name": "Venus [IP 138.59.227.20]",
-          "from_list": "Lista 1",
-          "from_number": 69,
-          "group": "Adultos",
-          "logo": "logos/lista2/eb4a659dba75.png",
-          "url": "http://138.59.227.20:8000/play/a078/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "fails": 21,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ],
-      "principal_quality": {
-        "height": 480,
-        "width": 544,
-        "fps": 29.97,
-        "kbps": 1076,
-        "ok": true,
-        "interlaced": true,
-        "audio": "aac",
-        "ac3": false,
-        "visual": {
-          "bpp": 0.13749,
-          "block": 1.282,
-          "blur": 8.632,
-          "score": 90.7
-        },
-        "calidad": {
-          "dias": [
-            68.8,
-            68.6
-          ],
-          "puntaje": 68.7,
-          "hasta": "2026-12-13"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100
-          ],
-          "puntaje": 100,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
-    },
     "PublicDirect.5914629f04aa0a50b078495a": {
       "display_name": "Animal Planet",
       "list": "Lista 1",
-      "number": 102,
+      "number": 100,
       "group": "Documentales",
       "source_name": "Animal Planet [IP 177.234.218.66]",
       "guide": {
@@ -30810,6 +30838,190 @@
         }
       }
     },
+    "PublicDirect.f9e1ffa26fdc6d876cf201ad": {
+      "display_name": "Cartoonito",
+      "list": "Lista 1",
+      "number": 101,
+      "group": "Infantil",
+      "source_name": "Cartoonito [IP 177.234.218.66]",
+      "guide": {
+        "source": "",
+        "source_id": ""
+      },
+      "verified": "2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): CARTOONITO ENVIADO [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.98).",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.650d90a8e7dcf8af",
+          "display_name": "Cartoonito",
+          "source_name": "CARTOONITO ENVIADO [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 84,
+          "group": "Infantil",
+          "logo": "logos/lista2/2d451f00ca7a.png",
+          "url": "http://181.78.8.199:8000/play/a09f/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 720,
+            "width": 1280,
+            "fps": 30.0,
+            "kbps": 2373,
+            "ok": true,
+            "interlaced": false,
+            "audio": "aac",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.08583,
+              "block": 1.733,
+              "blur": 4.777,
+              "score": 90.2
+            },
+            "calidad": {
+              "dias": [
+                79.9
+              ],
+              "puntaje": 79.9,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ],
+      "principal_quality": {
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.21,
+        "kbps": 2859,
+        "ok": true,
+        "interlaced": true,
+        "audio": "ac3",
+        "ac3": true,
+        "visual": {
+          "bpp": 0.0472,
+          "block": 3.09,
+          "blur": 5.835,
+          "score": 62.0
+        },
+        "calidad": {
+          "dias": [
+            67.9
+          ],
+          "puntaje": 67.9,
+          "hasta": "2026-12-13"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            100
+          ],
+          "puntaje": 100,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
+    },
+    "PublicDirect.ea6278a3b9f88ecd64a19d76": {
+      "display_name": "Discovery Home & Health",
+      "list": "Lista 1",
+      "number": 102,
+      "group": "Documentales",
+      "source_name": "Discovery Home & Health [IP 177.234.218.66]",
+      "guide": {
+        "source": "co1",
+        "source_id": "Discovery.H&H.co"
+      },
+      "verified": "2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - DISCOVERY H&H [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,79; tramos 0,996-1,0).",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.6f2f492171886bf4",
+          "display_name": "Discovery Home & Health",
+          "source_name": "@DIG - DISCOVERY H&H [IP 181.78.14.26]",
+          "from_list": "Lista 2",
+          "from_number": 65,
+          "group": "Documentales",
+          "logo": "logos/lista2/6b09d2171545.png",
+          "url": "http://181.78.14.26:4000/play/a02u/index.m3u8",
+          "guide": {
+            "source": "co1",
+            "source_id": "Discovery.H&H.co"
+          },
+          "quality": {
+            "height": 720,
+            "width": 1280,
+            "fps": 29.97,
+            "kbps": 4760,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "visual": {
+              "bpp": 0.17234,
+              "block": 1.61,
+              "blur": 6.573,
+              "score": 94.3
+            },
+            "calidad": {
+              "dias": [
+                92.2
+              ],
+              "puntaje": 92.2,
+              "hasta": "2026-12-13"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ],
+      "principal_quality": {
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 4593,
+        "ok": true,
+        "interlaced": true,
+        "audio": "ac3",
+        "ac3": true,
+        "visual": {
+          "bpp": 0.07391,
+          "block": 1.553,
+          "blur": 6.867,
+          "score": 81.0
+        },
+        "calidad": {
+          "dias": [
+            84.6
+          ],
+          "puntaje": 84.6,
+          "hasta": "2026-12-13"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            100
+          ],
+          "puntaje": 100,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
+    },
     "PublicDirect.4e3f8c2900998331dd82ca81": {
       "display_name": "Golden Premiere 2",
       "list": "Lista 2",
@@ -30960,194 +31172,10 @@
         }
       ]
     },
-    "PublicDirect.f9e1ffa26fdc6d876cf201ad": {
-      "display_name": "Cartoonito",
-      "list": "Lista 1",
-      "number": 103,
-      "group": "Infantil",
-      "source_name": "Cartoonito [IP 177.234.218.66]",
-      "guide": {
-        "source": "",
-        "source_id": ""
-      },
-      "verified": "2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): CARTOONITO ENVIADO [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.98).",
-      "backups": [
-        {
-          "tvg_id": "Nuevo.650d90a8e7dcf8af",
-          "display_name": "Cartoonito",
-          "source_name": "CARTOONITO ENVIADO [IP 181.78.8.199]",
-          "from_list": "Lista 2",
-          "from_number": 84,
-          "group": "Infantil",
-          "logo": "logos/lista2/2d451f00ca7a.png",
-          "url": "http://181.78.8.199:8000/play/a09f/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 30.0,
-            "kbps": 2373,
-            "ok": true,
-            "interlaced": false,
-            "audio": "aac",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.08583,
-              "block": 1.733,
-              "blur": 4.777,
-              "score": 90.2
-            },
-            "calidad": {
-              "dias": [
-                79.9
-              ],
-              "puntaje": 79.9,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.21,
-        "kbps": 2859,
-        "ok": true,
-        "interlaced": true,
-        "audio": "ac3",
-        "ac3": true,
-        "visual": {
-          "bpp": 0.0472,
-          "block": 3.09,
-          "blur": 5.835,
-          "score": 62.0
-        },
-        "calidad": {
-          "dias": [
-            67.9
-          ],
-          "puntaje": 67.9,
-          "hasta": "2026-12-13"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            100
-          ],
-          "puntaje": 100,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
-    },
-    "PublicDirect.ea6278a3b9f88ecd64a19d76": {
-      "display_name": "Discovery Home & Health",
-      "list": "Lista 1",
-      "number": 104,
-      "group": "Documentales",
-      "source_name": "Discovery Home & Health [IP 177.234.218.66]",
-      "guide": {
-        "source": "co1",
-        "source_id": "Discovery.H&H.co"
-      },
-      "verified": "2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - DISCOVERY H&H [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,79; tramos 0,996-1,0).",
-      "backups": [
-        {
-          "tvg_id": "Nuevo.6f2f492171886bf4",
-          "display_name": "Discovery Home & Health",
-          "source_name": "@DIG - DISCOVERY H&H [IP 181.78.14.26]",
-          "from_list": "Lista 2",
-          "from_number": 65,
-          "group": "Documentales",
-          "logo": "logos/lista2/6b09d2171545.png",
-          "url": "http://181.78.14.26:4000/play/a02u/index.m3u8",
-          "guide": {
-            "source": "co1",
-            "source_id": "Discovery.H&H.co"
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 29.97,
-            "kbps": 4760,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "visual": {
-              "bpp": 0.17234,
-              "block": 1.61,
-              "blur": 6.573,
-              "score": 94.3
-            },
-            "calidad": {
-              "dias": [
-                92.2
-              ],
-              "puntaje": 92.2,
-              "hasta": "2026-12-13"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.97,
-        "kbps": 4593,
-        "ok": true,
-        "interlaced": true,
-        "audio": "ac3",
-        "ac3": true,
-        "visual": {
-          "bpp": 0.07391,
-          "block": 1.553,
-          "blur": 6.867,
-          "score": 81.0
-        },
-        "calidad": {
-          "dias": [
-            84.6
-          ],
-          "puntaje": 84.6,
-          "hasta": "2026-12-13"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            100
-          ],
-          "puntaje": 100,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
-    },
     "PublicDirect.a52c913a30233f55dc54d10c": {
       "display_name": "TCM",
       "list": "Lista 2",
-      "number": 105,
+      "number": 103,
       "group": "Películas",
       "source_name": "TCM Latin America Chile (1080p)",
       "guide": {
