@@ -1,0 +1,70 @@
+{
+  "fecha": "2026-12-13",
+  "pedido": [
+    "«Pasa los que no son a la lista 1, al lado de los originales»",
+    "«Si, deja todo listo para probar en tv» (crear la ficha en el catálogo de las señales distintas del bloque de nuevas)"
+  ],
+  "metodo": "Las señales del bloque de nuevas (tvg-id Nuevo.…) no tienen ficha en channel-catalog.m3u. Se crea una entrada PublicDirect.<sha1(url)[:24]> en el catálogo del release datos (workflow temporal) tras su canal de Lista 1, con su fila activa en el layout (en prueba), info_lines, orden del catálogo y guía; salen del bloque de nuevas.",
+  "a_lista1": [
+    {
+      "tvg_id": "PublicDirect.b52e1a7f76aa31bc38c1ea43",
+      "nombre": "ESPN Norte",
+      "tras": "ESPN.co@Direct181",
+      "url": "http://181.78.211.244:8005/play/a08q/index.m3u8",
+      "motivo": "ESPN Norte (fotograma desde Chile, SportsCenter con horarios de Colombia y Venezuela); el ESPN de Lista 1 es otro feed"
+    },
+    {
+      "tvg_id": "PublicDirect.96b43251fbbb4641637f9067",
+      "nombre": "ESPN B",
+      "tras": "ESPN.co@Direct181",
+      "url": "http://181.78.106.127:5000/play/a00h/index.m3u8",
+      "motivo": "ESPN 1 SUR: otro feed, comerciales y programación distintos al ESPN de Lista 1 en dos rondas"
+    },
+    {
+      "tvg_id": "PublicDirect.b9ff7cc0774ed060172486fd",
+      "nombre": "ESPN 2 D",
+      "tras": "PublicDirect.0b08745e3db22dec9d49648a",
+      "url": "http://200.7.99.59:8000/play/a0re/index.m3u8",
+      "motivo": "ESPN 2>TLVVD: otro feed, LaLiga mientras Lista 1 daba NBA (medido desde Chile)"
+    },
+    {
+      "tvg_id": "PublicDirect.f0d777fe01b541337da338ac",
+      "nombre": "TNT B",
+      "tras": "PublicDirect.ef0023b214fe77f7918ee36f",
+      "url": "http://181.78.8.199:8000/play/a097/index.m3u8",
+      "motivo": "TNT SRT EN: otro feed, no coincidió con el TNT de Lista 1 en ninguna ronda"
+    },
+    {
+      "tvg_id": "PublicDirect.ec728b6fb3c48e1626ba8bdb",
+      "nombre": "CNN en Español",
+      "tras": "IPTVOrg.CNNInternational.us-Europe",
+      "url": "http://181.78.8.199:8000/play/a08a/index.m3u8",
+      "motivo": "CNN ENVIADO: es CNN en Español (fotograma con «Conclusiones»), no la CNN International de Lista 1"
+    },
+    {
+      "tvg_id": "PublicDirect.a951c74df2827d37b775211e",
+      "nombre": "MiMúsica Hits",
+      "tras": "XITEHits.nl@Germany",
+      "url": "http://181.78.8.199:8000/play/a09u/index.m3u8",
+      "motivo": "MUSICA HITS: otro canal (logo de MiMúsica Hits), no XITE Hits"
+    }
+  ],
+  "respaldos": [
+    {
+      "tvg_id": "Nuevo.ada7784c55317338",
+      "señal": "ESPN 1>TLVVD",
+      "de": "ESPN Norte"
+    },
+    {
+      "tvg_id": "Nuevo.9efa212f794372cc",
+      "señal": "@DIG - ESPN HD",
+      "de": "ESPN Norte"
+    },
+    {
+      "tvg_id": "Nuevo.25a59ca8780743a0",
+      "señal": "CNN SRT",
+      "de": "CNN en Español"
+    }
+  ],
+  "nota": "ESPN 1>TLVVD y @DIG ESPN son la misma ESPN Norte que ESPN_COL (fotograma desde Chile); CNN SRT pasaba el mismo programa que CNN ENVIADO a la misma hora (fotograma 2026-12-10)."
+}

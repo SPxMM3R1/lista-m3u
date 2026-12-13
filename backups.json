@@ -32788,6 +32788,76 @@
           }
         }
       ]
+    },
+    "PublicDirect.b52e1a7f76aa31bc38c1ea43": {
+      "display_name": "ESPN Norte",
+      "list": "Lista 1",
+      "number": null,
+      "group": "Deportes",
+      "source_name": "ESPN_COL [IP 181.78.211.244]",
+      "guide": {
+        "source": "claro-guia",
+        "source_id": "claro:colombia:788650"
+      },
+      "verified": "2026-12-13 (pedido del usuario «Si, deja todo listo para probar en tv» (señales distintas a Lista 1)): ESPN 1>TLVVD es la misma señal (mismo programa a la misma hora, fotograma desde Chile).; 2026-12-13 (pedido del usuario «Si, deja todo listo para probar en tv» (señales distintas a Lista 1)): @DIG - ESPN HD es la misma señal (mismo programa a la misma hora, fotograma desde Chile).",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.ada7784c55317338",
+          "display_name": "ESPN Norte",
+          "source_name": "ESPN 1>TLVVD [IP 200.7.99.59]",
+          "from_list": "Lista 2",
+          "from_number": null,
+          "group": "Deportes",
+          "logo": "logos/espn.png",
+          "url": "http://200.7.99.59:8000/play/a0rd/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:788650"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.9efa212f794372cc",
+          "display_name": "ESPN Norte",
+          "source_name": "@DIG - ESPN HD [IP 181.78.14.26]",
+          "from_list": "Lista 2",
+          "from_number": null,
+          "group": "Deportes",
+          "logo": "logos/espn.png",
+          "url": "http://181.78.14.26:4000/play/a009/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:788650"
+          }
+        }
+      ]
+    },
+    "PublicDirect.ec728b6fb3c48e1626ba8bdb": {
+      "display_name": "CNN en Español",
+      "list": "Lista 1",
+      "number": null,
+      "group": "Noticias internacionales",
+      "source_name": "CNN ENVIADO [IP 181.78.8.199]",
+      "guide": {
+        "source": "claro-guia",
+        "source_id": "claro:colombia:927560"
+      },
+      "verified": "2026-12-13 (pedido del usuario «Si, deja todo listo para probar en tv» (señales distintas a Lista 1)): CNN SRT es la misma señal (mismo programa a la misma hora, fotograma desde Chile).",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.25a59ca8780743a0",
+          "display_name": "CNN en Español",
+          "source_name": "CNN SRT [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": null,
+          "group": "Noticias internacionales",
+          "logo": "logos/cnn.png",
+          "url": "http://181.78.8.199:8000/play/a0jf/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:927560"
+          }
+        }
+      ]
     }
   },
   "quality_measured": "2026-12-13 02:09 UTC"

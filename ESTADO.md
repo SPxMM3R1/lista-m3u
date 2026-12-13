@@ -9,10 +9,10 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git: los escritores ya no commitean esos archivos y
   `datos-generados.yml` sube el snapshot; ya no hay copias en git.
-- **Lista 1**: 115 canales sin huecos (5 TvVoo, clave en `orders`); nombre sin coletilla de
-  país salvo ESPN Premium Chile/Argentina. 2026-12-13: 14 señales distintas de Lista 2 tras su
-  canal («B/C», «Dual», ESPN 2 EE. UU., Golden Premiere 2) y 77 clones a `backups.json`
-  (`contracts/clones-lista2-*-20261213.json`; 21 sin medir, Lista 1 no abre). Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales,
+- **Lista 1**: 121 canales sin huecos (5 TvVoo, clave en `orders`); nombre sin coletilla de
+  país salvo ESPN Premium Chile/Argentina. 2026-12-13: 20 señales distintas de Lista 2
+  tras su canal («B/C/D», «Dual», «Norte», CNN en Español; las del bloque de nuevas con ficha
+  nueva en el catálogo) y 77 clones a `backups.json` (`contracts/*-20261213.json`). Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales,
   Internacional, Deportes, Cine, Series, Documentales, Infantil, Música, Adultos; español
   primero en cada grupo. Deportes abre con ESPN 1–8 (ESPN 8 The Ocho: logo propio, guía
   EPGShare US2, evento como título por `EVENT_TITLE_CHANNEL_RULES`), ESPN Premium ×2 y TNT
