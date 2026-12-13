@@ -148,8 +148,9 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
   `x-tvg-url` de cada M3U. Todos los escritores van en el grupo `m3u-publisher`.
 - Highfly (`update-highfly.yml`): publica `data/highfly-live.json` y copia el id vigente de cada
   `catalogKey` al layout y a la selección. `HIGHFLY_MANIFEST_URL` lleva el código gratuito del
-  usuario SOLO para las TV; el runner pregunta con `HIGHFLY_RUNNER_MANIFEST_URL` (código viejo ya
-  bloqueado) y nunca con el de las TV, y las M3U llevan los enlaces papacito sin `ft=`. Si Highfly
+  usuario SOLO para las TV. Desde 2026-12-13 el runner no consulta la señal de Highfly (la app lo
+  hace al reproducir): solo lee el catálogo público para los ids, `highfly-live.json` sale vacío y
+  las M3U llevan los enlaces papacito sin `ft=`. Si Highfly
   lo bloquea (papacito da el video «stream could not be verified»), se saca otro en
   `sports.highfly.to/configure` (no se automatiza la verificación). Premium se pega en cada TV. La app abre el enlace directo y, si la hoja rotó,
   usa su resolutor.

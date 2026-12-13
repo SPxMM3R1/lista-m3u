@@ -461,8 +461,8 @@ HIGHFLY_MANIFEST_URL = (
     "https://sports.highfly.to/"
     "5f7381e4-5b0f-428a-83a9-7763f625e321.58af5eec92638265/manifest.json"
 )
-# El runner NUNCA pregunta con el código de las TV: usa el código viejo ya bloqueado, que sigue
-# respondiendo la API (hojas, «Unavailable», bloqueo Premium) aunque papacito no dé la señal.
+# El runner NUNCA pregunta con el código de las TV. Desde 2026-12-13 tampoco consulta la señal
+# (la app lo hace al reproducir); este código viejo ya bloqueado queda solo para herramientas.
 HIGHFLY_RUNNER_MANIFEST_URL = (
     "https://sports.highfly.to/"
     "2b4b3dc8-18d2-422f-a9f4-844792cb8017.654e49a7cde18e6d/manifest.json"
@@ -9227,6 +9227,19 @@ def check_channel(
             if valid
             else "referencia TvVoo invalida; sin sondeo",
         )
+    if resolver_engine_for(channel) == "highfly":
+        # 2026-12-13: el runner ya no pregunta a Highfly. La app consulta la señal con el
+        # código de la TV al abrir el canal y, si no hay, pasa al respaldo; preguntar desde
+        # GitHub solo exponía el código (Highfly lo bloqueó). Se valida solo la forma.
+        valid = is_highfly_leaf_url(channel.url)
+        return CheckResult(
+            channel.name,
+            channel.url,
+            valid,
+            "enlace Highfly conservado; la app lo resuelve al reproducir"
+            if valid
+            else "enlace Highfly con forma inválida; sin sondeo",
+        )
     policy = channel_check_policy(channel)
     allow_scoped_expired_cert = resolver_engine_for(channel) == "tvvoo"
     attempt_count = max(1, attempts if attempts is not None else policy.attempts)
@@ -10881,6 +10894,22 @@ def skipped_tvvoo_reference(
     )
 
 
+def skipped_highfly_channel(
+    channel: Channel, current_result: CheckResult
+) -> DynamicRefreshOutcome:
+    """Highfly se resuelve solo en la app: el runner no consulta su API (2026-12-13)."""
+    return DynamicRefreshOutcome(
+        channel=channel.name,
+        resolver="highfly",
+        accepted=current_result.ok,
+        changed=False,
+        skipped=True,
+        detail="Highfly se resuelve en la app; no se consulta desde el runner",
+        resolved_url=channel.url,
+        check_result=current_result,
+    )
+
+
 def run_dynamic_refreshes(
     jobs: list[
         tuple[Channel, Callable[[], str | Iterable[str]], CheckResult]
@@ -12243,6 +12272,10 @@ def main() -> int:
         current_result = results_by_name[channel.name]
         if has_tvvoo_reference_scheme(channel):
             dynamic_outcomes.append(skipped_tvvoo_reference(channel, current_result))
+            cached_dynamic_names.add(channel.name)
+            continue
+        if resolver == "highfly":
+            dynamic_outcomes.append(skipped_highfly_channel(channel, current_result))
             cached_dynamic_names.add(channel.name)
             continue
         if not force_dynamic_refresh and dynamic_validation_is_fresh(
