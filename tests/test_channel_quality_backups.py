@@ -93,7 +93,9 @@ class EspnChilePlacementTest(unittest.TestCase):
         # 2026-12-01: ESPN 8 The Ocho entra a Lista 1 tras ESPN 7 (28); TNT Sports 4 pasa a 40.
         # 2026-12-13: CNN en Español (13), ESPN Norte, ESPN B y ESPN 2 D entran a Lista 1 (pedido del
         # usuario «Si, deja todo listo para probar en tv»).
-        self.assertEqual(22, target["number"])
+        # 2026-12-13: toda la Lista 2 pasa a Lista 1, ordenada por grupo (pedido del usuario «Pasa toda
+        # la lista 2 a la lista 1, ordena»): CGTN y 3 internacionales entran antes de Deportes.
+        self.assertEqual(26, target["number"])
         # 2026-12-02: Sky Sports Main Event UHD Reino Unido salió de Lista 1 por papelera desde la app,
         # así que TNT Sports 4 queda en 39.
         # 2026-12-06: ESPN IXP, ESPN 5 IXP y ESPN 6 IXP entran tras su canal (pedido del usuario):
@@ -106,7 +108,9 @@ class EspnChilePlacementTest(unittest.TestCase):
         # usuario «esos ya los revisé, pásalos a backup del principal»); Lista 1 renumerada sin huecos.
         # 2026-12-13: «ESPN 2 EE. UU.» a la papelera desde la app; los Dual (AXN y Sony Channel) pasan a
         # respaldo de su canal (pedido del usuario). Lista 1 renumerada sin huecos.
-        self.assertEqual(41, tnt4["number"])
+        # 2026-12-13: toda la Lista 2 pasa a Lista 1, ordenada por grupo (pedido del usuario «Pasa toda
+        # la lista 2 a la lista 1, ordena»): CGTN y 3 internacionales entran antes de Deportes.
+        self.assertEqual(47, tnt4["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed (pedido del usuario).
         self.assertEqual("ESPN", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
@@ -153,8 +157,10 @@ class Espn2PlacementTest(unittest.TestCase):
         # usuario «Si, deja todo listo para probar en tv»).
         # 2026-12-13: «ESPN B» a la papelera (app) y ESPN 2 B/C/D a respaldo de ESPN 2 (pedido del
         # usuario «esos ya los revisé, pásalos a backup del principal»); Lista 1 renumerada sin huecos.
-        self.assertEqual(24, target["number"])
-        self.assertEqual(22, espn["number"])
+        # 2026-12-13: toda la Lista 2 pasa a Lista 1, ordenada por grupo (pedido del usuario «Pasa toda
+        # la lista 2 a la lista 1, ordena»): CGTN y 3 internacionales entran antes de Deportes.
+        self.assertEqual(28, target["number"])
+        self.assertEqual(26, espn["number"])
         self.assertEqual("ESPN 2", target["displayName"])
         # 2026-10-22: sin respaldos directos (pasaron a Lista 2 como canales independientes).
         self.assertFalse(target.get("backupm3u"))
@@ -225,8 +231,10 @@ class Espn4PlacementTest(unittest.TestCase):
         # usuario «esos ya los revisé, pásalos a backup del principal»); Lista 1 renumerada sin huecos.
         # 2026-12-13: «ESPN 2 EE. UU.» a la papelera desde la app; los Dual (AXN y Sony Channel) pasan a
         # respaldo de su canal (pedido del usuario). Lista 1 renumerada sin huecos.
-        self.assertEqual(26, target["number"])
-        self.assertEqual(25, espn3["number"])
+        # 2026-12-13: toda la Lista 2 pasa a Lista 1, ordenada por grupo (pedido del usuario «Pasa toda
+        # la lista 2 a la lista 1, ordena»): CGTN y 3 internacionales entran antes de Deportes.
+        self.assertEqual(30, target["number"])
+        self.assertEqual(29, espn3["number"])
         self.assertEqual("ESPN 4", target["displayName"])
         self.assertEqual(target, ordered[ordered.index(espn3) + 1])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
