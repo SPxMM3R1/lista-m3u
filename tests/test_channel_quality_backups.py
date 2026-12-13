@@ -104,7 +104,9 @@ class EspnChilePlacementTest(unittest.TestCase):
         # 2026-12-13: CNN en Español, ESPN Norte, ESPN B y ESPN 2 D entran a Lista 1: TNT Sports 4 en 46.
         # 2026-12-13: «ESPN B» a la papelera (app) y ESPN 2 B/C/D a respaldo de ESPN 2 (pedido del
         # usuario «esos ya los revisé, pásalos a backup del principal»); Lista 1 renumerada sin huecos.
-        self.assertEqual(42, tnt4["number"])
+        # 2026-12-13: «ESPN 2 EE. UU.» a la papelera desde la app; los Dual (AXN y Sony Channel) pasan a
+        # respaldo de su canal (pedido del usuario). Lista 1 renumerada sin huecos.
+        self.assertEqual(41, tnt4["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed (pedido del usuario).
         self.assertEqual("ESPN", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
@@ -221,8 +223,10 @@ class Espn4PlacementTest(unittest.TestCase):
         # usuario «Si, deja todo listo para probar en tv»).
         # 2026-12-13: «ESPN B» a la papelera (app) y ESPN 2 B/C/D a respaldo de ESPN 2 (pedido del
         # usuario «esos ya los revisé, pásalos a backup del principal»); Lista 1 renumerada sin huecos.
-        self.assertEqual(27, target["number"])
-        self.assertEqual(26, espn3["number"])
+        # 2026-12-13: «ESPN 2 EE. UU.» a la papelera desde la app; los Dual (AXN y Sony Channel) pasan a
+        # respaldo de su canal (pedido del usuario). Lista 1 renumerada sin huecos.
+        self.assertEqual(26, target["number"])
+        self.assertEqual(25, espn3["number"])
         self.assertEqual("ESPN 4", target["displayName"])
         self.assertEqual(target, ordered[ordered.index(espn3) + 1])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
