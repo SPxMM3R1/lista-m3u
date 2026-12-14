@@ -77,6 +77,7 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   `1.m3u`/`2.m3u` idénticos a `m3u.m3u`/`m3u-externa.m3u`; puede faltar una fila activa, nunca sobrar
   una borrada ni cambiar el orden (`tests/derived-drift.test.mjs`). Las filas TvVoo van con la clave
   del layout, no con el id `…@TvVoo`.
+- **Respaldos protegidos** (2026-12-14): una fila de la papelera que es respaldo en `backups.json` no se activa como canal suelto al pasar filas a una lista; `tests/test_respaldos_protegidos.py` falla si un respaldo de `contracts/respaldos-protegidos.json` deja de serlo sin estar en `salidas_aprobadas` (con el pedido del usuario). Respaldo nuevo: `python tests/test_respaldos_protegidos.py --sumar`.
 - **Mover un canal entre listas**: publicar con `targeted_update.py --mode presentation` (el
   mantenimiento programado solo reescribe Lista 1). Corregir el `group-title` de su línea guardada
   en `info_lines` y revisar que `content_category_for` no lo mande a otra categoría por el nombre.
