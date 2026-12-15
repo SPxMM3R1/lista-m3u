@@ -83,6 +83,10 @@
   desde}. El ranking no la cambia por puntaje; la marca se suelta si falla 2 mediciones seguidas o si
   la URL publicada ya no es esa. La regla ESPN manda igual. Sin URL fija (resolutor, token) se omite.
   El `promote-backup` de la Papelera de la app (0.6.57) sigue igual: manda la principal a la papelera.
+- **Respaldo quitado en la app** (2026-12-15, «como elimino un backup que es una señal que no
+  corresponde?»): pedido `trash-backup` {rowKey, backupTvgId}; la copia pasa a `papelera` del canal con
+  `papelera_motivo: "quitado en la app"`. La medición no la devuelve aunque abra (solo a mano, moviéndola
+  a `backups`); sigue contando como respaldo protegido (`tests/test_respaldos_protegidos.py`).
 
 ## Mejoras del ranking (2026-12-13, «Sí, aplica las propuestas»)
 

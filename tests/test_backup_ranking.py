@@ -280,6 +280,16 @@ class TrashTest(unittest.TestCase):
         self.assertNotIn("papelera_desde", entry["backups"][1])
         self.assertNotIn("sin_senal_desde", entry["backups"][1]["quality"])
 
+    def test_copy_removed_in_the_app_does_not_come_back(self):
+        # 2026-12-15: «Quitar este respaldo» desde la TV (señal que no corresponde): aunque abra, no
+        # vuelve solo a los respaldos.
+        removed = copy("a", q())
+        removed.update(papelera_desde="2026-12-15", papelera_motivo=ranking.TRASH_MANUAL)
+        entry = {"backups": [copy("b", q())], "papelera": [removed]}
+        self.assertEqual((0, 0), ranking.move_dead_copies(entry, "2026-12-16 09:15 UTC"))
+        self.assertEqual(["b"], [item["tvg_id"] for item in entry["backups"]])
+        self.assertEqual(["a"], [item["tvg_id"] for item in entry["papelera"]])
+
     def test_copy_that_never_opened_from_github_stays(self):
         # 2026-12-13: «evita que se caigan si no abren solo desde GitHub». Sin last_ok nunca abrió
         # desde EE. UU. (puede funcionar solo en Chile): se queda al final, no va a la papelera.

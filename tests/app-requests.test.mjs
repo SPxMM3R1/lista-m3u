@@ -314,6 +314,35 @@ test("promover a principal sin URL fija se omite sin tocar nada", async () => {
   }
 });
 
+// «Quitar este respaldo» desde el selector (2026-12-15): a la papelera del canal, no vuelve solo.
+const trashBackupRequest = (rowKey, backupTvgId) =>
+  JSON.stringify({ schema: 1, action: "trash-backup", rowKey, name: "x", backupTvgId });
+
+test("quitar un respaldo: pasa a la papelera del canal con motivo y el canal sigue igual", async () => {
+  const result = await applyRequests(promoteMainDocuments(), [{ file: "a.json", text: trashBackupRequest("m3u:P", "B1") }]);
+  assert.equal(result.skipped.length, 0);
+  assert.deepEqual(result.applied[0], { rowKey: "m3u:P", name: "Canal", number: 2, trashedBackup: "B1" });
+  const entry = result.backups.channels.P;
+  assert.deepEqual(entry.backups.map((item) => item.tvg_id), ["B2"]);
+  assert.equal(entry.papelera.length, 1);
+  assert.equal(entry.papelera[0].tvg_id, "B1");
+  assert.equal(entry.papelera[0].papelera_motivo, "quitado en la app");
+  assert.match(entry.papelera[0].papelera_desde, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(result.layout.channels.find((item) => item.tvgId === "P").state, "active");
+  assert.equal(result.streams.channels.P, undefined, "la principal no cambia");
+});
+
+test("quitar un respaldo que no es del canal o ya está en la papelera se omite", async () => {
+  const first = await applyRequests(promoteMainDocuments(), [{ file: "a.json", text: trashBackupRequest("m3u:P", "B1") }]);
+  const docs = promoteMainDocuments();
+  docs.backups = first.backups;
+  for (const [id, reason] of [["B1", /ya estaba en la papelera/], ["NO", /no es respaldo/]]) {
+    const result = await applyRequests(docs, [{ file: "a.json", text: trashBackupRequest("m3u:P", id) }]);
+    assert.equal(result.applied.length, 0);
+    assert.match(result.skipped[0].reason, reason);
+  }
+});
+
 test("publishedPrincipalUrls: Lista 1 sin resolutores y con la URL fijada encima", () => {
   const playlist = [
     "#EXTM3U",
