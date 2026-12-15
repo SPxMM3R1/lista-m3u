@@ -18,7 +18,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   pedido: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - **Mejor versión**: estabilidad/calidad 50/50, AC3, apertura, 1080i, fps, audio
   español; 3 mediciones/día; servidores alternados; TV cifrada (`tv`). Gana (+10) 2 fechas, salvo a
-  mano. Papelera: 7 días sin abrir (si abrió en GitHub) o ESPN no 720p60 (`docs/respaldos.md`).
+  mano. Papelera: 7 días sin abrir (si abrió en GitHub) o ESPN no 720p60 (`docs/respaldos.md`); «quitado en la app» (pedido `trash-backup`) no vuelve solo.
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits sigue en Lista 1.
   Rock x Metal en papelera (app).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública

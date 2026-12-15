@@ -9,6 +9,10 @@
 // promover a principal»): intercambio, la principal de hoy queda como respaldo en el lugar del que
 // sube (no va a la papelera) y `principal_manual` en backups.json hace que la medición diaria la
 // respete mientras abra (scripts/backup_ranking.py). Solo con URL fija en ambas.
+// «trash-backup» (2026-12-15, «como elimino un backup que es una señal que no corresponde?»): el
+// respaldo pasa a `papelera` del canal en backups.json con motivo «quitado en la app»; la medición
+// diaria no lo devuelve aunque abra (solo se recupera a mano) y sigue protegido
+// (tests/test_respaldos_protegidos.py lo cuenta como respaldo).
 // Desde 2026-11-23 el canal conserva su tvg-id y solo cambia la URL (stream-overrides.json): muchas
 // guías y logos están amarrados al tvg-id en el runner (Mega «0105» perdió su guía oficial al tomar
 // el id del respaldo). Si el respaldo no tiene URL fija (resolutor, token) se usa el método anterior:
@@ -119,13 +123,14 @@ export function parseRequest(text) {
     return "JSON inválido";
   }
   if (!value || value.schema !== 1) return "esquema no soportado";
-  if (!["trash", "promote-backup", "promote-main"].includes(value.action)) return `acción no soportada: ${String(value.action)}`;
+  if (!["trash", "promote-backup", "promote-main", "trash-backup"].includes(value.action)) return `acción no soportada: ${String(value.action)}`;
   const key = typeof value.rowKey === "string" ? value.rowKey.trim() : "";
   if (!/^(m3u:[^\s]{1,512}|provider:(tvvoo|highfly):[^\s]{1,512})$/.test(key)) return "rowKey inválida";
   const name = typeof value.name === "string" ? value.name.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 120) : "";
   if (value.action === "trash") return { rowKey: key, name };
   const backupTvgId = typeof value.backupTvgId === "string" ? value.backupTvgId.trim() : "";
   if (!key.startsWith("m3u:") || !/^[^\s]{1,512}$/.test(backupTvgId)) return "respaldo inválido";
+  if (value.action === "trash-backup") return { rowKey: key, name, backupTvgId, trashBackup: true };
   return { rowKey: key, name, backupTvgId, keepOldMain: value.action === "promote-main" };
 }
 
@@ -230,6 +235,27 @@ export function promoteMain(documents, row, backupTvgId, today) {
   return { stream: id };
 }
 
+/** Motivo de papelera que la medición diaria no revierte (scripts/backup_ranking.py). */
+export const TRASH_MANUAL = "quitado en la app";
+
+/**
+ * «Quitar este respaldo» desde el selector de la app: la copia pasa a `papelera` del canal.
+ * Devuelve un texto si no se puede, sin haber tocado nada.
+ */
+export function trashBackup(documents, row, backupTvgId, today) {
+  const id = row.tvgId;
+  const entry = documents.backups?.channels?.[id];
+  const copy = entry?.backups?.find((item) => item.tvg_id === backupTvgId);
+  if (!copy) {
+    return entry?.papelera?.some((item) => item.tvg_id === backupTvgId)
+      ? `${backupTvgId} ya estaba en la papelera de ${id}` : `${backupTvgId} no es respaldo de ${id}`;
+  }
+  entry.backups = entry.backups.filter((item) => item !== copy);
+  entry.papelera = [...(entry.papelera ?? []), { ...copy, papelera_desde: today, papelera_motivo: TRASH_MANUAL }];
+  documents.backups.updated = today;
+  return { trashedBackup: backupTvgId };
+}
+
 /** El mismo documento que publica el editor web (layoutDocument). */
 export function editorLayoutDocument(layout) {
   // Igual que el editor: Lista 1 y luego Lista 2, numeradas sin huecos (2026-10-18).
@@ -291,14 +317,18 @@ export async function applyRequests(documents, requests) {
     }
     const name = row.displayName || row.name || parsed.name;
     if (parsed.backupTvgId) {
-      const outcome = parsed.keepOldMain
-        ? promoteMain(documents, row, parsed.backupTvgId, new Date().toISOString().slice(0, 10))
+      const today = new Date().toISOString().slice(0, 10);
+      const outcome = parsed.trashBackup
+        ? trashBackup(documents, row, parsed.backupTvgId, today)
+        : parsed.keepOldMain
+        ? promoteMain(documents, row, parsed.backupTvgId, today)
         : promoteBackup(layout, documents, row, parsed.backupTvgId);
       if (typeof outcome === "string") {
         skipped.push({ file: request.file, reason: outcome });
         continue;
       }
-      applied.push({ rowKey: parsed.rowKey, name, number: row.number, promoted: parsed.backupTvgId, ...outcome });
+      applied.push({ rowKey: parsed.rowKey, name, number: row.number,
+        ...(parsed.trashBackup ? {} : { promoted: parsed.backupTvgId }), ...outcome });
       continue;
     }
     layout = setRowState(layout, parsed.rowKey, "deleted");
@@ -369,7 +399,7 @@ async function main() {
     writeFileSync(join(root, FILES.presentation), formatJson(result.presentation));
     writeFileSync(join(root, FILES.selection), formatJson(result.selection));
   }
-  if (result.applied.some((item) => item.promoted)) {
+  if (result.applied.some((item) => item.promoted || item.trashedBackup)) {
     const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
     // backups.json va en CRLF (lo escriben así los scripts de Python).
     writeFileSync(join(root, PROMOTE_FILES.backups), json(result.backups).replace(/\n/g, "\r\n"));
@@ -379,7 +409,8 @@ async function main() {
   }
   for (const file of files) unlinkSync(join(dir, file));
   for (const item of result.applied) {
-    const promoted = item.promoted ? ` → principal: ${item.promoted}` : "";
+    const promoted = item.promoted ? ` → principal: ${item.promoted}`
+      : item.trashedBackup ? ` → respaldo a la papelera: ${item.trashedBackup}` : "";
     console.error(`Papelera: ${item.number ?? "-"} ${item.name} (${item.rowKey})${promoted}`);
   }
   for (const item of result.skipped) console.error(`Omitido ${item.file}: ${item.reason}`);

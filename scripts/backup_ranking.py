@@ -137,6 +137,8 @@ ESPN_MAX_WIDTH, ESPN_MAX_HEIGHT, ESPN_MIN_FPS = 1280, 720, 59
 AC3_BONUS, AC3_HOST_BONUS = 5, 10
 AC3_HOST_SHARE, AC3_HOST_MIN = 0.8, 3
 TRASH_NO_SIGNAL, TRASH_ESPN = "sin señal 7 días", "regla ESPN"
+# Quitado a mano desde la app (scripts/apply_app_requests.mjs, «trash-backup»): no vuelve solo.
+TRASH_MANUAL = "quitado en la app"
 
 
 def stability_band(quality: dict | None) -> int:
@@ -531,7 +533,8 @@ def move_dead_copies(entry: dict, measured_at: str) -> tuple[int, int]:
         elif not allowed(entry, copy.get("quality")):
             out.append((copy, TRASH_ESPN))
     back = [copy for copy in trash
-            if (copy.get("quality") or {}).get("ok") and allowed(entry, copy.get("quality"))]
+            if copy.get("papelera_motivo") != TRASH_MANUAL
+            and (copy.get("quality") or {}).get("ok") and allowed(entry, copy.get("quality"))]
     if not out and not back:
         return 0, 0
     for copy in back:
