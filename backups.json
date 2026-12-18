@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "description": "Copias (casi todas de Lista 2) que respaldan a un canal de Lista 1: misma señal, confirmada con captura. Esas copias ya no se publican en Lista 2; la app las prueba en orden si la señal principal falla.",
   "fields": {
     "channels.<clave>": "tvg-id del canal principal en Lista 1 (la identidad estable; el número puede cambiar).",
@@ -30677,7 +30677,7 @@
         "source": "claro-guia",
         "source_id": "claro:chile:1030254"
       },
-      "verified": "Captura 2026-10-24: mismo programa (Blue Bloods) y logo USA en las 6 copias.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): @DIG - USA HD [IP 181.78.14.26] misma señal por fotograma simultáneo y audio en español (audio 0.72).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): SRT USA [IP 181.78.12.119] misma señal por fotograma simultáneo y audio en español (audio 1.00).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - USA HD IN [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,62; tramos 0,93-1,0).",
+      "verified": "Captura 2026-10-24: mismo programa (Blue Bloods) y logo USA en las 6 copias.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): @DIG - USA HD [IP 181.78.14.26] misma señal por fotograma simultáneo y audio en español (audio 0.72).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): SRT USA [IP 181.78.12.119] misma señal por fotograma simultáneo y audio en español (audio 1.00).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - USA HD IN [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,62; tramos 0,93-1,0).; 2026-12-17 (pedido del usuario «Pero es usa que cambiaste ponlo de backup del usa que ya hay»): Syfy B (PublicDirect.852e521d51edf963a6c6cc6d, SYFY (USA) [IP 181.78.8.199], play/a09x) confirmado como USA Network por fotograma (logo usa y misma escena que #81); queda al final de los respaldos.",
       "backups": [
         {
           "tvg_id": "PublicDirect.cb6b043f6cbeea7c9ec9fe1c",
@@ -31160,6 +31160,20 @@
               "cortes": 0,
               "errores": 0
             }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.852e521d51edf963a6c6cc6d",
+          "display_name": "USA Network",
+          "source_name": "SYFY (USA) [IP 181.78.8.199]",
+          "from_list": "Lista 1",
+          "from_number": 84,
+          "group": "Series",
+          "logo": "logos/catalogue/usa-network-us.svg",
+          "url": "http://181.78.8.199:8000/play/a09x/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:chile:1030254"
           }
         }
       ],
