@@ -257,3 +257,11 @@
   2026-10-17; se quitó su estado de salud viejo para que el validador la publique) y sus 22 ex
   respaldos (se borró su entrada de `backups.json`), más FX 1/FX 2 (Irán), FX EE. UU. y FX Latin America
   (logo FX). Fuera: FX Turquía (baja permanente del runner, `lista2-iptvorg-no-abren`), Radio Fx Net (radio) y la fila oculta FX [IP 181.119.66.28].
+
+## Syfy (#84): identidad corregida (2026-12-17)
+
+- Pedido del usuario en el chat: «SI repara ese», tras la revisión de fotogramas de Lista 1.
+- **Syfy B (#84)** (`PublicDirect.852e521d51edf963a6c6cc6d`, `181.78.8.199:8000/play/a09x`) emite **USA Network**: fotograma con logo `usa` y la misma escena que #81. La fila «Syfy» que el usuario mandó a la papelera desde la app el 2026-12-16 (`PublicDirect.3d27c0f7bb50030587fd7cd0`, `play/a0cl`) también es USA Network, igual que el respaldo «SYFY» de USA Network (`PublicDirect.5e1edfeb4161cb6762dd4c44`).
+- **Syfy real**: se reactiva `IPTVOrg.SYFY.us-East` en el #84, con `displayName` «Syfy», grupo Series, `trial` fuera y la señal directa del catálogo (`23.237.104.106:8080/USA_SYFY`); abrió tres veces desde Chile el 2026-12-17, 1920×1080 a 59,94 fps, con logo `syfy` en pantalla. Conserva el logo `logos/lista2/b5e1660e4fbf.png`.
+- `PublicDirect.852e…` pasa a la papelera y sale de `1.m3u` y de `orders`. Se quita su entrada de `epg-overrides.json` (era la guía de USA Network). Syfy queda sin guía asignada hasta verificarla con fotograma.
+- Publicado con sello `chat` (`approval.sha256` del layout) y `presentation-overrides.json` regenerado con `editor-core`; `info_lines["IPTVOrg.SYFY.us-East"]` queda con `group-title="Series"` y nombre Syfy.
