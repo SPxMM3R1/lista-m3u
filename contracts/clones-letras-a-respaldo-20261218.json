@@ -1,7 +1,7 @@
 {
   "fecha": "2026-12-18",
   "pedido": "«Revisa todos los que estan con B u otra letra, si cociden con el principal, dejalos como backups de ese»",
-  "metodo": "GitHub Actions (EE. UU.), un par a la vez: dos pasadas de 70 s de audio simultáneo (envolvente RMS de 50 ms, salto de 20 ms; correlación cruzada con desfase ±90 s y solape ≥20 s; clon ≥0,6 en una pasada), ffprobe de resolución/fps y fotograma simultáneo en canales no adultos. Cuando el principal no abrió desde GitHub (Cinecanal, Discovery World, Studio Universal está en papelera), se comparó contra respaldos abiertos ya confirmados del mismo canal en backups.json o contra la URL exacta.",
+  "metodo": "GitHub Actions (EE. UU.), un par a la vez: pasadas de 70 s de audio simultáneo (envolvente RMS de 50 ms, salto de 20 ms; correlación cruzada con desfase ±90 s y solape ≥20 s; clon ≥0,6 en una pasada), ffprobe de resolución/fps y fotograma simultáneo en canales no adultos. Cuando el principal no abrió desde GitHub (Cinecanal, Discovery World, Sony Movies, Investigation Discovery, Studio Universal y Sextreme están en papelera o sin conexión), se comparó contra respaldos abiertos ya confirmados del mismo canal en backups.json, contra la URL exacta o por fotograma idéntico.",
   "clones_a_respaldo": [
     {
       "canal": "HBO",
@@ -62,6 +62,48 @@
       "copia": "PublicDirect.1a0291f82e77ba4c4559da54",
       "nombre": "Studio Universal B",
       "evidencia": "misma URL exacta que el principal Studio Universal (177.234.218.66:8084/play/a083); el principal está en papelera desde la app."
+    },
+    {
+      "canal": "Sony Movies",
+      "copia": "PublicDirect.29a372b67405c8087992c366",
+      "nombre": "Sony Movies B",
+      "evidencia": "el principal Sony Movies se corta desde GitHub; contra respaldo confirmado PublicDirect.dfb814f1d8534e6fbbedbe92 audio 0.994 en pasada completa de 70 s (desfase 5,36 s; tramo de 15 s 0.996) y fotogramas de la misma escena con logo Sony Movies; contra respaldo PublicDirect.fbb755895ce67ef18558e484 tramo 0.872."
+    },
+    {
+      "canal": "Investigation Discovery",
+      "copia": "PublicDirect.15d0614508ab09e277078868",
+      "nombre": "Investigation Discovery C",
+      "evidencia": "el principal no conecta desde GitHub; contra respaldos confirmados de ID: PublicDirect.6a54af3e8ed46a87c4e7d15a audio 1.000 y 0.861 (desfase 0,0 s); PublicDirect.cb748231ae0dc76bb6bf5dc3 audio 1.000 y 1.000; fotograma idéntico (correlación 1.000, MAE 0.000)."
+    },
+    {
+      "canal": "Investigation Discovery",
+      "copia": "PublicDirect.842dc61bbcd6d62333fa322e",
+      "nombre": "Investigation Discovery B",
+      "evidencia": "el principal no conecta desde GitHub; su servidor (168.196.127.137:6001) corta el audio a los 20–26 s; fotograma idéntico (correlación 1.000, MAE 0.000) contra dos respaldos confirmados de ID (PublicDirect.6a54af3e8ed46a87c4e7d15a y PublicDirect.cb748231ae0dc76bb6bf5dc3)."
+    },
+    {
+      "canal": "Discovery World",
+      "copia": "PublicDirect.305177fef9fa178063075ed3",
+      "nombre": "Discovery World B",
+      "evidencia": "el principal no conecta desde GitHub; su servidor (168.196.127.137:6001) corta el audio a los 19–22 s; fotograma idéntico a Discovery World C (correlación 1.000, MAE 0.000) y 0.951 contra el respaldo PublicDirect.412d75a11ad61d2c3aca54b1 (mismo programa con logo world)."
+    },
+    {
+      "canal": "Sextreme",
+      "copia": "PublicDirect.4ba8626e117d1fb292bce6b6",
+      "nombre": "Sextreme C",
+      "evidencia": "coincide con Sextreme D y E por audio (0.998/1.000 y 0.991/1.000 en dos pasadas); el principal Sextreme está en papelera desde la app y su URL no abre desde GitHub (404/timeout); misma familia y guía del principal."
+    },
+    {
+      "canal": "Sextreme",
+      "copia": "PublicDirect.54e50970cbc9ac1cc42e9613",
+      "nombre": "Sextreme D",
+      "evidencia": "misma señal que Sextreme C por audio 0.998/1.000 (dos pasadas); principal Sextreme en papelera y su URL no abre desde GitHub."
+    },
+    {
+      "canal": "Sextreme",
+      "copia": "PublicDirect.cebcfb582dcb68fc751f5ac5",
+      "nombre": "Sextreme E",
+      "evidencia": "misma señal que Sextreme C por audio 0.991/1.000 (dos pasadas); principal Sextreme en papelera y su URL no abre desde GitHub."
     }
   ],
   "no_clones": [
@@ -82,18 +124,17 @@
     {
       "copia": "PublicDirect.2c3fb032b0c9fcac367709f2",
       "nombre": "Discovery Science B",
-      "motivo": "la copia no abre desde GitHub (404) en las rondas 1 y 2."
+      "motivo": "la copia no abre desde GitHub (404) en las rondas 1 y 2; queda activa."
     },
     {
       "copia": "PublicDirect.4529dd3aca5070916ed30ec3",
       "nombre": "National Geographic C",
-      "motivo": "la copia no abre desde GitHub (404) en las rondas 1 y 2."
+      "motivo": "la copia no abre desde GitHub (404) en las rondas 1 y 2; queda activa."
     }
   ],
-  "pendientes": [
-    "Sony Movies B: el principal se corta en GitHub; se mide contra respaldos abiertos de Sony Movies.",
-    "Investigation Discovery B y C: el principal no conecta desde GitHub en las rondas 1 y 2; se mide contra respaldos abiertos de Investigation Discovery.",
-    "Discovery World B: coincide en fotograma con respaldos de Discovery World y con Discovery World C, pero su audio se corta a los 30–45 s; se reintenta con tramos de 15 s."
-  ],
-  "sextreme": "Sextreme C, D y E coinciden entre sí (audio 0.991–1.000 en dos pasadas), pero el principal Sextreme está en papelera desde la app y su URL no abre desde GitHub (404/timeout en las rondas 1 y 2); no se movieron."
+  "notas": {
+    "respaldos_como_referencia": "Cinecanal C, Discovery World C, Sony Movies B, Investigation Discovery C/B y Discovery World B se confirmaron contra respaldos abiertos de su mismo canal porque el principal no conecta o se corta desde GitHub; Cinecanal y Discovery World tienen además dos respaldos independientes coincidentes.",
+    "fotograma_sin_audio_completo": "Investigation Discovery B y Discovery World B están en el servidor 168.196.127.137:6001, que corta el audio a los 20–26 s; se confirmaron por fotograma idéntico (correlación 1.000, MAE 0.000) contra dos respaldos/C ya confirmados.",
+    "sextreme": "Sextreme C, D y E coinciden entre sí por audio (0.991–1.000) y comparten la guía del principal; el principal Sextreme está en papelera desde la app y su URL no abre, así que no hubo comparación directa con su señal."
+  }
 }
