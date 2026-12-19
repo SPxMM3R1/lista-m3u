@@ -1,0 +1,99 @@
+{
+  "fecha": "2026-12-18",
+  "pedido": "«Revisa todos los que estan con B u otra letra, si cociden con el principal, dejalos como backups de ese»",
+  "metodo": "GitHub Actions (EE. UU.), un par a la vez: dos pasadas de 70 s de audio simultáneo (envolvente RMS de 50 ms, salto de 20 ms; correlación cruzada con desfase ±90 s y solape ≥20 s; clon ≥0,6 en una pasada), ffprobe de resolución/fps y fotograma simultáneo en canales no adultos. Cuando el principal no abrió desde GitHub (Cinecanal, Discovery World, Studio Universal está en papelera), se comparó contra respaldos abiertos ya confirmados del mismo canal en backups.json o contra la URL exacta.",
+  "clones_a_respaldo": [
+    {
+      "canal": "HBO",
+      "copia": "PublicDirect.109486b1dd576033b06b5a62",
+      "nombre": "HBO D",
+      "evidencia": "audio 1.000 y 1.000 (desfase 0,00 s); 1920×1080@29,97 los dos; fotograma de la misma película con logo HBO."
+    },
+    {
+      "canal": "HBO",
+      "copia": "PublicDirect.1756e7adec9079ba3e80634f",
+      "nombre": "HBO E",
+      "evidencia": "audio 0.992 y 0.999 (desfase 1,18 y 0,94 s); 1920×1080@29,97; misma película con logo HBO."
+    },
+    {
+      "canal": "HBO",
+      "copia": "PublicDirect.f40c652d704b68169874ad00",
+      "nombre": "HBO I",
+      "evidencia": "audio 0.997 y 1.000 (desfase 2,82 y 2,58 s); 1920×1080@29,97; misma película con logo HBO."
+    },
+    {
+      "canal": "Cinecanal",
+      "copia": "Cinecanal.co@Direct181",
+      "nombre": "Cinecanal C",
+      "evidencia": "principal sin conexión desde GitHub (timeout en ronda 1 y 2); contra respaldos confirmados de Cinecanal: PublicDirect.8371285094fe3a1ea98dd9e2 audio 1.000 y 0.682 (desfase 3,6 y 2,44 s); PublicDirect.1f3b6ea906e10d1292def7b5 audio 0.992 y 0.980 (desfase −0,96 y −3,78 s); mismo promo en pantalla."
+    },
+    {
+      "canal": "National Geographic",
+      "copia": "PublicDirect.9291a66c6b4f5dc010a88543",
+      "nombre": "National Geographic B",
+      "evidencia": "audio 0.988 y 0.991 (desfase −5,3 y −3,22 s); misma escena (Gordon Ramsay) y logo; copia 1920×1080@29,97 contra principal 1280×720@29,97."
+    },
+    {
+      "canal": "Discovery World",
+      "copia": "PublicDirect.e075e6bb892667f2a50ed1cd",
+      "nombre": "Discovery World C",
+      "evidencia": "principal sin conexión desde GitHub (timeout en ronda 1 y 2); contra respaldos confirmados de Discovery World: PublicDirect.412d75a11ad61d2c3aca54b1 audio 0.985 y 0.984 (desfase −4,06 s en ambas); PublicDirect.e7eacb4779e7c1b75e062879 audio 0.973 y 0.999 (desfase 0,0 y 2,58 s); mismos fotogramas del programa."
+    },
+    {
+      "canal": "Venus",
+      "copia": "PublicDirect.7cf4be073a2bc594fe41c763",
+      "nombre": "Venus B",
+      "evidencia": "audio 0.972 y 0.990 (desfase −4,74 y −2,06 s); copia 544×480 contra principal 720×480."
+    },
+    {
+      "canal": "Venus",
+      "copia": "PublicDirect.75f31574d00a622beccd7059",
+      "nombre": "Venus C",
+      "evidencia": "audio 0.960 y 0.953 (desfase −6,04 y −2,94 s); copia 544×480."
+    },
+    {
+      "canal": "Venus",
+      "copia": "PublicDirect.bf8f58d9d7338972f1b2cf43",
+      "nombre": "Venus D",
+      "evidencia": "audio 0.992 y 0.994 (desfase −3,32 y −6,92 s); 720×480."
+    },
+    {
+      "canal": "Studio Universal",
+      "copia": "PublicDirect.1a0291f82e77ba4c4559da54",
+      "nombre": "Studio Universal B",
+      "evidencia": "misma URL exacta que el principal Studio Universal (177.234.218.66:8084/play/a083); el principal está en papelera desde la app."
+    }
+  ],
+  "no_clones": [
+    {
+      "canal": "ESPN 7",
+      "copia": "PublicDirect.92007e09beefc78894bd7e48",
+      "nombre": "ESPN 7 B",
+      "evidencia": "audio 0.373 y 0.338; 1280×720@30,0 contra 1280×720@59,94 del principal; en deportes el mismo evento en vivo no cuenta como clon. Queda activo."
+    },
+    {
+      "canal": "Universal Premiere",
+      "copia": "PublicDirect.c2537dfff54bd2226711e979",
+      "nombre": "Universal Premiere B",
+      "evidencia": "audio 0.369 y 0.288 (1920×1080@59,94 los dos). Queda activo."
+    }
+  ],
+  "sin_medir": [
+    {
+      "copia": "PublicDirect.2c3fb032b0c9fcac367709f2",
+      "nombre": "Discovery Science B",
+      "motivo": "la copia no abre desde GitHub (404) en las rondas 1 y 2."
+    },
+    {
+      "copia": "PublicDirect.4529dd3aca5070916ed30ec3",
+      "nombre": "National Geographic C",
+      "motivo": "la copia no abre desde GitHub (404) en las rondas 1 y 2."
+    }
+  ],
+  "pendientes": [
+    "Sony Movies B: el principal se corta en GitHub; se mide contra respaldos abiertos de Sony Movies.",
+    "Investigation Discovery B y C: el principal no conecta desde GitHub en las rondas 1 y 2; se mide contra respaldos abiertos de Investigation Discovery.",
+    "Discovery World B: coincide en fotograma con respaldos de Discovery World y con Discovery World C, pero su audio se corta a los 30–45 s; se reintenta con tramos de 15 s."
+  ],
+  "sextreme": "Sextreme C, D y E coinciden entre sí (audio 0.991–1.000 en dos pasadas), pero el principal Sextreme está en papelera desde la app y su URL no abre desde GitHub (404/timeout en las rondas 1 y 2); no se movieron."
+}
