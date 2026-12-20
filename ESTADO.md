@@ -10,10 +10,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   (`datos_release.py`), no en git: los escritores ya no commitean esos archivos y
   `datos-generados.yml` sube el snapshot; ya no hay copias en git.
 - **Lista 1**: 109 canales sin huecos (5 TvVoo, clave en `orders`). 2026-12-13: las 54 ocultas de Lista 2 pasaron a definitivas, junto a su canal con letra o al final de su grupo; A&E, Discovery Theater y la copia oculta de Playboy a la papelera; las 97 filas de Adultos en papelera pasaron a activas; 2026-12-14: 22 respaldos de FX, 5 de Playboy y 10 de Venus volvieron a `backups.json` y sus copias con letra a la papelera. Protegidos por `contracts/respaldos-protegidos.json` (717). Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine, Series, Documentales, Infantil, Música, Adultos; español. Clones con letra: 17 a respaldo (2026-12-18).
-- **Lista 2**: vacía: 0 activas y 0 ocultas desde 2026-12-13. Bloque TvVoo apagado.
-  pasaron a Lista 1 (finales desde 2026-12-13), tras su canal con letra (FX, FX B…) o al final de su grupo; 10 nuevas
-  repetían una URL ya publicada (`contracts/lista2-a-lista1-completa-20261213.json`). Las 17 filas
-  que no se publicaban (13 HBO, Band Sports, ESPN Deportes, Telehit Latino) también. Bloque TvVoo apagado.
+- **Lista 2**: vacía: 0 activas y 0 ocultas desde 2026-12-13 (todo pasó a Lista 1, detalle en
+  `contracts/lista2-a-lista1-completa-20261213.json`). Bloque TvVoo apagado.
 - Respaldos que no son canales: CHV HD (IP 91.206 y 83.69) y Adult Swim IXP. Sin audio por
   pedido: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - **Mejor versión**: estabilidad/calidad 50/50, AC3, apertura, 1080i, fps, audio
@@ -37,9 +35,11 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   (`EPG_SOURCE_LIMITED_COVERAGE`); ninguna otra coincide (Roku, Pluto, EPGShare).
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
 - Nuevos de Lista 1 (2026-12-13): Studio Universal ×3 y TVMAX (PA1), Win Sports ×3 (CO1), Universal
-  Cinema (MX1 −120 min). Sin guía aún: Syfy, Claro Sports 2, Win Sports+, Atrescine y los que no abren.
-- **TVN3**: parser Zapping nuevo; Claro Chile vacío. Solo Actions desde
-  2026-12-12: captura 03:00 + OCR con respaldo `tvn3-parrilla-dispatch.yml`.
+  Cinema (MX1 −120 min). Sin guía aún: Syfy, Claro Sports 2, Win Sports+ y los que no abren.
+- Atrescine: mi.tv `ar/a3cine` (fuente `mitv`, pedido 2026-12-20) con respaldo GatoTV `a3cine`.
+- **TVN3**: solo Zapping `nowplaying` (~2–5 h); Claro Chile vacío; EPGShare y GatoTV no lo
+  tienen (2026-12-20). `tvn3-parrilla.yml` solo deja artefactos (no publica) y GitHub la corre
+  a las 11–13 UTC, tarde para la parrilla de las 03:00.
 - `epg-alertas.yml` (01:00 y 13:00 UTC) abre «Fuentes EPG caídas» con feeds caídos, canales
   <6 h y los de una sola fuente.
 

@@ -1101,6 +1101,11 @@ CLARO_GUIDE_PART = "claro-guia"
 GATOTV_PART = "gatotv"
 GATOTV_ID_PREFIX = "gatotv:"
 GATOTV_CHANNELS: dict[str, str] = {}
+# mi.tv (2026-12-20, Atrescine): guía por canal; clave «<país>/<canal>» de
+# mi.tv/<país>/canales/<canal>; los programas salen con canal mitv:<país>/<canal>.
+MITV_PART = "mitv"
+MITV_ID_PREFIX = "mitv:"
+MITV_CHANNELS: dict[str, str] = {}
 CLARO_GUIDE_ID_PREFIX = "claro:"
 
 
@@ -7145,6 +7150,7 @@ def epg_part_names() -> list[str]:
         CLARO_SYNOPSIS_PART,
         CLARO_GUIDE_PART,
         GATOTV_PART,
+        MITV_PART,
     ]
 
 
@@ -7154,7 +7160,7 @@ def missing_epg_part(name: str) -> EpgPart:
     if name == RED_BULL_PART:
         return EpgPart(errors={"red_bull:todas": detail})
     if name in {ZAPPING_EPG_SOURCE, TECNOCENTRO_PART, UKRAINIAN_PART, CLARO_SYNOPSIS_PART,
-                CLARO_GUIDE_PART, GATOTV_PART}:
+                CLARO_GUIDE_PART, GATOTV_PART, MITV_PART}:
         return EpgPart(errors={f"{name}:todas": detail})
     return EpgPart(errors={name: detail})
 
@@ -7304,6 +7310,7 @@ def fetch_epg_part(
         CLARO_SYNOPSIS_PART: fetch_claro_synopsis_epg,
         CLARO_GUIDE_PART: fetch_claro_guide_epg,
         GATOTV_PART: fetch_gatotv_epg,
+        MITV_PART: fetch_mitv_epg,
     }
     if name not in fetchers:
         raise ValueError(f"parte EPG desconocida: {name}")
@@ -8265,6 +8272,7 @@ def apply_epg_overrides(path: Path = EPG_OVERRIDES_PATH) -> dict[str, tuple[str,
         AUTENTIC_HISTORY_EPG_SOURCE,
         CLARO_GUIDE_PART,
         GATOTV_PART,
+        MITV_PART,
     }
     applied: dict[str, tuple[str, str]] = {}
     for channel_id, raw_entry in raw_channels.items():
@@ -8293,6 +8301,12 @@ def apply_epg_overrides(path: Path = EPG_OVERRIDES_PATH) -> dict[str, tuple[str,
             if not source_id.startswith(GATOTV_ID_PREFIX) or len(source_id) <= len(GATOTV_ID_PREFIX):
                 raise ValueError(f"{path.name}: {channel_id} source_id GatoTV inválido: {source_id}")
             GATOTV_CHANNELS[stable_id] = source_id[len(GATOTV_ID_PREFIX):]
+        if source == MITV_PART:
+            # mi.tv por canal (2026-12-20, Atrescine): «mitv:<país>/<canal>».
+            mitv_key = source_id[len(MITV_ID_PREFIX):]
+            if not source_id.startswith(MITV_ID_PREFIX) or "/" not in mitv_key:
+                raise ValueError(f"{path.name}: {channel_id} source_id mi.tv inválido: {source_id}")
+            MITV_CHANNELS[stable_id] = mitv_key
         extra_backups = raw_entry.get("backups")
         if extra_backups is not None:
             # Fuentes adicionales comprobadas (2026-11-29): van detrás del «backup».
@@ -8314,6 +8328,11 @@ def apply_epg_overrides(path: Path = EPG_OVERRIDES_PATH) -> dict[str, tuple[str,
                     raise ValueError(
                         f"{path.name}: {channel_id} respaldo Claro inválido: {backup['source_id']}")
                 CLARO_GUIDE_BACKUP_CHANNELS[stable_id] = backup_key
+            backup_id = str(backup["source_id"])
+            if (backup["source"] == GATOTV_PART and stable_id not in GATOTV_CHANNELS
+                    and backup_id.startswith(GATOTV_ID_PREFIX)):
+                # Respaldo GatoTV (2026-12-20): su página también se descarga.
+                GATOTV_CHANNELS[stable_id] = backup_id[len(GATOTV_ID_PREFIX):]
             # La guía anterior rellena lo que la nueva no cubra.
             EPGSHARE_BACKUP_CHANNELS[stable_id] = (str(backup["source"]), str(backup["source_id"]))
         shift_minutes = raw_entry.get("shift_minutes")
@@ -8898,7 +8917,7 @@ def epg_part_for_source(source_name: str) -> str | None:
     if source_name in FAST_EPG_SOURCES:
         return FAST_EPG_PART
     if source_name in {ZAPPING_EPG_SOURCE, TECNOCENTRO_PART, UKRAINIAN_PART, CLARO_SYNOPSIS_PART,
-                       CLARO_GUIDE_PART, GATOTV_PART}:
+                       CLARO_GUIDE_PART, GATOTV_PART, MITV_PART}:
         return source_name
     return None
 
@@ -12746,6 +12765,7 @@ from epg_sources.ukrainian import *  # noqa: E402,F401,F403
 from epg_sources.tecnocentro import *  # noqa: E402,F401,F403
 from epg_sources.claro import *  # noqa: E402,F401,F403
 from epg_sources.gatotv import *  # noqa: E402,F401,F403
+from epg_sources.mitv import *  # noqa: E402,F401,F403
 from epg_sources.movistar_spain import fetch_movistar_spain_epg
 from epg_sources.tnt_sports import *  # noqa: E402,F401,F403
 
