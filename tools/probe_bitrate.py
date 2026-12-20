@@ -1,6 +1,6 @@
 """Mide el bitrate real de los canales directos de Lista 2 (m3u-externa.m3u).
 
-Corre en GitHub Actions (.github/workflows/bitrate-lista2.yml), un fragmento por job.
+Se corría en GitHub Actions por fragmentos; hoy se lanza a mano con ``--playlist`` (sirve con cualquier M3U).
 Por canal: resolución, FPS y bitrate de video+audio medido con los paquetes de los primeros
 SECONDS segundos (bytes / duración). Canales con x-resolver se omiten (dependen del resolutor).
 """
