@@ -1,0 +1,19 @@
+name: tmp probe mitv
+on:
+  push:
+    branches: [claude/project-thread-9vkn3b]
+    paths: [.github/workflows/tmp-probe-mitv.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: mi.tv
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for u in https://mi.tv/ar/canales/a3cine https://mi.tv/ar/canales/a3cine/manana https://mi.tv/ar/canales/a3cine/lunes; do
+            curl -sS -A "$UA" -L -o p.html -w "HTTP %{http_code} %{url_effective} %{size_download}\n" "$u"
+            gzip -9c p.html | base64 -w0 > b64; echo "BEGINB64 $u"; cat b64; echo; echo ENDB64
+          done
