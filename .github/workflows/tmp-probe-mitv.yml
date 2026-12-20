@@ -13,7 +13,9 @@ jobs:
       - name: mi.tv
         run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          for u in https://mi.tv/ar/canales/a3cine https://mi.tv/ar/canales/a3cine/manana https://mi.tv/ar/canales/a3cine/lunes; do
-            curl -sS -A "$UA" -L -o p.html -w "HTTP %{http_code} %{url_effective} %{size_download}\n" "$u"
-            gzip -9c p.html | base64 -w0 > b64; echo "BEGINB64 $u"; cat b64; echo; echo ENDB64
-          done
+          curl -sS -A "$UA" -o app.js https://cdn.mitvstatic.com/assets/res/1750155016c82a9c44123d4729bfca6d998829caf6.js
+          curl -sS -A "$UA" -o app2.js https://cdn.mitvstatic.com/assets/res/1606481656b3122f8214c2c58a971c8681ab5d1e75.js
+          for f in app.js app2.js; do grep -o -E '.{0,300}loadChannelData.{0,900}' $f | head -3; echo ----; done
+          timeout 60 google-chrome --headless=new --disable-gpu --no-sandbox --user-agent="$UA" --virtual-time-budget=15000 --dump-dom https://mi.tv/ar/canales/a3cine > dom.html 2>/dev/null || true
+          wc -c dom.html
+          gzip -9c dom.html | base64 -w0 > b64; echo "BEGINB64 dom"; cat b64; echo; echo ENDB64
