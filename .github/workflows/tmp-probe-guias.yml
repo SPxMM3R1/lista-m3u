@@ -1,0 +1,78 @@
+name: tmp probe guias
+on:
+  push:
+    branches: [claude/project-thread-9vkn3b]
+    paths: [.github/workflows/tmp-probe-guias.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: probe
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import sys, re, gzip, urllib.request, collections
+          from datetime import datetime, timedelta, timezone
+          sys.path.insert(0, '.')
+          import update_m3u as u
+          from epg_sources.tvn import tvn_jsonp_items
+          now = datetime.now(timezone.utc)
+          day = now.astimezone(u.CHILE_TIMEZONE).date()
+          h = {"User-Agent": u.BROWSER_USER_AGENT, "Referer": u.TVN_PROGRAMMING_PAGE}
+          for base in ["https://estaticos.tvn.cl/epg/tvn", "https://estaticos.tvn.cl/epg/tvn3", "https://estaticos.tvn.cl/epg/ntv"]:
+              url = f"{base}/{day:%Y/%m/%d}/programacion.json"
+              try:
+                  st, body, _ = u.fetch_bytes(url, h, timeout=60, limit=4_000_000)
+                  print("TVNJSON", url, st, len(body))
+                  if st == 200:
+                      items = tvn_jsonp_items(body)
+                      c = collections.Counter(str(i.get("senal")) for i in items)
+                      print("  senales", dict(c))
+                      for s in c:
+                          for i in [i for i in items if str(i.get("senal"))==s][:40]:
+                              print("  ", s, i.get("fecha"), i.get("horaInicio"), i.get("horaTermino"), i.get("programa"))
+              except Exception as e:
+                  print("TVNJSON", url, "ERR", e)
+          for slug in ["tvn_3","tvn3","ntv","ntv_chile","atrescine","atres_cine","a3cine"]:
+              url = f"https://www.gatotv.com/canal/{slug}/{day:%Y-%m-%d}"
+              try:
+                  st, body, _ = u.fetch_bytes(url, h, timeout=30, limit=2_000_000)
+                  print("GATO", slug, st, len(body), re.findall(rb"<title>(.*?)</title>", body)[:1])
+              except Exception as e:
+                  print("GATO", slug, "ERR", e)
+          try:
+              from epg_sources.claro import _fetch_claro_window, claro_web_app_key
+              k = claro_web_app_key()
+              for reg in ["chile","peru","argentina"]:
+                  try:
+                      r = _fetch_claro_window(k, reg, {"x":"1313001"}, now-timedelta(hours=2), now+timedelta(hours=30))
+                      print("CLARO", reg, {a: len(b) for a,b in r.items()})
+                  except Exception as e: print("CLARO", reg, "ERR", e)
+          except Exception as e: print("CLARO ERR", e)
+          url = "https://epgshare01.online/epgshare01/epg_ripper_ALL_SOURCES1.xml.gz"
+          req = urllib.request.Request(url, headers={"User-Agent": u.BROWSER_USER_AGENT})
+          data = gzip.decompress(urllib.request.urlopen(req, timeout=300).read())
+          pat = re.compile(rb'<channel id="([^"]*(?:atres|a3|tvn|ntv)[^"]*)"', re.I)
+          ids = sorted(set(pat.findall(data)))
+          print("EPGSHARE ids", [i.decode() for i in ids])
+          for cid in ids:
+              rx = re.compile(rb'<programme start="(\d{12})[^"]*" stop="[^"]*" channel="' + re.escape(cid) + rb'">\s*<title[^>]*>([^<]*)<')
+              got = rx.findall(data)
+              print("PROG", cid.decode(), len(got), [(a.decode(), b.decode()) for a,b in got[:6]])
+          PY
+      - name: frames
+        run: |
+          mkdir f
+          for id in 1437 PublicDirect.94621245112ef9180accfb2f; do
+            URL=$(grep -A1 "tvg-id=\"$id\"" 1.m3u | tail -1)
+            timeout 60 ffmpeg -hide_banner -loglevel error -i "$URL" -frames:v 1 -vf scale=640:-1 -q:v 5 "f/$id.jpg" || echo "fallo $id"
+          done
+          date -u
+          tar czf - f | base64 -w0 > b64; echo BEGINB64; cat b64; echo; echo ENDB64
