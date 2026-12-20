@@ -1,54 +1,146 @@
-name: TVN3 parrilla 3 AM (captura y OCR)
+name: TVN3 parrilla 3 AM (captura, OCR y guía)
 
-# TVN3 muestra su parrilla del día en pantalla de madrugada (~03:00 Chile).
-# Este workflow captura fotogramas de la señal en esa ventana (05:55 y 06:55 UTC
-# cubren el horario de verano UTC-3 y de invierno UTC-4) y corre OCR sobre
-# cada uno, dejando imágenes y texto como artefactos para revisar el formato
-# antes de publicar guía desde ahí. No publica EPG todavía.
-# El schedule de GitHub es best-effort y puede perder corridas sin registro
-# (pasó el 2026-12-12); tvn3-parrilla-dispatch.yml revisa a los 8 min si esta
-# corrida existe y la dispara por API si falta.
+# TVN3 muestra su parrilla del día en pantalla de madrugada (~03:00 de Chile). Pedido del
+# usuario (2026-12-20): «haz lo de OCR a las 3:00 am, pero asegúrate que sea a esa hora».
+# El schedule de GitHub llega con horas de atraso (5–7 h en diciembre de 2026) o se pierde,
+# así que hay muchas horas de arranque desde la tarde: la primera corrida que empieza a menos
+# de 4 h 30 min de la ventana espera dentro del job hasta las 02:45 de Chile y graba hasta las
+# 03:45. Las que llegan antes de tiempo o tarde salen en segundos; el grupo de concurrencia
+# deja una sola grabación a la vez y las que esperaban detrás llegan tarde y salen. La hora de Chile sale de
+# America/Santiago, así el cambio de horario no mueve la ventana.
 on:
   schedule:
-    - cron: "55 5 * * *"
-    - cron: "55 6 * * *"
+    - cron: "0,30 20-23 * * *"
+    - cron: "0,30 0-6 * * *"
   workflow_dispatch:
+    inputs:
+      ahora:
+        description: "Grabar ya, sin esperar la ventana (prueba)"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
+  actions: write
+
+concurrency:
+  group: tvn3-parrilla
+  cancel-in-progress: false
 
 jobs:
   captura:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 355
     steps:
+      - name: ¿Toca grabar?
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AHORA: ${{ inputs.ahora }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, sys
+          from datetime import datetime, time, timedelta, timezone
+          from zoneinfo import ZoneInfo
+          chile = ZoneInfo("America/Santiago")
+          now = datetime.now(timezone.utc)
+          local = now.astimezone(chile)
+          day = local.date()
+          start = datetime.combine(day, time(2, 45), chile)
+          if local.time() >= time(12, 0):  # de tarde se apunta a la madrugada siguiente
+              day = day + timedelta(days=1)
+              start = datetime.combine(day, time(2, 45), chile)
+          end = start + timedelta(hours=1)
+          if os.environ.get("AHORA") == "true":
+              print(f"dia={local.date()}\nespera=0\nsegundos=1200\ngrabar=true")
+              sys.exit()
+          wait = (start - now).total_seconds()
+          reason = None
+          if now >= end - timedelta(minutes=20):
+              reason = f"llegó tarde ({local:%H:%M} de Chile)"
+          elif wait > 4.5 * 3600:  # espera + 1 h de grabación + OCR caben en las 6 h del job
+              reason = f"llegó temprano: faltan {wait/3600:.1f} h"
+          if reason:
+              print(f"grabar=false", file=sys.stdout)
+              print(f"No graba: {reason}", file=sys.stderr)
+              sys.exit()
+          seconds = int((end - max(now, start)).total_seconds())
+          print(f"dia={day}\nespera={max(0, int(wait))}\nsegundos={seconds}\ngrabar=true")
+          print(f"Graba {day} de {max(now, start).astimezone(chile):%H:%M} a {end:%H:%M} de Chile", file=sys.stderr)
+          PY
+      - name: Esperar la ventana
+        if: steps.gate.outputs.grabar == 'true'
+        run: |
+          echo "Espera ${{ steps.gate.outputs.espera }} s"
+          sleep ${{ steps.gate.outputs.espera }}
+          TZ=America/Santiago date
       - name: Descargar el código
+        if: steps.gate.outputs.grabar == 'true'
         uses: actions/checkout@v4
       - name: Instalar OCR
+        if: steps.gate.outputs.grabar == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg tesseract-ocr tesseract-ocr-spa
-      - name: Capturar fotogramas de TVN3 (12 min, uno cada 20 s)
+      - name: Grabar TVN3 (un cuadro cada 5 s)
+        if: steps.gate.outputs.grabar == 'true'
         run: |
           mkdir -p frames
           URL=$(grep -A1 'tvg-id="1437"' 1.m3u | tail -1)
-          echo "Stream TVN3: $URL"
-          ffmpeg -hide_banner -loglevel error -i "$URL" -t 720 -vf "fps=1/20,scale=1280:-1" frames/f_%03d.png
-          ls -la frames | head -40
-          test "$(ls frames/*.png 2>/dev/null | wc -l)" -ge 3
-      - name: OCR de los fotogramas
+          end=$(( $(date +%s) + ${{ steps.gate.outputs.segundos }} ))
+          # Si la señal se corta, se reconecta hasta completar la ventana.
+          while [ "$(date +%s)" -lt "$end" ]; do
+            left=$(( end - $(date +%s) ))
+            ffmpeg -hide_banner -loglevel error -i "$URL" -t "$left" -vf "fps=1/5" -q:v 2 \
+              "frames/f_$(TZ=America/Santiago date +%H%M%S)_%04d.jpg" || sleep 10
+          done
+          ls frames | wc -l
+          test "$(ls frames | wc -l)" -ge 3
+      - name: OCR de los cuadros
+        if: steps.gate.outputs.grabar == 'true'
         run: |
           mkdir -p ocr
-          for f in frames/*.png; do
-            tesseract "$f" "ocr/$(basename "$f" .png)" -l spa --psm 6 2>/dev/null || true
+          ls frames/*.jpg | xargs -P 4 -I{} sh -c 'tesseract "{}" "ocr/$(basename "{}" .jpg)" -l spa --psm 6 2>/dev/null || true'
+          # Cuadros con varias horas: los de la parrilla. Se imprimen para revisarlos.
+          grep -l -E '([01]?[0-9]|2[0-3])[:.][0-5][0-9]' ocr/*.txt | head -400 > con-horas.txt || true
+          echo "Cuadros con horas: $(wc -l < con-horas.txt)"
+          for f in $(head -60 con-horas.txt); do echo "== $f"; cat "$f"; done
+          # Cuadros con 3 o más horas (la parrilla) se guardan para revisarlos.
+          mkdir -p parrilla
+          for f in $(cat con-horas.txt); do
+            n=$(grep -c -E '([01]?[0-9]|2[0-3])[:.][0-5][0-9]' "$f")
+            [ "$n" -ge 3 ] && cp "frames/$(basename "$f" .txt).jpg" parrilla/ || true
           done
-          wc -l ocr/*.txt | tail -5
-      - name: Subir fotogramas y OCR
-        if: always()
+          echo "Cuadros de parrilla: $(ls parrilla | wc -l)"
+      - name: Armar la guía
+        id: guia
+        if: steps.gate.outputs.grabar == 'true'
+        run: |
+          set +e
+          python3 scripts/tvn3_parrilla_ocr.py ocr "${{ steps.gate.outputs.dia }}"
+          code=$?
+          echo "codigo=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" -eq 0 ] || [ "$code" -eq 3 ]
+      - name: Publicar la guía de TVN3
+        if: steps.gate.outputs.grabar == 'true' && steps.guia.outputs.codigo == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add epg/manual/1437.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "Guía de TVN3 desde la parrilla de las 3 AM [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((i * 15)); done
+          # Un push con GITHUB_TOKEN no dispara otros workflows: se pide la unión a mano.
+          gh workflow run update-epg.yml --ref main -f fuentes=zapping-guia-publica
+      - name: Subir cuadros y OCR
+        if: always() && steps.gate.outputs.grabar == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: tvn3-parrilla-${{ github.run_id }}
           path: |
-            frames/
             ocr/
+            parrilla/
+            con-horas.txt
           retention-days: 14
