@@ -47,6 +47,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 - Pruebas sin total fijo de Lista 1 (la papelera de la app lo cambia); nada corre tras un
   pedido cancelado.
+- `bitrate-lista2.yml` retirado (Lista 2 vacía); `tools/probe_bitrate.py --playlist` sigue.
 
 ## Pendientes y decisiones abiertas
 
