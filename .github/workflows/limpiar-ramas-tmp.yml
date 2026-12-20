@@ -1,0 +1,152 @@
+name: Limpiar ramas (temporal)
+
+# Temporal (pedido de Roberto 2026-12-20): borra ramas viejas ya unidas o cerradas. Las que no
+# tenían PR quedan guardadas como tag archivo/<rama>. Este archivo nunca llega a main.
+on:
+  push:
+    branches:
+      - claude/project-thread-n5sgce
+    paths:
+      - .github/workflows/limpiar-ramas-tmp.yml
+
+permissions:
+  contents: write
+
+concurrency: limpiar-ramas
+
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Borrar ramas
+        run: |
+          set -u
+          ok=0; fail=0
+          while read -r accion rama; do
+            [ -z "$rama" ] && continue
+            case "$rama" in main|ref/*|backup/*) echo "PROTEGIDA $rama"; continue;; esac
+            sha=$(gh api "repos/$REPO/git/ref/heads/$rama" --jq .object.sha 2>/dev/null || true)
+            if [ -z "$sha" ]; then echo "YA NO EXISTE $rama"; continue; fi
+            if [ "$accion" = archivar ]; then
+              if ! gh api -X POST "repos/$REPO/git/refs" -f ref="refs/tags/archivo/$rama" -f sha="$sha" >/dev/null 2>&1; then
+                t=$(gh api "repos/$REPO/git/ref/tags/archivo/$rama" --jq .object.sha 2>/dev/null || true)
+                if [ "$t" != "$sha" ]; then echo "NO SE PUDO ARCHIVAR $rama (se deja)"; fail=$((fail+1)); continue; fi
+              fi
+              echo "archivada archivo/$rama -> $sha"
+            fi
+            if gh api -X DELETE "repos/$REPO/git/refs/heads/$rama" >/dev/null; then
+              echo "borrada $rama ($sha)"; ok=$((ok+1))
+            else
+              echo "FALLO al borrar $rama"; fail=$((fail+1))
+            fi
+          done <<'LISTA'
+          borrar backups-calidad
+          borrar calidad-visual
+          archivar chatgpt/hbo-plus-pop-love-nature-lista1-20261108
+          borrar claude/cron-epg-1796404738
+          archivar claude/diag-estabilidad-1796706703
+          borrar claude/espn-al-pixel-1796500004
+          borrar claude/espn-premium-blanco-1796529205
+          borrar claude/espn3-ancho-1796571753
+          borrar claude/espn8-titulo-evento
+          borrar claude/golden-al-pixel-1796529337
+          borrar claude/hbo-textos-oficiales-1796585918
+          archivar claude/l2-calidad-espn
+          borrar claude/l2-devolver-papelera
+          borrar claude/l2-fix-respaldos
+          borrar claude/l2-fix-respaldos-v2
+          archivar claude/l2-papelera-probe
+          borrar claude/l2-quitar-bajo-720
+          archivar claude/l2-remedir-10
+          borrar claude/lista2-nuevas-presentacion
+          borrar claude/mega-173-176
+          borrar claude/mega-movistar
+          borrar claude/premium-centrado-1796572886
+          borrar claude/project-thread-0oxz7y
+          borrar claude/project-thread-17qish
+          borrar claude/project-thread-3271gh
+          borrar claude/project-thread-3a3p6i
+          borrar claude/project-thread-45u3rk
+          borrar claude/project-thread-4trwey
+          borrar claude/project-thread-80vn0f
+          borrar claude/project-thread-8c3vz0
+          borrar claude/project-thread-apki85
+          borrar claude/project-thread-b8qxw8
+          borrar claude/project-thread-c8b0i2
+          borrar claude/project-thread-crewhe
+          borrar claude/project-thread-cs08sa
+          borrar claude/project-thread-e38jyh
+          borrar claude/project-thread-fj1nlj
+          borrar claude/project-thread-fsqd5d
+          borrar claude/project-thread-gjlhlq
+          borrar claude/project-thread-jnravz
+          borrar claude/project-thread-k44uw9
+          borrar claude/project-thread-m0ngp1
+          borrar claude/project-thread-m48xan
+          borrar claude/project-thread-mgprvb
+          borrar claude/project-thread-n1z8fg
+          borrar claude/project-thread-nao2y5
+          archivar claude/project-thread-nusch1
+          borrar claude/project-thread-o78u4i
+          borrar claude/project-thread-og4yb6
+          borrar claude/project-thread-p22wrt
+          borrar claude/project-thread-p9r7gq
+          archivar claude/project-thread-qyrzxw
+          borrar claude/project-thread-rk0xxt
+          borrar claude/project-thread-s9257p
+          borrar claude/project-thread-t2cidy
+          borrar claude/project-thread-tdq7eg
+          borrar claude/project-thread-u0yy01
+          archivar claude/project-thread-uawhpn
+          borrar claude/project-thread-upkc1k
+          borrar claude/project-thread-uqmbua
+          borrar claude/project-thread-w0xf7n
+          borrar claude/project-thread-w5vzmu
+          borrar claude/tvn-186-respaldo
+          borrar claude/warner-186
+          borrar clones-lista1-backups
+          borrar clones5-z-fichas
+          archivar codex/corrige-referencia-simply-tv
+          archivar codex/incorpora-canales-xite-epg
+          borrar feat/lista2-a-lista1
+          borrar feat/lista2-adultos
+          borrar feat/lista2-nuevas-20261205
+          borrar feat/ranking-mejoras
+          borrar feat/tv-reports
+          borrar feat/tv-reports-cifrado
+          borrar fix/adultos
+          borrar fix/grupos-tcm-animal
+          borrar fix/guias-nuevas
+          borrar fix/highfly-api-con-codigo
+          borrar fix/lista1-bcd-a-respaldo
+          borrar fix/lista1-dual-a-respaldo
+          borrar fix/lista1-numeros
+          borrar fix/lista2-adult-swim
+          borrar fix/lista2-adultos-block
+          borrar fix/lista2-block-orders2
+          borrar fix/lista2-restantes
+          borrar fix/listas-publicadas
+          borrar fix/logo-band-sports
+          borrar fix/oficializar-lista1
+          borrar fix/trash-ae
+          borrar lista1-vectorial
+          borrar lista2-caidos-210
+          borrar logos-revision-doc
+          borrar logos-vectoriales-preview
+          borrar m1m2-recuperables
+          borrar mover-hid
+          borrar respaldo-adult-swim-103
+          borrar respaldo-sony-movies2
+          archivar tmp/espn8-epg-check
+          borrar xite-autorestore
+          borrar xite-recuperables
+          borrar xite-search-fix
+          borrar xite-search-specific
+          borrar z-bases-audit
+          LISTA
+          echo "Borradas: $ok; fallos: $fail"
+          [ "$fail" -eq 0 ]
