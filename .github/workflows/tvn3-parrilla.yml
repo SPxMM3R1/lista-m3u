@@ -4,7 +4,7 @@ name: TVN3 parrilla 3 AM (captura, OCR y guía)
 # usuario (2026-12-20): «haz lo de OCR a las 3:00 am, pero asegúrate que sea a esa hora».
 # El schedule de GitHub llega con horas de atraso (5–7 h en diciembre de 2026) o se pierde,
 # así que hay muchas horas de arranque desde la tarde: la primera corrida que empieza a menos
-# de 4 h 30 min de la ventana espera dentro del job hasta las 02:45 de Chile y graba hasta las
+# de 4 h de la ventana espera dentro del job hasta las 02:45 de Chile y graba hasta las
 # 03:45. Las que llegan antes de tiempo o tarde salen en segundos; el grupo de concurrencia
 # deja una sola grabación a la vez y las que esperaban detrás llegan tarde y salen. La hora de Chile sale de
 # America/Santiago, así el cambio de horario no mueve la ventana.
@@ -58,7 +58,7 @@ jobs:
           reason = None
           if now >= end - timedelta(minutes=20):
               reason = f"llegó tarde ({local:%H:%M} de Chile)"
-          elif wait > 4.5 * 3600:  # espera + 1 h de grabación + OCR caben en las 6 h del job
+          elif wait > 4 * 3600:  # espera + 1 h de grabación + OCR caben en las 6 h del job
               reason = f"llegó temprano: faltan {wait/3600:.1f} h"
           if reason:
               print(f"grabar=false", file=sys.stdout)
@@ -98,9 +98,15 @@ jobs:
           test "$(ls frames | wc -l)" -ge 3
       - name: OCR de los cuadros
         if: steps.gate.outputs.grabar == 'true'
+        timeout-minutes: 45
         run: |
           mkdir -p ocr
-          ls frames/*.jpg | xargs -P 4 -I{} sh -c 'tesseract "{}" "ocr/$(basename "{}" .jpg)" -l spa --psm 6 2>/dev/null || true'
+          # Un hilo por tesseract y uno por núcleo: con varios hilos cada uno se estorban (2026-12-20,
+          # 240 cuadros tardaban más de 20 min).
+          export OMP_THREAD_LIMIT=1
+          inicio=$(date +%s)
+          ls frames/*.jpg | xargs -P "$(nproc)" -I{} sh -c 'timeout 60 tesseract "{}" "ocr/$(basename "{}" .jpg)" -l spa --psm 6 2>/dev/null || true'
+          echo "OCR de $(ls frames | wc -l) cuadros en $(( $(date +%s) - inicio )) s con $(nproc) núcleos"
           # Cuadros con varias horas: los de la parrilla. Se imprimen para revisarlos.
           grep -l -E '([01]?[0-9]|2[0-3])[:.][0-5][0-9]' ocr/*.txt | head -400 > con-horas.txt || true
           echo "Cuadros con horas: $(wc -l < con-horas.txt)"
