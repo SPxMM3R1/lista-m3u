@@ -58,6 +58,7 @@ que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos pr
   `node --test tests/*.mjs` (sin conteos acá: envejecen solos). Las pruebas solo usan la biblioteca estándar
   (el CI no instala PIL ni otras).
 - Validar el editor sin tocar el repo: `python scripts/build_site_data.py --output <carpeta temp>`.
+- Ramas: al unir un PR se puede borrar su rama; `ref/*` y `backup/*` se conservan; las viejas sin PR quedan como tag `archivo/<rama>`.
 - Commits en español con prefijo: `feat(editor)`, `fix(resolvers)`, `feat(epg)`, `fix(catalogo)`,
   `chore(...)`.
 - Cambios del editor: primero `editor-core.mjs`/`provider-catalog.mjs` con test, luego
