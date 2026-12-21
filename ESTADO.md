@@ -10,8 +10,9 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   (`datos_release.py`), no en git: los escritores ya no commitean esos archivos y
   `datos-generados.yml` sube el snapshot; ya no hay copias en git.
 - **Lista 1**: 109 canales sin huecos (5 TvVoo, clave en `orders`). 2026-12-13: las 54 ocultas de Lista 2 pasaron a definitivas, junto a su canal con letra o al final de su grupo; A&E, Discovery Theater y la copia oculta de Playboy a la papelera; las 97 filas de Adultos en papelera pasaron a activas; 2026-12-14: 22 respaldos de FX, 5 de Playboy y 10 de Venus volvieron a `backups.json` y sus copias con letra a la papelera. Protegidos por `contracts/respaldos-protegidos.json` (717). Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine, Series, Documentales, Infantil, Música, Adultos; español. Clones con letra: 17 a respaldo (2026-12-18).
-- **Lista 2**: vacía: 0 activas y 0 ocultas desde 2026-12-13 (todo pasó a Lista 1, detalle en
-  `contracts/lista2-a-lista1-completa-20261213.json`). Bloque TvVoo apagado.
+- **Lista 2**: 32 Stingray en prueba (`trial`) desde 2026-12-21, A–Z
+  (`contracts/lista2-stingray-pruebas-20261221.json`); 4 copias de Concerts HD siguen de respaldo.
+  Bloque TvVoo apagado.
 - Respaldos que no son canales: CHV HD (IP 91.206 y 83.69) y Adult Swim IXP. Sin audio por
   pedido: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - **Mejor versión**: estabilidad/calidad 50/50, AC3, apertura, 1080i, fps, audio
