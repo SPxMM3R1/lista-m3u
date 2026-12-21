@@ -118,6 +118,22 @@ jobs:
             [ "$n" -ge 3 ] && cp "frames/$(basename "$f" .txt).jpg" parrilla/ || true
           done
           echo "Cuadros de parrilla: $(ls parrilla | wc -l)"
+      - name: Hojas de contacto (un cuadro cada 30 s) en el log
+        if: steps.gate.outputs.grabar == 'true'
+        run: |
+          # Para ver qué emitió TVN3 en la ventana aunque el OCR no encuentre la parrilla
+          # (2026-12-21: no apareció ninguna). Se leen decodificando el base64 del log.
+          mkdir -p hojas
+          ls frames/*.jpg | awk 'NR % 6 == 1' > muestra.txt
+          split -l 40 -d muestra.txt parte_
+          for p in parte_*; do
+            sed 's/^/file /' "$p" | sed "s|file |file '$PWD/|; s|$|'|" > "$p.lst"
+            # 40 cuadros por hoja (20 min), de izquierda a derecha y de arriba abajo.
+            ffmpeg -hide_banner -loglevel error -f concat -safe 0 -i "$p.lst" \
+              -vf "scale=320:-1,tile=5x8" -frames:v 1 -q:v 5 "hojas/$p.jpg" || true
+          done
+          ls -la hojas
+          tar czf - hojas | base64 -w0 > hojas.b64; echo BEGINB64; cat hojas.b64; echo; echo ENDB64
       - name: Armar la guía
         id: guia
         if: steps.gate.outputs.grabar == 'true'
@@ -148,5 +164,6 @@ jobs:
           path: |
             ocr/
             parrilla/
+            hojas/
             con-horas.txt
           retention-days: 14

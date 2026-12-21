@@ -41,6 +41,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - **TVN3**: Zapping `nowplaying` (~2–5 h); sin Claro Chile, EPGShare ni GatoTV.
   `tvn3-parrilla.yml` graba 02:45–03:45 de Chile (arranca de tarde y espera: el cron se
   atrasa horas), OCR y, si cuadra, `epg/manual/1437.xml` (`scripts/tvn3_parrilla_ocr.py`).
+  2026-12-21: grabó a la hora pero no salió parrilla (solo promos); hojas de contacto en el log.
 - `epg-alertas.yml` (01:00 y 13:00 UTC) abre «Fuentes EPG caídas» con feeds caídos, canales
   <6 h y los de una sola fuente.
 
