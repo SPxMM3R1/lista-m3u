@@ -1,11 +1,12 @@
-name: TVN3 parrilla 3 AM (captura, OCR y guía)
+name: TVN3 parrilla de madrugada (captura, OCR y guía)
 
 # TVN3 muestra su parrilla del día en pantalla de madrugada (~03:00 de Chile). Pedido del
 # usuario (2026-12-20): «haz lo de OCR a las 3:00 am, pero asegúrate que sea a esa hora».
+# 2026-12-21: de 02:45 a 03:45 no salió parrilla (solo promos); el usuario la vio «en la
+# madrugada», así que se graba de 00:30 a 05:20 de Chile.
 # El schedule de GitHub llega con horas de atraso (5–7 h en diciembre de 2026) o se pierde,
 # así que hay muchas horas de arranque desde la tarde: la primera corrida que empieza a menos
-# de 4 h de la ventana espera dentro del job hasta las 02:45 de Chile y graba hasta las
-# 03:45. Las que llegan antes de tiempo o tarde salen en segundos; el grupo de concurrencia
+# de 30 min de la ventana (o dentro de ella) espera y graba hasta las 05:20. Las que llegan antes de tiempo o tarde salen en segundos; el grupo de concurrencia
 # deja una sola grabación a la vez y las que esperaban detrás llegan tarde y salen. La hora de Chile sale de
 # America/Santiago, así el cambio de horario no mueve la ventana.
 on:
@@ -46,11 +47,11 @@ jobs:
           now = datetime.now(timezone.utc)
           local = now.astimezone(chile)
           day = local.date()
-          start = datetime.combine(day, time(2, 45), chile)
+          start = datetime.combine(day, time(0, 30), chile)
           if local.time() >= time(12, 0):  # de tarde se apunta a la madrugada siguiente
               day = day + timedelta(days=1)
-              start = datetime.combine(day, time(2, 45), chile)
-          end = start + timedelta(hours=1)
+              start = datetime.combine(day, time(0, 30), chile)
+          end = start + timedelta(hours=4, minutes=50)
           if os.environ.get("AHORA") == "true":
               print(f"dia={local.date()}\nespera=0\nsegundos=1200\ngrabar=true")
               sys.exit()
@@ -58,7 +59,7 @@ jobs:
           reason = None
           if now >= end - timedelta(minutes=20):
               reason = f"llegó tarde ({local:%H:%M} de Chile)"
-          elif wait > 4 * 3600:  # espera + 1 h de grabación + OCR caben en las 6 h del job
+          elif wait > 0.5 * 3600:  # espera + 5 h de grabación (4 h 50) + OCR caben en las 6 h del job
               reason = f"llegó temprano: faltan {wait/3600:.1f} h"
           if reason:
               print(f"grabar=false", file=sys.stdout)

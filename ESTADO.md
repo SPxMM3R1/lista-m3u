@@ -38,9 +38,9 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   Cinema (MX1 −120 min). Sin guía aún: Syfy, Claro Sports 2, Win Sports+ y los que no abren.
 - Atrescine: mi.tv `ar/a3cine` (fuente `mitv`, pedido 2026-12-20) con respaldo GatoTV `a3cine`.
 - **TVN3**: Zapping `nowplaying` (~2–5 h); sin Claro Chile, EPGShare ni GatoTV.
-  `tvn3-parrilla.yml` graba 02:45–03:45 de Chile (arranca de tarde y espera: el cron se
+  `tvn3-parrilla.yml` graba 00:30–05:20 de Chile (arranca de tarde y espera: el cron se
   atrasa horas), OCR y, si cuadra, `epg/manual/1437.xml` (`scripts/tvn3_parrilla_ocr.py`).
-  21-12: grabó a la hora, sin parrilla en pantalla (solo promos).
+  21-12: 02:45–03:45 sin parrilla (solo promos); se amplió la ventana.
 - `epg-alertas.yml` (01:00 y 13:00 UTC) abre «Fuentes EPG caídas» con feeds caídos, canales
   <6 h y los de una sola fuente.
 
