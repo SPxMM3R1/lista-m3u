@@ -10,10 +10,9 @@ name: TVN3 parrilla de madrugada (captura, OCR y guía)
 # de 2 h 30 min de la ventana (o dentro de ella) espera y graba hasta las 03:00. Las que llegan antes de tiempo o tarde salen en segundos; el grupo de concurrencia
 # deja una sola grabación a la vez y las que esperaban detrás llegan tarde y salen. La hora de Chile sale de
 # America/Santiago, así el cambio de horario no mueve la ventana.
+# 2026-12-22: apagado a pedido del usuario («Cierra esto, parece que era NTV»): la parrilla que
+# vio de madrugada era de NTV, no de TVN3. Queda solo el disparo a mano.
 on:
-  schedule:
-    - cron: "0,30 20-23 * * *"
-    - cron: "0,30 0-6 * * *"
   workflow_dispatch:
     inputs:
       ahora:
