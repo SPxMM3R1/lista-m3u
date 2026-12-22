@@ -37,10 +37,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Nuevos de Lista 1 (2026-12-13): Studio Universal ×3 y TVMAX (PA1), Win Sports ×3 (CO1), Universal
   Cinema (MX1 −120 min). Sin guía aún: Syfy, Claro Sports 2, Win Sports+ y los que no abren.
 - Atrescine: mi.tv `ar/a3cine` (fuente `mitv`, pedido 2026-12-20) con respaldo GatoTV `a3cine`.
-- **TVN3**: Zapping `nowplaying` (~2–5 h); sin Claro Chile, EPGShare ni GatoTV.
-  `tvn3-parrilla.yml` graba 00:00–03:00 de Chile (arranca de tarde y espera: el cron se
-  atrasa horas), OCR y, si cuadra, `epg/manual/1437.xml` (`scripts/tvn3_parrilla_ocr.py`).
-  Sin parrilla en pantalla 02:45–05:20 (21 y 22-12): solo promos.
+- **TVN3**: Zapping `nowplaying` (~2–5 h); sin Claro Chile, EPGShare ni GatoTV. La grabación
+  nocturna + OCR (`tvn3-parrilla.yml`) quedó solo a mano: la parrilla de madrugada era de NTV.
 - `epg-alertas.yml` (01:00 y 13:00 UTC) abre «Fuentes EPG caídas» con feeds caídos, canales
   <6 h y los de una sola fuente.
 
