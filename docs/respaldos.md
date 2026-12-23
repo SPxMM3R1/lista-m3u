@@ -101,6 +101,17 @@
   < 30 fps restan 10.
 - **Audio** (`audio_langs`): si las pistas traen idioma y ninguna es español, −15 puntos.
 
+## Estabilidad mejorada (2026-12-23, «Aplica las 3»)
+
+- **Red de GitHub**: cada corte y error lleva su hora; uno que pasó a la vez (±5 s) en al menos 2
+  servidores más, que son ≥ 30 % de los que se leían, no cuenta (`probe_stability.discount_shared`;
+  el log de «Medir» dice cuántos descartó). Varias lecturas del mismo servidor cortadas a la vez sí cuentan.
+- **Lectura larga**: la principal y las 2 primeras copias que abren se leen 90 s (tope 135 s) y van
+  primero; el resto 30 s. Cortes y errores se cuentan por cada 30 s, así el puntaje se compara.
+- **Estabilidad en la casa**: la app que informa `visto` (segundos vistos por URL y día) permite
+  cortes por hora: puntaje TV = 100 − 10 por corte por hora. Desde 5 min vistos en 7 días pesa en la
+  estabilidad en proporción (1 h = manda sola; `tv_stability`). Días sin `visto` no cuentan.
+
 ## Informe de la TV (2026-12-13, «Haz solo la primera» y «Haz que la info vaya encriptada»)
 
 - VibeM3U 0.7.04+ (`SignalReports`): por día y por URL directa pública (sin token, no local), cuántas veces abrió

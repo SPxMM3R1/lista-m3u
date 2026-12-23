@@ -96,5 +96,15 @@ class MeasureBackupQualityTest(unittest.TestCase):
                          [row["url"] for row in measure.by_host_turns(rows)])
 
 
+    def test_contenders_are_principal_and_two_best_copies_that_open(self):
+        ok = {"ok": True, "height": 720}
+        backups = {"channels": {
+            "A": {"backups": [{"tvg_id": "a1", "quality": {"ok": False, "fails": 3}}, {"tvg_id": "a2", "quality": ok},
+                              {"tvg_id": "a3", "quality": ok}, {"tvg_id": "a4", "quality": ok}]},
+            "B": {"backups": [{"tvg_id": "b1"}]},
+        }}
+        self.assertEqual({"A", "a2", "a3"}, measure.contenders(backups, {"A": "http://x/a.m3u8"}))
+
+
 if __name__ == "__main__":
     unittest.main()

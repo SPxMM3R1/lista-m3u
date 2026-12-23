@@ -132,7 +132,7 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   `backup-quality.yml` escribe `quality` en `backups.json`: no borrar esos campos a mano. Desde
   2026-12-07 también ordena las copias y puede cambiar la principal (`scripts/backup_ranking.py`;
   estabilidad con `tools/probe_stability.py`, ver `docs/respaldos.md`); `"orden_fijo": true` en un canal lo deja como está.
-  Tope de tiempo por señal (apertura 60 s, estabilidad 75 s, visual 35 s), no por corrida: el job
+  Tope por señal (apertura 60 s, estabilidad 75 s o 135 s en las 3 que compiten, visual 35 s), no por corrida: el job
   tiene 4 h de red y el log de «Medir» imprime cuánto tardó cada fase. A la papelera por no abrir
   solo va lo que abrió alguna vez desde GitHub (`last_ok`); lo que solo abre desde Chile queda al
   final. El cron de 09:15 UTC GitHub lo larga ~15 h tarde (de noche en Chile).

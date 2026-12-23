@@ -11,6 +11,7 @@ dibuja una barra por señal cuyo alto es su bitrate. Este script mide el princip
 
 Desde 2026-12-07 también guarda el audio (``audio``: códec de la primera pista, ``ac3``: alguna
 pista AC3/E-AC3, que solo muestra la app); desde 2026-12-08 lee cada versión que abre 30 s en vivo
+(90 s la principal y las 2 primeras copias desde 2026-12-23)
 (``tools/probe_stability.py``) y guarda su estabilidad; después de medir, ordena las versiones de cada canal por calidad y cambia la
 principal cuando corresponde (``scripts/backup_ranking.py``; la URL nueva va a
 ``stream-overrides.json`` y los tvg-id cambiados a ``--changed``).
@@ -46,6 +47,7 @@ BACKUPS_PATH = ROOT / "backups.json"
 PLAYLIST_PATH = ROOT / "m3u.m3u"
 STREAMS_PATH = ROOT / "stream-overrides.json"
 ATTR = re.compile(r'(\S+?)="([^"]*)"')
+CONTENDER_COPIES = 2
 
 
 def principal_urls(path: Path) -> dict[str, str]:
@@ -131,6 +133,18 @@ def targets(backups: dict, urls: dict[str, str]) -> list[tuple[str, str, str]]:
     return items
 
 
+def contenders(backups: dict, urls: dict[str, str]) -> set[str]:
+    """tvg-id de lo que compite por ser la principal: la principal y las 2 primeras copias que
+    abrieron en la medición anterior. Se leen STABILITY_LONG_SECONDS (2026-12-23, «Aplica las 3»)."""
+    chosen: set[str] = set()
+    for key, entry in backups.get("channels", {}).items():
+        if key in urls:
+            chosen.add(key)
+        top = [copy for copy in entry.get("backups", []) if backup_ranking.effective(copy.get("quality"))]
+        chosen.update(copy["tvg_id"] for copy in top[:CONTENDER_COPIES])
+    return chosen
+
+
 def by_host_turns(rows: list[dict]) -> list[dict]:
     """Intercala las señales por servidor (una de cada uno por vuelta). Cada servidor acepta pocas
     lecturas a la vez (`probe_stability.MAX_PER_HOST`): en orden de backups.json, 40 copias seguidas
@@ -148,7 +162,7 @@ def by_host_turns(rows: list[dict]) -> list[dict]:
     return ordered
 
 
-def measure(items: list[tuple[str, str, str]]) -> dict[str, dict]:
+def measure(items: list[tuple[str, str, str]], long_ids: set[str] | None = None) -> dict[str, dict]:
     started = time.monotonic()
     with ThreadPoolExecutor(max_workers=12) as pool:
         rows = list(pool.map(probe_bitrate.probe, items))
@@ -156,15 +170,26 @@ def measure(items: list[tuple[str, str, str]]) -> dict[str, dict]:
     print(f"Apertura: {len(rows)} señales en {time.monotonic() - started:.0f} s "
           f"(tope {probe_bitrate.SIGNAL_BUDGET} s por señal)", flush=True)
     # 2026-12-08: estabilidad (30 s en vivo) solo de las que abrieron; las demás puntúan 0.
-    readable = by_host_turns([row for row in rows if results[row["tvg_id"]]["ok"]])
+    # 2026-12-23: las que compiten por la principal, STABILITY_LONG_SECONDS y primero (son las largas).
+    long_ids = long_ids or set()
+
+    def seconds_for(row: dict) -> int:
+        return probe_stability.STABILITY_LONG_SECONDS if row["tvg_id"] in long_ids else probe_stability.STABILITY_SECONDS
+
+    opened = sorted((row for row in rows if results[row["tvg_id"]]["ok"]), key=lambda row: -seconds_for(row))
+    readable = by_host_turns(opened)
     started = time.monotonic()
     with ThreadPoolExecutor(max_workers=16) as pool:
-        reads = list(pool.map(lambda row: probe_stability.read_live(row.get("variant_url") or row["url"]),
-                              readable))
-    for row, read in zip(readable, reads):
+        reads = list(pool.map(lambda row: probe_stability.read_live(row.get("variant_url") or row["url"],
+                                                                    seconds_for(row)), readable))
+    # Cortes y errores a la vez en varios servidores = red de GitHub: no cuentan.
+    cleaned, dropped = probe_stability.discount_shared(reads)
+    for row, read in zip(readable, cleaned):
         results[row["tvg_id"]]["estabilidad_hoy"] = read
-    print(f"Estabilidad: {len(readable)} señales en {time.monotonic() - started:.0f} s "
-          f"(tope {probe_stability.STABILITY_TIMEOUT} s por señal)", flush=True)
+    longs = sum(1 for row in readable if seconds_for(row) != probe_stability.STABILITY_SECONDS)
+    print(f"Estabilidad: {len(readable)} señales ({longs} de {probe_stability.STABILITY_LONG_SECONDS} s) en "
+          f"{time.monotonic() - started:.0f} s; {dropped} cortes/errores descartados por ser de GitHub "
+          f"(a la vez en varios servidores)", flush=True)
     # Calidad visual sin referencia: 5 s decodificados; si falla, el ranking usa el fallback.
     started = time.monotonic()
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -250,7 +275,7 @@ def main() -> int:
         saved = json.loads(Path(args.apply).read_text(encoding="utf-8"))
         results, measured_at = saved["results"], saved["measured_at"]
     else:
-        results = measure(targets(backups, urls))
+        results = measure(targets(backups, urls), contenders(backups, urls))
         measured_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         if args.save:
             Path(args.save).write_text(

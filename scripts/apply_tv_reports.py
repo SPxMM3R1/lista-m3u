@@ -7,7 +7,8 @@ hasta la imagen y cortes; cifra el día cerrado con la llave pública y lo sube 
 ``data/tv-reports/<al azar>.json``. Este script (en Actions, con ``TV_REPORTS_PRIVATE_KEY``):
 
 - descifra los informes y el resumen ``data/tv-stats.enc.json``;
-- suma por URL (``{"urls": {url: {"dias": {fecha: {abre, falla, ms, cortes}}}}}``), deja las
+- suma por URL (``{"urls": {url: {"dias": {fecha: {abre, falla, ms, cortes, visto}}}}}``; ``visto`` =
+  segundos vistos, desde la app que lo informa, 2026-12-23), deja las
   últimas ``TV_DAYS`` fechas y solo URL de ``backups.json`` (principal publicada o copia);
 - vuelve a cifrar el resumen y borra los informes procesados.
 
@@ -61,6 +62,9 @@ def merge_day(target: dict, day: str, value: dict) -> None:
         "falla": int(previous.get("falla") or 0) + int(value.get("falla") or 0),
         "cortes": int(previous.get("cortes") or 0) + int(value.get("cortes") or 0),
     }
+    # 2026-12-23: segundos vistos (app nueva); sin ellos los cortes no se pueden pasar a «por hora».
+    if "visto" in previous or "visto" in value:
+        merged["visto"] = int(previous.get("visto") or 0) + int(value.get("visto") or 0)
     if opened:
         merged["ms"] = round(ms_total / opened)
     days[day] = merged

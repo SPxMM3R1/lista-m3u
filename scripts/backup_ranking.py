@@ -131,6 +131,11 @@ OPEN_PENALTIES = ((10_000, 10), (6_000, 6), (3_000, 3))
 NO_SPANISH_PENALTY = 15
 # Informe de la TV: falló al menos esto sin abrir ninguna vez → «no abre en Chile».
 TV_FAILS_TO_PENALIZE, TV_FAIL_PENALTY = 2, 25
+# Estabilidad vista en la TV (2026-12-23, «Aplica las 3»): con el tiempo visto que informa la app
+# (`visto`, s) los cortes se cuentan por hora: 100 − TV_CUT_PENALTY por corte por hora. Desde
+# TV_MIN_WATCH s pesa en la estabilidad en proporción al tiempo visto y desde TV_FULL_WATCH manda sola.
+TV_MIN_WATCH, TV_FULL_WATCH = 5 * 60, 60 * 60
+TV_CUT_PENALTY = 10
 SPANISH_LANGS = {"spa", "es", "esp", "spanish", "español", "espanol", "cas", "lat"}
 GOOD_KBPS = ((1080, 6000), (720, 4000), (1, 2500))
 ESPN_MAX_WIDTH, ESPN_MAX_HEIGHT, ESPN_MIN_FPS = 1280, 720, 59
@@ -154,7 +159,23 @@ def _table(height: int, table: tuple) -> int:
     return next((points for floor, points in table if height >= floor), 0)
 
 
-def stability_points(quality: dict | None) -> float:
+def tv_stability(tv: dict | None) -> tuple[float, float] | None:
+    """(puntaje 0–100, peso 0–1) de la estabilidad vista en la TV; None si se vio poco o la app no
+    informa el tiempo visto. Solo cuenta los días que traen `visto` (los cortes de días sin tiempo
+    no tienen con qué dividirse)."""
+    watched = cuts = 0
+    for value in ((tv or {}).get("dias") or {}).values():
+        if "visto" not in value:
+            continue
+        watched += int(value.get("visto") or 0)
+        cuts += int(value.get("cortes") or 0)
+    if watched < TV_MIN_WATCH:
+        return None
+    points = max(0.0, 100.0 - TV_CUT_PENALTY * cuts * 3600 / watched)
+    return points, min(1.0, watched / TV_FULL_WATCH)
+
+
+def stability_points(quality: dict | None, tv: dict | None = None) -> float:
     value = effective(quality) or {}
     measured = (quality or {}).get("estabilidad") or {}
     samples = [float(p) for p in measured.get("dias") or [] if isinstance(p, (int, float))]
@@ -163,6 +184,10 @@ def stability_points(quality: dict | None) -> float:
     # Con pocas muestras se acerca de a poco; desde STABILITY_TRUSTED manda lo medido.
     prior = STABILITY_PRIOR_WEIGHT if len(samples) < STABILITY_TRUSTED else 0
     points = (sum(samples) + STABILITY_PRIOR * prior) / (len(samples) + prior)
+    # Lo visto en la casa pesa según el tiempo visto (desde 1 h manda solo).
+    home = tv_stability(tv)
+    if home:
+        points = home[1] * home[0] + (1 - home[1]) * points
     # Sin el campo «audio» (mediciones anteriores a 2026-12-07) no se castiga.
     if "audio" in value and not value.get("audio"):
         points = min(points, NO_AUDIO_STABILITY)
@@ -277,7 +302,7 @@ def score(quality: dict | None, url: str | None = None, hosts: frozenset[str] = 
         # El alto pesa 25 % de la calidad con probe visual y 40 % sin él.
         weight = 0.25 if isinstance((value.get("visual") or {}).get("score"), (int, float)) else 0.4
         quality_part = max(0.0, min(100.0, quality_part + weight * sports_points(value)))
-    points = (stability_points(quality) + quality_part) / 2
+    points = (stability_points(quality, tv) + quality_part) / 2
     points -= open_penalty(value, tv)
     if fails_on_tv(tv):
         points -= TV_FAIL_PENALTY

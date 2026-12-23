@@ -37,5 +37,36 @@ class ProbeStabilityTest(unittest.TestCase):
         self.assertEqual(0, stability.score(False, 0, 0))
 
 
+    def test_long_reads_count_per_30_seconds(self):
+        # 2026-12-23: 3 cortes en 90 s pesan como 1 en 30 s.
+        self.assertEqual(stability.score(True, 1, 0), stability.score(True, 3, 0, 90))
+        self.assertEqual(stability.score(True, 0, 2), stability.score(True, 0, 6, 90))
+        self.assertEqual(135, stability.timeout_for(90))
+
+    def test_cuts_at_the_same_time_on_several_servers_are_github(self):
+        def read(host, cuts=(), errors=(), start=0.0, end=40.0):
+            return {"host": host, "inicio": start, "fin": end, "objetivo": 30, "alcanzo": True, "segundos": 30.0,
+                    "cortes": len(cuts), "errores": len(errors), "cortes_t": list(cuts), "errores_t": list(errors),
+                    "puntaje": stability.score(True, len(cuts), len(errors))}
+        reads = [read("a:1", cuts=[10.0]), read("b:1", cuts=[11.0]), read("c:1", errors=[12.0]),
+                 read("d:1"), read("e:1", cuts=[30.0])]
+        cleaned, dropped = stability.discount_shared(reads)
+        self.assertEqual(3, dropped)
+        self.assertEqual([100, 100, 100, 100, 75], [item["puntaje"] for item in cleaned])
+        self.assertEqual(1, cleaned[0]["descartados"])
+        self.assertNotIn("cortes_t", cleaned[0])
+
+    def test_one_bad_server_is_not_github(self):
+        # Tres lecturas del mismo servidor cortadas a la vez: es el servidor, cuenta.
+        reads = [{"host": "a:1", "inicio": 0.0, "fin": 40.0, "objetivo": 30, "alcanzo": True, "segundos": 30.0,
+                  "cortes": 1, "errores": 0, "cortes_t": [10.0 + n], "errores_t": [], "puntaje": 75}
+                 for n in range(3)]
+        reads.append({"host": "b:1", "inicio": 0.0, "fin": 40.0, "objetivo": 30, "alcanzo": True,
+                      "segundos": 30.0, "cortes": 0, "errores": 0, "cortes_t": [], "errores_t": [], "puntaje": 100})
+        cleaned, dropped = stability.discount_shared(reads)
+        self.assertEqual(0, dropped)
+        self.assertEqual([75, 75, 75, 100], [item["puntaje"] for item in cleaned])
+
+
 if __name__ == "__main__":
     unittest.main()
