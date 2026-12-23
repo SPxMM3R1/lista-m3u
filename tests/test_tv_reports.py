@@ -133,5 +133,32 @@ class RankingTest(unittest.TestCase):
         self.assertEqual((1, 0), ranking.move_dead_copies(entry, "2026-12-13T09:00:00Z"))
 
 
+class TvWatchedTimeTest(unittest.TestCase):
+    """2026-12-23 («Aplica las 3»): la app informa segundos vistos y los cortes pasan a «por hora»."""
+
+    def test_merge_sums_watched_seconds(self):
+        target = {}
+        reports.merge_day(target, "2026-12-23", {"abre": 1, "cortes": 1, "visto": 600})
+        reports.merge_day(target, "2026-12-23", {"abre": 2, "cortes": 0, "visto": 1200})
+        self.assertEqual({"abre": 3, "falla": 0, "cortes": 1, "visto": 1800, "ms": 0}, target["dias"]["2026-12-23"])
+        reports.merge_day(target, "2026-12-22", {"abre": 1, "cortes": 2})
+        self.assertNotIn("visto", target["dias"]["2026-12-22"])
+
+    def test_home_stability_weighs_by_watched_time(self):
+        self.assertIsNone(ranking.tv_stability({"dias": {"2026-12-23": {"abre": 1, "cortes": 5}}}))
+        self.assertIsNone(ranking.tv_stability({"dias": {"2026-12-23": {"abre": 1, "cortes": 0, "visto": 60}}}))
+        self.assertEqual((80.0, 1.0), ranking.tv_stability({"dias": {
+            "2026-12-22": {"abre": 1, "cortes": 2, "visto": 3600}, "2026-12-23": {"abre": 1, "cortes": 2, "visto": 3600},
+            "2026-12-21": {"abre": 1, "cortes": 9}}}))
+        # Media hora sin cortes: pesa la mitad.
+        half = {"dias": {"2026-12-23": {"abre": 1, "cortes": 0, "visto": 1800}}}
+        self.assertEqual((100.0, 0.5), ranking.tv_stability(half))
+        self.assertAlmostEqual(80.0, ranking.stability_points(q(stable=60), half))
+        self.assertGreater(ranking.score(q(stable=60), tv=half), ranking.score(q(stable=60)))
+        # Se corta en la casa aunque GitHub la vea estable: baja.
+        bad = {"dias": {"2026-12-23": {"abre": 3, "cortes": 12, "visto": 3600}}}
+        self.assertLess(ranking.score(q(stable=100), tv=bad), ranking.score(q(stable=60)))
+
+
 if __name__ == "__main__":
     unittest.main()
