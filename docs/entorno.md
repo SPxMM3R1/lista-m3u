@@ -5,7 +5,7 @@ Lo mínimo para que un agente nuevo pueda trabajar sin adivinar. Las reglas de u
 
 ## Repositorios y herramientas
 
-- Windows, repos hermanos en `D:\Users\SP4MM3R\Documents\Codex\`: `Lista M3U` y `VibeM3U`.
+- Windows, repos hermanos en `D:\Users\SP4MM3R\Documents\Proyectos IA\`: `Lista M3U` y `VibeM3U`.
   Git Bash y PowerShell son válidos; `gh` debe estar autenticado (`gh auth status`).
 - **Python 3** (Lista: solo biblioteca estándar, el CI no instala nada más), **Node** (tests del
   editor), **Java 17** (VibeM3U: el CI usa Temurin 17; el editor local también lo pide) y
