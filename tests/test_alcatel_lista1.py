@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 ALCATEL_LISTA1 = {
     "PublicDirect.a247897d9a490d19fa633661": {
-        "name": "AXN",
+        # 2026-12-24: un canal por feed («con nombre del feed»): «AXN Chile» y «AXN Centroamérica».
+        "name": "AXN Chile",
         "logo": "logos/catalogue/axnlatinamerica-us.png",
         "trial": False,
     },
