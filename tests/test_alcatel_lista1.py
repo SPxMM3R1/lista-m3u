@@ -99,10 +99,11 @@ class AlcatelLista1Test(unittest.TestCase):
                 continue
             entry = epg[channel_id]
             if channel_id == "PublicDirect.bf407e29eec656d628dfa2d7":
-                # 2026-11-14 (fotograma: La ley y el orden donde UY1 y Claro Chile decían FBI):
-                # Universal TV pasa a CO1 sin respaldo; Claro Chile es la otra señal.
-                self.assertEqual(("co1", "Universal.TV.co"), (entry["source"], entry["source_id"]))
-                self.assertNotIn("backup", entry)
+                # 2026-12-24 (medido desde el PC del usuario: cambios de 21:50 y 22:40 UTC): PA1 con
+                # GatoTV panregional de respaldo; CO1 Universal.TV.co solo traía «Será anunciado».
+                self.assertEqual(("pa1", "Canal.Universal.TV.(Panamá).pa"), (entry["source"], entry["source_id"]))
+                self.assertEqual(("gatotv", "gatotv:universal_tv_panregional"),
+                                 (entry["backup"]["source"], entry["backup"]["source_id"]))
                 continue
             if channel_id == "PublicDirect.a247897d9a490d19fa633661":
                 # 2026-12-24: AXN pasa la programación Colombia/Andes (CSI: Miami a las 20:10 UTC):
@@ -123,7 +124,7 @@ class AlcatelLista1Test(unittest.TestCase):
         # Chile anunciaba Misterios del pantano): CO1 primero, la variante en mayúsculas de respaldo.
         self.assertEqual(("co1", "History.Channel.co"), (history["source"], history["source_id"]))
         self.assertEqual(("co1", "HISTORY.CHANNEL.co"), (history["backup"]["source"], history["backup"]["source_id"]))
-        self.assertNotIn("shift_minutes", history)
+        self.assertEqual(19, history["shift_minutes"])
 
     def test_telehit_and_requested_rows_are_ordered_in_lista1_only(self):
         layout = json.loads((ROOT / "data/channel-editor-layout.json").read_text(encoding="utf-8"))
