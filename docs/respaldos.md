@@ -87,6 +87,10 @@
   Colombia/Andino van a `papelera` con `papelera_motivo: "feed no Chile"` y no vuelven solas
   (`TRASH_FEED` en `scripts/backup_ranking.py`). Se distinguen por fotograma (horarios «COL»,
   «PAN/MÉX», «#ESPNF90Chile») y audio en español comparado al mismo tiempo, no por la imagen sola.
+- **Feeds aparte** (2026-12-24): «ESPN 2 Chile» y los canales Colombia/Norte llevan `"regla_espn": false`
+  (`is_espn` en `scripts/backup_ranking.py`): sus 480i no van a la papelera. Feeds medidos desde el
+  PC del usuario: ESPN 2 Chile = 200.7.99.59 a0jl (720p60) + 480i de 190.60.46.228 a05x,
+  190.108.91.206 a0cm, 158.172.217.18 a02u y 45.170.130.224 a01p; las demás ESPN 2 son Colombia o Norte.
 - **Respaldo quitado en la app** (2026-12-15, «como elimino un backup que es una señal que no
   corresponde?»): pedido `trash-backup` {rowKey, backupTvgId}; la copia pasa a `papelera` del canal con
   `papelera_motivo: "quitado en la app"`. La medición no la devuelve aunque abra (solo a mano, moviéndola

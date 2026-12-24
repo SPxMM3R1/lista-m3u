@@ -17,7 +17,9 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - **Mejor versión**: estabilidad/calidad 50/50, AC3, apertura, 1080i, fps, audio
   español; 3 mediciones/día; servidores alternados; TV cifrada (`tv`, cortes por hora si la app
   manda `visto`); cortes simultáneos de GitHub no cuentan; 90 s a las 3 que compiten. Gana (+10) 2 fechas, salvo a
-  mano. Papelera: 7 días sin abrir (si abrió en GitHub) o ESPN no 720p60 (`docs/respaldos.md`); «quitado en la app» (pedido `trash-backup`) y «feed no Chile» (ESPN principal 190.60.46.228) no vuelven solos.
+  mano. Papelera: 7 días sin abrir (si abrió en GitHub) o ESPN no 720p60 (`docs/respaldos.md`); «quitado en la app» (pedido `trash-backup`) y «feed no Chile» no vuelven solos.
+- **ESPN por feed** (24-12): ESPN y ESPN 2 Chile/Colombia/Norte, ESPN 5 Chile/Norte; 3, 4, 6, 7
+  y Premium: Chile = Sur. Falta el resto.
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits sigue en Lista 1.
   Rock x Metal en papelera (app).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública
@@ -53,8 +55,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 - **EPG según fuente**: La Red de madrugada puede figurar con «hueco» sin faltar guía.
 - es2 muerto desde 2026-11-06; sigue configurado para DAZN F1 y Eurosport sin aportar.
-- **RWND**: usa `/senal/m3u/playlist.m3u8` (`/stream/hls` da 502 fuera del navegador); falta
-  confirmarla en la TV.
+- **RWND**: `/senal/m3u/playlist.m3u8` (ver docs); falta confirmarla en la TV.
 - **Logos**: manda `logoPath` (app ≥0.6.84). Lista 1: 95 SVG para 101 filas, 31/37 revisados;
   faltan Sky ×4, Real Wild y RedBull; H2 aproximado; rutas en PNG, sin re-sello ni release
   (`docs/lista1-vectorial-candidatos.md`). Familias HBO, ESPN y Golden al píxel

@@ -290,6 +290,14 @@ class TrashTest(unittest.TestCase):
         self.assertEqual(["b"], [item["tvg_id"] for item in entry["backups"]])
         self.assertEqual(["a"], [item["tvg_id"] for item in entry["papelera"]])
 
+    def test_espn_feed_without_the_720p60_rule_keeps_480i_copies(self):
+        # 2026-12-24: «los 480p igual»: un feed con `regla_espn: false` no manda sus 480i a la papelera.
+        sd = q()
+        sd.update(height=480, width=720, fps=29.97, interlaced=True)
+        entry = {"display_name": "ESPN 2 Chile", "regla_espn": False, "backups": [copy("a", sd)]}
+        self.assertEqual((0, 0), ranking.move_dead_copies(entry, "2026-12-24 09:15 UTC"))
+        self.assertFalse(ranking.is_espn(entry))
+
     def test_espn_from_another_feed_does_not_come_back(self):
         # 2026-12-23: «deja todo en chile»: un ESPN Norte/Sur sacado a mano no vuelve aunque abra.
         other = copy("a", q())

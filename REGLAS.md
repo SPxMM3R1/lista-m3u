@@ -58,7 +58,8 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
   se alinea con `info_lines`.
 - **Sin coletilla de feed en Lista 1** (pedido del usuario, 2026-12-05): el nombre visible no
   lleva país ni feed al final («HBO», no «HBO Latinoamérica»). Excepción: los dos ESPN Premium
-  siguen como «ESPN Premium Chile» y «ESPN Premium Argentina» para distinguirlos. Las señales ZX, Z e IXP que van tras su canal (2026-12-06) llevan esa sigla («Telehit ZX») por la misma razón. Las filas TvVoo
+  siguen como «ESPN Premium Chile» y «ESPN Premium Argentina» para distinguirlos, y lo mismo todo
+  canal con más de un feed en Lista 1 («ESPN 2 Chile», «ESPN 2 Colombia», «ESPN 2 Norte»). Las señales ZX, Z e IXP que van tras su canal (2026-12-06) llevan esa sigla («Telehit ZX») por la misma razón. Las filas TvVoo
   y Highfly conservan su nombre canónico en el texto del M3U (`TVVOO_STREAM_RESOLVER_IDS` busca
   por nombre); solo cambia `displayName` del layout. No usar nombres de
   `PERMANENTLY_REMOVED_CHANNEL_NAME_PATTERNS` (p. ej. «Turquía»): el runner borraría la fila.
@@ -71,9 +72,13 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
 - **Respaldos ESPN**: solo 1280×720 a 59,94/60 fps reales (framemd5, no metadatos) y con el mismo
   rótulo OSD; 1080i, 1080p y 480 no son respaldos (van sueltos a Lista 2). Tope 16 por canal en el
   layout (VibeM3U 0.6.23+).
-- **ESPN solo con feed de Chile** en Lista 1, principal y respaldos: una copia de otro feed (Norte,
-  Sur, Colombia/Andino) va a la papelera como «feed no Chile» y no vuelve sola
-  (`docs/respaldos.md`). ESPN Premium Argentina sigue como canal aparte.
+- **Un canal por feed** (pedido del usuario, 2026-12-24: «Agrega ambos, con nombre del feed, los 480p
+  igual. Haz lo mismo con todos los canales que encuentres otros feed»): si un canal tiene copias
+  de feeds con programación distinta (Chile, Colombia, Norte…), cada feed es un canal aparte con el
+  feed en el nombre, sus respaldos solo de ese feed y su propia guía; Chile va primero. Nunca se
+  mezclan feeds en los respaldos. Feed = otra programación medida (fotograma + audio en dos
+  momentos), no cada copia. Esos canales llevan `"regla_espn": false` en `backups.json` (entran
+  480i). Una copia de otro feed sacada a mano queda en papelera como «feed no Chile».
 - **TvVoo UK**: lista cerrada de equivalencias BT/TNT verificadas por fotograma (`UK_VERIFIED_SIGNALS`,
   `TVVOO_UK_EQUIVALENCIAS.md`): BT ESPN = TNT 4, BT SPORT 3 HD = TNT 3 (sumada a pedido del usuario),
   TNT SPORTS ESPN excluido. No generalizar SPORT=SPORTS ni añadir HD/BACKUP sin verificar.
