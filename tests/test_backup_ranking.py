@@ -290,6 +290,14 @@ class TrashTest(unittest.TestCase):
         self.assertEqual(["b"], [item["tvg_id"] for item in entry["backups"]])
         self.assertEqual(["a"], [item["tvg_id"] for item in entry["papelera"]])
 
+    def test_espn_from_another_feed_does_not_come_back(self):
+        # 2026-12-23: «deja todo en chile»: un ESPN Norte/Sur sacado a mano no vuelve aunque abra.
+        other = copy("a", q())
+        other.update(papelera_desde="2026-12-23", papelera_motivo=ranking.TRASH_FEED)
+        entry = {"backups": [copy("b", q())], "papelera": [other]}
+        self.assertEqual((0, 0), ranking.move_dead_copies(entry, "2026-12-24 09:15 UTC"))
+        self.assertEqual(["a"], [item["tvg_id"] for item in entry["papelera"]])
+
     def test_copy_that_never_opened_from_github_stays(self):
         # 2026-12-13: «evita que se caigan si no abren solo desde GitHub». Sin last_ok nunca abrió
         # desde EE. UU. (puede funcionar solo en Chile): se queda al final, no va a la papelera.

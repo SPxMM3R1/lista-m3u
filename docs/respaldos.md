@@ -83,6 +83,10 @@
   desde}. El ranking no la cambia por puntaje; la marca se suelta si falla 2 mediciones seguidas o si
   la URL publicada ya no es esa. La regla ESPN manda igual. Sin URL fija (resolutor, token) se omite.
   El `promote-backup` de la Papelera de la app (0.6.57) sigue igual: manda la principal a la papelera.
+- **ESPN de otro feed** (2026-12-24, «deja todo en chile»): copias ESPN del feed Norte, Sur o
+  Colombia/Andino van a `papelera` con `papelera_motivo: "feed no Chile"` y no vuelven solas
+  (`TRASH_FEED` en `scripts/backup_ranking.py`). Se distinguen por fotograma (horarios «COL»,
+  «PAN/MÉX», «#ESPNF90Chile») y audio en español comparado al mismo tiempo, no por la imagen sola.
 - **Respaldo quitado en la app** (2026-12-15, «como elimino un backup que es una señal que no
   corresponde?»): pedido `trash-backup` {rowKey, backupTvgId}; la copia pasa a `papelera` del canal con
   `papelera_motivo: "quitado en la app"`. La medición no la devuelve aunque abra (solo a mano, moviéndola
