@@ -63,12 +63,12 @@
       }
     },
     "PublicDirect.8da65ba545fa9fd2512f9901": {
-      "source": "cl",
-      "source_id": "Canal.History.(Chile).cl",
-      "verified": "2026-11-21: pedido del usuario (revisar la guía de Lista 1, canales de Chile); fotograma 20:45 (Chile) con una recreación de fuga carcelaria: Zapping history y EPGShare CL1 History Chile decían «Grandes escapes con Morgan Freeman»; CO1 (Colombia, con -10 min) decía «Lo mejor de El precio de la historia», otra parrilla. Sin desplazamiento; Zapping manda las horas cercanas. | 2026-11-01: pedido del usuario («¿Podrías cambiar todas las de Claro a EPG Share? Porque parece que todas están igual», tras HBO y Adult Swim); EPGShare PA1 Canal.History.(Panamá).pa tiene la misma parrilla que Claro (37 de 37 programas con el mismo título y hora ±3 min); Claro queda de respaldo. Antes: fotograma 2026-10-24 | 2026-11-15, 15:48 Chile: usuario observa Gigantes de la industria: Mega marcas mientras la guía dice Derrochadores Ancestrales (15:32–15:55); adelanto provisional 10 min sin medición exacta del inicio, revisar con segunda transición.",
+      "source": "co1",
+      "source_id": "History.Channel.co",
+      "verified": "2026-12-24: guía del feed que de verdad pasa (pedido del usuario «Aprovecha de ir agregando la EPG considerando que ya sabes que señal es»); feed Colombia (El Precio de la Historia con avisos colombianos; Chile anunciaba Misterios del pantano). La señal va ~15 min tarde respecto de la parrilla. Antes: cl Canal.History.(Chile).cl.",
       "backup": {
         "source": "co1",
-        "source_id": "History.Channel.co"
+        "source_id": "HISTORY.CHANNEL.co"
       }
     },
     "PublicDirect.9c28a0d10a09856e98930cdc": {
@@ -158,12 +158,12 @@
       }
     },
     "PublicDirect.a247897d9a490d19fa633661": {
-      "source": "uy1",
-      "source_id": "AXN.HD.uy",
-      "verified": "2026-11-01: pedido del usuario («¿Podrías cambiar todas las de Claro a EPG Share? Porque parece que todas están igual», tras HBO y Adult Swim); EPGShare UY1 AXN.HD.uy tiene la misma parrilla que Claro (23 de 23 programas con el mismo título y hora ±3 min); Claro queda de respaldo. Antes: Criminal Minds (campus de Quantico y logo AXN en el fotograma); Maratón Criminal Minds 17:35-18:30 UTC en Claro Argentina AXN HD",
+      "source": "co1",
+      "source_id": "AXN.co",
+      "verified": "2026-12-24: guía del feed que de verdad pasa (pedido del usuario «Aprovecha de ir agregando la EPG considerando que ya sabes que señal es»); programación Colombia/Andes (CSI: Miami con cambio a las 20:10 UTC como CO1; la guía de Chile y la de Argentina anunciaban otra serie). Antes: uy1 AXN.HD.uy.",
       "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:argentina:762275"
+        "source": "gatotv",
+        "source_id": "gatotv:axn_andes"
       }
     },
     "PublicDirect.a4e711feeaae6c78b06460eb": {
@@ -181,9 +181,9 @@
       "verified": "2026-10-25: EPGShare Uruguay con títulos reales; 8 de 8 inicios coinciden con Claro Argentina 766244 (que solo trae «Venus»)"
     },
     "PublicDirect.ef0023b214fe77f7918ee36f": {
-      "source": "pa1",
-      "source_id": "Canal.TNT.(Panamá).pa",
-      "verified": "2026-10-25: misma guía que tenía en Lista 2 (Claro Colombia), que el usuario confirmó que funcionaba. 2026-11-14: pedido del usuario «TNT tiene un error de 10 minutos en la guía, se muestra antes»; fotogramas cada 30 s: «Sing: ¡Ven y canta!» empezó a las 12:27 (Chile) y Claro Colombia la marcaba a las 12:10 (el final de «El juego del crimen» con «Ya comienza Sing» seguía a las 12:26); shift_minutes 17. Segunda medición 14:25–14:45: el especial de los Latin Grammy fue de 14:26:30 a 14:29:30 y «Kung Fu Panda» (logo de DreamWorks) empezó ~14:29:40, cuando Claro la marcaba a las 14:18 (+11,5 min); el desfase varía, queda en 12 (más cerca de la medición nueva y de los 10 que vio el usuario) | 2026-11-16: revisión de guía de Lista 1 (pedido del usuario «revisa la epg de toda la lista 1»): fotogramas 20:52 y 21:03 UTC con «Animales fantásticos: Los crímenes de Grindelwald» (Eddie Redmayne y Dan Fogler en un café de París) mientras Claro Colombia marcaba «Protegiendo al enemigo» (19:29–21:37 con el desfase de 12). EPGShare PA1 «Canal.TNT.(Panamá).pa» la tiene de 20:00 a 22:27: pasa a fuente principal sin desfase; Claro Colombia queda de respaldo (sin desfase: el respaldo no lo admite; solo rellena lo que PA1 no cubra).",
+      "source": "co1",
+      "source_id": "TNT.co",
+      "verified": "2026-12-24: guía del feed que de verdad pasa (pedido del usuario «Aprovecha de ir agregando la EPG considerando que ya sabes que señal es»); feed Colombia (fotograma 19:07–20:28 UTC: Harry Potter y El Cáliz de Fuego desde 19:51 UTC como CO1; Chile y Panamá iban distintos). Antes: pa1 Canal.TNT.(Panamá).pa.",
       "backup": {
         "source": "claro-guia",
         "source_id": "claro:colombia:773875"
@@ -204,9 +204,9 @@
       "verified": "2026-10-25: Claro Argentina publica programación (títulos genéricos); sin comparación por imagen (contenido para adultos)"
     },
     "PublicDirect.de3e91d7c885d797352686e1": {
-      "source": "claro-guia",
-      "source_id": "claro:dominicana:1108881",
-      "verified": "2026-10-30: el usuario vio «Pan» con la guía diciendo Barbie; fotograma de las 19:40 con «YA COMIENZA BARBIE» sobre el final de Pan (2015). Claro República Dominicana (y Perú 785102) dan Peter Pan 17:52–19:44 y Barbie desde 19:44; Claro Colombia la daba desde 19:12 y EPGShare México desde 20:57. Perú no se usa: no responde a GitHub Actions",
+      "source": "co1",
+      "source_id": "Warner.Channel.co",
+      "verified": "2026-12-24: guía del feed que de verdad pasa (pedido del usuario «Aprovecha de ir agregando la EPG considerando que ya sabes que señal es»); feed Colombia (Cobra Kai a las 19:38 UTC, que CO1 anuncia 19:29–20:02; México a las 19:58; Cómo entrenar a tu dragón desde 20:02). Antes: claro-guia claro:dominicana:1108881.",
       "backup": {
         "source": "claro-guia",
         "source_id": "claro:colombia:927626"
@@ -1161,13 +1161,13 @@
       "verified": "2026-12-06: pasa a Lista 1 detrás de PublicDirect.b8d68bcc53d0374118476dfc (pedido del usuario: los canales ZX, Z e IXP a Lista 1 después de su canal); usa la guía de su canal."
     },
     "PublicDirect.5a22443a3f672adf92312ddb": {
-      "source": "uy1",
-      "source_id": "AXN.HD.uy",
+      "source": "co1",
+      "source_id": "AXN.co",
+      "verified": "2026-12-24: guía del feed que de verdad pasa (pedido del usuario «Aprovecha de ir agregando la EPG considerando que ya sabes que señal es»); programación Colombia/Andes (CSI: Miami con cambio a las 20:10 UTC como CO1; la guía de Chile y la de Argentina anunciaban otra serie). Antes: uy1 AXN.HD.uy.",
       "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:argentina:762275"
-      },
-      "verified": "2026-12-24: feed aparte de AXN con la misma programación (tandas de Centroamérica); misma guía que AXN."
+        "source": "gatotv",
+        "source_id": "gatotv:axn_andes"
+      }
     },
     "PublicDirect.8f571b2a21b35586ddf0a162": {
       "source": "uy1",

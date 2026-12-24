@@ -104,19 +104,25 @@ class AlcatelLista1Test(unittest.TestCase):
                 self.assertEqual(("co1", "Universal.TV.co"), (entry["source"], entry["source_id"]))
                 self.assertNotIn("backup", entry)
                 continue
+            if channel_id == "PublicDirect.a247897d9a490d19fa633661":
+                # 2026-12-24: AXN pasa la programación Colombia/Andes (CSI: Miami a las 20:10 UTC):
+                # CO1 AXN.co con GatoTV axn_andes de respaldo; Argentina/Uruguay iban con otra serie.
+                self.assertEqual(("co1", "AXN.co"), (entry["source"], entry["source_id"]))
+                self.assertEqual({"source": "gatotv", "source_id": "gatotv:axn_andes"}, entry["backup"])
+                continue
             if entry["source"] == "claro-guia":
                 self.assertEqual({"source": source, "source_id": source_id}, entry["backup"])
             else:
                 self.assertEqual("claro-guia", entry["backup"]["source"])
-        # AXN #57: Claro Argentina (Criminal Minds, fotograma) queda de respaldo de AXN UY1.
-        self.assertEqual("claro-guia", epg["PublicDirect.a247897d9a490d19fa633661"]["backup"]["source"])
         sony = epg["PublicDirect.376c74e4d0452f743fd2c811"]
         self.assertEqual(("gatotv", "gatotv:sony_movies_latinoamerica"),
                          (sony["source"], sony["source_id"]))
         history = epg["PublicDirect.8da65ba545fa9fd2512f9901"]
         # 2026-11-21: parrilla de Chile (fotograma «Grandes escapes»); Colombia queda de respaldo.
-        self.assertEqual(("cl", "Canal.History.(Chile).cl"), (history["source"], history["source_id"]))
-        self.assertEqual(("co1", "History.Channel.co"), (history["backup"]["source"], history["backup"]["source_id"]))
+        # 2026-12-24: las copias pasan el feed Colombia (El Precio de la Historia con avisos colombianos;
+        # Chile anunciaba Misterios del pantano): CO1 primero, la variante en mayúsculas de respaldo.
+        self.assertEqual(("co1", "History.Channel.co"), (history["source"], history["source_id"]))
+        self.assertEqual(("co1", "HISTORY.CHANNEL.co"), (history["backup"]["source"], history["backup"]["source_id"]))
         self.assertNotIn("shift_minutes", history)
 
     def test_telehit_and_requested_rows_are_ordered_in_lista1_only(self):
