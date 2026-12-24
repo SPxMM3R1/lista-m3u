@@ -370,7 +370,9 @@ def beats(challenger: float | None, principal: float | None) -> bool:
 
 
 def is_espn(entry: dict) -> bool:
-    return "ESPN" in str(entry.get("display_name") or "").upper()
+    """ESPN con la regla 720p60. `"regla_espn": false` la quita (2026-12-24, feeds aparte como
+    «ESPN 2 Chile» con copias 480i: «Agrega ambos, con nombre del feed, los 480p igual»)."""
+    return "ESPN" in str(entry.get("display_name") or "").upper() and entry.get("regla_espn") is not False
 
 
 def meets_espn_rule(quality: dict | None) -> bool | None:

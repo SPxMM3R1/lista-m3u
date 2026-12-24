@@ -116,14 +116,16 @@ class EspnChilePlacementTest(unittest.TestCase):
         # 2026-12-15: papelera desde la app de ESPN B, ESPN C, ESPN Norte y ESPN 3 B: TNT Sports 4
         # queda en 42.
         # 2026-12-20: papelera desde la app antes de Deportes (layout renumerado): TNT Sports 4 en 41.
-        self.assertEqual(41, tnt4["number"])
-        # 2026-12-05: Lista 1 sin coletilla de feed (pedido del usuario).
-        self.assertEqual("ESPN", target["displayName"])
+        # 2026-12-24: ESPN por feed («Agrega ambos, con nombre del feed»): entran ESPN Colombia, ESPN Norte,
+        # ESPN 2 Colombia, ESPN 2 Norte y ESPN 5 Norte: TNT Sports 4 en 46.
+        self.assertEqual(46, tnt4["number"])
+        # 2026-12-05: Lista 1 sin coletilla de feed; desde 2026-12-24 los ESPN con más de un feed lo llevan.
+        self.assertEqual("ESPN Chile", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
 
         presentation = json.loads((ROOT / "presentation-overrides.json").read_text(encoding="utf-8"))
-        self.assertEqual("ESPN", presentation["names"][self.TARGET_ID])
+        self.assertEqual("ESPN Chile", presentation["names"][self.TARGET_ID])
         for playlist_name in ("1.m3u", "m3u.m3u", "channel-catalog.m3u"):
             order = presentation["orders"][playlist_name]
             target_index = order.index(self.TARGET_ID)
@@ -132,13 +134,15 @@ class EspnChilePlacementTest(unittest.TestCase):
                 # 2026-12-07: ESPN IXP pasó a respaldo («1 y 5»); ESPN 2 vuelve a ir después de ESPN.
                 # 2026-12-15: ESPN B, ESPN C y ESPN Norte pasaron a la papelera desde la app;
                 # ESPN 2 queda inmediatamente después de ESPN.
-                self.assertEqual("PublicDirect.42095e66e7aa9b52a50125ae", order[target_index + 1])
+                # 2026-12-24: ESPN por feed: tras ESPN (Chile) van ESPN Colombia, ESPN Norte y ESPN 2.
+                self.assertEqual(["PublicDirect.cb15627abb48f22217500563", "PublicDirect.19f7e46ce171817a49592dcc",
+                                  "PublicDirect.42095e66e7aa9b52a50125ae"], order[target_index + 1:target_index + 4])
             if playlist_name == "channel-catalog.m3u":
                 # El catálogo vive en el release y el runner le aplica `names` después de las
                 # pruebas: un cambio de nombre no puede exigirlo antes de regenerarlo (2026-12-05).
                 continue
             channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
-            self.assertEqual("ESPN", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
+            self.assertEqual("ESPN Chile", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
 class Espn2PlacementTest(unittest.TestCase):
@@ -168,9 +172,11 @@ class Espn2PlacementTest(unittest.TestCase):
         # la lista 2 a la lista 1, ordena»): CGTN y 3 internacionales entran antes de Deportes.
         # 2026-12-15: papelera desde la app de ESPN B, ESPN C, ESPN Norte y ESPN 3 B: ESPN queda
         # en 23 y ESPN 2 en 24.
-        self.assertEqual(24, target["number"])
+        # 2026-12-24: ESPN por feed («Agrega ambos, con nombre del feed»): ESPN Colombia y ESPN Norte van entre
+        # ESPN y ESPN 2, que pasa al 26 como «ESPN 2 Chile».
+        self.assertEqual(26, target["number"])
         self.assertEqual(23, espn["number"])
-        self.assertEqual("ESPN 2", target["displayName"])
+        self.assertEqual("ESPN 2 Chile", target["displayName"])
         # 2026-10-22: sin respaldos directos (pasaron a Lista 2 como canales independientes).
         self.assertFalse(target.get("backupm3u"))
         # Cada señal se llevó sus respaldos: ESPN2.co@Direct181 sigue con la 45.173.231.22 (ahora en Lista 1)
@@ -178,7 +184,8 @@ class Espn2PlacementTest(unittest.TestCase):
         # compacta con cada baja desde la app (Lista 2 quedó en 52 publicados), así que se compara
         # contra el layout y la lista publicada en vez de fijar un número.
         backups = json.loads((ROOT / "backups.json").read_text(encoding="utf-8"))["channels"]
-        self.assertIn("ESPN2.co@Direct181", [copy["tvg_id"] for copy in backups[self.TARGET_ID]["backups"]])
+        # 2026-12-24: esa copia es feed Colombia y quedó con «ESPN 2 Colombia».
+        self.assertIn("ESPN2.co@Direct181", [copy["tvg_id"] for copy in backups["PublicDirect.ffc0253de60974af959e3220"]["backups"]])
         self.assertEqual("Lista 1", backups[self.TARGET_ID]["list"])
         # 2026-11-22: la señal anterior (Lista 2) fue a la papelera por pedido del usuario
         # («El ESPN 2 que está en la lista 2, mándala a papelera»).
@@ -188,32 +195,35 @@ class Espn2PlacementTest(unittest.TestCase):
         # 2026-12-13: como «ESPN 2 B» pasó a respaldo de ESPN 2 con sus copias (pedido del usuario
         # «esos ya los revisé, pásalos a backup del principal»).
         self.assertEqual("deleted", old["state"])
-        self.assertIn(self.OLD_ID, [copy["tvg_id"] for copy in backups[self.TARGET_ID]["backups"]])
+        # 2026-12-24: es feed Colombia: sigue de respaldo, ahora de «ESPN 2 Colombia».
+        self.assertIn(self.OLD_ID, [copy["tvg_id"] for copy in backups["PublicDirect.ffc0253de60974af959e3220"]["backups"]])
         self.assertFalse(any("ESPN2.co@Direct181" in row.get("backupm3u", []) for row in rows))
         # 2026-12-07: sin ESPN IXP, ESPN 2 queda inmediatamente después de ESPN.
         # 2026-12-13: ESPN Norte y ESPN B (otros feeds) van tras ESPN y antes de ESPN 2 (pedido del
         # usuario «Pasa los que no son a la lista 1, al lado de los originales»).
         between = ordered[ordered.index(espn) + 1:ordered.index(target)]
-        # 2026-12-15: ESPN B, ESPN C y ESPN Norte pasaron a la papelera desde la app; no queda
+        # (reemplazado el 2026-12-24, ver abajo)
         # ninguno entre ESPN y ESPN 2.
-        self.assertEqual([], [row["displayName"] for row in between])
+        # 2026-12-24: ESPN por feed («Agrega ambos, con nombre del feed»): ESPN Colombia y ESPN Norte.
+        self.assertEqual(["ESPN Colombia", "ESPN Norte"], [row["displayName"] for row in between])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
 
         presentation = json.loads((ROOT / "presentation-overrides.json").read_text(encoding="utf-8"))
-        self.assertEqual("ESPN 2", presentation["names"][self.TARGET_ID])
+        self.assertEqual("ESPN 2 Chile", presentation["names"][self.TARGET_ID])
         for playlist_name in ("1.m3u", "m3u.m3u", "channel-catalog.m3u"):
             order = presentation["orders"][playlist_name]
             target_index = order.index(self.TARGET_ID)
             if playlist_name != "channel-catalog.m3u":
                 # 2026-12-07: sin ESPN IXP, ESPN 2 queda inmediatamente después de ESPN.
                 # 2026-12-15: ESPN B, ESPN C y ESPN Norte pasaron a la papelera desde la app.
-                self.assertEqual(self.ESPN_ID, order[target_index - 1])
+                # 2026-12-24: ESPN Colombia y ESPN Norte van entre ESPN y ESPN 2.
+                self.assertEqual(self.ESPN_ID, order[target_index - 3])
             if playlist_name == "channel-catalog.m3u":
                 # El catálogo vive en el release y el runner le aplica `names` después de las
                 # pruebas: un cambio de nombre no puede exigirlo antes de regenerarlo (2026-12-05).
                 continue
             channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
-            self.assertEqual("ESPN 2", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
+            self.assertEqual("ESPN 2 Chile", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
 class Espn4PlacementTest(unittest.TestCase):
@@ -245,8 +255,9 @@ class Espn4PlacementTest(unittest.TestCase):
         # la lista 2 a la lista 1, ordena»): CGTN y 3 internacionales entran antes de Deportes.
         # 2026-12-15: papelera desde la app de ESPN B, ESPN C, ESPN Norte y ESPN 3 B: ESPN 3 queda
         # en 25 y ESPN 4 en 26, inmediatamente después.
-        self.assertEqual(26, target["number"])
-        self.assertEqual(25, espn3["number"])
+        # 2026-12-24: ESPN por feed («Agrega ambos, con nombre del feed»): ESPN 3 en 29 y ESPN 4 en 30.
+        self.assertEqual(30, target["number"])
+        self.assertEqual(29, espn3["number"])
         self.assertEqual("ESPN 4", target["displayName"])
         self.assertEqual(target, ordered[ordered.index(espn3) + 1])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
