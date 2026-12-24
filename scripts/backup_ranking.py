@@ -496,13 +496,25 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str,
 
     sports = is_sports(entry)
     # El ganador se elige por puntaje, no por el orden repartido por servidor.
-    best = max((copy for copy in copies
-                if (copy.get("quality") or {}).get("ok") and is_persistable_url(copy.get("url"))),
-               key=copy_key(hosts, sports), default=None)
-    if not best or not beats(score(best["quality"], best["url"], hosts, sports, best.get("tv")),
-                             score(reference, principal_url, hosts, sports, entry.get("principal_tv"))):
+    eligible = [copy for copy in copies
+                if (copy.get("quality") or {}).get("ok") and is_persistable_url(copy.get("url"))]
+    # Estable primero (2026-12-24, «Los canales que está eligiendo la lista por calidades se están
+    # pegando»): si alguna copia es estable, solo compiten las estables; una principal inestable
+    # cede ante una estable sin el margen de 10 puntos.
+    stable = [copy for copy in eligible if stability_points(copy.get("quality"), copy.get("tv")) >= STABLE]
+    principal_stable = stability_points(reference, entry.get("principal_tv")) >= STABLE
+    # Una principal estable solo la reemplaza otra estable.
+    best = max(stable if stable or principal_stable else eligible, key=copy_key(hosts, sports), default=None)
+    unstable_out = bool(stable) and not principal_stable
+    if not best or not (unstable_out or beats(score(best["quality"], best["url"], hosts, sports, best.get("tv")),
+                                              score(reference, principal_url, hosts, sports,
+                                                    entry.get("principal_tv")))):
         entry.pop("candidata", None)
         return None
+    if unstable_out:
+        # La estabilidad ya es el promedio de 7 días: no hace falta esperar otra fecha.
+        entry.pop("candidata", None)
+        return _swap(entry, best, principal_url, "estable primero", hosts)
 
     state = entry.get("candidata") or {}
     if state.get("url") == best["url"]:

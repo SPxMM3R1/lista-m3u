@@ -109,6 +109,14 @@
   < 30 fps restan 10.
 - **Audio** (`audio_langs`): si las pistas traen idioma y ninguna es español, −15 puntos.
 
+## Estable primero (2026-12-24, «Los canales que está eligiendo la lista por calidades se están pegando»; tarjeta «Sí, estable primero»)
+
+- Para la principal, estable (≥ 90, `STABLE`, contando la TV si hay) va antes que nítida: si alguna copia es
+  estable solo compiten las estables; una principal inestable cede en el acto ante la mejor estable (sin margen
+  ni segunda fecha: la estabilidad ya promedia 7 días; motivo «estable primero»); una principal estable solo la
+  reemplaza otra estable que le gane por 10. Sin ninguna estable, manda el puntaje 50/50 como antes. Caso: Star en
+  181.78.14.26 (720p 3,9 Mbps, estabilidad 56) seguía de principal frente a copias 1080i con 100.
+
 ## Estabilidad mejorada (2026-12-23, «Aplica las 3»)
 
 - **Red de GitHub**: cada corte y error lleva su hora; uno que pasó a la vez (±5 s) en al menos 2

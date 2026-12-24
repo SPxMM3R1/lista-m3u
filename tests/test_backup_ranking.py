@@ -149,15 +149,27 @@ class OrderChannelTest(unittest.TestCase):
         self.assertEqual(["c", "a", "d", "b"], [item["tvg_id"] for item in entry["backups"]])
 
     def test_clear_win_needed_to_change_principal(self):
-        entry = self.entry(q(1080, stable=50), copy("a", q(720, stable=95)))
+        entry = self.entry(q(720, stable=90), copy("a", q(1080, kbps=6000, stable=100)))
         ranking.order_channel(entry, "http://x/p.m3u8", "d1")
         self.assertIsNotNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
-        entry = self.entry(q(1080, kbps=6000, stable=85), copy("a", q(1080, kbps=6000, stable=95)))
+        entry = self.entry(q(1080, kbps=6000, stable=92), copy("a", q(1080, kbps=6000, stable=100)))
         ranking.order_channel(entry, "http://x/p.m3u8", "d1")
         self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
 
-    def test_sharp_copy_beats_stable_but_poor_principal(self):
+    def test_stable_first(self):
+        # 2026-12-24 («se están pegando»; tarjeta «Sí, estable primero»): una copia que se corta no
+        # quita una principal estable por nítida que sea, y una principal inestable cede ante una
+        # estable aunque no le gane por 10 puntos.
         entry = self.entry(q(480, kbps=900, stable=100), copy("a", q(1080, kbps=6000, stable=85)))
+        ranking.order_channel(entry, "http://x/p.m3u8", "d1")
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
+        # Star 2026-12-24: 720p 3,9 Mbps con 56 de estabilidad frente a 1080i 1,8 Mbps con 100.
+        entry = self.entry(q(720, kbps=3900, stable=56), copy("a", q(1080, kbps=1800, interlaced=True, stable=100)),
+                           copy("b", q(1080, kbps=6000, stable=70)))
+        change = ranking.order_channel(entry, "http://x/p.m3u8", "d1")
+        self.assertEqual(("a", "estable primero"), (change["slot"], change["why"]))
+        # Sin ninguna estable, manda el puntaje como siempre.
+        entry = self.entry(q(480, kbps=900, stable=70), copy("a", q(1080, kbps=6000, stable=75)))
         ranking.order_channel(entry, "http://x/p.m3u8", "d1")
         self.assertIsNotNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
 
@@ -192,7 +204,7 @@ class OrderChannelTest(unittest.TestCase):
         principal["ok"] = False
         principal["fails"] = 2
         principal["last_ok"] = q(720, kbps=800)
-        principal["estabilidad"] = {"dias": [50], "puntaje": 50, "cortes": 2, "errores": 0}
+        principal["estabilidad"] = {"dias": [95, 95, 95], "puntaje": 95, "cortes": 0, "errores": 0}
         entry = {"display_name": "AXN", "source_name": "p", "principal_quality": principal,
                  "backups": [copy("a", q(1080, kbps=6000))]}
         self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-08 09:15 UTC"))
@@ -377,7 +389,7 @@ class ImprovementsTest(unittest.TestCase):
         self.assertEqual(["b1", "a1", "a2", "x"], [item["tvg_id"] for item in entry["backups"]])
 
     def test_winner_is_chosen_by_score_not_by_server_order(self):
-        entry = {"display_name": "AXN", "group": "Cine", "principal_quality": q(480, kbps=900, stable=60),
+        entry = {"display_name": "AXN", "group": "Cine", "principal_quality": q(480, kbps=900, stable=95),
                  "backups": [copy("b1", q(720, kbps=4000), "http://b/1.m3u8"),
                              copy("a1", q(1080, kbps=6000), "http://a/1.m3u8")]}
         ranking.order_channel(entry, "http://a/p.m3u8", "d1")
