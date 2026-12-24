@@ -3,3 +3,5 @@ contracts/*.json -text
 # Logos: la app y los contratos los verifican por SHA-256 de sus bytes; un SVG con fin de
 # línea convertido (checkout en Windows) cambia de hash (2026-10-15).
 logos/** -text
+# Documentos: siempre LF; con CRLF en Windows pasan el tope de tamaño que revisan las pruebas.
+*.md text eol=lf
