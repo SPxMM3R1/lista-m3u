@@ -61,11 +61,11 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   (`docs/decisiones-por-canal.md`); HBO Family/Pop/Xtreme: texto inferior al tamaño/posición
   oficial.
 
-## Cómo trabaja el usuario (ambos proyectos)
+## Cómo trabaja el usuario
 
 - Responder en **español de Chile, tuteando**; nunca en inglés.
-- **Diseño**: primero mockup (imagen); código, compilación o publicación solo con «aplícalo»
-  («Sí» no cuenta).
+- **Su pedido es la aprobación**: aplicar y unir sin esperar otro «ok»; diseño con mockup antes
+  (`REGLAS.md` §1). Preguntar solo ante una duda real.
 - **No usar el PC del usuario para automatizar** (tareas ni servicios locales): todo en GitHub
   Actions. Para diagnosticar fuera de Chile, rama temporal con workflow `on: push` que se
   borra después.
@@ -73,7 +73,6 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   momento».
 - Nunca force-push ni nada destructivo sin confirmación; nunca tokens, credenciales ni URL
   firmadas.
-- Versiones de la app: solo sube el último número, salvo decisión contraria del usuario.
 - No proponer de nuevo mostrar el `<sub-title>` de la guía en la app («Déjalo como está»).
 
 ## Entorno de trabajo

@@ -1,7 +1,8 @@
-# REGLAS.md — reglas vigentes de Lista M3U y VibeM3U
+# REGLAS.md — reglas vigentes de Lista M3U
 
-Reglas que rigen hoy para los dos repositorios. Si un documento antiguo dice otra cosa, manda
-este. Sin fechas ni historia: al cambiar una regla se reemplaza la línea (la historia está en los
+Reglas propias de este repositorio; las de la app (versiones, diseño, control) están en el
+`REGLAS.md` de VibeM3U. Si un documento antiguo dice otra cosa, manda este.
+Sin fechas ni historia: al cambiar una regla se reemplaza la línea (la historia está en los
 commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en `ESTADO.md`.
 
 ## 1. Repositorios y límites
@@ -9,6 +10,9 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
 - **Lista M3U** (`SPxMM3R1/lista-m3u`): catálogo público, runner de canales y EPG, logos y editor
   web (`site/`). **VibeM3U** (`SPxMM3R1/vibem3u`): app Android TV y auxiliar local del editor.
 - Un commit por repositorio; nunca editar uno desde el otro.
+- **Diseño** (editor web y logos): primero un mockup dibujado con código, mostrado al usuario; se
+  aplica sin esperar otro «ok», porque su pedido ya es la aprobación. Si pidió solo el mockup, se
+  queda en el mockup.
 - Nunca publicar tokens, credenciales, URL firmadas ni URL HLS de sesión (JSON, M3U, EPG, logs,
   commits). Excepción decidida por el usuario: el código gratuito de Highfly va en
   `HIGHFLY_MANIFEST_URL` (§6).
@@ -27,6 +31,8 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
 - Contrato compartido de filas de proveedor: `contracts/layout-provider-rows.json` (lo validan
   editor, runner, app y auxiliar; copia idéntica en VibeM3U). Toda regla nueva va ahí primero.
   Detalle: `VIBEM3U_ID_CONTRACT_EPG_LOGOS.md`.
+- Un host nuevo de un resolutor (p. ej. TVN) no se publica hasta que la app lo tenga en su lista
+  permitida: con un host desconocido la app pierde todos los resolutores.
 - Nauta y M6Foot están retirados por completo (filas, guías, respaldos, código y resolutores). No
   volver a agregarlos sin pedido nuevo; sus registros en `contracts/` y `data/app-requests/` son
   historia.
@@ -65,6 +71,9 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
 - **Respaldos ESPN**: solo 1280×720 a 59,94/60 fps reales (framemd5, no metadatos) y con el mismo
   rótulo OSD; 1080i, 1080p y 480 no son respaldos (van sueltos a Lista 2). Tope 16 por canal en el
   layout (VibeM3U 0.6.23+).
+- **ESPN solo con feed de Chile** en Lista 1, principal y respaldos: una copia de otro feed (Norte,
+  Sur, Colombia/Andino) va a la papelera como «feed no Chile» y no vuelve sola
+  (`docs/respaldos.md`). ESPN Premium Argentina sigue como canal aparte.
 - **TvVoo UK**: lista cerrada de equivalencias BT/TNT verificadas por fotograma (`UK_VERIFIED_SIGNALS`,
   `TVVOO_UK_EQUIVALENCIAS.md`): BT ESPN = TNT 4, BT SPORT 3 HD = TNT 3 (sumada a pedido del usuario),
   TNT SPORTS ESPN excluido. No generalizar SPORT=SPORTS ni añadir HD/BACKUP sin verificar.
@@ -155,20 +164,3 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
   `sports.highfly.to/configure` (no se automatiza la verificación). Premium se pega en cada TV. La app abre el enlace directo y, si la hoja rotó,
   usa su resolutor.
 - El Raw de GitHub cachea minutos: verificar con `git show origin/main:<archivo>`.
-
-## 7. App VibeM3U
-
-- Versiones: cada release sube solo el último número; subir otro lo decide el usuario.
-  `versionCode` siempre mayor.
-- Release: commit `chore(release): bump VibeM3U a X.Y.Z` → push → CI verde → tag `vX.Y.Z` →
-  «Publicar APK» → verificar tamaño y SHA-256. Una validación JVM no reemplaza la prueba en
-  Android/TV.
-- Un host nuevo de un resolutor (p. ej. TVN) se agrega a la lista permitida de la app en el mismo
-  cambio, con test del catálogo (sin eso la app pierde todos los resolutores).
-- Control: OK muestra el OSD; segundo OK o INFO, Detalle; ◀ o GUIDE, Guía; ▶, fuentes y calidad;
-  OK mantenido o MENU, Opciones. En la Guía: OK corto abre, OK mantenido pone o quita un
-  recordatorio (el aviso llega con la app cerrada si tiene «Mostrar sobre otras apps»; se
-  gestionan en Opciones › Interfaz); ◀ ▶ mueven el foco entre programas; ▲ desde el primer canal
-  va a los filtros.
-- **Diseño**: no se cambia sin mockup aprobado con «aplícalo». Línea vigente en `DISENO.md` de
-  VibeM3U.

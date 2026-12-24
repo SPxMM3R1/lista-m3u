@@ -1,8 +1,9 @@
 # AGENTS.md — Lista M3U
 
 Catálogo público de canales, guía EPG y logos que consume la app VibeM3U (Android TV), el runner
-que los mantiene en GitHub Actions y el editor web (`site/`). Reglas de ambos proyectos:
-`REGLAS.md` (mandan sobre todo lo demás). Estado de hoy y pendientes: `ESTADO.md`.
+que los mantiene en GitHub Actions y el editor web (`site/`). Reglas propias de este
+proyecto: `REGLAS.md` (mandan sobre todo lo demás; la app tiene las suyas en su repositorio).
+Estado de hoy y pendientes: `ESTADO.md`.
 
 ## Protocolo (obligatorio)
 
