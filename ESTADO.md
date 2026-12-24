@@ -77,7 +77,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 ## Entorno de trabajo
 
-- Windows; repos en `D:\Users\SP4MM3R\Documents\Codex\` (`Lista M3U`, `VibeM3U`); Git Bash,
+- Windows; repos en `D:\Users\SP4MM3R\Documents\Proyectos IA\` (`Lista M3U`, `VibeM3U`); Git Bash,
   PowerShell y `gh` autenticado.
 - Disco D: se ha llenado más de una vez: si un commit falla por espacio, avisar al usuario y no
   borrar nada suyo. Manda `origin/main`, no una copia vieja en otro disco.
