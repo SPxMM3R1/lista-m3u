@@ -115,7 +115,8 @@ class EspnChilePlacementTest(unittest.TestCase):
         # la lista 2 a la lista 1, ordena»): CGTN y 3 internacionales entran antes de Deportes.
         # 2026-12-15: papelera desde la app de ESPN B, ESPN C, ESPN Norte y ESPN 3 B: TNT Sports 4
         # queda en 42.
-        self.assertEqual(42, tnt4["number"])
+        # 2026-12-20: papelera desde la app antes de Deportes (layout renumerado): TNT Sports 4 en 41.
+        self.assertEqual(41, tnt4["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed (pedido del usuario).
         self.assertEqual("ESPN", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
