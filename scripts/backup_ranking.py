@@ -144,6 +144,9 @@ AC3_HOST_SHARE, AC3_HOST_MIN = 0.8, 3
 TRASH_NO_SIGNAL, TRASH_ESPN = "sin señal 7 días", "regla ESPN"
 # Quitado a mano desde la app (scripts/apply_app_requests.mjs, «trash-backup»): no vuelve solo.
 TRASH_MANUAL = "quitado en la app"
+# ESPN de otro feed (Norte/Sur), sacado a mano (2026-12-23, «deja todo en chile»): no vuelve solo.
+TRASH_FEED = "feed no Chile"
+TRASH_STAYS = {TRASH_MANUAL, TRASH_FEED}
 
 
 def stability_band(quality: dict | None) -> int:
@@ -558,7 +561,7 @@ def move_dead_copies(entry: dict, measured_at: str) -> tuple[int, int]:
         elif not allowed(entry, copy.get("quality")):
             out.append((copy, TRASH_ESPN))
     back = [copy for copy in trash
-            if copy.get("papelera_motivo") != TRASH_MANUAL
+            if copy.get("papelera_motivo") not in TRASH_STAYS
             and (copy.get("quality") or {}).get("ok") and allowed(entry, copy.get("quality"))]
     if not out and not back:
         return 0, 0

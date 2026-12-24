@@ -1915,86 +1915,13 @@
       "list": "Lista 1",
       "number": 23,
       "group": "Deportes",
-      "source_name": "ESPN [IP 181.224.200.5]",
+      "source_name": "ESPN HD [IP 190.60.46.228]",
       "guide": {
         "source": "claro-guia",
         "source_id": "claro:chile:793457"
       },
-      "verified": "2026-10-25: misma señal por audio con desfase (coincidencia 0.884).; 2026-10-25 (2.ª búsqueda): ESPN HD [IP 181.78.197.59] misma señal por audio (1.0); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 190.108.83.69] misma señal por audio (0.782); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 190.108.91.206] misma señal por audio (0.968); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 181.78.211.244] misma señal por audio (0.929); 2026-10-25: ESPN HD [IP 45.173.231.22] audio dudoso (0.564), respaldo por decisión del usuario; 2026-10-25: ESPN HD [IP 200.7.99.59] audio dudoso (0.554), respaldo por decisión del usuario; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.75).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN [IP 181.224.200.5] misma señal por fotograma simultáneo y audio en español (audio 0.80).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN [IP 38.134.250.110] misma señal por fotograma simultáneo y audio en español (audio 0.75).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 1 NUEVO [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.95).",
+      "verified": "2026-10-25: misma señal por audio con desfase (coincidencia 0.884).; 2026-10-25 (2.ª búsqueda): ESPN HD [IP 181.78.197.59] misma señal por audio (1.0); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 190.108.83.69] misma señal por audio (0.782); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 190.108.91.206] misma señal por audio (0.968); 2026-10-25 (2.ª búsqueda): ESPN HD [IP 181.78.211.244] misma señal por audio (0.929); 2026-10-25: ESPN HD [IP 45.173.231.22] audio dudoso (0.564), respaldo por decisión del usuario; 2026-10-25: ESPN HD [IP 200.7.99.59] audio dudoso (0.554), respaldo por decisión del usuario; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.75).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN [IP 181.224.200.5] misma señal por fotograma simultáneo y audio en español (audio 0.80).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN [IP 38.134.250.110] misma señal por fotograma simultáneo y audio en español (audio 0.75).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 1 NUEVO [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.95).; 2026-12-24 (pedido del usuario «deja todo en chile»): 190.60.46.228, 190.108.91.206, 181.78.211.244, 190.108.83.69 y 200.7.99.59 son el feed Chile («#ESPNF90Chile», guía de Chile, audio 1,00 entre ellas); 181.224.200.5, 181.78.8.199 y 38.134.250.110 son feed Colombia/Andino («1930 COL») y van a la papelera con motivo «feed no Chile».",
       "backups": [
-        {
-          "tvg_id": "PublicDirect.52e2a90f3dee03a0fe8d012c",
-          "display_name": "ESPN",
-          "source_name": "ESPN HD [IP 190.60.46.228]",
-          "from_list": "Lista 2",
-          "from_number": 168,
-          "group": "Deportes",
-          "logo": "logos/lista2/13038c11f312.png",
-          "url": "http://190.60.46.228:8888/play/a02b/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:788650"
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 59.94,
-            "kbps": 3503,
-            "ok": true,
-            "interlaced": false,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 1077,
-            "visual": {
-              "bpp": 0.06341,
-              "block": 6.143,
-              "blur": 5.223,
-              "score": 56.0
-            },
-            "calidad": {
-              "dias": [
-                74.5,
-                76.1,
-                86.3,
-                69.9
-              ],
-              "puntaje": 76.7,
-              "hasta": "2026-12-24"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
         {
           "tvg_id": "PublicDirect.ed257af8545fbd169b50f189",
           "display_name": "ESPN",
@@ -2431,53 +2358,39 @@
         }
       ],
       "principal_quality": {
-        "height": 0,
-        "width": 0,
-        "fps": 0.0,
-        "kbps": 0,
-        "ok": false,
+        "height": 720,
+        "width": 1280,
+        "fps": 59.94,
+        "kbps": 3503,
+        "ok": true,
         "interlaced": false,
-        "audio": "",
+        "audio": "mp2",
         "ac3": false,
-        "abre_ms": 4781,
-        "fails": 1,
-        "last_ok": {
-          "height": 720,
-          "width": 1280,
-          "fps": 59.57,
-          "kbps": 2826,
-          "ok": true,
-          "interlaced": false,
-          "audio": "ac3",
-          "ac3": true,
-          "audio_langs": [
-            "spa"
-          ],
-          "abre_ms": 1930,
-          "visual": {
-            "bpp": 0.05148,
-            "block": 1.935,
-            "blur": 4.299,
-            "score": 73.0
-          },
-          "calidad": {
-            "dias": [
-              69.6,
-              84.3,
-              94.0,
-              74.2
-            ],
-            "puntaje": 80.5,
-            "hasta": "2026-12-24"
-          }
+        "audio_langs": [
+          "spa"
+        ],
+        "abre_ms": 1077,
+        "visual": {
+          "bpp": 0.06341,
+          "block": 6.143,
+          "blur": 5.223,
+          "score": 56.0
         },
-        "sin_senal_desde": "2026-12-24",
+        "calidad": {
+          "dias": [
+            74.5,
+            76.1,
+            86.3,
+            69.9
+          ],
+          "puntaje": 76.7,
+          "hasta": "2026-12-24"
+        },
         "estabilidad": {
           "v": 2,
           "dias": [
             100,
             100,
-            25,
             100,
             100,
             100,
@@ -2495,9 +2408,10 @@
             100,
             100,
             100,
-            0
+            100,
+            100
           ],
-          "puntaje": 92,
+          "puntaje": 100,
           "cortes": 0,
           "errores": 0
         }
@@ -2573,7 +2487,7 @@
             }
           },
           "papelera_desde": "2026-12-13",
-          "papelera_motivo": "regla ESPN"
+          "papelera_motivo": "feed no Chile"
         },
         {
           "tvg_id": "PublicDirect.12644c1ea4d4abcc32706d76",
@@ -2645,7 +2559,7 @@
             }
           },
           "papelera_desde": "2026-12-13",
-          "papelera_motivo": "regla ESPN"
+          "papelera_motivo": "feed no Chile"
         },
         {
           "tvg_id": "Nuevo.de1b9c6498e4ed2d",
@@ -2720,7 +2634,95 @@
             }
           },
           "papelera_desde": "2026-12-13",
-          "papelera_motivo": "regla ESPN"
+          "papelera_motivo": "feed no Chile"
+        },
+        {
+          "tvg_id": "PublicDirect.52e2a90f3dee03a0fe8d012c",
+          "display_name": "ESPN",
+          "source_name": "ESPN [IP 181.224.200.5]",
+          "from_list": "Lista 2",
+          "from_number": 168,
+          "group": "Deportes",
+          "logo": "logos/lista2/13038c11f312.png",
+          "url": "http://181.224.200.5:2277/play/aa07/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:788650"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 4781,
+            "fails": 1,
+            "last_ok": {
+              "height": 720,
+              "width": 1280,
+              "fps": 59.57,
+              "kbps": 2826,
+              "ok": true,
+              "interlaced": false,
+              "audio": "ac3",
+              "ac3": true,
+              "audio_langs": [
+                "spa"
+              ],
+              "abre_ms": 1930,
+              "visual": {
+                "bpp": 0.05148,
+                "block": 1.935,
+                "blur": 4.299,
+                "score": 73.0
+              },
+              "calidad": {
+                "dias": [
+                  69.6,
+                  84.3,
+                  94.0,
+                  74.2
+                ],
+                "puntaje": 80.5,
+                "hasta": "2026-12-24"
+              }
+            },
+            "sin_senal_desde": "2026-12-24",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                25,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                0
+              ],
+              "puntaje": 92,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "papelera_desde": "2026-12-24",
+          "papelera_motivo": "feed no Chile"
         }
       ]
     },
@@ -5929,7 +5931,7 @@
         "source": "claro-guia",
         "source_id": "claro:paraguay:952450"
       },
-      "verified": "2026-10-25 (2.ª búsqueda): ESPN 5 HD [IP 45.173.231.22] · señal 2 misma señal por audio (0.736); 2026-10-25 (2.ª búsqueda): ESPN 5 HD [IP 190.60.46.228] misma señal por audio (0.618); 2026-10-25 (2.ª búsqueda): L3E2 - ESPN 5 [IP 190.128.214.97] misma señal por audio (0.963); 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-11 (pedido del usuario «los clones sean backups, no eliminarlos»): fotogramas idénticos (distancia aHash 0) de Nuevo.41c39214897e1c1c y Nuevo.4eb1d5c4b4f50915 contra la principal (misma ruta a032 en espejo 190.108.83.69 y copia 181.224.200.5); Nuevo.387f2f5f479f5bd5 era la misma URL de la principal y se retiró del bloque sin duplicar la copia.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 5HD [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.97).",
+      "verified": "2026-10-25 (2.ª búsqueda): ESPN 5 HD [IP 45.173.231.22] · señal 2 misma señal por audio (0.736); 2026-10-25 (2.ª búsqueda): ESPN 5 HD [IP 190.60.46.228] misma señal por audio (0.618); 2026-10-25 (2.ª búsqueda): L3E2 - ESPN 5 [IP 190.128.214.97] misma señal por audio (0.963); 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-11 (pedido del usuario «los clones sean backups, no eliminarlos»): fotogramas idénticos (distancia aHash 0) de Nuevo.41c39214897e1c1c y Nuevo.4eb1d5c4b4f50915 contra la principal (misma ruta a032 en espejo 190.108.83.69 y copia 181.224.200.5); Nuevo.387f2f5f479f5bd5 era la misma URL de la principal y se retiró del bloque sin duplicar la copia.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 5HD [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.97).; 2026-12-24 (pedido del usuario «deja todo en chile»): ESPN 5-IXP [IP 138.59.177.78] es feed Norte (Betis–Como y Lecce–Inter con horarios «PAN/MÉX»): papelera con motivo «feed no Chile».",
       "backups": [
         {
           "tvg_id": "PublicDirect.c89ec6435039defded0a1de2",
@@ -6851,7 +6853,7 @@
             }
           },
           "papelera_desde": "2026-12-08",
-          "papelera_motivo": "regla ESPN"
+          "papelera_motivo": "feed no Chile"
         },
         {
           "tvg_id": "Nuevo.10f7f5cd934a8d1c",
