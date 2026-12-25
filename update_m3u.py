@@ -8441,6 +8441,14 @@ def apply_epg_manual_overrides(
 EPG_TRIAL_GUIDE_IDS = frozenset({
     "PublicDirect.9cd6da14085f95bfe651ca1e",  # ESPN Premium Chile (GatoTV)
     "IPTVOrg.ESPNPremium.ar-HD",              # ESPN Premium Argentina (Claro)
+    # Canales por feed (2026-12-24, «Agrega ambos, con nombre del feed» y «Aprovecha de ir
+    # agregando la EPG considerando que ya sabes que señal es»): en prueba, con la guía de su feed.
+    "PublicDirect.cb15627abb48f22217500563",  # ESPN Colombia (CO1)
+    "PublicDirect.19f7e46ce171817a49592dcc",  # ESPN Norte (MX1)
+    "PublicDirect.ffc0253de60974af959e3220",  # ESPN 2 Colombia (CO1)
+    "PublicDirect.0582fb453d77a1c7253c2c25",  # ESPN 2 Norte (PA1 + GatoTV)
+    "PublicDirect.5ce4d3efe4fb7bf54c123b39",  # ESPN 5 Norte (MX1)
+    "PublicDirect.5a22443a3f672adf92312ddb",  # AXN Centroamérica (CO1 + GatoTV)
 })
 
 
