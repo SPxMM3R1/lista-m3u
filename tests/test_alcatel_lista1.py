@@ -122,8 +122,10 @@ class AlcatelLista1Test(unittest.TestCase):
         # 2026-11-21: parrilla de Chile (fotograma «Grandes escapes»); Colombia queda de respaldo.
         # 2026-12-24: las copias pasan el feed Colombia (El Precio de la Historia con avisos colombianos;
         # Chile anunciaba Misterios del pantano): CO1 primero, la variante en mayúsculas de respaldo.
-        self.assertEqual(("co1", "History.Channel.co"), (history["source"], history["source_id"]))
-        self.assertEqual(("co1", "HISTORY.CHANNEL.co"), (history["backup"]["source"], history["backup"]["source_id"]))
+        # 2026-12-25: PA1 Panamá es la única que acierta los dos títulos vistos (Casos insólitos y
+        # Civilización perdida) con el mismo atraso de 19 min; CO1 queda de respaldo.
+        self.assertEqual(("pa1", "Canal.History.(Panamá).pa"), (history["source"], history["source_id"]))
+        self.assertEqual(("co1", "History.Channel.co"), (history["backup"]["source"], history["backup"]["source_id"]))
         self.assertEqual(19, history["shift_minutes"])
 
     def test_telehit_and_requested_rows_are_ordered_in_lista1_only(self):
