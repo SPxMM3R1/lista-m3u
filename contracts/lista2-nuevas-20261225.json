@@ -1,0 +1,97 @@
+{
+ "fecha": "2026-12-25",
+ "pedido": [
+  "«Agrega a lista 2: CGTN Español, DC COMICS HD y MARVEL HD»",
+  "«Puedes buscar señales de RT»"
+ ],
+ "criterio": "Señales directas nuevas al bloque manual de Lista 2 (data/lista2-nuevas.m3u) con tvg-id Nuevo.<sha1(url)[:16]>, grupo «Nuevas» y logo local; no se toca catálogo, layout, selección, órdenes ni Lista 1. El runner pega el bloque al final de 2.m3u/m3u-externa.m3u y targeted_update.py --mode presentation lo publica.",
+ "entradas": [
+  {
+   "tvg_id": "Nuevo.4f66b9286109f727",
+   "nombre": "CGTN Español",
+   "url": "http://190.108.83.69:8000/play/a0fs/index.m3u8",
+   "origen": "escaneo de IPs de Lista 1 (190.108.83.69:8000, /play/a0fs/index.m3u8)",
+   "logo": "logos/lista2/cgtn-espanol.png",
+   "logo_origen": "tv-logo/tv-logos countries/spain/cgtn-espanol-es.png (512x253)",
+   "video": "h264 1920x1080@30/1",
+   "audio": "aac (la pista viene etiquetada eng; el logo al aire dice CGTN ESPAÑOL)",
+   "prueba": "abre en 2 pasadas locales (Chile) y en el escaneo de GitHub; fotograma con logo CGTN ESPAÑOL"
+  },
+  {
+   "tvg_id": "Nuevo.ba656bbc8160220d",
+   "nombre": "DC Comics HD",
+   "url": "http://200.115.120.1:8000/play/a01p/index.m3u8",
+   "origen": "escaneo de IPs de Lista 1 (200.115.120.1:8000, /play/a01p/index.m3u8)",
+   "logo": "logos/lista2/dc-comics.png",
+   "logo_origen": "Wikimedia Commons DC_Comics_logo.svg (512x512)",
+   "video": "h264 1280x720@24000/1001",
+   "audio": "mp3 spa",
+   "prueba": "abre en 2 pasadas locales (Chile) y en el escaneo de GitHub; el fotograma no muestra marca de canal (película), el rótulo del panel es DC COMICS HD"
+  },
+  {
+   "tvg_id": "Nuevo.c9f2a7e381cd9883",
+   "nombre": "Marvel HD",
+   "url": "http://200.115.120.1:8000/play/a01q/index.m3u8",
+   "origen": "escaneo de IPs de Lista 1 (200.115.120.1:8000, /play/a01q/index.m3u8)",
+   "logo": "logos/lista2/marvel.png",
+   "logo_origen": "Wikimedia Commons Marvel_Logo.svg (512x206)",
+   "video": "h264 1280x720@24000/1001",
+   "audio": "mp3 spa",
+   "prueba": "abre en 2 pasadas locales (Chile) y en el escaneo de GitHub; el fotograma no muestra marca de canal (película), el rótulo del panel es MARVEL HD"
+  },
+  {
+   "tvg_id": "Nuevo.a7d1b44002780b2d",
+   "nombre": "RT Documentary",
+   "url": "https://rt-rtd.rttv.com/live/rtdoc/playlist.m3u8",
+   "origen": "señal oficial RT (iptv-org)",
+   "logo": "logos/lista2/rt-documentary.png",
+   "logo_origen": "tv-logo/tv-logos countries/international/rt-documentary-int.png (512x439)",
+   "video": "h264 1920x1080@25/1",
+   "audio": "aac eng",
+   "prueba": "abre en 2 pasadas locales (Chile); fotograma con logo RTД"
+  },
+  {
+   "tvg_id": "Nuevo.7ccea0e282204a1c",
+   "nombre": "RT en Español",
+   "url": "https://rt-esp.rttv.com/live/rtesp/playlist.m3u8",
+   "origen": "señal oficial RT (iptv-org)",
+   "logo": "logos/lista2/iptv-rtenespanol-ru.png",
+   "video": "h264 1920x1080@25/1",
+   "audio": "aac spa",
+   "prueba": "abre en 2 pasadas locales (Chile); fotograma con logo RT y titulares en español"
+  },
+  {
+   "tvg_id": "Nuevo.1789f36ed5a6128d",
+   "nombre": "RT News",
+   "url": "https://rt-glb.rttv.com/live/rtnews/playlist.m3u8",
+   "origen": "señal oficial RT (iptv-org)",
+   "logo": "logos/lista2/iptv-rtenespanol-ru.png",
+   "video": "h264 1920x1080@25/1",
+   "audio": "aac eng",
+   "prueba": "abre en 2 pasadas locales (Chile); fotograma con logo RT y titulares en inglés"
+  }
+ ],
+ "otras_rt": {
+  "oficiales_disponibles_no_incluidas": [
+   "RT Arabic https://rt-arb.rttv.com/live/rtarab/playlist.m3u8 (1080p25)",
+   "RT France https://rt-fra.rttv.com/live/rtfrance/playlist.m3u8 (1080p25)",
+   "RT DE https://rt-ger.rttv.com/live/rtdeutsch/playlist.m3u8 (1080p25)",
+   "RT Balkan https://rt-srb.rttv.com/live/rtbalkan/playlist.m3u8 (960x540@25)",
+   "RT India https://rt-india.rttv.com/live/rtindia/playlist.m3u8 (1080p25)",
+   "RT Documentary Russian https://rt-doc.rttv.com/live/rtdru/playlist.m3u8 (640x360@25)"
+  ],
+  "otras_rt_en_espanol_probadas": [
+   "http://138.59.177.78:9999/play/a0g0/index.m3u8 (RT NOTICIAS, 1080p60; ya estuvo en el bloque y en papelera)",
+   "https://live-evg10.tv360.bitel.com.pe/bitel/rt/playlist.m3u8 (1080p25)",
+   "http://186.33.57.100:8000/play/a2sl/index.m3u8 (1080p25)",
+   "https://wisewatchoott.wiseplayout.com/RT/master.m3u8 (1080p25)"
+  ],
+  "fallidas": [
+   "http://168.196.127.137:6001/play/a0a9/index.m3u8 (conexión rechazada)",
+   "http://212.5.144.156:8080/rt/index.m3u8 (403)",
+   "http://31.148.48.15/RT_HD/index.m3u8 (conexión rechazada)",
+   "http://15.204.246.24:8080/RTHD/index.m3u8 (404)"
+  ]
+ },
+ "sin_cambios": "Lista 1, channel-catalog.m3u del release datos, data/channel-editor-layout.json, data/vibem3u-selection.json y presentation-overrides.json quedan intactos; el checkout local de Lista M3U no se toca."
+}
