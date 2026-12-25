@@ -10886,9 +10886,9 @@
       }
     },
     "PublicDirect.9b6311dbc0425cf6e545649a": {
-      "display_name": "HBO",
+      "display_name": "HBO México",
       "list": "Lista 1",
-      "number": 52,
+      "number": 53,
       "group": "Cine",
       "source_name": "HBO-IXP [IP 138.59.177.78]",
       "guide": {
@@ -11254,9 +11254,9 @@
     "PublicDirect.0812ad5e7a912f09fdebd000": {
       "display_name": "HBO 2",
       "list": "Lista 1",
-      "number": 53,
+      "number": 55,
       "group": "Cine",
-      "source_name": "HBO 2 HD [IP 181.78.82.130]",
+      "source_name": "HBO2-IXP [IP 138.59.177.78]",
       "guide": {
         "source": "",
         "source_id": ""
@@ -11334,80 +11334,6 @@
               "puntaje": 98,
               "cortes": 0,
               "errores": 6
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.3f8591bd83da71b628685e18",
-          "display_name": "HBO 2",
-          "source_name": "HBO2-IXP [IP 138.59.177.78]",
-          "from_list": "Lista 2",
-          "from_number": 539,
-          "group": "Películas",
-          "logo": "logos/lista2/19016259cff2.png",
-          "url": "http://138.59.177.78:9999/play/a096/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 2358,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "spa",
-              "eng"
-            ],
-            "abre_ms": 1157,
-            "visual": {
-              "bpp": 0.03794,
-              "block": 2.304,
-              "blur": 6.209,
-              "score": 60.5
-            },
-            "calidad": {
-              "dias": [
-                62.3,
-                62.7,
-                60.1,
-                62.1
-              ],
-              "puntaje": 61.8,
-              "hasta": "2026-12-25"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                85,
-                85,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                85,
-                100,
-                100,
-                90,
-                100,
-                100,
-                95,
-                90,
-                100
-              ],
-              "puntaje": 97,
-              "cortes": 0,
-              "errores": 0
             }
           }
         },
@@ -11943,46 +11869,120 @@
               "errores": 0
             }
           }
+        },
+        {
+          "tvg_id": "PublicDirect.3f8591bd83da71b628685e18",
+          "display_name": "HBO 2",
+          "source_name": "HBO 2 HD [IP 181.78.82.130]",
+          "from_list": "Lista 2",
+          "from_number": 539,
+          "group": "Películas",
+          "logo": "logos/lista2/19016259cff2.png",
+          "url": "http://181.78.82.130:8000/play/a0rf/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 30066,
+            "fails": 58,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
         }
       ],
       "principal_quality": {
-        "height": 0,
-        "width": 0,
-        "fps": 0.0,
-        "kbps": 0,
-        "ok": false,
-        "interlaced": false,
-        "audio": "",
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 2358,
+        "ok": true,
+        "interlaced": true,
+        "audio": "aac",
         "ac3": false,
-        "abre_ms": 30066,
-        "fails": 58,
-        "sin_senal_desde": "2026-12-08",
+        "audio_langs": [
+          "spa",
+          "eng"
+        ],
+        "abre_ms": 1157,
+        "visual": {
+          "bpp": 0.03794,
+          "block": 2.304,
+          "blur": 6.209,
+          "score": 60.5
+        },
+        "calidad": {
+          "dias": [
+            62.3,
+            62.7,
+            60.1,
+            62.1
+          ],
+          "puntaje": 61.8,
+          "hasta": "2026-12-25"
+        },
         "estabilidad": {
           "v": 2,
           "dias": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            85,
+            85,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            85,
+            100,
+            100,
+            90,
+            100,
+            100,
+            95,
+            90,
+            100
           ],
-          "puntaje": 0,
+          "puntaje": 97,
           "cortes": 0,
           "errores": 0
         }
@@ -11991,7 +11991,7 @@
     "PublicDirect.74b1d039a89a6947afe30ac0": {
       "display_name": "HBO Plus",
       "list": "Lista 1",
-      "number": 54,
+      "number": 56,
       "group": "Cine",
       "source_name": "HBO PLUS-IXP [IP 138.59.177.78]",
       "guide": {
@@ -12612,9 +12612,9 @@
     "PublicDirect.c9a179f36540c93c7e6a67b6": {
       "display_name": "HBO Family",
       "list": "Lista 1",
-      "number": 55,
+      "number": 57,
       "group": "Cine",
-      "source_name": "HBO Family HD [IP 181.78.82.130]",
+      "source_name": "HBO FAMILY-IXP [IP 138.59.177.78]",
       "guide": {
         "source": "gatotv",
         "source_id": "gatotv:hbo_family_latinoamerica"
@@ -12766,80 +12766,6 @@
               "puntaje": 94,
               "cortes": 0,
               "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.92b121c9b5bd638f7a514821",
-          "display_name": "HBO Family",
-          "source_name": "HBO FAMILY-IXP [IP 138.59.177.78]",
-          "from_list": "Lista 2",
-          "from_number": 355,
-          "group": "Películas",
-          "logo": "logos/lista2/11d0e5a776c6.png",
-          "url": "http://138.59.177.78:9999/play/a097/index.m3u8",
-          "guide": {
-            "source": "gatotv",
-            "source_id": "gatotv:hbo_family_latinoamerica"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 23.98,
-            "kbps": 2360,
-            "ok": true,
-            "interlaced": false,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "spa",
-              "eng"
-            ],
-            "abre_ms": 1684,
-            "visual": {
-              "bpp": 0.04746,
-              "block": 1.906,
-              "blur": 9.436,
-              "score": 60.8
-            },
-            "calidad": {
-              "dias": [
-                61.3,
-                55.6,
-                53,
-                65.2
-              ],
-              "puntaje": 58.8,
-              "hasta": "2026-12-25"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                55,
-                85,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                95,
-                100,
-                90
-              ],
-              "puntaje": 96,
-              "cortes": 0,
-              "errores": 6
             }
           }
         },
@@ -13329,57 +13255,131 @@
               "errores": 0
             }
           }
+        },
+        {
+          "tvg_id": "PublicDirect.92b121c9b5bd638f7a514821",
+          "display_name": "HBO Family",
+          "source_name": "HBO Family HD [IP 181.78.82.130]",
+          "from_list": "Lista 2",
+          "from_number": 355,
+          "group": "Películas",
+          "logo": "logos/lista2/11d0e5a776c6.png",
+          "url": "http://181.78.82.130:8000/play/a0l6/index.m3u8",
+          "guide": {
+            "source": "gatotv",
+            "source_id": "gatotv:hbo_family_latinoamerica"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 30070,
+            "fails": 58,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
         }
       ],
       "principal_quality": {
-        "height": 0,
-        "width": 0,
-        "fps": 0.0,
-        "kbps": 0,
-        "ok": false,
+        "height": 1080,
+        "width": 1920,
+        "fps": 23.98,
+        "kbps": 2360,
+        "ok": true,
         "interlaced": false,
-        "audio": "",
+        "audio": "aac",
         "ac3": false,
-        "abre_ms": 30070,
-        "fails": 58,
-        "sin_senal_desde": "2026-12-08",
+        "audio_langs": [
+          "spa",
+          "eng"
+        ],
+        "abre_ms": 1684,
+        "visual": {
+          "bpp": 0.04746,
+          "block": 1.906,
+          "blur": 9.436,
+          "score": 60.8
+        },
+        "calidad": {
+          "dias": [
+            61.3,
+            55.6,
+            53,
+            65.2
+          ],
+          "puntaje": 58.8,
+          "hasta": "2026-12-25"
+        },
         "estabilidad": {
           "v": 2,
           "dias": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            55,
+            85,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            95,
+            100,
+            90
           ],
-          "puntaje": 0,
+          "puntaje": 96,
           "cortes": 0,
-          "errores": 0
+          "errores": 6
         }
       }
     },
     "PublicDirect.ed2f1446ddbf0b5ac126fcdf": {
       "display_name": "HBO Pop",
       "list": "Lista 1",
-      "number": 56,
+      "number": 58,
       "group": "Cine",
-      "source_name": "HBO POP HD [IP 181.78.82.130]",
+      "source_name": "HBO POP HD [IP 190.108.83.69]",
       "guide": {
         "source": "gatotv",
         "source_id": "gatotv:hbo_pop"
@@ -13603,80 +13603,6 @@
           }
         },
         {
-          "tvg_id": "PublicDirect.16a8471611b4f5b4ae389627",
-          "display_name": "HBO Pop",
-          "source_name": "HBO POP HD [IP 190.108.83.69]",
-          "from_list": "Lista 2",
-          "from_number": 609,
-          "group": "Películas",
-          "logo": "logos/lista2/f4499da27f78.png",
-          "url": "http://190.108.83.69:8000/play/a03k/index.m3u8",
-          "guide": {
-            "source": "gatotv",
-            "source_id": "gatotv:hbo_pop"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 2105,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": true,
-            "audio_langs": [
-              "spa",
-              "eng"
-            ],
-            "abre_ms": 2347,
-            "visual": {
-              "bpp": 0.03387,
-              "block": 1.671,
-              "blur": 11.819,
-              "score": 50.4
-            },
-            "calidad": {
-              "dias": [
-                46.3,
-                50.1,
-                48.8,
-                56.0
-              ],
-              "puntaje": 50.3,
-              "hasta": "2026-12-25"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                0,
-                100,
-                0,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 90,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
           "tvg_id": "PublicDirect.9c2d2927629d7a275f56d085",
           "display_name": "HBO Pop",
           "source_name": "HBO POP HD [IP 45.173.231.22]",
@@ -13731,46 +13657,120 @@
               "errores": 0
             }
           }
+        },
+        {
+          "tvg_id": "PublicDirect.16a8471611b4f5b4ae389627",
+          "display_name": "HBO Pop",
+          "source_name": "HBO POP HD [IP 181.78.82.130]",
+          "from_list": "Lista 2",
+          "from_number": 609,
+          "group": "Películas",
+          "logo": "logos/lista2/f4499da27f78.png",
+          "url": "http://181.78.82.130:8000/play/a0ec/index.m3u8",
+          "guide": {
+            "source": "gatotv",
+            "source_id": "gatotv:hbo_pop"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 30060,
+            "fails": 58,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
         }
       ],
       "principal_quality": {
-        "height": 0,
-        "width": 0,
-        "fps": 0.0,
-        "kbps": 0,
-        "ok": false,
-        "interlaced": false,
-        "audio": "",
-        "ac3": false,
-        "abre_ms": 30060,
-        "fails": 58,
-        "sin_senal_desde": "2026-12-08",
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 2105,
+        "ok": true,
+        "interlaced": true,
+        "audio": "mp2",
+        "ac3": true,
+        "audio_langs": [
+          "spa",
+          "eng"
+        ],
+        "abre_ms": 2347,
+        "visual": {
+          "bpp": 0.03387,
+          "block": 1.671,
+          "blur": 11.819,
+          "score": 50.4
+        },
+        "calidad": {
+          "dias": [
+            46.3,
+            50.1,
+            48.8,
+            56.0
+          ],
+          "puntaje": 50.3,
+          "hasta": "2026-12-25"
+        },
         "estabilidad": {
           "v": 2,
           "dias": [
+            100,
+            100,
+            100,
+            100,
             0,
+            100,
             0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
           ],
-          "puntaje": 0,
+          "puntaje": 90,
           "cortes": 0,
           "errores": 0
         }
@@ -13779,7 +13779,7 @@
     "PublicDirect.e1bd14954343adc40818b7c7": {
       "display_name": "HBO Xtreme",
       "list": "Lista 1",
-      "number": 57,
+      "number": 59,
       "group": "Cine",
       "source_name": "HBO XTREME HD [IP 190.108.91.206]",
       "guide": {
@@ -14684,7 +14684,7 @@
       "list": "Lista 2",
       "number": 58,
       "group": "Películas",
-      "source_name": "CINECANAL [IP 38.87.224.19]",
+      "source_name": "CINECANAL HD [IP 138.59.177.78]",
       "guide": {
         "source": "claro-guia",
         "source_id": "claro:colombia:773940"
@@ -15194,80 +15194,6 @@
               "puntaje": 56,
               "cortes": 5,
               "errores": 3
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.f9d34bf474db6524ded37799",
-          "display_name": "Cinecanal",
-          "source_name": "CINECANAL HD [IP 138.59.177.78]",
-          "from_list": "Lista 2",
-          "from_number": 496,
-          "group": "Películas",
-          "logo": "logos/lista2/c8528fe169b9.png",
-          "url": "http://138.59.177.78:9999/play/a0lf/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:773940"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 2072,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "eng",
-              "spa"
-            ],
-            "abre_ms": 1320,
-            "visual": {
-              "bpp": 0.03334,
-              "block": 6.365,
-              "blur": 7.127,
-              "score": 36.1
-            },
-            "calidad": {
-              "dias": [
-                49.1,
-                56.1,
-                59.9,
-                48.7
-              ],
-              "puntaje": 53.4,
-              "hasta": "2026-12-25"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                70,
-                90,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                50,
-                100,
-                100,
-                85,
-                100,
-                85,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 94,
-              "cortes": 0,
-              "errores": 0
             }
           }
         },
@@ -15940,46 +15866,120 @@
               "errores": 0
             }
           }
+        },
+        {
+          "tvg_id": "PublicDirect.f9d34bf474db6524ded37799",
+          "display_name": "Cinecanal",
+          "source_name": "CINECANAL [IP 38.87.224.19]",
+          "from_list": "Lista 2",
+          "from_number": 496,
+          "group": "Películas",
+          "logo": "logos/lista2/c8528fe169b9.png",
+          "url": "http://38.87.224.19:2220/play/a019/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:773940"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 30071,
+            "fails": 58,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
         }
       ],
       "principal_quality": {
-        "height": 0,
-        "width": 0,
-        "fps": 0.0,
-        "kbps": 0,
-        "ok": false,
-        "interlaced": false,
-        "audio": "",
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 2072,
+        "ok": true,
+        "interlaced": true,
+        "audio": "aac",
         "ac3": false,
-        "abre_ms": 30071,
-        "fails": 58,
-        "sin_senal_desde": "2026-12-08",
+        "audio_langs": [
+          "eng",
+          "spa"
+        ],
+        "abre_ms": 1320,
+        "visual": {
+          "bpp": 0.03334,
+          "block": 6.365,
+          "blur": 7.127,
+          "score": 36.1
+        },
+        "calidad": {
+          "dias": [
+            49.1,
+            56.1,
+            59.9,
+            48.7
+          ],
+          "puntaje": 53.4,
+          "hasta": "2026-12-25"
+        },
         "estabilidad": {
           "v": 2,
           "dias": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            100,
+            70,
+            90,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            50,
+            100,
+            100,
+            85,
+            100,
+            85,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
           ],
-          "puntaje": 0,
+          "puntaje": 94,
           "cortes": 0,
           "errores": 0
         }
@@ -15988,7 +15988,7 @@
     "PublicDirect.389f219f3c7fdbbda989bda5": {
       "display_name": "Star Channel",
       "list": "Lista 1",
-      "number": 59,
+      "number": 61,
       "group": "Cine",
       "source_name": "Star Channel HD [IP 190.60.46.228]",
       "guide": {
@@ -17501,7 +17501,7 @@
     "FX.co@Direct181": {
       "display_name": "FX",
       "list": "Lista 1",
-      "number": 60,
+      "number": 62,
       "group": "Series",
       "source_name": "FX-IXP [IP 138.59.177.78]",
       "guide": {
@@ -19065,7 +19065,7 @@
     "PublicDirect.ef0023b214fe77f7918ee36f": {
       "display_name": "TNT Centroamérica",
       "list": "Lista 1",
-      "number": 61,
+      "number": 63,
       "group": "Cine",
       "source_name": "TNT [IP 177.234.218.66]",
       "guide": {
@@ -19818,7 +19818,7 @@
     "PublicDirect.458bdf6e3fd3491c8bea5f6b": {
       "display_name": "TNT Sur",
       "list": "Lista 1",
-      "number": 62,
+      "number": 64,
       "group": "Cine",
       "source_name": "TNT HD [IP 190.60.46.228]",
       "guide": {
@@ -21389,7 +21389,7 @@
     "PublicDirect.fc8be859ae831e5b7622997d": {
       "display_name": "Space Chile",
       "list": "Lista 1",
-      "number": 63,
+      "number": 65,
       "group": "Cine",
       "source_name": "Space [IP 158.172.217.18]",
       "guide": {
@@ -21418,7 +21418,7 @@
     "PublicDirect.7af273823473ac60f6ed4a64": {
       "display_name": "Space Colombia",
       "list": "Lista 1",
-      "number": 64,
+      "number": 66,
       "group": "Cine",
       "source_name": "SPACE [IP 177.234.218.66]",
       "guide": {
@@ -22586,7 +22586,7 @@
     "PublicDirect.cd6f9610595acc7e5400a6d0": {
       "display_name": "Space México",
       "list": "Lista 1",
-      "number": 65,
+      "number": 67,
       "group": "Cine",
       "source_name": "SPACE [IP 200.115.120.1]",
       "guide": {
@@ -22598,20 +22598,20 @@
       "principal_quality": {}
     },
     "PublicDirect.48bd55e4e8ad726ad69d4bd0": {
-      "display_name": "Warner Chile",
+      "display_name": "Warner Venezuela",
       "list": "Lista 1",
-      "number": 66,
+      "number": 68,
       "group": "Cine",
       "source_name": "Warner Channel HD [IP 190.108.91.206]",
       "guide": {
-        "source": "cl",
-        "source_id": "Canal.Warner.TV.(Chile).cl"
+        "source": "sv1",
+        "source_id": "Canal.Warner.TV.(Chile).sv"
       },
-      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: «Virgen a los 40» empezó cerca de las 01:59 UTC y la guía de Chile dice 02:01.",
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: aviso «Publicidad válida para la República Bolivariana de Venezuela» a las 03:09 UTC. «Virgen a los 40» empezó cerca de las 01:59 y The Big Bang Theory a las 04:13; EPGShare SV1 las da a las 02:01 y 04:16, y la guía de Chile una hora antes (01:00 y 03:11).",
       "backups": [
         {
           "tvg_id": "PublicDirect.f8dfa6821b9fc2c7482d0661",
-          "display_name": "Warner Chile",
+          "display_name": "Warner Venezuela",
           "source_name": "Warner Channel [IP 190.108.83.69]",
           "from_list": "Lista 2",
           "from_number": 190,
@@ -22619,13 +22619,13 @@
           "logo": "logos/catalogue/warnerchannel-us-blanco.png",
           "url": "http://190.108.83.69:8000/play/a04b/index.m3u8",
           "guide": {
-            "source": "cl",
-            "source_id": "Canal.Warner.TV.(Chile).cl"
+            "source": "sv1",
+            "source_id": "Canal.Warner.TV.(Chile).sv"
           }
         },
         {
           "tvg_id": "PublicDirect.cd03eb82c7517704df13b079",
-          "display_name": "Warner Chile",
+          "display_name": "Warner Venezuela",
           "source_name": "Warner Channel [IP 181.224.200.5]",
           "from_list": "Lista 2",
           "from_number": 213,
@@ -22633,8 +22633,8 @@
           "logo": "logos/lista2/b3ed65890466.png",
           "url": "http://181.224.200.5:2277/play/a01g/index.m3u8",
           "guide": {
-            "source": "cl",
-            "source_id": "Canal.Warner.TV.(Chile).cl"
+            "source": "sv1",
+            "source_id": "Canal.Warner.TV.(Chile).sv"
           }
         }
       ],
@@ -22696,7 +22696,7 @@
     "PublicDirect.de3e91d7c885d797352686e1": {
       "display_name": "Warner Centroamérica",
       "list": "Lista 1",
-      "number": 67,
+      "number": 69,
       "group": "Cine",
       "source_name": "WARNER [IP 177.234.218.66]",
       "guide": {
@@ -23409,14 +23409,14 @@
     "PublicDirect.fba307b139358706f62fcd0b": {
       "display_name": "Warner Sur",
       "list": "Lista 1",
-      "number": 68,
+      "number": 70,
       "group": "Cine",
       "source_name": "Warner [IP 158.172.217.18]",
       "guide": {
-        "source": "uy1",
-        "source_id": "WARNER.HD.uy"
+        "source": "cl",
+        "source_id": "Canal.Warner.TV.(Chile).cl"
       },
-      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: a las 01:34 UTC ya iba en plena «Virgen a los 40», que la guía de Uruguay pone a las 01:00.",
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: The Big Bang Theory empezó entre las 03:11:24 y las 03:11:56 UTC; EPGShare CL1 la da a las 03:11 y UY1 WARNER.HD.uy a las 03:08; el capítulo siguiente empezó cerca de las 03:35 (CL1 03:34, UY1 03:30). Es el horario de Chile; falta ver un aviso chileno.",
       "backups": [
         {
           "tvg_id": "PublicDirect.b11f49a2d95f758abaeb20b6",
@@ -23428,8 +23428,8 @@
           "logo": "",
           "url": "http://181.78.211.244:8000/play/a08k/index.m3u8",
           "guide": {
-            "source": "uy1",
-            "source_id": "WARNER.HD.uy"
+            "source": "cl",
+            "source_id": "Canal.Warner.TV.(Chile).cl"
           }
         },
         {
@@ -23442,8 +23442,8 @@
           "logo": "",
           "url": "http://45.170.130.224:8000/play/a01u/index.m3u8",
           "guide": {
-            "source": "uy1",
-            "source_id": "WARNER.HD.uy"
+            "source": "cl",
+            "source_id": "Canal.Warner.TV.(Chile).cl"
           }
         }
       ],
@@ -23452,7 +23452,7 @@
     "PublicDirect.376c74e4d0452f743fd2c811": {
       "display_name": "Sony Movies",
       "list": "Lista 1",
-      "number": 69,
+      "number": 71,
       "group": "Cine",
       "source_name": "ALCATEL SONY MOVIE MD1 [IP 177.234.218.66]",
       "guide": {
@@ -24897,7 +24897,7 @@
     "PublicDirect.b8d68bcc53d0374118476dfc": {
       "display_name": "AMC",
       "list": "Lista 1",
-      "number": 70,
+      "number": 72,
       "group": "Cine",
       "source_name": "AMC-IXP [IP 138.59.177.78]",
       "guide": {
@@ -25903,7 +25903,7 @@
     "PublicDirect.2f668b9b183e85d1f177f70d": {
       "display_name": "Golden",
       "list": "Lista 1",
-      "number": 71,
+      "number": 73,
       "group": "Cine",
       "source_name": "ALCATEL GOLDEN [IP 177.234.218.66]",
       "guide": {
@@ -26837,7 +26837,7 @@
     "PublicDirect.d232b1eca5d8562c42007165": {
       "display_name": "Golden Edge",
       "list": "Lista 1",
-      "number": 72,
+      "number": 74,
       "group": "Cine",
       "source_name": "ALCATEL GOLDEN EDGE MD2 [IP 177.234.218.66]",
       "guide": {
@@ -27722,88 +27722,13 @@
       "list": "Lista 2",
       "number": 74,
       "group": "Películas",
-      "source_name": "DHE [IP 38.87.224.19]",
+      "source_name": "DHE-IXP [IP 138.59.177.78]",
       "guide": {
         "source": "",
         "source_id": ""
       },
       "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
       "backups": [
-        {
-          "tvg_id": "PublicDirect.25c9e1bc49b1b502cb7b6d8c",
-          "display_name": "DHE",
-          "source_name": "DHE-IXP [IP 138.59.177.78]",
-          "from_list": "Lista 2",
-          "from_number": 138,
-          "group": "Películas",
-          "logo": "",
-          "url": "http://138.59.177.78:9999/play/a08j/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 3456,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa",
-              "eng"
-            ],
-            "abre_ms": 1719,
-            "visual": {
-              "bpp": 0.05561,
-              "block": 4.797,
-              "blur": 7.215,
-              "score": 54.9
-            },
-            "calidad": {
-              "dias": [
-                71.8,
-                68.4,
-                68.7,
-                63.8
-              ],
-              "puntaje": 68.2,
-              "hasta": "2026-12-25"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "audio_corr": 0.986
-        },
         {
           "tvg_id": "PublicDirect.dd793d023d95c24bdf639339",
           "display_name": "DHE",
@@ -28862,46 +28787,121 @@
               "errores": 0
             }
           }
+        },
+        {
+          "tvg_id": "PublicDirect.25c9e1bc49b1b502cb7b6d8c",
+          "display_name": "DHE",
+          "source_name": "DHE [IP 38.87.224.19]",
+          "from_list": "Lista 2",
+          "from_number": 138,
+          "group": "Películas",
+          "logo": "",
+          "url": "http://38.87.224.19:2220/play/a02r/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "audio_corr": 0.986,
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 30073,
+            "fails": 58,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
         }
       ],
       "principal_quality": {
-        "height": 0,
-        "width": 0,
-        "fps": 0.0,
-        "kbps": 0,
-        "ok": false,
-        "interlaced": false,
-        "audio": "",
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 3456,
+        "ok": true,
+        "interlaced": true,
+        "audio": "mp2",
         "ac3": false,
-        "abre_ms": 30073,
-        "fails": 58,
-        "sin_senal_desde": "2026-12-08",
+        "audio_langs": [
+          "spa",
+          "eng"
+        ],
+        "abre_ms": 1719,
+        "visual": {
+          "bpp": 0.05561,
+          "block": 4.797,
+          "blur": 7.215,
+          "score": 54.9
+        },
+        "calidad": {
+          "dias": [
+            71.8,
+            68.4,
+            68.7,
+            63.8
+          ],
+          "puntaje": 68.2,
+          "hasta": "2026-12-25"
+        },
         "estabilidad": {
           "v": 2,
           "dias": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
           ],
-          "puntaje": 0,
+          "puntaje": 100,
           "cortes": 0,
           "errores": 0
         }
@@ -29584,7 +29584,7 @@
     "PublicDirect.a247897d9a490d19fa633661": {
       "display_name": "AXN Chile",
       "list": "Lista 1",
-      "number": 80,
+      "number": 82,
       "group": "Series",
       "source_name": "ALCATEL AXN MD2 [IP 177.234.218.66]",
       "guide": {
@@ -30873,7 +30873,7 @@
     "PublicDirect.5a22443a3f672adf92312ddb": {
       "display_name": "AXN Centroamérica",
       "list": "Lista 1",
-      "number": 81,
+      "number": 83,
       "group": "Series",
       "source_name": "AXN HD [IP 138.59.177.78]",
       "guide": {
@@ -31162,7 +31162,7 @@
     "PublicDirect.9c28a0d10a09856e98930cdc": {
       "display_name": "Sony Channel",
       "list": "Lista 1",
-      "number": 82,
+      "number": 84,
       "group": "Series",
       "source_name": "ALCATEL SONY CHANNEL MD1 [IP 177.234.218.66]",
       "guide": {
@@ -32670,7 +32670,7 @@
     "PublicDirect.bf407e29eec656d628dfa2d7": {
       "display_name": "Universal TV",
       "list": "Lista 1",
-      "number": 83,
+      "number": 85,
       "group": "Series",
       "source_name": "ALCATEL UNIVERSAL [IP 177.234.218.66]",
       "guide": {
@@ -33595,7 +33595,7 @@
     "PublicDirect.1701b6c4abbcc431fb481536": {
       "display_name": "USA Network",
       "list": "Lista 1",
-      "number": 84,
+      "number": 86,
       "group": "Series",
       "source_name": "ALCATEL USA [IP 177.234.218.66]",
       "guide": {
@@ -34226,7 +34226,7 @@
     "PublicDirect.1e188ecfa187cff642af518c": {
       "display_name": "TNT Series",
       "list": "Lista 1",
-      "number": 85,
+      "number": 87,
       "group": "Series",
       "source_name": "Z TNT SERIES [IP 177.234.218.66]",
       "guide": {
@@ -35406,7 +35406,7 @@
     "PublicDirect.5dcc9d45e7f72f13df740d70": {
       "display_name": "Adult Swim",
       "list": "Lista 1",
-      "number": 86,
+      "number": 88,
       "group": "Series",
       "source_name": "Z ADULT SWIM [IP 177.234.218.66]",
       "guide": {
@@ -36721,7 +36721,7 @@
       "list": "Lista 2",
       "number": 88,
       "group": "Misceláneos",
-      "source_name": "Discovery World HD [IP 181.78.82.130]",
+      "source_name": "Discovery World HD [IP 138.59.177.78]",
       "guide": {
         "source": "uy1",
         "source_id": "DISCOVERY.WORLD.HD.uy"
@@ -36932,80 +36932,6 @@
               "puntaje": 100,
               "cortes": 0,
               "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.6f6be9452171228026ddbee6",
-          "display_name": "Discovery World",
-          "source_name": "Discovery World HD [IP 138.59.177.78]",
-          "from_list": "Lista 2",
-          "from_number": 354,
-          "group": "Misceláneos",
-          "logo": "logos/lista2/739683f8f16d.png",
-          "url": "http://138.59.177.78:9999/play/a0n3/index.m3u8",
-          "guide": {
-            "source": "uy1",
-            "source_id": "DISCOVERY.WORLD.HD.uy"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1676,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "spa",
-              "eng"
-            ],
-            "abre_ms": 1199,
-            "visual": {
-              "bpp": 0.02697,
-              "block": 2.422,
-              "blur": 6.689,
-              "score": 53.5
-            },
-            "calidad": {
-              "dias": [
-                54.6,
-                57.9,
-                59.2,
-                55.7
-              ],
-              "puntaje": 56.9,
-              "hasta": "2026-12-25"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                80,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                80
-              ],
-              "puntaje": 98,
-              "cortes": 0,
-              "errores": 4
             }
           }
         },
@@ -37953,48 +37879,122 @@
               "errores": 0
             }
           }
+        },
+        {
+          "tvg_id": "PublicDirect.6f6be9452171228026ddbee6",
+          "display_name": "Discovery World",
+          "source_name": "Discovery World HD [IP 181.78.82.130]",
+          "from_list": "Lista 2",
+          "from_number": 354,
+          "group": "Misceláneos",
+          "logo": "logos/lista2/739683f8f16d.png",
+          "url": "http://181.78.82.130:8000/play/a0s5/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "DISCOVERY.WORLD.HD.uy"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 30053,
+            "fails": 58,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
         }
       ],
       "principal_quality": {
-        "height": 0,
-        "width": 0,
-        "fps": 0.0,
-        "kbps": 0,
-        "ok": false,
-        "interlaced": false,
-        "audio": "",
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 1676,
+        "ok": true,
+        "interlaced": true,
+        "audio": "aac",
         "ac3": false,
-        "abre_ms": 30053,
-        "fails": 58,
-        "sin_senal_desde": "2026-12-08",
+        "audio_langs": [
+          "spa",
+          "eng"
+        ],
+        "abre_ms": 1199,
+        "visual": {
+          "bpp": 0.02697,
+          "block": 2.422,
+          "blur": 6.689,
+          "score": 53.5
+        },
+        "calidad": {
+          "dias": [
+            54.6,
+            57.9,
+            59.2,
+            55.7
+          ],
+          "puntaje": 56.9,
+          "hasta": "2026-12-25"
+        },
         "estabilidad": {
           "v": 2,
           "dias": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            100,
+            100,
+            100,
+            100,
+            100,
+            80,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            80
           ],
-          "puntaje": 0,
+          "puntaje": 98,
           "cortes": 0,
-          "errores": 0
+          "errores": 4
         }
       }
     },
@@ -38513,7 +38513,7 @@
     "PublicDirect.d56376275161ef53614ac137": {
       "display_name": "Investigation Discovery",
       "list": "Lista 1",
-      "number": 91,
+      "number": 93,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "Z DISCOVERY INVESTIGATION [IP 177.234.218.66]",
       "guide": {
@@ -41522,7 +41522,7 @@
     "PublicDirect.db838279440b440794d1e2a3": {
       "display_name": "History Chile",
       "list": "Lista 1",
-      "number": 93,
+      "number": 95,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "History Channel HD [IP 190.60.46.228]",
       "guide": {
@@ -41867,7 +41867,7 @@
     "PublicDirect.8da65ba545fa9fd2512f9901": {
       "display_name": "History Centroamérica",
       "list": "Lista 1",
-      "number": 94,
+      "number": 96,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "ALCATEL HISTORY MD1 [IP 177.234.218.66]",
       "guide": {
@@ -43128,7 +43128,7 @@
     "PublicDirect.39057ce89326a34e33998e2e": {
       "display_name": "History Channel 2",
       "list": "Lista 1",
-      "number": 95,
+      "number": 97,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "ALCATEL HISTORY 2 [IP 177.234.218.66]",
       "guide": {
@@ -43775,7 +43775,7 @@
     "IPTVOrg.LoveNature.ca-4K": {
       "display_name": "Love Nature 4K (2160p) [Geo-blocked]",
       "list": "Lista 1",
-      "number": 98,
+      "number": 100,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "Love Nature 4K (2160p) [Geo-blocked]",
       "guide": {
@@ -44783,7 +44783,7 @@
     "PublicDirect.5914629f04aa0a50b078495a": {
       "display_name": "Animal Planet",
       "list": "Lista 1",
-      "number": 101,
+      "number": 103,
       "group": "Documentales",
       "source_name": "Animal Planet [IP 177.234.218.66]",
       "guide": {
@@ -45165,7 +45165,7 @@
     "PublicDirect.11e2d6f2d20ea8500bc4a261": {
       "display_name": "Cartoon Network",
       "list": "Lista 1",
-      "number": 102,
+      "number": 104,
       "group": "Infantil y familiar",
       "source_name": "Z CARTOON NETWORK [IP 177.234.218.66]",
       "guide": {
@@ -46209,7 +46209,7 @@
     "PublicDirect.12addda8ba8591c579cdebfa": {
       "display_name": "Telehit",
       "list": "Lista 1",
-      "number": 106,
+      "number": 108,
       "group": "Música",
       "source_name": "ALCATEL TELEHIT MD 2 [IP 177.234.218.66]",
       "guide": {
@@ -46707,7 +46707,7 @@
     "TelehitMusica.mx@SD": {
       "display_name": "Telehit Música",
       "list": "Lista 1",
-      "number": 107,
+      "number": 109,
       "group": "Música",
       "source_name": "Telehit Música",
       "guide": {
@@ -47122,7 +47122,7 @@
     "PublicDirect.650a768cd537cb17d491e369": {
       "display_name": "Stingray iConcerts",
       "list": "Lista 1",
-      "number": 113,
+      "number": 115,
       "group": "Música",
       "source_name": "Stingray iConcerts HD [IP dash4.antik.sk]",
       "guide": {
@@ -47465,7 +47465,7 @@
     "PublicDirect.a4e711feeaae6c78b06460eb": {
       "display_name": "Playboy",
       "list": "Lista 1",
-      "number": 114,
+      "number": 116,
       "group": "Adultos",
       "source_name": "Playboy HD [IP 190.108.83.69]",
       "guide": {
@@ -47953,7 +47953,7 @@
     "PublicDirect.942f65e48445596971fc7249": {
       "display_name": "Venus",
       "list": "Lista 1",
-      "number": 115,
+      "number": 117,
       "group": "Adultos",
       "source_name": "Venus [IP 190.108.83.69]",
       "guide": {
@@ -54440,6 +54440,92 @@
           }
         }
       ]
+    },
+    "PublicDirect.a8b59c546c1a10f16dad3f74": {
+      "display_name": "HBO Chile",
+      "list": "Lista 1",
+      "number": 52,
+      "group": "Cine",
+      "source_name": "HBO [IP 158.172.217.18]",
+      "guide": {
+        "source": "cl",
+        "source_id": "Canal.HBO.(Chile).cl"
+      },
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: «Cumbres Borrascosas» con créditos iniciales a las 03:20:35 UTC; la guía de Chile la da a las 03:18.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.5b5ffbe4e730209435760154",
+          "display_name": "HBO Chile",
+          "source_name": "HBO [IP 45.170.130.224]",
+          "from_list": "Lista 2",
+          "from_number": 1202,
+          "group": "Cine",
+          "logo": "",
+          "url": "http://45.170.130.224:8000/play/a03d/index.m3u8",
+          "guide": {
+            "source": "cl",
+            "source_id": "Canal.HBO.(Chile).cl"
+          }
+        }
+      ],
+      "principal_quality": {}
+    },
+    "PublicDirect.4000e460fceb0d24722961a4": {
+      "display_name": "HBO Sur",
+      "list": "Lista 1",
+      "number": 54,
+      "group": "Cine",
+      "source_name": "HBO F [IP 190.60.46.228]",
+      "guide": {
+        "source": "uy1",
+        "source_id": "HBO.HD.uy"
+      },
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: «Wicked: Por siempre», que UY1 HBO.HD.uy y CO1 HBO.co dan desde las 01:49 UTC, y «Papá a cargo» desde las 04:09 (UY1 04:09, CO1 04:11).",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.469f87d178c1423e1875a4f2",
+          "display_name": "HBO Sur",
+          "source_name": "HBO G [IP 190.108.91.206]",
+          "from_list": "Lista 2",
+          "from_number": 52,
+          "group": "Cine",
+          "logo": "logos/hbo-familia/hbo.png",
+          "url": "http://190.108.91.206:9050/play/a035/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "HBO.HD.uy"
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.1023e1d1e839c3a7671fabbb",
+          "display_name": "HBO Sur",
+          "source_name": "HBO C [IP 190.108.83.69]",
+          "from_list": "Lista 2",
+          "from_number": 49,
+          "group": "Cine",
+          "logo": "logos/hbo-familia/hbo.png",
+          "url": "http://190.108.83.69:8000/play/a035/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "HBO.HD.uy"
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.b26acb4b5bb79352c371a791",
+          "display_name": "HBO Sur",
+          "source_name": "HBO H [IP 200.7.99.59]",
+          "from_list": "Lista 2",
+          "from_number": 53,
+          "group": "Cine",
+          "logo": "logos/hbo-familia/hbo.png",
+          "url": "http://200.7.99.59:8000/play/a0jt/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "HBO.HD.uy"
+          }
+        }
+      ],
+      "principal_quality": {}
     }
   },
   "quality_measured": "2026-12-25 00:59 UTC"

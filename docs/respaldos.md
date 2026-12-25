@@ -92,7 +92,9 @@
   PC del usuario: ESPN 2 Chile = 200.7.99.59 a0jl (720p60) + 480i de 190.60.46.228 a05x,
   190.108.91.206 a0cm, 158.172.217.18 a02u y 45.170.130.224 a01p; las demás ESPN 2 son Colombia o Norte.
 - **Cine y series por feed** (2026-12-25): TNT Centroamérica/Sur, Space Chile/Colombia/México, Warner
-  Chile/Centroamérica/Sur e History Chile/Centroamérica. Los 1080i de 190.60.46.228, 190.108.91.206,
+  Venezuela/Centroamérica/Sur, HBO Chile/México/Sur e History Chile/Centroamérica. Warner Sur
+  (158.172.217.18 a00q) sigue la guía de Chile; la de Venezuela (a04b y 181.224.200.5 a01g) va ~1 h después
+  y usa EPGShare `sv1`. Ojo: EPGShare corrige horarios durante el día, comparar con el archivo recién bajado. Los 1080i de 190.60.46.228, 190.108.91.206,
   190.108.83.69 y 181.224.200.5 son feed Chile o Sur; 177.234.218.66 es Centroamérica o Colombia. Cada
   feed lleva su guía y respaldos solo de su feed; en `trial`, la guía sale por `EPG_TRIAL_GUIDE_IDS`.
 - **Respaldo quitado en la app** (2026-12-15, «como elimino un backup que es una señal que no

@@ -1596,9 +1596,13 @@
       "verified": "2026-12-13: pedido del usuario «Esas también» (filas de Lista 2 que no se publicaban); misma guía que tenía en Lista 2."
     },
     "PublicDirect.4000e460fceb0d24722961a4": {
-      "source": "claro-guia",
-      "source_id": "claro:colombia:750911",
-      "verified": "2026-12-13: pedido del usuario «Esas también» (filas de Lista 2 que no se publicaban); misma guía que tenía en Lista 2."
+      "source": "uy1",
+      "source_id": "HBO.HD.uy",
+      "backup": {
+        "source": "co1",
+        "source_id": "HBO.co"
+      },
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: «Wicked: Por siempre», que UY1 HBO.HD.uy y CO1 HBO.co dan desde las 01:49 UTC, y «Papá a cargo» desde las 04:09 (UY1 04:09, CO1 04:11)."
     },
     "PublicDirect.469f87d178c1423e1875a4f2": {
       "source": "claro-guia",
@@ -2197,14 +2201,18 @@
       }
     },
     "PublicDirect.48bd55e4e8ad726ad69d4bd0": {
-      "source": "cl",
-      "source_id": "Canal.Warner.TV.(Chile).cl",
-      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: «Virgen a los 40» empezó cerca de las 01:59 UTC y la guía de Chile dice 02:01."
+      "source": "sv1",
+      "source_id": "Canal.Warner.TV.(Chile).sv",
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: aviso «Publicidad válida para la República Bolivariana de Venezuela» a las 03:09 UTC. «Virgen a los 40» empezó cerca de las 01:59 y The Big Bang Theory a las 04:13; EPGShare SV1 las da a las 02:01 y 04:16, y la guía de Chile una hora antes (01:00 y 03:11)."
     },
     "PublicDirect.fba307b139358706f62fcd0b": {
-      "source": "uy1",
-      "source_id": "WARNER.HD.uy",
-      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: a las 01:34 UTC ya iba en plena «Virgen a los 40», que la guía de Uruguay pone a las 01:00."
+      "source": "cl",
+      "source_id": "Canal.Warner.TV.(Chile).cl",
+      "backup": {
+        "source": "uy1",
+        "source_id": "WARNER.HD.uy"
+      },
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: The Big Bang Theory empezó entre las 03:11:24 y las 03:11:56 UTC; EPGShare CL1 la da a las 03:11 y UY1 WARNER.HD.uy a las 03:08; el capítulo siguiente empezó cerca de las 03:35 (CL1 03:34, UY1 03:30). Es el horario de Chile; falta ver un aviso chileno."
     },
     "PublicDirect.fc8be859ae831e5b7622997d": {
       "source": "cl",
@@ -2225,6 +2233,11 @@
       "source": "uy1",
       "source_id": "TNT.HD.uy",
       "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: MasterChef hasta las 01:26 UTC y Harry Potter desde las 01:27, como la guía de Uruguay (01:26); la de Chile de EPGShare no calza."
+    },
+    "PublicDirect.a8b59c546c1a10f16dad3f74": {
+      "source": "cl",
+      "source_id": "Canal.HBO.(Chile).cl",
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: «Cumbres Borrascosas» con créditos iniciales a las 03:20:35 UTC; la guía de Chile la da a las 03:18."
     }
   }
 }
