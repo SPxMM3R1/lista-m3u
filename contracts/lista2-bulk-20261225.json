@@ -1,0 +1,4441 @@
+{
+ "fecha": "2026-12-25",
+ "pedido": "Agregar a Lista 2 las 2.303 señales del escaneo r2, excepto las que ya estén en Lista 1 o papelera o sean alias (misma URL exacta con otro nombre).",
+ "escaneo": "scan-ips-lista1-r2-20261225 (18 hosts numéricos, 15 con 200, 2.303 entradas únicas)",
+ "criterio": "Se excluye por URL normalizada (host+puerto+ruta sin query) toda señal que ya esté en 1.m3u, en backups.json de Lista 1, en la papelera del layout (filas deleted, URL del catálogo), en data/lista2-nuevas-papelera.m3u, en 2.m3u/bloque actual o en excludedM3u; también las URLs que ya existen en el catálogo con otro nombre (alias). Las restantes 551 se agregan al bloque manual data/lista2-nuevas.m3u con id Nuevo.<sha1(url)[:16]>, grupo Nuevas (Adultos para PlayBoy Latino, Playboy, SexTream y VENUS) y logo local. Logos reutilizados de catálogo/layout o texto local al estilo texto-*.png para los canales sin logo local. No se toca Lista 1 ni channel-catalog.",
+ "total_escaneo": 2303,
+ "excluidas_por_motivo": {
+  "lista1+papelera_layout+alias_catalogo_otro_nombre": 22,
+  "papelera_layout+alias_catalogo_otro_nombre": 513,
+  "backup_lista1+papelera_layout+alias_catalogo_otro_nombre": 265,
+  "lista1+alias_catalogo_otro_nombre": 44,
+  "papelera_layout+catalogo_mismo_nombre": 766,
+  "lista1+papelera_layout+catalogo_mismo_nombre": 5,
+  "backup_lista1": 23,
+  "papelera_bloque+papelera_layout+alias_catalogo_otro_nombre": 5,
+  "papelera_bloque": 78,
+  "backup_lista1+papelera_layout+catalogo_mismo_nombre": 15,
+  "papelera_bloque+excluido_m3u+alias_catalogo_otro_nombre": 4,
+  "excluido_m3u+alias_catalogo_otro_nombre": 1,
+  "lista2_actual": 3,
+  "excluido_m3u+catalogo_mismo_nombre": 6,
+  "lista1+catalogo_mismo_nombre": 1,
+  "papelera_bloque+excluido_m3u+catalogo_mismo_nombre": 1
+ },
+ "seleccionadas": 551,
+ "logos": {
+  "resueltos": 348,
+  "texto": 114
+ },
+ "adultos_agregados": 4,
+ "agregadas": [
+  {
+   "tvg_id": "Nuevo.699ba88f2e226917",
+   "nombre": "11 - Repretel",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0n2/index.m3u8",
+   "logo": "logos/lista2/texto-11-repretel.png"
+  },
+  {
+   "tvg_id": "Nuevo.ab842640f283f670",
+   "nombre": "13-Sinart",
+   "grupo": "Nuevas",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a0bf/index.m3u8",
+   "logo": "logos/lista2/texto-13-sinart.png"
+  },
+  {
+   "tvg_id": "Nuevo.f1095530d7a3fff1",
+   "nombre": "20:2000-Concepcion-CAM1",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a07q/index.m3u8",
+   "logo": "logos/lista2/texto-concepcion-camara-1.png"
+  },
+  {
+   "tvg_id": "Nuevo.b420508552b5a9d0",
+   "nombre": "24 HORAS",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/a01a/index.m3u8",
+   "logo": "logos/24-horas.svg"
+  },
+  {
+   "tvg_id": "Nuevo.29a25865aaf234ce",
+   "nombre": "4 - Repretel",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nu/index.m3u8",
+   "logo": "logos/lista2/texto-4-repretel.png"
+  },
+  {
+   "tvg_id": "Nuevo.6dbb270e295484ee",
+   "nombre": "6 - Repretel",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0n0/index.m3u8",
+   "logo": "logos/lista2/texto-6-repretel.png"
+  },
+  {
+   "tvg_id": "Nuevo.63daa8d3f4a94b36",
+   "nombre": "@DIG - RANCHENATO HD",
+   "grupo": "Nuevas",
+   "host": "181.78.14.26:4000",
+   "url": "http://181.78.14.26:4000/play/a06y/index.m3u8",
+   "logo": "logos/lista2/texto-dig-ranchenato-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.5ba47dd973bff4e5",
+   "nombre": "@DIG - TELEANTIOQUIA SD",
+   "grupo": "Nuevas",
+   "host": "181.78.14.26:4000",
+   "url": "http://181.78.14.26:4000/play/a01y/index.m3u8",
+   "logo": "logos/lista2/texto-dig-teleantioquia-sd.png"
+  },
+  {
+   "tvg_id": "Nuevo.c0e168d5dcecad81",
+   "nombre": "A&E",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dg/index.m3u8",
+   "logo": "logos/lista2/07340b26a7f7.png"
+  },
+  {
+   "tvg_id": "Nuevo.e2e580be358859bf",
+   "nombre": "A&E",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0o0/index.m3u8",
+   "logo": "logos/lista2/07340b26a7f7.png"
+  },
+  {
+   "tvg_id": "Nuevo.8c06011355008267",
+   "nombre": "A&E (PRINCIPAL)",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0k0/index.m3u8",
+   "logo": "logos/lista2/07340b26a7f7.png"
+  },
+  {
+   "tvg_id": "Nuevo.a4eec97691d1a61e",
+   "nombre": "A&E HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dz/index.m3u8",
+   "logo": "logos/lista2/07340b26a7f7.png"
+  },
+  {
+   "tvg_id": "Nuevo.f0baf1e175d5dea2",
+   "nombre": "A&E HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0mb/index.m3u8",
+   "logo": "logos/lista2/07340b26a7f7.png"
+  },
+  {
+   "tvg_id": "Nuevo.e37314ed698e6494",
+   "nombre": "A&E OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a08d/index.m3u8",
+   "logo": "logos/lista2/07340b26a7f7.png"
+  },
+  {
+   "tvg_id": "Nuevo.16a207d696a9b54c",
+   "nombre": "A+ GT",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00k/index.m3u8",
+   "logo": "logos/lista2/texto-a-gt.png"
+  },
+  {
+   "tvg_id": "Nuevo.30ec6696bf338175",
+   "nombre": "Adult Swim",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0tc/index.m3u8",
+   "logo": "logos/lista2/5054e465a674.png"
+  },
+  {
+   "tvg_id": "Nuevo.23022c39d465c031",
+   "nombre": "Adult swim HD-AR",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0as/index.m3u8",
+   "logo": "logos/lista2/5054e465a674.png"
+  },
+  {
+   "tvg_id": "Nuevo.f48ce68925247769",
+   "nombre": "AE",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0al/index.m3u8",
+   "logo": "logos/lista2/07340b26a7f7.png"
+  },
+  {
+   "tvg_id": "Nuevo.26b5ae4371a7c2a9",
+   "nombre": "AE",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ct/index.m3u8",
+   "logo": "logos/lista2/07340b26a7f7.png"
+  },
+  {
+   "tvg_id": "Nuevo.5b9989ab8f390ad4",
+   "nombre": "AMC",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00p/index.m3u8",
+   "logo": "logos/amc-blanco.png"
+  },
+  {
+   "tvg_id": "Nuevo.d6ff96beb2a98219",
+   "nombre": "AMC",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lw/index.m3u8",
+   "logo": "logos/amc-blanco.png"
+  },
+  {
+   "tvg_id": "Nuevo.eb8ba80d03d08d50",
+   "nombre": "AMC HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0mc/index.m3u8",
+   "logo": "logos/amc-blanco.png"
+  },
+  {
+   "tvg_id": "Nuevo.daac01458932cb72",
+   "nombre": "AMC Series",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0qv/index.m3u8",
+   "logo": "logos/lista2/texto-amc-series.png"
+  },
+  {
+   "tvg_id": "Nuevo.b8fb036d7edca3b9",
+   "nombre": "AMC Series",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0eb/index.m3u8",
+   "logo": "logos/lista2/texto-amc-series.png"
+  },
+  {
+   "tvg_id": "Nuevo.b8a7111daa321f95",
+   "nombre": "America TV",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0d5/index.m3u8",
+   "logo": "logos/lista2/texto-america-tv.png"
+  },
+  {
+   "tvg_id": "Nuevo.a41b34424b26735d",
+   "nombre": "America TV HD",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0qg/index.m3u8",
+   "logo": "logos/lista2/texto-america-tv-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.ab048b8b5851dc89",
+   "nombre": "America TV HD-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a03c/index.m3u8",
+   "logo": "logos/lista2/texto-america-tv-hd-ok.png"
+  },
+  {
+   "tvg_id": "Nuevo.68a116d9ec1c8717",
+   "nombre": "ANIMAL PLANET",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0by/index.m3u8",
+   "logo": "logos/lista2/13eaac796ca0.png"
+  },
+  {
+   "tvg_id": "Nuevo.fcb2266bc3528caa",
+   "nombre": "Animal Planet",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0o3/index.m3u8",
+   "logo": "logos/lista2/13eaac796ca0.png"
+  },
+  {
+   "tvg_id": "Nuevo.5b16ffdcd0cf6cd4",
+   "nombre": "Animal Planet HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0m8/index.m3u8",
+   "logo": "logos/lista2/13eaac796ca0.png"
+  },
+  {
+   "tvg_id": "Nuevo.19d4355280f24fe9",
+   "nombre": "Animal Planet-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a081/index.m3u8",
+   "logo": "logos/lista2/13eaac796ca0.png"
+  },
+  {
+   "tvg_id": "Nuevo.43e65cc51c858578",
+   "nombre": "Antena 3",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0ec/index.m3u8",
+   "logo": "logos/lista2/daf214d0500d.png"
+  },
+  {
+   "tvg_id": "Nuevo.34ed23de80d487a3",
+   "nombre": "Antena 7- RD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0rn/index.m3u8",
+   "logo": "logos/lista2/texto-antena-7-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.0a419c62936a35b3",
+   "nombre": "ATB HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a003/index.m3u8",
+   "logo": "logos/lista2/iptv-atb-bo.png"
+  },
+  {
+   "tvg_id": "Nuevo.7972a227b4a2c6f8",
+   "nombre": "Atres Series",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0ei/index.m3u8",
+   "logo": "logos/lista2/518b2b30a9e6.png"
+  },
+  {
+   "tvg_id": "Nuevo.608294db58360a7f",
+   "nombre": "ATV SUR HD",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a05n/index.m3u8",
+   "logo": "logos/lista2/texto-atv-sur-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.dbc7199ccb0ea4fa",
+   "nombre": "AXN",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0am/index.m3u8",
+   "logo": "logos/lista2/fbba45e116d6.png"
+  },
+  {
+   "tvg_id": "Nuevo.c7ba13fa7a157a5a",
+   "nombre": "AXN",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lu/index.m3u8",
+   "logo": "logos/lista2/fbba45e116d6.png"
+  },
+  {
+   "tvg_id": "Nuevo.93be1d82225a36b2",
+   "nombre": "AXN",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pn/index.m3u8",
+   "logo": "logos/lista2/fbba45e116d6.png"
+  },
+  {
+   "tvg_id": "Nuevo.46f5997062a7a923",
+   "nombre": "AXN (PRINCIPAL)",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0k1/index.m3u8",
+   "logo": "logos/lista2/fbba45e116d6.png"
+  },
+  {
+   "tvg_id": "Nuevo.e624001efc93a0a1",
+   "nombre": "AXN HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dw/index.m3u8",
+   "logo": "logos/lista2/fbba45e116d6.png"
+  },
+  {
+   "tvg_id": "Nuevo.0035a5ea801432c2",
+   "nombre": "AXN HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0uk/index.m3u8",
+   "logo": "logos/lista2/fbba45e116d6.png"
+  },
+  {
+   "tvg_id": "Nuevo.99a80d1ae7f730d7",
+   "nombre": "AXN-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0df/index.m3u8",
+   "logo": "logos/lista2/fbba45e116d6.png"
+  },
+  {
+   "tvg_id": "Nuevo.db3eed1b29588774",
+   "nombre": "AZ Cinema",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/ca132/index.m3u8",
+   "logo": "logos/lista2/texto-az-cinema.png"
+  },
+  {
+   "tvg_id": "Nuevo.a0ad55a423531e09",
+   "nombre": "AZ click HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0mi/index.m3u8",
+   "logo": "logos/catalogue/azclic-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.06c323edbe4186ee",
+   "nombre": "AZ click HD",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00j/index.m3u8",
+   "logo": "logos/catalogue/azclic-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.674fab2641bf10ea",
+   "nombre": "Azcorazon",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ll/index.m3u8",
+   "logo": "logos/catalogue/azcorazon-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.9b94b3bb38104895",
+   "nombre": "Azmundo",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nw/index.m3u8",
+   "logo": "logos/catalogue/azmundo-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.e94cd2be7f4deb8a",
+   "nombre": "Baby First",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0n3/index.m3u8",
+   "logo": "logos/catalogue/babyfirst-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.3b150b2558e4b377",
+   "nombre": "Baby TV",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00d/index.m3u8",
+   "logo": "logos/catalogue/babytv-uk.png"
+  },
+  {
+   "tvg_id": "Nuevo.2ba57fb996b8369d",
+   "nombre": "Baby TV",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0e9/index.m3u8",
+   "logo": "logos/catalogue/babytv-uk.png"
+  },
+  {
+   "tvg_id": "Nuevo.679ff245731e08d0",
+   "nombre": "BABY TV NUEVO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0kt/index.m3u8",
+   "logo": "logos/catalogue/babytv-uk.png"
+  },
+  {
+   "tvg_id": "Nuevo.cb8121c3fc29a79f",
+   "nombre": "BANDAMAX",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0g9/index.m3u8",
+   "logo": "logos/lista2/texto-bandamax.png"
+  },
+  {
+   "tvg_id": "Nuevo.f08406351ef20055",
+   "nombre": "BBC News",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0rw/index.m3u8",
+   "logo": "logos/bbc-news-earth-style.svg"
+  },
+  {
+   "tvg_id": "Nuevo.070cf37b4038509a",
+   "nombre": "BBC World",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ly/index.m3u8",
+   "logo": "logos/catalogue/bbcnews-uk.png"
+  },
+  {
+   "tvg_id": "Nuevo.3ab5f3ed7148ea18",
+   "nombre": "BITME",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ga/index.m3u8",
+   "logo": "logos/lista2/bitme.png"
+  },
+  {
+   "tvg_id": "Nuevo.5d5e1debe9987ac8",
+   "nombre": "Bolivia Tv HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0e4/index.m3u8",
+   "logo": "logos/lista2/texto-bolivia-tv-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.eae1e2d457ab8d4f",
+   "nombre": "Bolivision HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0e8/index.m3u8",
+   "logo": "logos/lista2/texto-bolivision-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.cbcbcb89551cfbac",
+   "nombre": "CABLE NOTICIAS",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0e8/index.m3u8",
+   "logo": "logos/lista2/texto-cable-noticias.png"
+  },
+  {
+   "tvg_id": "Nuevo.0103d2f41091daf1",
+   "nombre": "CABLE NOTICIAS",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0g3/index.m3u8",
+   "logo": "logos/lista2/texto-cable-noticias.png"
+  },
+  {
+   "tvg_id": "Nuevo.5b18ba8555495446",
+   "nombre": "CABLE SUR",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a05x/index.m3u8",
+   "logo": "logos/lista2/texto-cable-sur.png"
+  },
+  {
+   "tvg_id": "Nuevo.645a0225e9aec2c9",
+   "nombre": "Cadena A HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0e9/index.m3u8",
+   "logo": "logos/lista2/texto-cadena-a-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.9f46d24061eaf952",
+   "nombre": "Canal 10 - ESA",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00r/index.m3u8",
+   "logo": "logos/lista2/texto-canal-10-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.ed1c15d84c4d2294",
+   "nombre": "Canal 10 - ESA",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0eh/index.m3u8",
+   "logo": "logos/lista2/texto-canal-10-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.64bb3c9d273ffe02",
+   "nombre": "Canal 10 HD",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00q/index.m3u8",
+   "logo": "logos/lista2/texto-canal-10-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.f8a8d5a6acfc11af",
+   "nombre": "Canal 10 HD",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0e8/index.m3u8",
+   "logo": "logos/lista2/texto-canal-10-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.3645b476cedfa99f",
+   "nombre": "Canal 10 HD - ESA",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00s/index.m3u8",
+   "logo": "logos/lista2/texto-canal-10-hd-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.b1c20aa830672267",
+   "nombre": "Canal 10 HD - ESA",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0el/index.m3u8",
+   "logo": "logos/lista2/texto-canal-10-hd-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.95893cd46d314b43",
+   "nombre": "Canal 11 - GUA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0mz/index.m3u8",
+   "logo": "logos/lista2/texto-canal-11-gua.png"
+  },
+  {
+   "tvg_id": "Nuevo.79d12026535fbacb",
+   "nombre": "Canal 11 - HON",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0rl/index.m3u8",
+   "logo": "logos/lista2/texto-canal-11-hon.png"
+  },
+  {
+   "tvg_id": "Nuevo.a0726b65a562adb2",
+   "nombre": "CANAL 11 HONDURAS",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/a01d/index.m3u8",
+   "logo": "logos/lista2/texto-canal-11-honduras.png"
+  },
+  {
+   "tvg_id": "Nuevo.6fda690564f136f4",
+   "nombre": "CANAL 118 MUSICA RADIO EN LINEA",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a083/index.m3u8",
+   "logo": "logos/lista2/texto-musica-radio-en-linea.png"
+  },
+  {
+   "tvg_id": "Nuevo.38271d0d7ad95003",
+   "nombre": "CANAL 12 (TELEVISION CHICHICASTECA)",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a06t/index.m3u8",
+   "logo": "logos/lista2/texto-canal-12-chichicasteca.png"
+  },
+  {
+   "tvg_id": "Nuevo.54f081b7ee0deafa",
+   "nombre": "Canal 12 - ESA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0s2/index.m3u8",
+   "logo": "logos/lista2/texto-canal-12-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.f8ddd0b9a006b215",
+   "nombre": "CANAL 13 - NI",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0sa/index.m3u8",
+   "logo": "logos/lista2/texto-canal-13-ni.png"
+  },
+  {
+   "tvg_id": "Nuevo.d38dd885a9a49d21",
+   "nombre": "Canal 13-GUA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0my/index.m3u8",
+   "logo": "logos/lista2/texto-canal-13-gua.png"
+  },
+  {
+   "tvg_id": "Nuevo.b5ed2ecd2ed03589",
+   "nombre": "Canal 14 - NIC",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0s5/index.m3u8",
+   "logo": "logos/lista2/texto-canal-14-nic.png"
+  },
+  {
+   "tvg_id": "Nuevo.6107fdba784740d8",
+   "nombre": "Canal 19 ESA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0sg/index.m3u8",
+   "logo": "logos/lista2/texto-canal-19-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.4e17490debc87c61",
+   "nombre": "Canal 2 - ESA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0sm/index.m3u8",
+   "logo": "logos/lista2/texto-canal-2-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.98420dc4c4f8023d",
+   "nombre": "Canal 2 - NIC",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0so/index.m3u8",
+   "logo": "logos/lista2/texto-canal-2-nic.png"
+  },
+  {
+   "tvg_id": "Nuevo.a8c089abae156d61",
+   "nombre": "Canal 21 - ESA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0tw/index.m3u8",
+   "logo": "logos/lista2/texto-canal-21-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.9b46b228c476f180",
+   "nombre": "CANAL 27 (TELEVISION CHICHICASTECA)",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a029/index.m3u8",
+   "logo": "logos/lista2/texto-canal-27-chichicasteca.png"
+  },
+  {
+   "tvg_id": "Nuevo.dab9f405017ccc4f",
+   "nombre": "Canal 3 - GUA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nt/index.m3u8",
+   "logo": "logos/catalogue/canal3-gt.png"
+  },
+  {
+   "tvg_id": "Nuevo.68cbab61718a39d3",
+   "nombre": "Canal 3 Telesistemas HND",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ty/index.m3u8",
+   "logo": "logos/lista2/texto-canal-3-telesistemas-hnd.png"
+  },
+  {
+   "tvg_id": "Nuevo.d84a9ba660e39403",
+   "nombre": "CANAL 39 (TELEVISION CHICHICASTECA)",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a077/index.m3u8",
+   "logo": "logos/lista2/texto-canal-39-chichicasteca.png"
+  },
+  {
+   "tvg_id": "Nuevo.21a85662840233fe",
+   "nombre": "Canal 4 - ESA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0sl/index.m3u8",
+   "logo": "logos/lista2/texto-canal-4-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.a1d137ff88242cb2",
+   "nombre": "Canal 4 HD ESA",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0em/index.m3u8",
+   "logo": "logos/lista2/texto-canal-4-hd-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.451014360b1be257",
+   "nombre": "Canal 5 - HON",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0sn/index.m3u8",
+   "logo": "logos/lista2/texto-canal-5-hon.png"
+  },
+  {
+   "tvg_id": "Nuevo.8c590084786a3c05",
+   "nombre": "Canal 5 El Lider",
+   "grupo": "Nuevas",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a0b7/index.m3u8",
+   "logo": "logos/lista2/iptv-canal5ellider-hn.png"
+  },
+  {
+   "tvg_id": "Nuevo.ef601494be1def27",
+   "nombre": "CANAL 57 (TELEVISION CHICHICASTECA)",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a08i/index.m3u8",
+   "logo": "logos/lista2/texto-canal-57-chichicasteca.png"
+  },
+  {
+   "tvg_id": "Nuevo.22871dee21324d09",
+   "nombre": "CANAL 6 (TELEVISION CHICHICASTECA)",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a06s/index.m3u8",
+   "logo": "logos/lista2/texto-canal-6-chichicasteca.png"
+  },
+  {
+   "tvg_id": "Nuevo.10464636be9dd57a",
+   "nombre": "Canal 6 - ESA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0s1/index.m3u8",
+   "logo": "logos/lista2/texto-canal-6-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.09e60fe9799fed1b",
+   "nombre": "Canal 6 - NI",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0s9/index.m3u8",
+   "logo": "logos/lista2/texto-canal-6-ni.png"
+  },
+  {
+   "tvg_id": "Nuevo.d9d05539f236ada9",
+   "nombre": "CANAL 60 RUDDY VISION 12 QUICHE",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a060/index.m3u8",
+   "logo": "logos/lista2/texto-ruddy-vision-12-quiche.png"
+  },
+  {
+   "tvg_id": "Nuevo.9ea166f877062bda",
+   "nombre": "Canal 7 - GUA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ns/index.m3u8",
+   "logo": "logos/catalogue/canal7-gt.png"
+  },
+  {
+   "tvg_id": "Nuevo.451bb1b68a001071",
+   "nombre": "Canal 7 HD CR",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ry/index.m3u8",
+   "logo": "logos/lista2/texto-canal-7-hd-cr.png"
+  },
+  {
+   "tvg_id": "Nuevo.7e66a3f1eeaa1b0b",
+   "nombre": "CANAL 76 AXN HD",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a09f/index.m3u8",
+   "logo": "logos/lista2/fbba45e116d6.png"
+  },
+  {
+   "tvg_id": "Nuevo.2cdb3ae2e7354d8b",
+   "nombre": "Canal 8 TNH HN",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0e7/index.m3u8",
+   "logo": "logos/lista2/texto-canal-8-tnh-hn.png"
+  },
+  {
+   "tvg_id": "Nuevo.47bca65da2e15666",
+   "nombre": "CANAL 87 (TELEVISION CHICHICASTECA)",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a085/index.m3u8",
+   "logo": "logos/lista2/texto-canal-87-chichicasteca.png"
+  },
+  {
+   "tvg_id": "Nuevo.a5335dd059e5ae10",
+   "nombre": "Canal Antigua - GUA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nq/index.m3u8",
+   "logo": "logos/catalogue/canalantigua-gt.png"
+  },
+  {
+   "tvg_id": "Nuevo.47045aa2828f1ed4",
+   "nombre": "Canal Azteca - GUA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nr/index.m3u8",
+   "logo": "logos/lista2/texto-canal-azteca-gua.png"
+  },
+  {
+   "tvg_id": "Nuevo.4f379419591df022",
+   "nombre": "Canal Claro",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lc/index.m3u8",
+   "logo": "logos/lista2/texto-canal-claro.png"
+  },
+  {
+   "tvg_id": "Nuevo.0a2ad738325642dc",
+   "nombre": "Canal Claro",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0ag/index.m3u8",
+   "logo": "logos/lista2/texto-canal-claro.png"
+  },
+  {
+   "tvg_id": "Nuevo.e98d1bab8e66c3ab",
+   "nombre": "Canal Claro HD",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0bk/index.m3u8",
+   "logo": "logos/lista2/texto-canal-claro-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.07def553445b0d93",
+   "nombre": "CANAL DE LAS ESTRELLAS",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0as/index.m3u8",
+   "logo": "logos/lista2/las-estrellas-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.ce396911c1c4c217",
+   "nombre": "Canal de las Estrellas Mexico",
+   "grupo": "Nuevas",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a0fr/index.m3u8",
+   "logo": "logos/lista2/las-estrellas-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.3a6dd8375701ece9",
+   "nombre": "Canal del Congreso",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ts/index.m3u8",
+   "logo": "logos/lista2/iptv-canalcongreso-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.4e6d4c7a98b19dda",
+   "nombre": "Canal VTV HND",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0tz/index.m3u8",
+   "logo": "logos/lista2/texto-canal-vtv-hnd.png"
+  },
+  {
+   "tvg_id": "Nuevo.0a5b2cf20a100477",
+   "nombre": "CANALESTRELLAS",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0cx/index.m3u8",
+   "logo": "logos/lista2/las-estrellas-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.12413d72899b8767",
+   "nombre": "CARACOL",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0b0/index.m3u8",
+   "logo": "logos/catalogue/caracoltv-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.c00e04a267a9588b",
+   "nombre": "CARACOL (PRINCIPAL)",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0jz/index.m3u8",
+   "logo": "logos/catalogue/caracoltv-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.c8fcd69749e25798",
+   "nombre": "Cartoon Network",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0le/index.m3u8",
+   "logo": "logos/lista2/c3389e519157.png"
+  },
+  {
+   "tvg_id": "Nuevo.9f70204f26cd538c",
+   "nombre": "Cartoon Network HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0ak/index.m3u8",
+   "logo": "logos/lista2/c3389e519157.png"
+  },
+  {
+   "tvg_id": "Nuevo.e1c9f885c79036e6",
+   "nombre": "Cartoon Network-AR",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0a9/index.m3u8",
+   "logo": "logos/lista2/c3389e519157.png"
+  },
+  {
+   "tvg_id": "Nuevo.c136ebe435c806d5",
+   "nombre": "Cartoon Network-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a080/index.m3u8",
+   "logo": "logos/lista2/c3389e519157.png"
+  },
+  {
+   "tvg_id": "Nuevo.c140d1e497a53c63",
+   "nombre": "Cartoonito",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lg/index.m3u8",
+   "logo": "logos/lista2/2d451f00ca7a.png"
+  },
+  {
+   "tvg_id": "Nuevo.d8d55feec65d016d",
+   "nombre": "Cartoonito",
+   "grupo": "Nuevas",
+   "host": "190.108.83.69:8000",
+   "url": "http://190.108.83.69:8000/play/a0d9/index.m3u8",
+   "logo": "logos/lista2/2d451f00ca7a.png"
+  },
+  {
+   "tvg_id": "Nuevo.6eed4ff49a7e536b",
+   "nombre": "CDN2- RD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0s7/index.m3u8",
+   "logo": "logos/lista2/texto-cdn2-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.dc7d31b518865593",
+   "nombre": "CDN37 - RD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ss/index.m3u8",
+   "logo": "logos/lista2/texto-cdn37-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.822e1df12bcf42ee",
+   "nombre": "CERTV",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0tp/index.m3u8",
+   "logo": "logos/lista2/texto-certv.png"
+  },
+  {
+   "tvg_id": "Nuevo.6cfcc00d3c2a4d23",
+   "nombre": "CHV Noticias",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0q5/index.m3u8",
+   "logo": "logos/chv-noticias.svg"
+  },
+  {
+   "tvg_id": "Nuevo.dd6a0665d9bc3c39",
+   "nombre": "CINE CANAL NUEVO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0kb/index.m3u8",
+   "logo": "logos/cinecanal-c-solo.png"
+  },
+  {
+   "tvg_id": "Nuevo.2d2c4f5af36b9711",
+   "nombre": "CINE FAMILIAR",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a09p/index.m3u8",
+   "logo": "logos/lista2/texto-cine-familiar.png"
+  },
+  {
+   "tvg_id": "Nuevo.656a56d3d463e1c1",
+   "nombre": "CINE HISPANO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a09n/index.m3u8",
+   "logo": "logos/lista2/texto-cine-hispano.png"
+  },
+  {
+   "tvg_id": "Nuevo.4c120dcfc150faef",
+   "nombre": "CINE INFANTIL",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a09o/index.m3u8",
+   "logo": "logos/lista2/texto-cine-infantil.png"
+  },
+  {
+   "tvg_id": "Nuevo.e9a1b97b6937c46b",
+   "nombre": "Cine Latino",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ue/index.m3u8",
+   "logo": "logos/catalogue/cinelatino-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.b3205209e4960581",
+   "nombre": "CINE MEXICANO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0e1/index.m3u8",
+   "logo": "logos/lista2/texto-cine-mexicano.png"
+  },
+  {
+   "tvg_id": "Nuevo.59eb57f1be61ff04",
+   "nombre": "CINE MEXICANO",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a05s/index.m3u8",
+   "logo": "logos/lista2/texto-cine-mexicano.png"
+  },
+  {
+   "tvg_id": "Nuevo.15594f514eaa08c3",
+   "nombre": "cinecanal",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0bz/index.m3u8",
+   "logo": "logos/cinecanal-c-solo.png"
+  },
+  {
+   "tvg_id": "Nuevo.eb7c5a6c4b828c50",
+   "nombre": "CineCanal",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0uh/index.m3u8",
+   "logo": "logos/cinecanal-c-solo.png"
+  },
+  {
+   "tvg_id": "Nuevo.25ebf326b8efdd65",
+   "nombre": "Cinecanal HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a094/index.m3u8",
+   "logo": "logos/cinecanal-c-solo.png"
+  },
+  {
+   "tvg_id": "Nuevo.df8565507833005b",
+   "nombre": "CINECANAL HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0od/index.m3u8",
+   "logo": "logos/cinecanal-c-solo.png"
+  },
+  {
+   "tvg_id": "Nuevo.a7d2731a911f81c2",
+   "nombre": "Cinecanal HD-AR-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0ap/index.m3u8",
+   "logo": "logos/cinecanal-c-solo.png"
+  },
+  {
+   "tvg_id": "Nuevo.b477dda826875dbd",
+   "nombre": "Cinecanal-AR",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a09z/index.m3u8",
+   "logo": "logos/cinecanal-c-solo.png"
+  },
+  {
+   "tvg_id": "Nuevo.85fdd890fd8f81ef",
+   "nombre": "CineMax",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0uf/index.m3u8",
+   "logo": "logos/catalogue/cinemaxlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.27a7a783da2e0b64",
+   "nombre": "Cinemax",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pl/index.m3u8",
+   "logo": "logos/catalogue/cinemaxlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.ec7703df8e79857d",
+   "nombre": "Cinemax-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0db/index.m3u8",
+   "logo": "logos/catalogue/cinemaxlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.4a16751a23127702",
+   "nombre": "Claro Cinema",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pv/index.m3u8",
+   "logo": "logos/lista2/texto-claro-cinema.png"
+  },
+  {
+   "tvg_id": "Nuevo.6dfe875200171c02",
+   "nombre": "Claro Sports 1 HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0qe/index.m3u8",
+   "logo": "logos/lista2/8efd4711e741.png"
+  },
+  {
+   "tvg_id": "Nuevo.e9239a68699eb69f",
+   "nombre": "Claro Sports 1 HD",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0bi/index.m3u8",
+   "logo": "logos/lista2/8efd4711e741.png"
+  },
+  {
+   "tvg_id": "Nuevo.1621dac0297db882",
+   "nombre": "Claro Sports 2 HD",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0bj/index.m3u8",
+   "logo": "logos/lista2/46a03ae4d5fa.png"
+  },
+  {
+   "tvg_id": "Nuevo.c489b0f538250729",
+   "nombre": "Claro Sports 3 HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0us/index.m3u8",
+   "logo": "logos/lista2/8efd4711e741.png"
+  },
+  {
+   "tvg_id": "Nuevo.e680f72bc969fde1",
+   "nombre": "CNBC",
+   "grupo": "Nuevas",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a0f4/index.m3u8",
+   "logo": "logos/lista2/cnbc-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.cf29b9e2b97a3220",
+   "nombre": "CNBC",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a0fd/index.m3u8",
+   "logo": "logos/lista2/cnbc-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.7689df7c177e6457",
+   "nombre": "CNN Chile",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a03p/index.m3u8",
+   "logo": "logos/catalogue/cnnchile-cl.png"
+  },
+  {
+   "tvg_id": "Nuevo.44abd6c35f41cc06",
+   "nombre": "CNN en Español",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0do/index.m3u8",
+   "logo": "logos/cnn.png"
+  },
+  {
+   "tvg_id": "Nuevo.77af808fb760afb6",
+   "nombre": "CNN Espanol",
+   "grupo": "Nuevas",
+   "host": "158.172.217.18:8000",
+   "url": "http://158.172.217.18:8000/play/a02c/index.m3u8",
+   "logo": "logos/lista2/b4c0a32ea39c.png"
+  },
+  {
+   "tvg_id": "Nuevo.4a16f9af037062cd",
+   "nombre": "CNN Espanol",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a0c8/index.m3u8",
+   "logo": "logos/lista2/b4c0a32ea39c.png"
+  },
+  {
+   "tvg_id": "Nuevo.18c7c384bf8e00f0",
+   "nombre": "CNN Internacional",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0ek/index.m3u8",
+   "logo": "logos/catalogue/cnninternational-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.3598653482b3442b",
+   "nombre": "CNNE",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lx/index.m3u8",
+   "logo": "logos/catalogue/cnnenespanol-us.svg"
+  },
+  {
+   "tvg_id": "Nuevo.f00a1da98c8fde11",
+   "nombre": "Color Vision 9 - RD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0sr/index.m3u8",
+   "logo": "logos/lista2/texto-color-vision-9-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.12869c3d3efb8fa5",
+   "nombre": "Comedy Central",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00f/index.m3u8",
+   "logo": "logos/comedy-central.png"
+  },
+  {
+   "tvg_id": "Nuevo.0f4d8e7cc3e769b5",
+   "nombre": "Comedy Central HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0on/index.m3u8",
+   "logo": "logos/comedy-central.png"
+  },
+  {
+   "tvg_id": "Nuevo.90f1ca0c700caa11",
+   "nombre": "comedycentral",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0c0/index.m3u8",
+   "logo": "logos/comedy-central.png"
+  },
+  {
+   "tvg_id": "Nuevo.a7b45a3d8702fc73",
+   "nombre": "Concert Channel",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ub/index.m3u8",
+   "logo": "logos/catalogue/concertchannel-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.01b1f36b4c6d0eb9",
+   "nombre": "CRISTOVISION",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0dr/index.m3u8",
+   "logo": "logos/lista2/iptv-cristovision-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.33248493757694d5",
+   "nombre": "DEPELICULA",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0au/index.m3u8",
+   "logo": "logos/lista2/de-pelicula-lam.png"
+  },
+  {
+   "tvg_id": "Nuevo.ee40d3b6ae4c7d18",
+   "nombre": "DHE",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0qb/index.m3u8",
+   "logo": "logos/lista2/dhe.png"
+  },
+  {
+   "tvg_id": "Nuevo.b67fc2422fe39186",
+   "nombre": "DHE HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a086/index.m3u8",
+   "logo": "logos/lista2/dhe.png"
+  },
+  {
+   "tvg_id": "Nuevo.3fe763952476572b",
+   "nombre": "DHE HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0mh/index.m3u8",
+   "logo": "logos/lista2/dhe.png"
+  },
+  {
+   "tvg_id": "Nuevo.4c1521ac8cb45fa3",
+   "nombre": "DHE HD-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a024/index.m3u8",
+   "logo": "logos/lista2/dhe.png"
+  },
+  {
+   "tvg_id": "Nuevo.be9e57ba19a2146f",
+   "nombre": "Digital 15 - RD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0s6/index.m3u8",
+   "logo": "logos/lista2/texto-digital-15-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.7ddda5a90639ff2d",
+   "nombre": "DISCOVERY CHANNEL",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0c4/index.m3u8",
+   "logo": "logos/lista2/85d1bdbc581b.png"
+  },
+  {
+   "tvg_id": "Nuevo.dea3f301eed68a5d",
+   "nombre": "Discovery Channel",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0o2/index.m3u8",
+   "logo": "logos/lista2/85d1bdbc581b.png"
+  },
+  {
+   "tvg_id": "Nuevo.7c807929de259ee2",
+   "nombre": "Discovery Channel-AR",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0ag/index.m3u8",
+   "logo": "logos/lista2/85d1bdbc581b.png"
+  },
+  {
+   "tvg_id": "Nuevo.5a551ce3f468f94b",
+   "nombre": "Discovery H&H",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00t/index.m3u8",
+   "logo": "logos/catalogue/discoveryhomehealthlatinamerica-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.5369e76a52f1ec57",
+   "nombre": "Discovery H&H",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0rs/index.m3u8",
+   "logo": "logos/catalogue/discoveryhomehealthlatinamerica-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.844cebcc4635bbf9",
+   "nombre": "Discovery H&H HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0au/index.m3u8",
+   "logo": "logos/catalogue/discoveryhomehealthlatinamerica-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.d264baa14d3c865b",
+   "nombre": "Discovery H&H HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a071/index.m3u8",
+   "logo": "logos/catalogue/discoveryhomehealthlatinamerica-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.02ed6a3436ae3836",
+   "nombre": "Discovery HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a09a/index.m3u8",
+   "logo": "logos/lista2/85d1bdbc581b.png"
+  },
+  {
+   "tvg_id": "Nuevo.ccb18fedf258b084",
+   "nombre": "Discovery HD-AR-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0av/index.m3u8",
+   "logo": "logos/lista2/85d1bdbc581b.png"
+  },
+  {
+   "tvg_id": "Nuevo.b1b11c003f4c4375",
+   "nombre": "Discovery Home & Health",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0u5/index.m3u8",
+   "logo": "logos/lista2/6b09d2171545.png"
+  },
+  {
+   "tvg_id": "Nuevo.7ce19227224d3e85",
+   "nombre": "DISCOVERY ID",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0c5/index.m3u8",
+   "logo": "logos/catalogue/investigationdiscoverylatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.0171dd6dee8a44bb",
+   "nombre": "Discovery Kids",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0u0/index.m3u8",
+   "logo": "logos/catalogue/discoverykidslatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.c8faf6a49b3e3080",
+   "nombre": "Discovery Kids",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a0ac/index.m3u8",
+   "logo": "logos/catalogue/discoverykidslatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.a9bf8841a820ff5e",
+   "nombre": "Discovery Kids HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a070/index.m3u8",
+   "logo": "logos/catalogue/discoverykidslatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.c45fee5987d8c05d",
+   "nombre": "Discovery Kids HD",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0ep/index.m3u8",
+   "logo": "logos/catalogue/discoverykidslatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.ebe13be943014123",
+   "nombre": "Discovery Kids-AR",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0aa/index.m3u8",
+   "logo": "logos/catalogue/discoverykidslatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.19ce78ade1eefdd9",
+   "nombre": "Discovery Science",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00j/index.m3u8",
+   "logo": "logos/lista2/ab599ffecb92.png"
+  },
+  {
+   "tvg_id": "Nuevo.a346a61fe0b88d49",
+   "nombre": "Discovery Science",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0ef/index.m3u8",
+   "logo": "logos/lista2/ab599ffecb92.png"
+  },
+  {
+   "tvg_id": "Nuevo.f05cee49a532b629",
+   "nombre": "Discovery Turbo",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00k/index.m3u8",
+   "logo": "logos/lista2/58c7e3697649.png"
+  },
+  {
+   "tvg_id": "Nuevo.113b011280ecc6bc",
+   "nombre": "Discovery Turbo",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0u4/index.m3u8",
+   "logo": "logos/lista2/58c7e3697649.png"
+  },
+  {
+   "tvg_id": "Nuevo.e904e71f5c3ec13d",
+   "nombre": "Discovery Turbo",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0px/index.m3u8",
+   "logo": "logos/lista2/58c7e3697649.png"
+  },
+  {
+   "tvg_id": "Nuevo.b64431ca6accb75e",
+   "nombre": "Discoveryhh",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0c2/index.m3u8",
+   "logo": "logos/catalogue/discoveryhomehealthlatinamerica-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.22c577c78a89b63c",
+   "nombre": "Discoverykids",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0c3/index.m3u8",
+   "logo": "logos/catalogue/discoverykidslatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.e0cf951086898356",
+   "nombre": "Disney",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0u2/index.m3u8",
+   "logo": "logos/catalogue/disneychannellatinamerica-ar.svg"
+  },
+  {
+   "tvg_id": "Nuevo.3bd9a6b4e3706130",
+   "nombre": "Disney Channel - OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00c/index.m3u8",
+   "logo": "logos/catalogue/disneychannellatinamerica-ar.svg"
+  },
+  {
+   "tvg_id": "Nuevo.fcb8cad256cfc5dd",
+   "nombre": "Disney JR",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lh/index.m3u8",
+   "logo": "logos/catalogue/disneyjrlatinamerica-ar.svg"
+  },
+  {
+   "tvg_id": "Nuevo.e78361873d8f19ba",
+   "nombre": "Disney JR",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00f/index.m3u8",
+   "logo": "logos/catalogue/disneyjrlatinamerica-ar.svg"
+  },
+  {
+   "tvg_id": "Nuevo.a9035a14b4763118",
+   "nombre": "Disney Junior",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dh/index.m3u8",
+   "logo": "logos/catalogue/disneyjrlatinamerica-ar.svg"
+  },
+  {
+   "tvg_id": "Nuevo.8bb293abc88ea85f",
+   "nombre": "DISTRITO COMEDIA",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0g8/index.m3u8",
+   "logo": "logos/distrito-comedia.png"
+  },
+  {
+   "tvg_id": "Nuevo.cd906498353b1022",
+   "nombre": "DTV",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0ea/index.m3u8",
+   "logo": "logos/lista2/texto-dtv.png"
+  },
+  {
+   "tvg_id": "Nuevo.777ec6510e63ed53",
+   "nombre": "E!",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nz/index.m3u8",
+   "logo": "logos/e-entertainment.png"
+  },
+  {
+   "tvg_id": "Nuevo.41c5b1c33939e6b0",
+   "nombre": "E! Entertainment",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dk/index.m3u8",
+   "logo": "logos/e-entertainment.png"
+  },
+  {
+   "tvg_id": "Nuevo.a2a60b7fc435f39f",
+   "nombre": "E! Entertairment HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0m9/index.m3u8",
+   "logo": "logos/catalogue/elatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.c467f89bb84c84da",
+   "nombre": "EDGE (PRINCIPAL)",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0k2/index.m3u8",
+   "logo": "logos/catalogue/goldenedge-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.70042d13ff046b27",
+   "nombre": "EL CONGRESO",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a0di/index.m3u8",
+   "logo": "logos/lista2/texto-el-congreso.png"
+  },
+  {
+   "tvg_id": "Nuevo.178220b62b348217",
+   "nombre": "El Gourmet",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0n8/index.m3u8",
+   "logo": "logos/catalogue/elgourmet-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.e87ce4a0ee804b81",
+   "nombre": "El Gourmet HD",
+   "grupo": "Nuevas",
+   "host": "190.108.83.69:8000",
+   "url": "http://190.108.83.69:8000/play/a030/index.m3u8",
+   "logo": "logos/catalogue/elgourmet-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.079a46b0602b05a5",
+   "nombre": "El Gourmet OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a084/index.m3u8",
+   "logo": "logos/catalogue/elgourmet-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.2629f85f62d9fb31",
+   "nombre": "El Gourmet-AR",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0ac/index.m3u8",
+   "logo": "logos/catalogue/elgourmet-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.8f5dbe082036df59",
+   "nombre": "ELIM TV - ESA",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00l/index.m3u8",
+   "logo": "logos/lista2/texto-elim-tv-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.c49c67417a645320",
+   "nombre": "Encuentro",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00n/index.m3u8",
+   "logo": "logos/lista2/texto-encuentro.png"
+  },
+  {
+   "tvg_id": "Nuevo.90611f1515f6d612",
+   "nombre": "ENLACE",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0dq/index.m3u8",
+   "logo": "logos/catalogue/enlace-cr.png"
+  },
+  {
+   "tvg_id": "Nuevo.e7587f8e29b3777c",
+   "nombre": "Esne",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0py/index.m3u8",
+   "logo": "logos/lista2/texto-esne.png"
+  },
+  {
+   "tvg_id": "Nuevo.7ce11c5b21126944",
+   "nombre": "ESPN",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0d8/index.m3u8",
+   "logo": "logos/espn.png"
+  },
+  {
+   "tvg_id": "Nuevo.42aab3f9ddc6d0f9",
+   "nombre": "ESPN",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0o6/index.m3u8",
+   "logo": "logos/espn.png"
+  },
+  {
+   "tvg_id": "Nuevo.6e35d78805a2d7a2",
+   "nombre": "ESPN",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/ca385/index.m3u8",
+   "logo": "logos/espn.png"
+  },
+  {
+   "tvg_id": "Nuevo.ada7784c55317338",
+   "nombre": "ESPN 1>TLVVD",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0rd/index.m3u8",
+   "logo": "logos/espn.png"
+  },
+  {
+   "tvg_id": "Nuevo.1e2aeb1a64e2f99a",
+   "nombre": "ESPN 2",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0d7/index.m3u8",
+   "logo": "logos/espn-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.e9349c819c808208",
+   "nombre": "ESPN 2",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0b2/index.m3u8",
+   "logo": "logos/espn-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.619295cbaadcef26",
+   "nombre": "ESPN 2",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0o7/index.m3u8",
+   "logo": "logos/espn-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.000c1c9bb33c38e7",
+   "nombre": "ESPN 2",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/ca386/index.m3u8",
+   "logo": "logos/espn-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.a18ff94e6c47b7f2",
+   "nombre": "ESPN 2",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0qy/index.m3u8",
+   "logo": "logos/espn-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.0a2beecf9e45f28e",
+   "nombre": "ESPN 2 HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a08z/index.m3u8",
+   "logo": "logos/espn-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.b794817ae0241e1c",
+   "nombre": "ESPN 2 HD-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dq/index.m3u8",
+   "logo": "logos/espn-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.0132ebccd2ed615e",
+   "nombre": "ESPN 2 NUEVO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ka/index.m3u8",
+   "logo": "logos/espn-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.a651f4d870d7eaa4",
+   "nombre": "ESPN 3",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0d9/index.m3u8",
+   "logo": "logos/espn-3.png"
+  },
+  {
+   "tvg_id": "Nuevo.f6614b41045897df",
+   "nombre": "ESPN 3",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0b3/index.m3u8",
+   "logo": "logos/espn-3.png"
+  },
+  {
+   "tvg_id": "Nuevo.2df26559a669cbff",
+   "nombre": "ESPN 3",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nb/index.m3u8",
+   "logo": "logos/espn-3.png"
+  },
+  {
+   "tvg_id": "Nuevo.249af18605cff859",
+   "nombre": "ESPN 3",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0tf/index.m3u8",
+   "logo": "logos/espn-3.png"
+  },
+  {
+   "tvg_id": "Nuevo.d6233fd95453dbb9",
+   "nombre": "ESPN 3",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/ca387/index.m3u8",
+   "logo": "logos/espn-3.png"
+  },
+  {
+   "tvg_id": "Nuevo.2d7b4eef2b94aa11",
+   "nombre": "ESPN 3",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pz/index.m3u8",
+   "logo": "logos/espn-3.png"
+  },
+  {
+   "tvg_id": "Nuevo.16b980d1039bfb77",
+   "nombre": "ESPN 3 HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a07f/index.m3u8",
+   "logo": "logos/espn-3.png"
+  },
+  {
+   "tvg_id": "Nuevo.675c5e67ebd1b7c1",
+   "nombre": "ESPN 3 HD-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0ds/index.m3u8",
+   "logo": "logos/espn-3.png"
+  },
+  {
+   "tvg_id": "Nuevo.b3d1cbc28473d8e1",
+   "nombre": "ESPN 3 NUEVO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ke/index.m3u8",
+   "logo": "logos/espn-3.png"
+  },
+  {
+   "tvg_id": "Nuevo.06abba81bc08541d",
+   "nombre": "ESPN 4",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0do/index.m3u8",
+   "logo": "logos/espn-4.png"
+  },
+  {
+   "tvg_id": "Nuevo.d65993bc5cca74c7",
+   "nombre": "ESPN 4",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0tg/index.m3u8",
+   "logo": "logos/espn-4.png"
+  },
+  {
+   "tvg_id": "Nuevo.7090e662597ba19e",
+   "nombre": "ESPN 4",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/ca388/index.m3u8",
+   "logo": "logos/espn-4.png"
+  },
+  {
+   "tvg_id": "Nuevo.8d018ed794cb9fa3",
+   "nombre": "ESPN 4 HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ti/index.m3u8",
+   "logo": "logos/espn-4.png"
+  },
+  {
+   "tvg_id": "Nuevo.3a914e33527da79d",
+   "nombre": "ESPN 4 HD-AR-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0am/index.m3u8",
+   "logo": "logos/espn-4.png"
+  },
+  {
+   "tvg_id": "Nuevo.40c69feb3d4af944",
+   "nombre": "ESPN 4 NUEVO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0kf/index.m3u8",
+   "logo": "logos/espn-4.png"
+  },
+  {
+   "tvg_id": "Nuevo.e659c9b8d79c9d30",
+   "nombre": "ESPN 4HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a09b/index.m3u8",
+   "logo": "logos/espn-4.png"
+  },
+  {
+   "tvg_id": "Nuevo.19a82c7ca5732eaa",
+   "nombre": "ESPN 5",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0u9/index.m3u8",
+   "logo": "logos/espn-5.png"
+  },
+  {
+   "tvg_id": "Nuevo.a0ebce8c34cb0de6",
+   "nombre": "ESPN 5",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/ca389/index.m3u8",
+   "logo": "logos/espn-5.png"
+  },
+  {
+   "tvg_id": "Nuevo.1461f0868a75173e",
+   "nombre": "ESPN 5 HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0um/index.m3u8",
+   "logo": "logos/espn-5.png"
+  },
+  {
+   "tvg_id": "Nuevo.1f7ca5066e3a2a99",
+   "nombre": "ESPN 5 HD",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0qa/index.m3u8",
+   "logo": "logos/espn-5.png"
+  },
+  {
+   "tvg_id": "Nuevo.79510f31cb620ede",
+   "nombre": "ESPN 5 NUEVO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0kg/index.m3u8",
+   "logo": "logos/espn-5.png"
+  },
+  {
+   "tvg_id": "Nuevo.10f7f5cd934a8d1c",
+   "nombre": "ESPN 5HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a08n/index.m3u8",
+   "logo": "logos/espn-5.png"
+  },
+  {
+   "tvg_id": "Nuevo.9732a4dbab0f094e",
+   "nombre": "ESPN 6",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0th/index.m3u8",
+   "logo": "logos/espn-6.png"
+  },
+  {
+   "tvg_id": "Nuevo.2a0ae9c6cb5a3b01",
+   "nombre": "ESPN 6",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/ca390/index.m3u8",
+   "logo": "logos/espn-6.png"
+  },
+  {
+   "tvg_id": "Nuevo.cf3e6f50a3639e98",
+   "nombre": "ESPN 6 NUEVO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0kh/index.m3u8",
+   "logo": "logos/espn-6.png"
+  },
+  {
+   "tvg_id": "Nuevo.bb0f26e712274585",
+   "nombre": "ESPN 6HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a07g/index.m3u8",
+   "logo": "logos/espn-6.png"
+  },
+  {
+   "tvg_id": "Nuevo.cea3edab4f120638",
+   "nombre": "ESPN 7",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0qp/index.m3u8",
+   "logo": "logos/espn-7.png"
+  },
+  {
+   "tvg_id": "Nuevo.cd521964e0fe9116",
+   "nombre": "ESPN 7 NUEVO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ki/index.m3u8",
+   "logo": "logos/espn-7.png"
+  },
+  {
+   "tvg_id": "Nuevo.dd11c315f0e272ad",
+   "nombre": "ESPN HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a08y/index.m3u8",
+   "logo": "logos/espn.png"
+  },
+  {
+   "tvg_id": "Nuevo.524dbf6680b4a23a",
+   "nombre": "ESPN HD-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dr/index.m3u8",
+   "logo": "logos/espn.png"
+  },
+  {
+   "tvg_id": "Nuevo.3857f05fd3a5e08f",
+   "nombre": "ESPN5",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0bv/index.m3u8",
+   "logo": "logos/espn-5.png"
+  },
+  {
+   "tvg_id": "Nuevo.5f961c485122cce0",
+   "nombre": "ESPN6",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0bw/index.m3u8",
+   "logo": "logos/espn-6.png"
+  },
+  {
+   "tvg_id": "Nuevo.ae5a7ff255ebc26b",
+   "nombre": "ESPN7",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0bx/index.m3u8",
+   "logo": "logos/espn-7.png"
+  },
+  {
+   "tvg_id": "Nuevo.55e35b1b7c99f454",
+   "nombre": "Estrella TV",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00a/index.m3u8",
+   "logo": "logos/lista2/iptv-estrellatv-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.a504148a58360d3f",
+   "nombre": "ESTRELLAS (PRINCIPAL)",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0kj/index.m3u8",
+   "logo": "logos/lista2/las-estrellas-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.e74e6fe50143b684",
+   "nombre": "EURO Channel",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0n6/index.m3u8",
+   "logo": "logos/lista2/texto-euro-channel.png"
+  },
+  {
+   "tvg_id": "Nuevo.bf49e1c98493ab94",
+   "nombre": "Europa HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0mf/index.m3u8",
+   "logo": "logos/lista2/4bc08cd16e8d.png"
+  },
+  {
+   "tvg_id": "Nuevo.7219632d02cf170b",
+   "nombre": "Eventos HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0e2/index.m3u8",
+   "logo": "logos/lista2/texto-eventos-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.8dece6af12ec1b58",
+   "nombre": "EWTN",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ee/index.m3u8",
+   "logo": "logos/catalogue/ewtn-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.f585d08f3581c388",
+   "nombre": "EWTN",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0m1/index.m3u8",
+   "logo": "logos/catalogue/ewtn-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.00ef7c97e507aa51",
+   "nombre": "Exa TV",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0o8/index.m3u8",
+   "logo": "logos/catalogue/exatv-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.49cfc0931ee80069",
+   "nombre": "Film & Arts",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0l6/index.m3u8",
+   "logo": "logos/lista2/0c9de14638b7.png"
+  },
+  {
+   "tvg_id": "Nuevo.87614870e3b06bff",
+   "nombre": "Film & arts HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ma/index.m3u8",
+   "logo": "logos/lista2/0c9de14638b7.png"
+  },
+  {
+   "tvg_id": "Nuevo.fbf064e0dd0cad6d",
+   "nombre": "FOOD NETWORK",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0hu/index.m3u8",
+   "logo": "logos/lista2/fb83cedeabbe.png"
+  },
+  {
+   "tvg_id": "Nuevo.643b1b14422e7b3e",
+   "nombre": "FOX CR",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0vc/index.m3u8",
+   "logo": "logos/lista2/brand_fox_mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.bfb45d03a9c40ceb",
+   "nombre": "FOX ESA HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0vf/index.m3u8",
+   "logo": "logos/lista2/1102c8e3bc70.png"
+  },
+  {
+   "tvg_id": "Nuevo.4a5c418496cf5fcb",
+   "nombre": "FOX GT",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/a01c/index.m3u8",
+   "logo": "logos/lista2/brand_fox_gt.png"
+  },
+  {
+   "tvg_id": "Nuevo.d32730c6fcad720e",
+   "nombre": "FOX GUA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0vg/index.m3u8",
+   "logo": "logos/lista2/brand_fox_gt.png"
+  },
+  {
+   "tvg_id": "Nuevo.db9118f20c49da4f",
+   "nombre": "FOX GUA HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ve/index.m3u8",
+   "logo": "logos/lista2/brand_fox_gt.png"
+  },
+  {
+   "tvg_id": "Nuevo.08c0e7ff750de40c",
+   "nombre": "FOX NIC",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0v8/index.m3u8",
+   "logo": "logos/lista2/fox-channel-lam.png"
+  },
+  {
+   "tvg_id": "Nuevo.d5f0e1a64d536af4",
+   "nombre": "FOX NIC HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0v9/index.m3u8",
+   "logo": "logos/lista2/fox-channel-lam.png"
+  },
+  {
+   "tvg_id": "Nuevo.c339343fd78547d2",
+   "nombre": "Fox Sport 3",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lr/index.m3u8",
+   "logo": "logos/lista2/mx_FOX_SPORTS_3_mx.jpg"
+  },
+  {
+   "tvg_id": "Nuevo.bc9c246c5b5041f8",
+   "nombre": "FOX SPORT 3-IXP",
+   "grupo": "Nuevas",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a082/index.m3u8",
+   "logo": "logos/lista2/mx_FOX_SPORTS_3_mx.jpg"
+  },
+  {
+   "tvg_id": "Nuevo.0c8bfa70a168ac79",
+   "nombre": "Fox Sports 2",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0da/index.m3u8",
+   "logo": "logos/lista2/9d01eab7c700.png"
+  },
+  {
+   "tvg_id": "Nuevo.0be20814fed2636a",
+   "nombre": "Fox Sports 2 HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dt/index.m3u8",
+   "logo": "logos/lista2/9d01eab7c700.png"
+  },
+  {
+   "tvg_id": "Nuevo.c00717fc8e51b6e3",
+   "nombre": "Fox Sports 3 HD - OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a04x/index.m3u8",
+   "logo": "logos/lista2/mx_FOX_SPORTS_3_mx.jpg"
+  },
+  {
+   "tvg_id": "Nuevo.f4eae0fd3656aacb",
+   "nombre": "Fox Sports HD-AR",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0an/index.m3u8",
+   "logo": "logos/lista2/281faebaa577.png"
+  },
+  {
+   "tvg_id": "Nuevo.9ce580cb7dbd1d76",
+   "nombre": "Fox Sports-AR-AR",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a09x/index.m3u8",
+   "logo": "logos/lista2/281faebaa577.png"
+  },
+  {
+   "tvg_id": "Nuevo.b1a8657c0688e466",
+   "nombre": "France 24",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0ru/index.m3u8",
+   "logo": "logos/france24.svg"
+  },
+  {
+   "tvg_id": "Nuevo.8ebbc4c431ca02e6",
+   "nombre": "France24",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lz/index.m3u8",
+   "logo": "logos/france24.svg"
+  },
+  {
+   "tvg_id": "Nuevo.4bdbd16181833f21",
+   "nombre": "FUTV CR",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0tq/index.m3u8",
+   "logo": "logos/lista2/texto-futv-cr.png"
+  },
+  {
+   "tvg_id": "Nuevo.f4e8a736b7a41162",
+   "nombre": "FX",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ds/index.m3u8",
+   "logo": "logos/catalogue/fxlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.a77d651958fd9627",
+   "nombre": "FX",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0n4/index.m3u8",
+   "logo": "logos/catalogue/fxlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.0baeec174a834e93",
+   "nombre": "FX",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pp/index.m3u8",
+   "logo": "logos/catalogue/fxlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.f7f2c202209e6d3f",
+   "nombre": "FX HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0me/index.m3u8",
+   "logo": "logos/catalogue/fxlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.4845eaec475fe9e7",
+   "nombre": "FX-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a005/index.m3u8",
+   "logo": "logos/catalogue/fxlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.dfe281d861fdf621",
+   "nombre": "Gen HD",
+   "grupo": "Nuevas",
+   "host": "158.172.217.18:8000",
+   "url": "http://158.172.217.18:8000/play/a0oa/index.m3u8",
+   "logo": "logos/lista2/texto-gen-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.5485faed49aa0bc1",
+   "nombre": "GLOBOVISION",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0l5/index.m3u8",
+   "logo": "logos/lista2/iptv-globovision-ve.png"
+  },
+  {
+   "tvg_id": "Nuevo.90e0f98696d7b82d",
+   "nombre": "GOL TV",
+   "grupo": "Nuevas",
+   "host": "158.172.217.18:8000",
+   "url": "http://158.172.217.18:8000/play/a00v/index.m3u8",
+   "logo": "logos/lista2/gol-tv-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.9047289abd31763e",
+   "nombre": "Golden",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0cj/index.m3u8",
+   "logo": "logos/golden-familia/golden.png"
+  },
+  {
+   "tvg_id": "Nuevo.36199404fc410b01",
+   "nombre": "Golden",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nh/index.m3u8",
+   "logo": "logos/golden-familia/golden.png"
+  },
+  {
+   "tvg_id": "Nuevo.7d7ec87e5e160036",
+   "nombre": "GOLDEN (PRINCIPAL)",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0km/index.m3u8",
+   "logo": "logos/golden-familia/golden.png"
+  },
+  {
+   "tvg_id": "Nuevo.b69b933e28c426a8",
+   "nombre": "GOLDEN EDGE",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ab/index.m3u8",
+   "logo": "logos/golden-familia/golden-edge.png"
+  },
+  {
+   "tvg_id": "Nuevo.37de16a37ee2bfc0",
+   "nombre": "Golden Premiere 2 HD",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0er/index.m3u8",
+   "logo": "logos/lista2/brand_golden_premier.png"
+  },
+  {
+   "tvg_id": "Nuevo.f0bd1de26cfa5c7e",
+   "nombre": "Golden Premiere HD",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0eq/index.m3u8",
+   "logo": "logos/golden-familia/golden-premier.png"
+  },
+  {
+   "tvg_id": "Nuevo.0271f1086005af16",
+   "nombre": "Goldenedge",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ck/index.m3u8",
+   "logo": "logos/golden-familia/golden-edge.png"
+  },
+  {
+   "tvg_id": "Nuevo.5de401c6860726c3",
+   "nombre": "Golf Channel HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0mk/index.m3u8",
+   "logo": "logos/lista2/9fea67167622.png"
+  },
+  {
+   "tvg_id": "Nuevo.b306e0e3320982a8",
+   "nombre": "Guatevision - GUA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ld/index.m3u8",
+   "logo": "logos/catalogue/guatevision-gt.png"
+  },
+  {
+   "tvg_id": "Nuevo.bb71ea0957d70c04",
+   "nombre": "H2",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0n7/index.m3u8",
+   "logo": "logos/catalogue/history2latinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.b4fb039b3cccc47d",
+   "nombre": "HBO",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00g/index.m3u8",
+   "logo": "logos/lista2/fdba246778ca.png"
+  },
+  {
+   "tvg_id": "Nuevo.c5ce1c34afbd53bd",
+   "nombre": "HBO",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pk/index.m3u8",
+   "logo": "logos/lista2/fdba246778ca.png"
+  },
+  {
+   "tvg_id": "Nuevo.14e70391b02b8a7b",
+   "nombre": "HBO 2",
+   "grupo": "Nuevas",
+   "host": "158.172.217.18:8000",
+   "url": "http://158.172.217.18:8000/play/a02o/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.d9c701067e5d38cc",
+   "nombre": "HBO 2",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a0c5/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.b4ba29746eab3df2",
+   "nombre": "HBO 2",
+   "grupo": "Nuevas",
+   "host": "190.60.46.228:8888",
+   "url": "http://190.60.46.228:8888/play/a05v/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.57d4670b299023b3",
+   "nombre": "HBO 2-AR-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0a7/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.0611b19cd1a7571a",
+   "nombre": "HBO Family",
+   "grupo": "Nuevas",
+   "host": "158.172.217.18:8000",
+   "url": "http://158.172.217.18:8000/play/a02r/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-family.png"
+  },
+  {
+   "tvg_id": "Nuevo.f72fafecda17306f",
+   "nombre": "HBO Family",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a0ch/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-family.png"
+  },
+  {
+   "tvg_id": "Nuevo.8f2d24668f8016da",
+   "nombre": "HBO Family HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0mt/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-family.png"
+  },
+  {
+   "tvg_id": "Nuevo.399f4cd19fd50e61",
+   "nombre": "HBO Family-AR-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0a8/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-family.png"
+  },
+  {
+   "tvg_id": "Nuevo.d6399cf2cc98e367",
+   "nombre": "HBO Plus",
+   "grupo": "Nuevas",
+   "host": "158.172.217.18:8000",
+   "url": "http://158.172.217.18:8000/play/a02p/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-plus.png"
+  },
+  {
+   "tvg_id": "Nuevo.747e5bd79b7c2176",
+   "nombre": "HBO Plus",
+   "grupo": "Nuevas",
+   "host": "190.60.46.228:8888",
+   "url": "http://190.60.46.228:8888/play/a05w/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-plus.png"
+  },
+  {
+   "tvg_id": "Nuevo.645f7906c49eff23",
+   "nombre": "HBO Plus HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ms/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-plus.png"
+  },
+  {
+   "tvg_id": "Nuevo.2b3a4713ac470a16",
+   "nombre": "HBO Plus-AR",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0a6/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-plus.png"
+  },
+  {
+   "tvg_id": "Nuevo.d0daa098eec095ed",
+   "nombre": "HBO POP",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a007/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-pop.png"
+  },
+  {
+   "tvg_id": "Nuevo.445e1c3b1f4c38e5",
+   "nombre": "HBO Signature - ok",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a08m/index.m3u8",
+   "logo": "logos/lista2/texto-hbo-signature-ok.png"
+  },
+  {
+   "tvg_id": "Nuevo.3a2ac9f09474dffc",
+   "nombre": "HBO Xtreme",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00e/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-xtreme.png"
+  },
+  {
+   "tvg_id": "Nuevo.9d57b108d47d5c73",
+   "nombre": "HBO XTREME",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0mu/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-xtreme.png"
+  },
+  {
+   "tvg_id": "Nuevo.22a6d5165d761dc8",
+   "nombre": "HBO XTREME SD",
+   "grupo": "Nuevas",
+   "host": "158.172.217.18:8000",
+   "url": "http://158.172.217.18:8000/play/a02q/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-xtreme.png"
+  },
+  {
+   "tvg_id": "Nuevo.05e0ab4e515a4d8b",
+   "nombre": "HBO Xtreme SD",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a0cg/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-xtreme.png"
+  },
+  {
+   "tvg_id": "Nuevo.c2c627b6b1b1bea9",
+   "nombre": "HBO2 HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0qj/index.m3u8",
+   "logo": "logos/hbo-familia/hbo-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.aeb692e10c986929",
+   "nombre": "HCH- HON",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0rs/index.m3u8",
+   "logo": "logos/lista2/texto-hch-hon.png"
+  },
+  {
+   "tvg_id": "Nuevo.a7e6ba603b58687f",
+   "nombre": "HGTV",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0je/index.m3u8",
+   "logo": "logos/catalogue/hgtvlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.4d74002f0346f165",
+   "nombre": "history",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0cv/index.m3u8",
+   "logo": "logos/lista2/e46c7431505e.png"
+  },
+  {
+   "tvg_id": "Nuevo.e08977b8eed091c7",
+   "nombre": "HISTORY",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/ca392/index.m3u8",
+   "logo": "logos/lista2/e46c7431505e.png"
+  },
+  {
+   "tvg_id": "Nuevo.c4e1ab7ea7474145",
+   "nombre": "History 2",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0qs/index.m3u8",
+   "logo": "logos/catalogue/history2latinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.4f1b76efb34990ce",
+   "nombre": "History 2-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a008/index.m3u8",
+   "logo": "logos/catalogue/history2latinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.c1da5eb0c36afd61",
+   "nombre": "History Channel",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dl/index.m3u8",
+   "logo": "logos/catalogue/history-channel-lam.png"
+  },
+  {
+   "tvg_id": "Nuevo.2cd21a850034ab5a",
+   "nombre": "History Channel",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0o4/index.m3u8",
+   "logo": "logos/catalogue/history-channel-lam.png"
+  },
+  {
+   "tvg_id": "Nuevo.7d70356894841eac",
+   "nombre": "History Channel - OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a083/index.m3u8",
+   "logo": "logos/catalogue/history-channel-lam.png"
+  },
+  {
+   "tvg_id": "Nuevo.70825940f7d88657",
+   "nombre": "History HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ml/index.m3u8",
+   "logo": "logos/lista2/e46c7431505e.png"
+  },
+  {
+   "tvg_id": "Nuevo.97bab55ad1ef4fe1",
+   "nombre": "History2",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0cq/index.m3u8",
+   "logo": "logos/catalogue/history2latinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.30a4c0ec9ba4411b",
+   "nombre": "Hola TV - OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a087/index.m3u8",
+   "logo": "logos/lista2/hola-tv-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.d523a92dfebbfe62",
+   "nombre": "HOLA TV HD",
+   "grupo": "Nuevas",
+   "host": "190.108.83.69:8000",
+   "url": "http://190.108.83.69:8000/play/a0d8/index.m3u8",
+   "logo": "logos/lista2/hola-tv-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.df4c3f9c6637b2a6",
+   "nombre": "HOLA! TV HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0om/index.m3u8",
+   "logo": "logos/lista2/hola-tv-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.aab55254156a753e",
+   "nombre": "Home & Health HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ol/index.m3u8",
+   "logo": "logos/catalogue/discoveryhomehealthlatinamerica-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.5852a2f606fc13e1",
+   "nombre": "Home Garden Latino",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0ee/index.m3u8",
+   "logo": "logos/catalogue/hgtvlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.f310fbc70f6bb0d4",
+   "nombre": "HTV",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00b/index.m3u8",
+   "logo": "logos/lista2/htv-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.5c00e1a276c3516d",
+   "nombre": "HTV",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ng/index.m3u8",
+   "logo": "logos/lista2/htv-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.58ee6179efebe21e",
+   "nombre": "ID",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0u6/index.m3u8",
+   "logo": "logos/catalogue/investigationdiscoverylatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.1e7c7265e7334de4",
+   "nombre": "ID HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a07j/index.m3u8",
+   "logo": "logos/catalogue/investigationdiscoverylatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.48178fb26d843963",
+   "nombre": "IVC",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0cs/index.m3u8",
+   "logo": "logos/lista2/texto-ivc.png"
+  },
+  {
+   "tvg_id": "Nuevo.9f04e24bb7374e87",
+   "nombre": "Kanal D Drama HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a083/index.m3u8",
+   "logo": "logos/lista2/texto-kanal-d-drama-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.5f1d7893d7c005a0",
+   "nombre": "KanalDrama",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0c6/index.m3u8",
+   "logo": "logos/lista2/texto-kanaldrama.png"
+  },
+  {
+   "tvg_id": "Nuevo.d723b5cbbd9e140f",
+   "nombre": "LA LIGA",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a0jt/index.m3u8",
+   "logo": "logos/lista2/texto-la-liga.png"
+  },
+  {
+   "tvg_id": "Nuevo.7d49b3452db24ef8",
+   "nombre": "La Red",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0rv/index.m3u8",
+   "logo": "logos/la-red.png"
+  },
+  {
+   "tvg_id": "Nuevo.2f8d8b556042fffe",
+   "nombre": "La Tele",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0q1/index.m3u8",
+   "logo": "logos/lista2/texto-la-tele.png"
+  },
+  {
+   "tvg_id": "Nuevo.844903e9f08b78e4",
+   "nombre": "La voz de Maria",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0u8/index.m3u8",
+   "logo": "logos/catalogue/lavozdemaria-do.png"
+  },
+  {
+   "tvg_id": "Nuevo.da9172c96d4929e6",
+   "nombre": "Las Estrellas-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a086/index.m3u8",
+   "logo": "logos/lista2/las-estrellas-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.eabfec20c8ee80db",
+   "nombre": "Latin America Sport",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nd/index.m3u8",
+   "logo": "logos/lista2/texto-latin-america-sport.png"
+  },
+  {
+   "tvg_id": "Nuevo.fbf1c9ee6171a4fd",
+   "nombre": "Latina HD-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a03d/index.m3u8",
+   "logo": "logos/adultos/latina-182af036.png"
+  },
+  {
+   "tvg_id": "Nuevo.2621e89f10e11d16",
+   "nombre": "LIFE TIME",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lq/index.m3u8",
+   "logo": "logos/catalogue/lifetimelatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.a7318e2bd8cf7a89",
+   "nombre": "lifetime",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0cr/index.m3u8",
+   "logo": "logos/catalogue/lifetimelatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.39392ef4c9327aaf",
+   "nombre": "Lifetime",
+   "grupo": "Nuevas",
+   "host": "190.60.46.228:8888",
+   "url": "http://190.60.46.228:8888/play/a01h/index.m3u8",
+   "logo": "logos/catalogue/lifetimelatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.f417f550ca761320",
+   "nombre": "Lifetime-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00l/index.m3u8",
+   "logo": "logos/catalogue/lifetimelatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.b277c5aee680b3a2",
+   "nombre": "Mega 2 HD",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0q7/index.m3u8",
+   "logo": "logos/lista2/416067480369.png"
+  },
+  {
+   "tvg_id": "Nuevo.d3b2a2dcd4657b23",
+   "nombre": "MERIDIANO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0l4/index.m3u8",
+   "logo": "logos/lista2/texto-meridiano.png"
+  },
+  {
+   "tvg_id": "Nuevo.a312f35bdc81e7d2",
+   "nombre": "MTV",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a009/index.m3u8",
+   "logo": "logos/lista2/mtv-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.6500d41e0dc17a9e",
+   "nombre": "MTV",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ad/index.m3u8",
+   "logo": "logos/lista2/mtv-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.a939d63707b981a0",
+   "nombre": "MTV 00s - OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a08q/index.m3u8",
+   "logo": "logos/lista2/mtv-00s-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.8d008daa058e487d",
+   "nombre": "MTV Live",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a0cr/index.m3u8",
+   "logo": "logos/lista2/mtv-live.png"
+  },
+  {
+   "tvg_id": "Nuevo.e1d3ea165ce4b07f",
+   "nombre": "MTV LIVE HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a08o/index.m3u8",
+   "logo": "logos/lista2/mtv-live.png"
+  },
+  {
+   "tvg_id": "Nuevo.2f9934024a6cabd8",
+   "nombre": "Multicinema",
+   "grupo": "Nuevas",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a0dh/index.m3u8",
+   "logo": "logos/lista2/texto-multicinema.png"
+  },
+  {
+   "tvg_id": "Nuevo.2255813b52b46f32",
+   "nombre": "Multicinema",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0sk/index.m3u8",
+   "logo": "logos/lista2/texto-multicinema.png"
+  },
+  {
+   "tvg_id": "Nuevo.78035e3318de6350",
+   "nombre": "Multimedios",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0l3/index.m3u8",
+   "logo": "logos/lista2/texto-multimedios.png"
+  },
+  {
+   "tvg_id": "Nuevo.0caaaa58418a7235",
+   "nombre": "Multipremier",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ud/index.m3u8",
+   "logo": "logos/lista2/texto-multipremier.png"
+  },
+  {
+   "tvg_id": "Nuevo.9de76b2ddb1dd2f0",
+   "nombre": "MUSICA POPULAR",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a09v/index.m3u8",
+   "logo": "logos/lista2/texto-musica-popular.png"
+  },
+  {
+   "tvg_id": "Nuevo.dcd533db37c960ef",
+   "nombre": "MUSICA SALSA",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a09z/index.m3u8",
+   "logo": "logos/lista2/texto-musica-salsa.png"
+  },
+  {
+   "tvg_id": "Nuevo.33d04ddb364ce27e",
+   "nombre": "Nat Geo",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dm/index.m3u8",
+   "logo": "logos/catalogue/nationalgeographiclatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.5ba6e2eb10a97556",
+   "nombre": "Nat Geo HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dx/index.m3u8",
+   "logo": "logos/catalogue/nationalgeographiclatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.f765d54278acd8fd",
+   "nombre": "Nat Geo HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a093/index.m3u8",
+   "logo": "logos/catalogue/nationalgeographiclatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.1516539df4d2c5a9",
+   "nombre": "Natgeo",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0c7/index.m3u8",
+   "logo": "logos/catalogue/nationalgeographiclatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.16f4fa13265d7b2f",
+   "nombre": "NATGEO NUEVO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0kc/index.m3u8",
+   "logo": "logos/catalogue/nationalgeographiclatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.dda9bec4115a46b6",
+   "nombre": "Natgeo OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a082/index.m3u8",
+   "logo": "logos/catalogue/nationalgeographiclatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.fd09e9d97cfaa744",
+   "nombre": "National Geographic",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lp/index.m3u8",
+   "logo": "logos/lista2/4deec34b7976.png"
+  },
+  {
+   "tvg_id": "Nuevo.d25441f223bd1718",
+   "nombre": "NATIVA HD",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a05r/index.m3u8",
+   "logo": "logos/lista2/iptv-nativatv-cl.png"
+  },
+  {
+   "tvg_id": "Nuevo.f537aaca7c56ed9e",
+   "nombre": "Nicarao TV",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0rt/index.m3u8",
+   "logo": "logos/lista2/texto-nicarao-tv.png"
+  },
+  {
+   "tvg_id": "Nuevo.2b3ef6d931327b71",
+   "nombre": "Nicarao TV",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00i/index.m3u8",
+   "logo": "logos/lista2/texto-nicarao-tv.png"
+  },
+  {
+   "tvg_id": "Nuevo.8c0a521c9e6c5bb3",
+   "nombre": "Nick HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a07l/index.m3u8",
+   "logo": "logos/lista2/nickelodeon-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.faf1261aff204ba6",
+   "nombre": "Nick Jr",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pw/index.m3u8",
+   "logo": "logos/lista2/nick-jr-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.606dc0318dbf23bb",
+   "nombre": "Nick Jr-AR-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0ab/index.m3u8",
+   "logo": "logos/lista2/nick-jr-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.81ae061248cb6128",
+   "nombre": "Nickelodeon",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0di/index.m3u8",
+   "logo": "logos/lista2/nickelodeon-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.b6beadf11321fb08",
+   "nombre": "NICKELODEON-IXP",
+   "grupo": "Nuevas",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a01s/index.m3u8",
+   "logo": "logos/lista2/nickelodeon-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.af128d58ffa7fd7a",
+   "nombre": "NICKJR",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0a0/index.m3u8",
+   "logo": "logos/lista2/nick-jr-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.67e5c773be877d56",
+   "nombre": "NTN 24",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0a6/index.m3u8",
+   "logo": "logos/lista2/texto-ntn-24.png"
+  },
+  {
+   "tvg_id": "Nuevo.541533a36f9b717e",
+   "nombre": "NTN24",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0rc/index.m3u8",
+   "logo": "logos/lista2/texto-ntn24.png"
+  },
+  {
+   "tvg_id": "Nuevo.5925dd8c1a55fb18",
+   "nombre": "NUESTRATELE",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0a8/index.m3u8",
+   "logo": "logos/catalogue/nuestrateleinternacional-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.82ed5b0facbc38be",
+   "nombre": "Paramount HD",
+   "grupo": "Nuevas",
+   "host": "181.224.200.5:2277",
+   "url": "http://181.224.200.5:2277/play/a0df/index.m3u8",
+   "logo": "logos/lista2/paramount-network-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.45d4d9d5aebe6757",
+   "nombre": "Paramount-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a006/index.m3u8",
+   "logo": "logos/lista2/paramount-network-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.fbf4ed628e3727a3",
+   "nombre": "Pasiones - OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a08g/index.m3u8",
+   "logo": "logos/catalogue/pasioneslatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.0815e04a1eb938ca",
+   "nombre": "POPU TV",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a0dh/index.m3u8",
+   "logo": "logos/lista2/texto-popu-tv.png"
+  },
+  {
+   "tvg_id": "Nuevo.0f1f7a5913bdff33",
+   "nombre": "PRUEBA 1",
+   "grupo": "Nuevas",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a0gw/index.m3u8",
+   "logo": "logos/lista2/texto-prueba-1.png"
+  },
+  {
+   "tvg_id": "Nuevo.260783338f050f03",
+   "nombre": "PRUEBA 2",
+   "grupo": "Nuevas",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a0gv/index.m3u8",
+   "logo": "logos/lista2/texto-prueba-2.png"
+  },
+  {
+   "tvg_id": "Nuevo.fe0af07d31ebe02d",
+   "nombre": "PXTV",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0si/index.m3u8",
+   "logo": "logos/lista2/texto-pxtv.png"
+  },
+  {
+   "tvg_id": "Nuevo.eae09c5f2929d744",
+   "nombre": "RADIO PBO",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a042/index.m3u8",
+   "logo": "logos/lista2/iptv-pbo-pe.png"
+  },
+  {
+   "tvg_id": "Nuevo.2e913e016f4bf5a4",
+   "nombre": "RCN - GUA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0tt/index.m3u8",
+   "logo": "logos/lista2/texto-rcn-gua.png"
+  },
+  {
+   "tvg_id": "Nuevo.522e52961119e8b7",
+   "nombre": "RCN NOVELAS",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0a7/index.m3u8",
+   "logo": "logos/catalogue/rcnnovelas-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.0e4f88cab8feb609",
+   "nombre": "RCN Novelas",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0n5/index.m3u8",
+   "logo": "logos/catalogue/rcnnovelas-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.2a565238e8929a0c",
+   "nombre": "Red Uno SCZ HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0e5/index.m3u8",
+   "logo": "logos/catalogue/reduno-bo.svg"
+  },
+  {
+   "tvg_id": "Nuevo.7ae0de1a16ebe6f5",
+   "nombre": "RHEMA TV",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0uj/index.m3u8",
+   "logo": "logos/catalogue/rhematv-gt.png"
+  },
+  {
+   "tvg_id": "Nuevo.dc180dd4b3005883",
+   "nombre": "RTS",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pt/index.m3u8",
+   "logo": "logos/lista2/iptv-rts-ec.png"
+  },
+  {
+   "tvg_id": "Nuevo.42b45092f6179c83",
+   "nombre": "RUMBA TV",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ec/index.m3u8",
+   "logo": "logos/lista2/texto-rumba-tv.png"
+  },
+  {
+   "tvg_id": "Nuevo.22db10cae025003a",
+   "nombre": "Sembrador",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nm/index.m3u8",
+   "logo": "logos/lista2/texto-sembrador.png"
+  },
+  {
+   "tvg_id": "Nuevo.03be949a513d72e0",
+   "nombre": "SEMILLITAS",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0li/index.m3u8",
+   "logo": "logos/catalogue/semillitastv-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.b50f718ae77fea08",
+   "nombre": "SKYSPORT",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/a01n/index.m3u8",
+   "logo": "logos/lista2/sky-sports.png"
+  },
+  {
+   "tvg_id": "Nuevo.85c732619753cda8",
+   "nombre": "SONY",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nx/index.m3u8",
+   "logo": "logos/catalogue/sonychannelandes-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.e532e7ad239f6ac3",
+   "nombre": "Sony",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pm/index.m3u8",
+   "logo": "logos/catalogue/sonychannelandes-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.d55ef5f1d7fdc83e",
+   "nombre": "SONY - OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dc/index.m3u8",
+   "logo": "logos/catalogue/sonychannelandes-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.a889d7682d32d419",
+   "nombre": "SONY CHANNEL",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ao/index.m3u8",
+   "logo": "logos/catalogue/sonychannelandes-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.016f82fb45e39482",
+   "nombre": "SONY CHANNEL",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0e6/index.m3u8",
+   "logo": "logos/catalogue/sonychannelandes-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.a76dac59a21999fb",
+   "nombre": "SONY CHANNEL (PRINCIPAL)",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0k6/index.m3u8",
+   "logo": "logos/catalogue/sonychannelandes-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.fff1e982f85fd4aa",
+   "nombre": "Sony HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0du/index.m3u8",
+   "logo": "logos/catalogue/sonychannelandes-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.d00547e43ee6a865",
+   "nombre": "SONY HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0oc/index.m3u8",
+   "logo": "logos/catalogue/sonychannelandes-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.c1a8830c9defc500",
+   "nombre": "Sony Movies HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00m/index.m3u8",
+   "logo": "logos/catalogue/sonymovieslatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.5490ae87ae3a4c3d",
+   "nombre": "Sony Movies HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0e1/index.m3u8",
+   "logo": "logos/catalogue/sonymovieslatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.18cba7387ad249f3",
+   "nombre": "Sony Movies HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0mg/index.m3u8",
+   "logo": "logos/catalogue/sonymovieslatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.37f42fd5b339a64f",
+   "nombre": "Sony-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a08b/index.m3u8",
+   "logo": "logos/catalogue/sonychannelandes-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.643ac26505c9332b",
+   "nombre": "Space",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00o/index.m3u8",
+   "logo": "logos/lista2/4d1aa64874b5.png"
+  },
+  {
+   "tvg_id": "Nuevo.76b340d3bbc09ade",
+   "nombre": "SPACE",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lm/index.m3u8",
+   "logo": "logos/lista2/4d1aa64874b5.png"
+  },
+  {
+   "tvg_id": "Nuevo.1f26a6331c2b4ee1",
+   "nombre": "Space",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0po/index.m3u8",
+   "logo": "logos/lista2/4d1aa64874b5.png"
+  },
+  {
+   "tvg_id": "Nuevo.8acadb859a3e2279",
+   "nombre": "SPACE HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ul/index.m3u8",
+   "logo": "logos/lista2/4d1aa64874b5.png"
+  },
+  {
+   "tvg_id": "Nuevo.7725e3c80f88ed0e",
+   "nombre": "Space HD",
+   "grupo": "Nuevas",
+   "host": "190.108.83.69:8000",
+   "url": "http://190.108.83.69:8000/play/a0da/index.m3u8",
+   "logo": "logos/lista2/4d1aa64874b5.png"
+  },
+  {
+   "tvg_id": "Nuevo.d1922ce7115bd9c4",
+   "nombre": "Space HD-ok",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00s/index.m3u8",
+   "logo": "logos/lista2/4d1aa64874b5.png"
+  },
+  {
+   "tvg_id": "Nuevo.56bafa6c78fc03a7",
+   "nombre": "STAR CHANNEL",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0u3/index.m3u8",
+   "logo": "logos/lista2/51f215686b48.png"
+  },
+  {
+   "tvg_id": "Nuevo.83a092b645e869eb",
+   "nombre": "STAR CHANNEL HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0oa/index.m3u8",
+   "logo": "logos/lista2/51f215686b48.png"
+  },
+  {
+   "tvg_id": "Nuevo.efc5672e1a9bae8d",
+   "nombre": "Star TVE HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0mj/index.m3u8",
+   "logo": "logos/lista2/star-tve.png"
+  },
+  {
+   "tvg_id": "Nuevo.9e4ce11c8d220831",
+   "nombre": "starchannel",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0c9/index.m3u8",
+   "logo": "logos/lista2/51f215686b48.png"
+  },
+  {
+   "tvg_id": "Nuevo.a99afe6be5e82beb",
+   "nombre": "STARCHANNEL",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0i9/index.m3u8",
+   "logo": "logos/lista2/51f215686b48.png"
+  },
+  {
+   "tvg_id": "Nuevo.4d92890663f84ecc",
+   "nombre": "STARCHANNEL NUEVO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0kd/index.m3u8",
+   "logo": "logos/lista2/51f215686b48.png"
+  },
+  {
+   "tvg_id": "Nuevo.ef23b8e03b68787f",
+   "nombre": "Studio Universal",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ug/index.m3u8",
+   "logo": "logos/lista2/eec19daab9fb.png"
+  },
+  {
+   "tvg_id": "Nuevo.729be07262caf857",
+   "nombre": "STUDIO UNIVERSAL",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/a01b/index.m3u8",
+   "logo": "logos/lista2/eec19daab9fb.png"
+  },
+  {
+   "tvg_id": "Nuevo.09d84eda35268608",
+   "nombre": "Studio Universal SD",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a0b1/index.m3u8",
+   "logo": "logos/lista2/eec19daab9fb.png"
+  },
+  {
+   "tvg_id": "Nuevo.2477d41ff333bfee",
+   "nombre": "Studiouniversal",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0cf/index.m3u8",
+   "logo": "logos/lista2/eec19daab9fb.png"
+  },
+  {
+   "tvg_id": "Nuevo.95ff3cd289bef289",
+   "nombre": "Sun Channel",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0n9/index.m3u8",
+   "logo": "logos/lista2/sun-channel.png"
+  },
+  {
+   "tvg_id": "Nuevo.7ad5a9b05fb556b1",
+   "nombre": "SUN CHANNEL",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0mb/index.m3u8",
+   "logo": "logos/lista2/sun-channel.png"
+  },
+  {
+   "tvg_id": "Nuevo.8d712abf2577b503",
+   "nombre": "Sun Channel - OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a08f/index.m3u8",
+   "logo": "logos/lista2/sun-channel.png"
+  },
+  {
+   "tvg_id": "Nuevo.2ce13723e6ddff4d",
+   "nombre": "TBN Enlace",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0m0/index.m3u8",
+   "logo": "logos/catalogue/enlace-cr.png"
+  },
+  {
+   "tvg_id": "Nuevo.faba69b3152409b2",
+   "nombre": "TCM",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00r/index.m3u8",
+   "logo": "logos/lista2/9857f32f74d4.png"
+  },
+  {
+   "tvg_id": "Nuevo.63e95c1b43328fcf",
+   "nombre": "TCM",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0du/index.m3u8",
+   "logo": "logos/lista2/9857f32f74d4.png"
+  },
+  {
+   "tvg_id": "Nuevo.482cca9b45006d9b",
+   "nombre": "TCM",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ni/index.m3u8",
+   "logo": "logos/lista2/9857f32f74d4.png"
+  },
+  {
+   "tvg_id": "Nuevo.d236e59f0391fa07",
+   "nombre": "TCM",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0r4/index.m3u8",
+   "logo": "logos/lista2/9857f32f74d4.png"
+  },
+  {
+   "tvg_id": "Nuevo.eae69fa4a337fd08",
+   "nombre": "Tele Antillas - RD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0rm/index.m3u8",
+   "logo": "logos/lista2/texto-tele-antillas-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.df79fdaad1ff003c",
+   "nombre": "TELEAMIGA",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0dv/index.m3u8",
+   "logo": "logos/lista2/iptv-teleamiga-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.f3a4b1db43453315",
+   "nombre": "Teleantioquia",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pq/index.m3u8",
+   "logo": "logos/lista2/iptv-teleantioquia-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.7b5f0f6e4c6c14ed",
+   "nombre": "Telecafe",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0q2/index.m3u8",
+   "logo": "logos/catalogue/telecafe-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.a359bacc88e2b4d0",
+   "nombre": "Telecaribe",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0q0/index.m3u8",
+   "logo": "logos/lista2/iptv-telecaribe-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.7eab5cb0ef2bb27d",
+   "nombre": "Telecentro - RD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0sb/index.m3u8",
+   "logo": "logos/lista2/texto-telecentro-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.87c1327adca65d8d",
+   "nombre": "Telecentro - RD",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00n/index.m3u8",
+   "logo": "logos/lista2/texto-telecentro-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.b66df75106c7fb0c",
+   "nombre": "Telefe",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pu/index.m3u8",
+   "logo": "logos/lista2/telefe-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.f50049dc822484c8",
+   "nombre": "Telefe HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00h/index.m3u8",
+   "logo": "logos/lista2/telefe-ar.png"
+  },
+  {
+   "tvg_id": "Nuevo.71782da24d8863e2",
+   "nombre": "TELEHIT MUSICA",
+   "grupo": "Nuevas",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a00a/index.m3u8",
+   "logo": "logos/telehit-musica-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.adf93ad94d8c72d8",
+   "nombre": "TELEHIT MUSICA",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0g7/index.m3u8",
+   "logo": "logos/telehit-musica-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.e73da15e732fd56f",
+   "nombre": "TELEISLAS",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0dx/index.m3u8",
+   "logo": "logos/lista2/texto-teleislas.png"
+  },
+  {
+   "tvg_id": "Nuevo.387be643e4184f7e",
+   "nombre": "TeleMicro - RD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0sq/index.m3u8",
+   "logo": "logos/lista2/texto-telemicro-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.3f0d7dfbadf25b83",
+   "nombre": "telemundo",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0cg/index.m3u8",
+   "logo": "logos/catalogue/telemundointernacional-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.9ca2bbe1d56add37",
+   "nombre": "TELEMUNDO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0kz/index.m3u8",
+   "logo": "logos/catalogue/telemundointernacional-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.62c63c0fdde70658",
+   "nombre": "Telemundo",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lk/index.m3u8",
+   "logo": "logos/catalogue/telemundointernacional-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.4aa688002ef161cf",
+   "nombre": "Telemundo",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00g/index.m3u8",
+   "logo": "logos/catalogue/telemundointernacional-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.98d09e8fd853b1ee",
+   "nombre": "Telemundo HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0md/index.m3u8",
+   "logo": "logos/catalogue/telemundointernacional-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.a2815ff7f08b46fc",
+   "nombre": "TELEMUNDO MIAMI-IXP",
+   "grupo": "Nuevas",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a05g/index.m3u8",
+   "logo": "logos/catalogue/telemundointernacional-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.f1d6afbf3c44c165",
+   "nombre": "TELENOVELAS",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ar/index.m3u8",
+   "logo": "logos/lista2/texto-telenovelas.png"
+  },
+  {
+   "tvg_id": "Nuevo.dd4a9262235c7d76",
+   "nombre": "telenovelas",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0cw/index.m3u8",
+   "logo": "logos/lista2/texto-telenovelas.png"
+  },
+  {
+   "tvg_id": "Nuevo.daa27e138b2a05de",
+   "nombre": "TELENOVELAS (PRINCIPAL)",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0k8/index.m3u8",
+   "logo": "logos/lista2/texto-telenovelas-principal.png"
+  },
+  {
+   "tvg_id": "Nuevo.df25735665a35566",
+   "nombre": "Telepacifico",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0ps/index.m3u8",
+   "logo": "logos/lista2/iptv-telepacifico-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.f986588d83b63cc6",
+   "nombre": "Telesistema RD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ro/index.m3u8",
+   "logo": "logos/lista2/texto-telesistema-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.8c2df2355c2ff6b4",
+   "nombre": "TELESUR",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0l3/index.m3u8",
+   "logo": "logos/lista2/telesur.png"
+  },
+  {
+   "tvg_id": "Nuevo.a2d97d63fa70fedc",
+   "nombre": "Teleunion - RD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0sc/index.m3u8",
+   "logo": "logos/lista2/texto-teleunion-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.ae5fac5e8bb3d8ae",
+   "nombre": "Teleunion - RD",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00o/index.m3u8",
+   "logo": "logos/lista2/texto-teleunion-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.107ca7b7358e870a",
+   "nombre": "Teleuniverso - RD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0s8/index.m3u8",
+   "logo": "logos/lista2/texto-teleuniverso-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.4274ced3a780d71c",
+   "nombre": "Teleuniverso - RD",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00m/index.m3u8",
+   "logo": "logos/lista2/texto-teleuniverso-rd.png"
+  },
+  {
+   "tvg_id": "Nuevo.9a97530afb66a58c",
+   "nombre": "TELEVEN",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0l2/index.m3u8",
+   "logo": "logos/lista2/iptv-televen-ve.png"
+  },
+  {
+   "tvg_id": "Nuevo.c02463a6f9e9e34b",
+   "nombre": "Televida RD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0q6/index.m3u8",
+   "logo": "logos/catalogue/televida-do.png"
+  },
+  {
+   "tvg_id": "Nuevo.206cfab62b07db8d",
+   "nombre": "The History Channel HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dy/index.m3u8",
+   "logo": "logos/lista2/e46c7431505e.png"
+  },
+  {
+   "tvg_id": "Nuevo.18964e382a6946fd",
+   "nombre": "Tigo Sports HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0og/index.m3u8",
+   "logo": "logos/lista2/texto-tigo-sports-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.44b863fa89a41a19",
+   "nombre": "TLC",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0a3/index.m3u8",
+   "logo": "logos/catalogue/tlclatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.a10aaaed72045277",
+   "nombre": "TLC",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ch/index.m3u8",
+   "logo": "logos/catalogue/tlclatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.9e65e167c30c9b58",
+   "nombre": "TLC",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0o5/index.m3u8",
+   "logo": "logos/catalogue/tlclatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.b71fdf6b1019c618",
+   "nombre": "TLNovelas-AR",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0af/index.m3u8",
+   "logo": "logos/lista2/tlnovelas-lam.png"
+  },
+  {
+   "tvg_id": "Nuevo.b1d3dc2822fc9327",
+   "nombre": "TNT",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0a0/index.m3u8",
+   "logo": "logos/lista2/ffdb88d6fb18.png"
+  },
+  {
+   "tvg_id": "Nuevo.a8f383a5cf93e2a4",
+   "nombre": "TNT",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lv/index.m3u8",
+   "logo": "logos/lista2/ffdb88d6fb18.png"
+  },
+  {
+   "tvg_id": "Nuevo.c212782ca54e33c6",
+   "nombre": "TNT HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0oj/index.m3u8",
+   "logo": "logos/lista2/ffdb88d6fb18.png"
+  },
+  {
+   "tvg_id": "Nuevo.004cd7dec772c016",
+   "nombre": "TNT HD-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a00i/index.m3u8",
+   "logo": "logos/lista2/ffdb88d6fb18.png"
+  },
+  {
+   "tvg_id": "Nuevo.ab1af24c80d79030",
+   "nombre": "TNT HD-OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a04v/index.m3u8",
+   "logo": "logos/lista2/ffdb88d6fb18.png"
+  },
+  {
+   "tvg_id": "Nuevo.9b6b099416326377",
+   "nombre": "TNT NOVELAS",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a09s/index.m3u8",
+   "logo": "logos/catalogue/tntnovelas-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.cc1c3b33ea812e57",
+   "nombre": "TNT NOVELAS",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0bq/index.m3u8",
+   "logo": "logos/catalogue/tntnovelas-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.1da5a21c881c9773",
+   "nombre": "TNT Novelas",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0rv/index.m3u8",
+   "logo": "logos/catalogue/tntnovelas-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.134b06c33222cd7e",
+   "nombre": "TNT Novelas HD",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a09h/index.m3u8",
+   "logo": "logos/catalogue/tntnovelas-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.0a518a1b87b731f4",
+   "nombre": "TNT Novelas HD-AR",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0at/index.m3u8",
+   "logo": "logos/catalogue/tntnovelas-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.d819593a9c011bec",
+   "nombre": "TNT Series",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ln/index.m3u8",
+   "logo": "logos/lista2/64ea1fb88e61.png"
+  },
+  {
+   "tvg_id": "Nuevo.c5a0bd8547a973fb",
+   "nombre": "TNT Series",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0q9/index.m3u8",
+   "logo": "logos/lista2/64ea1fb88e61.png"
+  },
+  {
+   "tvg_id": "Nuevo.18c2409f235e0479",
+   "nombre": "TNT Series HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0ar/index.m3u8",
+   "logo": "logos/lista2/64ea1fb88e61.png"
+  },
+  {
+   "tvg_id": "Nuevo.00587a60c16c7fb6",
+   "nombre": "Tooncast",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nv/index.m3u8",
+   "logo": "logos/lista2/7a8d7e872b7b.png"
+  },
+  {
+   "tvg_id": "Nuevo.74808475eb55bc46",
+   "nombre": "Trece",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0q3/index.m3u8",
+   "logo": "logos/lista2/texto-trece.png"
+  },
+  {
+   "tvg_id": "Nuevo.0053672e5f71c59b",
+   "nombre": "Tru TV",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0lj/index.m3u8",
+   "logo": "logos/lista2/texto-tru-tv.png"
+  },
+  {
+   "tvg_id": "Nuevo.3700a13a00c79b73",
+   "nombre": "TURBO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0a5/index.m3u8",
+   "logo": "logos/catalogue/discoveryturbolatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.54a9a34ea115bc01",
+   "nombre": "TURBO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ci/index.m3u8",
+   "logo": "logos/catalogue/discoveryturbolatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.5a30e0ece6a758f0",
+   "nombre": "TV Oriente ESA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0tr/index.m3u8",
+   "logo": "logos/lista2/texto-tv-oriente-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.05c6b349d53fe0f4",
+   "nombre": "TVAGRO",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0e5/index.m3u8",
+   "logo": "logos/lista2/texto-tvagro.png"
+  },
+  {
+   "tvg_id": "Nuevo.464b3d6ae110dbcc",
+   "nombre": "TVChile",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0ed/index.m3u8",
+   "logo": "logos/tvchilecl.png"
+  },
+  {
+   "tvg_id": "Nuevo.1c548a4b807e0cc0",
+   "nombre": "TVE",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ui/index.m3u8",
+   "logo": "logos/lista2/tve-internacional.png"
+  },
+  {
+   "tvg_id": "Nuevo.5976379c9f854586",
+   "nombre": "TVM25 - ESA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0tx/index.m3u8",
+   "logo": "logos/lista2/texto-tvm25-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.e4bfa7caebb8471f",
+   "nombre": "Unicanal HD",
+   "grupo": "Nuevas",
+   "host": "190.108.83.69:8000",
+   "url": "http://190.108.83.69:8000/play/a0f7/index.m3u8",
+   "logo": "logos/lista2/texto-unicanal-hd.png"
+  },
+  {
+   "tvg_id": "Nuevo.26f4f93cae4292c9",
+   "nombre": "UNIMAS",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a0j4/index.m3u8",
+   "logo": "logos/lista2/texto-unimas.png"
+  },
+  {
+   "tvg_id": "Nuevo.914f7686ec9faa9e",
+   "nombre": "Universal",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0de/index.m3u8",
+   "logo": "logos/catalogue/universaltvlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.58ea257f46ae089a",
+   "nombre": "UNIVERSAL",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a09t/index.m3u8",
+   "logo": "logos/catalogue/universaltvlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.7ec1a4c780635bae",
+   "nombre": "Universal",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ce/index.m3u8",
+   "logo": "logos/catalogue/universaltvlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.6cdf2706668ebb44",
+   "nombre": "Universal",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0uc/index.m3u8",
+   "logo": "logos/catalogue/universaltvlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.e1a9274f89a6d717",
+   "nombre": "UNIVERSAL CHANNEL - OK",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a08n/index.m3u8",
+   "logo": "logos/lista2/93453859f775.png"
+  },
+  {
+   "tvg_id": "Nuevo.5517f9f436af6f74",
+   "nombre": "Universal Cinema SD",
+   "grupo": "Nuevas",
+   "host": "158.172.217.18:8000",
+   "url": "http://158.172.217.18:8000/play/a0kp/index.m3u8",
+   "logo": "logos/lista2/26b4119750c7.png"
+  },
+  {
+   "tvg_id": "Nuevo.8c0c2766f70e2b47",
+   "nombre": "Universal Cinema SD",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a0co/index.m3u8",
+   "logo": "logos/lista2/26b4119750c7.png"
+  },
+  {
+   "tvg_id": "Nuevo.b38b254678f67b2c",
+   "nombre": "Universal Cinema SD",
+   "grupo": "Nuevas",
+   "host": "190.60.46.228:8888",
+   "url": "http://190.60.46.228:8888/play/a05z/index.m3u8",
+   "logo": "logos/lista2/26b4119750c7.png"
+  },
+  {
+   "tvg_id": "Nuevo.94aee328faeed30e",
+   "nombre": "UNIVERSAL COMEDY",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/c391/index.m3u8",
+   "logo": "logos/lista2/a950d02694dd.png"
+  },
+  {
+   "tvg_id": "Nuevo.594df80d28ae03d9",
+   "nombre": "UNIVERSAL COMEDY HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ou/index.m3u8",
+   "logo": "logos/lista2/a950d02694dd.png"
+  },
+  {
+   "tvg_id": "Nuevo.2dfaf70d8b0745a5",
+   "nombre": "Universal Comedy HD",
+   "grupo": "Nuevas",
+   "host": "190.108.83.69:8000",
+   "url": "http://190.108.83.69:8000/play/a0fo/index.m3u8",
+   "logo": "logos/lista2/a950d02694dd.png"
+  },
+  {
+   "tvg_id": "Nuevo.5f3068ca84ae384f",
+   "nombre": "Universal Comedy SD",
+   "grupo": "Nuevas",
+   "host": "158.172.217.18:8000",
+   "url": "http://158.172.217.18:8000/play/a0kq/index.m3u8",
+   "logo": "logos/lista2/a950d02694dd.png"
+  },
+  {
+   "tvg_id": "Nuevo.bbd365b4e100f7a0",
+   "nombre": "Universal Comedy SD",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a0cp/index.m3u8",
+   "logo": "logos/lista2/a950d02694dd.png"
+  },
+  {
+   "tvg_id": "Nuevo.676fababa0740793",
+   "nombre": "Universal Comedy SD",
+   "grupo": "Nuevas",
+   "host": "190.60.46.228:8888",
+   "url": "http://190.60.46.228:8888/play/a060/index.m3u8",
+   "logo": "logos/lista2/a950d02694dd.png"
+  },
+  {
+   "tvg_id": "Nuevo.bea6225ec620a84d",
+   "nombre": "UNIVERSAL CRIME HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ot/index.m3u8",
+   "logo": "logos/lista2/06b667507a50.png"
+  },
+  {
+   "tvg_id": "Nuevo.65aca4c84dcff525",
+   "nombre": "Universal Crime HD",
+   "grupo": "Nuevas",
+   "host": "190.108.83.69:8000",
+   "url": "http://190.108.83.69:8000/play/a0fp/index.m3u8",
+   "logo": "logos/lista2/06b667507a50.png"
+  },
+  {
+   "tvg_id": "Nuevo.ad1fd944e31540a9",
+   "nombre": "UNIVERSAL EZ-NET",
+   "grupo": "Nuevas",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a0i5/index.m3u8",
+   "logo": "logos/catalogue/universaltvlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.fa4f713f02a9674e",
+   "nombre": "Universal HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0e0/index.m3u8",
+   "logo": "logos/catalogue/universaltvlatinamerica-us.png"
+  },
+  {
+   "tvg_id": "Nuevo.ed1ce559b8130e45",
+   "nombre": "UNIVERSAL PREMIERE HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0oq/index.m3u8",
+   "logo": "logos/lista2/4c3990d18377.png"
+  },
+  {
+   "tvg_id": "Nuevo.5fc700b1e85794c8",
+   "nombre": "UNIVERSAL PREMIERE O HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0or/index.m3u8",
+   "logo": "logos/lista2/4c3990d18377.png"
+  },
+  {
+   "tvg_id": "Nuevo.bc65b34d64c93dea",
+   "nombre": "Universal Premiere SD",
+   "grupo": "Nuevas",
+   "host": "158.172.217.18:8000",
+   "url": "http://158.172.217.18:8000/play/a0ko/index.m3u8",
+   "logo": "logos/lista2/4c3990d18377.png"
+  },
+  {
+   "tvg_id": "Nuevo.b91a16d6968041dc",
+   "nombre": "Universal Premiere SD",
+   "grupo": "Nuevas",
+   "host": "190.108.91.206:9050",
+   "url": "http://190.108.91.206:9050/play/a0cn/index.m3u8",
+   "logo": "logos/lista2/4c3990d18377.png"
+  },
+  {
+   "tvg_id": "Nuevo.0031bb9b7dcf03b6",
+   "nombre": "Universal Premiere SD",
+   "grupo": "Nuevas",
+   "host": "190.60.46.228:8888",
+   "url": "http://190.60.46.228:8888/play/a05y/index.m3u8",
+   "logo": "logos/lista2/4c3990d18377.png"
+  },
+  {
+   "tvg_id": "Nuevo.d63a843d743764b2",
+   "nombre": "UNIVERSAL REALITY HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0os/index.m3u8",
+   "logo": "logos/lista2/132bbe9e6d78.png"
+  },
+  {
+   "tvg_id": "Nuevo.afbd7e53c9e74ef3",
+   "nombre": "UNIVISION",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0e2/index.m3u8",
+   "logo": "logos/catalogue/univisionlatinamerica-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.1424e106537926f3",
+   "nombre": "UNIVISION",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0er/index.m3u8",
+   "logo": "logos/catalogue/univisionlatinamerica-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.99fefc0a3451eff7",
+   "nombre": "UNIVISION (PRINCIPAL)",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0kn/index.m3u8",
+   "logo": "logos/catalogue/univisionlatinamerica-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.b68120ced516466e",
+   "nombre": "Univision HD",
+   "grupo": "Nuevas",
+   "host": "190.108.83.69:8000",
+   "url": "http://190.108.83.69:8000/play/a0fc/index.m3u8",
+   "logo": "logos/catalogue/univisionlatinamerica-mx.png"
+  },
+  {
+   "tvg_id": "Nuevo.6b158f8916192081",
+   "nombre": "UP",
+   "grupo": "Nuevas",
+   "host": "181.224.200.5:2277",
+   "url": "http://181.224.200.5:2277/play/a0d2/index.m3u8",
+   "logo": "logos/lista2/texto-up.png"
+  },
+  {
+   "tvg_id": "Nuevo.b45c72d2ee30eec0",
+   "nombre": "VENEVISION",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0l0/index.m3u8",
+   "logo": "logos/lista2/iptv-venevision-ve.png"
+  },
+  {
+   "tvg_id": "Nuevo.ed0769e8b9237e14",
+   "nombre": "Via X",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0ql/index.m3u8",
+   "logo": "logos/lista2/texto-via-x.png"
+  },
+  {
+   "tvg_id": "Nuevo.fac9b3a7c219d947",
+   "nombre": "VIVA",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/CA0121/index.m3u8",
+   "logo": "logos/lista2/texto-viva.png"
+  },
+  {
+   "tvg_id": "Nuevo.87b02ee3d8ea82b3",
+   "nombre": "VTV",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0l1/index.m3u8",
+   "logo": "logos/lista2/texto-vtv.png"
+  },
+  {
+   "tvg_id": "Nuevo.0884f5df0b87ff51",
+   "nombre": "VTV Canal 35 ESA",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0sf/index.m3u8",
+   "logo": "logos/lista2/texto-vtv-canal-35-esa.png"
+  },
+  {
+   "tvg_id": "Nuevo.f66129b6da183e9f",
+   "nombre": "warner",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0cb/index.m3u8",
+   "logo": "logos/catalogue/warnerchannel-us-blanco.png"
+  },
+  {
+   "tvg_id": "Nuevo.56d2612adc49c532",
+   "nombre": "WARNER",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0ia/index.m3u8",
+   "logo": "logos/catalogue/warnerchannel-us-blanco.png"
+  },
+  {
+   "tvg_id": "Nuevo.93e20c12e94ede6c",
+   "nombre": "Warner",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ny/index.m3u8",
+   "logo": "logos/catalogue/warnerchannel-us-blanco.png"
+  },
+  {
+   "tvg_id": "Nuevo.dda97bf7752b92b8",
+   "nombre": "Warner Channel",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dd/index.m3u8",
+   "logo": "logos/catalogue/warnerchannel-us-blanco.png"
+  },
+  {
+   "tvg_id": "Nuevo.cf097fcd1be520b9",
+   "nombre": "Warner Channel HD",
+   "grupo": "Nuevas",
+   "host": "158.172.155.130:8000",
+   "url": "http://158.172.155.130:8000/play/a0dv/index.m3u8",
+   "logo": "logos/catalogue/warnerchannel-us-blanco.png"
+  },
+  {
+   "tvg_id": "Nuevo.7713f0d3b792950d",
+   "nombre": "WARNER HD",
+   "grupo": "Nuevas",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0ob/index.m3u8",
+   "logo": "logos/catalogue/warnerchannel-us-blanco.png"
+  },
+  {
+   "tvg_id": "Nuevo.c634a79e63f04d15",
+   "nombre": "WARNER TV",
+   "grupo": "Nuevas",
+   "host": "200.115.120.1:8000",
+   "url": "http://200.115.120.1:8000/play/a01k/index.m3u8",
+   "logo": "logos/catalogue/warnerchannel-us-blanco.png"
+  },
+  {
+   "tvg_id": "Nuevo.435dfb7bf7b8be4e",
+   "nombre": "Warner TV HD",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pd/index.m3u8",
+   "logo": "logos/catalogue/warnerchannel-us-blanco.png"
+  },
+  {
+   "tvg_id": "Nuevo.8afe5735ae1f31cc",
+   "nombre": "Win",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0pr/index.m3u8",
+   "logo": "logos/lista2/texto-win.png"
+  },
+  {
+   "tvg_id": "Nuevo.c453b510d43c82d2",
+   "nombre": "WINSPORT",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0cc/index.m3u8",
+   "logo": "logos/lista2/iptv-winsports-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.7adc3b0ffa7adb15",
+   "nombre": "Zona Latina",
+   "grupo": "Nuevas",
+   "host": "200.7.99.59:8000",
+   "url": "http://200.7.99.59:8000/play/a0qk/index.m3u8",
+   "logo": "logos/lista2/texto-zona-latina.png"
+  },
+  {
+   "tvg_id": "Nuevo.43f00d5008297178",
+   "nombre": "ZOOM",
+   "grupo": "Nuevas",
+   "host": "181.78.8.199:8000",
+   "url": "http://181.78.8.199:8000/play/a0dw/index.m3u8",
+   "logo": "logos/catalogue/zoom-co.png"
+  },
+  {
+   "tvg_id": "Nuevo.0e80e60315c66970",
+   "nombre": "ZooMoo",
+   "grupo": "Nuevas",
+   "host": "45.166.93.156:9999",
+   "url": "http://45.166.93.156:9999/play/a00e/index.m3u8",
+   "logo": "logos/catalogue/zoomoo-sg.png"
+  },
+  {
+   "tvg_id": "Nuevo.eaf3e3972eb2e12c",
+   "nombre": "ZooMoo",
+   "grupo": "Nuevas",
+   "host": "45.5.118.152:8000",
+   "url": "http://45.5.118.152:8000/play/a0ea/index.m3u8",
+   "logo": "logos/catalogue/zoomoo-sg.png"
+  },
+  {
+   "tvg_id": "Nuevo.c7508b5887374612",
+   "nombre": "Playboy",
+   "grupo": "Adultos",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0mv/index.m3u8",
+   "logo": "logos/lista2/45698fbc3e27.png"
+  },
+  {
+   "tvg_id": "Nuevo.2a20506aaa2c92c9",
+   "nombre": "PlayBoy Latino",
+   "grupo": "Adultos",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a0ak/index.m3u8",
+   "logo": "logos/lista2/texto-playboy-latino.png"
+  },
+  {
+   "tvg_id": "Nuevo.c058f11415ba4acc",
+   "nombre": "SexTream",
+   "grupo": "Adultos",
+   "host": "138.59.177.78:9999",
+   "url": "http://138.59.177.78:9999/play/a0aj/index.m3u8",
+   "logo": "logos/lista2/texto-sextream.png"
+  },
+  {
+   "tvg_id": "Nuevo.e5e17336ea78d420",
+   "nombre": "VENUS",
+   "grupo": "Adultos",
+   "host": "187.245.231.226:8000",
+   "url": "http://187.245.231.226:8000/play/a0nn/index.m3u8",
+   "logo": "logos/lista2/eb4a659dba75.png"
+  }
+ ]
+}
