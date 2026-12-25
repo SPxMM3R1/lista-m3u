@@ -8457,6 +8457,8 @@ EPG_TRIAL_GUIDE_IDS = frozenset({
     "PublicDirect.cd6f9610595acc7e5400a6d0",  # Space México (MX1)
     "PublicDirect.db838279440b440794d1e2a3",  # History Chile (CL)
     "PublicDirect.458bdf6e3fd3491c8bea5f6b",  # TNT Sur (UY1)
+    "PublicDirect.3baff060c4b46b169d34e62e",  # Universal Premiere Sur (CLARO-GUIA)
+    "PublicDirect.e536b131c61f151e76163547",  # USA Network +1 (PA1)
     "PublicDirect.a8b59c546c1a10f16dad3f74",  # HBO Chile (CL)
     "PublicDirect.4000e460fceb0d24722961a4",  # HBO Sur (UY1)
 })
