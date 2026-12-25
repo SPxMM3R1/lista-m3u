@@ -1,0 +1,426 @@
+{
+  "fecha": "2026-12-25",
+  "pedido": [
+    "«Se agregaron canales a la lista 2. Revisa si hay clones o alias y dame un listado»",
+    "«Repite»",
+    "«Si, pasa los clones.»"
+  ],
+  "metodo": "3 mediciones desde GitHub (25-12, la segunda y tercera separadas por 25 min) de cada señal junto a todos los feeds de su canal en Lista 1: imagen 64x36 a 2 fps y envolvente de audio, desfase ±45 s. Confirmado = en las dos rondas nuevas imagen ≥0,6 y audio ≥0,4 con el mismo desfase (±1,5 s), o audio ≥0,9, y distinguible de los otros feeds. Informe: /mnt/project-files/clones-lista2/revision-nuevas-20261225.md.",
+  "clones_a_respaldo": [
+    {
+      "lista2": "TNT",
+      "url": "http://187.245.231.226:8000/play/a0lv/index.m3u8",
+      "canal_lista1": "TNT Centroamérica",
+      "evidencia": "imagen 0.908/0.879, audio 0.983/0.98"
+    },
+    {
+      "lista2": "TNT HD",
+      "url": "http://187.245.231.226:8000/play/a0oj/index.m3u8",
+      "canal_lista1": "TNT Centroamérica",
+      "evidencia": "imagen 0.828/0.885, audio 0.999/0.996"
+    },
+    {
+      "lista2": "CNNE",
+      "url": "http://187.245.231.226:8000/play/a0lx/index.m3u8",
+      "canal_lista1": "CNN en Español",
+      "evidencia": "imagen 0.872/0.778, audio 0.678/0.952"
+    },
+    {
+      "lista2": "FX",
+      "url": "http://200.7.99.59:8000/play/a0pp/index.m3u8",
+      "canal_lista1": "FX",
+      "evidencia": "imagen 0.964/0.784, audio 0.96/0.992"
+    },
+    {
+      "lista2": "FX",
+      "url": "http://187.245.231.226:8000/play/a0n4/index.m3u8",
+      "canal_lista1": "FX",
+      "evidencia": "imagen 0.901/0.891, audio 0.92/0.973"
+    },
+    {
+      "lista2": "ANIMAL PLANET",
+      "url": "http://181.78.8.199:8000/play/a0by/index.m3u8",
+      "canal_lista1": "Animal Planet",
+      "evidencia": "imagen 0.847/0.727, audio 0.906/0.857"
+    },
+    {
+      "lista2": "Animal Planet",
+      "url": "http://187.245.231.226:8000/play/a0o3/index.m3u8",
+      "canal_lista1": "Animal Planet",
+      "evidencia": "imagen 0.911/0.745, audio 0.981/0.989"
+    },
+    {
+      "lista2": "Animal Planet HD",
+      "url": "http://187.245.231.226:8000/play/a0m8/index.m3u8",
+      "canal_lista1": "Animal Planet",
+      "evidencia": "imagen 0.986/0.724, audio 0.987/0.981"
+    },
+    {
+      "lista2": "DISCOVERY ID",
+      "url": "http://181.78.8.199:8000/play/a0c5/index.m3u8",
+      "canal_lista1": "Investigation Discovery",
+      "evidencia": "imagen 0.825/0.877, audio 0.621/0.48"
+    },
+    {
+      "lista2": "ID",
+      "url": "http://187.245.231.226:8000/play/a0u6/index.m3u8",
+      "canal_lista1": "Investigation Discovery",
+      "evidencia": "imagen 0.872/0.97, audio 0.979/0.52"
+    },
+    {
+      "lista2": "ID HD",
+      "url": "http://181.78.8.199:8000/play/a07j/index.m3u8",
+      "canal_lista1": "Investigation Discovery",
+      "evidencia": "imagen 0.853/0.939, audio 0.561/0.462"
+    },
+    {
+      "lista2": "VENUS",
+      "url": "http://187.245.231.226:8000/play/a0nn/index.m3u8",
+      "canal_lista1": "Venus",
+      "evidencia": "imagen 0.866/0.976, audio 0.992/0.981"
+    },
+    {
+      "lista2": "ESPN 2",
+      "url": "http://200.115.120.1:8000/play/ca386/index.m3u8",
+      "canal_lista1": "ESPN 2 Norte",
+      "evidencia": "imagen 0.946/0.918, audio 1.0/0.936"
+    },
+    {
+      "lista2": "ESPN 2",
+      "url": "http://187.245.231.226:8000/play/a0o7/index.m3u8",
+      "canal_lista1": "ESPN 2 Norte",
+      "evidencia": "imagen 0.954/0.776, audio 0.777/0.976"
+    },
+    {
+      "lista2": "ESPN 5",
+      "url": "http://187.245.231.226:8000/play/a0u9/index.m3u8",
+      "canal_lista1": "ESPN 5 Norte",
+      "evidencia": "imagen 0.887/0.849, audio 0.935/0.885"
+    },
+    {
+      "lista2": "ESPN 5 HD",
+      "url": "http://187.245.231.226:8000/play/a0um/index.m3u8",
+      "canal_lista1": "ESPN 5 Norte",
+      "evidencia": "imagen 0.734/0.793, audio 0.884/0.468"
+    },
+    {
+      "lista2": "ESPN 6",
+      "url": "http://187.245.231.226:8000/play/a0th/index.m3u8",
+      "canal_lista1": "ESPN 6",
+      "evidencia": "imagen 0.84/0.914, audio 0.948/0.989"
+    },
+    {
+      "lista2": "DHE",
+      "url": "http://187.245.231.226:8000/play/a0qb/index.m3u8",
+      "canal_lista1": "DHE",
+      "evidencia": "imagen 0.955/0.969, audio 0.951/0.98"
+    },
+    {
+      "lista2": "DHE HD",
+      "url": "http://187.245.231.226:8000/play/a0mh/index.m3u8",
+      "canal_lista1": "DHE",
+      "evidencia": "imagen 0.969/0.977, audio 0.941/0.979"
+    },
+    {
+      "lista2": "DHE HD",
+      "url": "http://181.78.8.199:8000/play/a086/index.m3u8",
+      "canal_lista1": "DHE",
+      "evidencia": "imagen 0.931/0.983, audio 0.65/0.982"
+    },
+    {
+      "lista2": "Star TVE HD",
+      "url": "http://187.245.231.226:8000/play/a0mj/index.m3u8",
+      "canal_lista1": "Star TVE",
+      "evidencia": "imagen 1.0/1.0, audio 1.0/1.0"
+    },
+    {
+      "lista2": "Sony",
+      "url": "http://200.7.99.59:8000/play/a0pm/index.m3u8",
+      "canal_lista1": "Sony Channel",
+      "evidencia": "imagen 0.838/0.938, audio 0.994/0.976"
+    },
+    {
+      "lista2": "HBO Family HD",
+      "url": "http://187.245.231.226:8000/play/a0mt/index.m3u8",
+      "canal_lista1": "HBO Family",
+      "evidencia": "imagen 0.999/0.968, audio 1.0/0.998"
+    },
+    {
+      "lista2": "Adult Swim",
+      "url": "http://187.245.231.226:8000/play/a0tc/index.m3u8",
+      "canal_lista1": "Adult Swim",
+      "evidencia": "imagen 0.715/0.867, audio 0.999/0.965"
+    },
+    {
+      "lista2": "National Geographic",
+      "url": "http://187.245.231.226:8000/play/a0lp/index.m3u8",
+      "canal_lista1": "National Geographic",
+      "evidencia": "imagen 0.914/0.909, audio 0.998/0.984"
+    },
+    {
+      "lista2": "Cartoon Network",
+      "url": "http://187.245.231.226:8000/play/a0le/index.m3u8",
+      "canal_lista1": "Cartoon Network",
+      "evidencia": "imagen 0.37/0.454, audio 0.986/0.99"
+    },
+    {
+      "lista2": "ESPN",
+      "url": "http://187.245.231.226:8000/play/a0o6/index.m3u8",
+      "canal_lista1": "ESPN Norte",
+      "evidencia": "imagen 1.0/1.0, audio 1.0/1.0"
+    },
+    {
+      "lista2": "ESPN",
+      "url": "http://200.115.120.1:8000/play/ca385/index.m3u8",
+      "canal_lista1": "ESPN Chile",
+      "evidencia": "imagen 0.949/0.619, audio 0.989/0.985"
+    },
+    {
+      "lista2": "HBO XTREME",
+      "url": "http://187.245.231.226:8000/play/a0mu/index.m3u8",
+      "canal_lista1": "HBO Xtreme",
+      "evidencia": "imagen 0.78/0.966, audio 0.748/0.719"
+    },
+    {
+      "lista2": "Golden",
+      "url": "http://187.245.231.226:8000/play/a0nh/index.m3u8",
+      "canal_lista1": "Golden",
+      "evidencia": "imagen 0.94/0.96, audio 0.977/0.85"
+    },
+    {
+      "lista2": "Golden",
+      "url": "http://181.78.8.199:8000/play/a0cj/index.m3u8",
+      "canal_lista1": "Golden",
+      "evidencia": "imagen 0.628/0.817, audio 0.581/0.729"
+    },
+    {
+      "lista2": "Discovery Science",
+      "url": "http://45.5.118.152:8000/play/a0ef/index.m3u8",
+      "canal_lista1": "Discovery Science",
+      "evidencia": "imagen 0.483/0.336, audio 0.961/0.983"
+    },
+    {
+      "lista2": "TVE",
+      "url": "http://187.245.231.226:8000/play/a0ui/index.m3u8",
+      "canal_lista1": "TVE Internacional",
+      "evidencia": "imagen 0.89/0.944, audio 0.996/0.998"
+    },
+    {
+      "lista2": "Warner",
+      "url": "http://187.245.231.226:8000/play/a0ny/index.m3u8",
+      "canal_lista1": "Warner Centroamérica",
+      "evidencia": "imagen 0.917/0.842, audio 0.998/0.98"
+    },
+    {
+      "lista2": "WARNER HD",
+      "url": "http://187.245.231.226:8000/play/a0ob/index.m3u8",
+      "canal_lista1": "Warner Centroamérica",
+      "evidencia": "imagen 0.947/0.827, audio 0.404/0.55"
+    },
+    {
+      "lista2": "WARNER TV",
+      "url": "http://200.115.120.1:8000/play/a01k/index.m3u8",
+      "canal_lista1": "Warner Centroamérica",
+      "evidencia": "imagen 0.964/0.91, audio 0.974/0.995"
+    },
+    {
+      "lista2": "Warner TV HD",
+      "url": "http://200.7.99.59:8000/play/a0pd/index.m3u8",
+      "canal_lista1": "Warner Venezuela",
+      "evidencia": "imagen 0.932/0.925, audio 1.0/0.995"
+    },
+    {
+      "lista2": "CINECANAL HD",
+      "url": "http://187.245.231.226:8000/play/a0od/index.m3u8",
+      "canal_lista1": "Cinecanal",
+      "evidencia": "imagen 0.999/0.985, audio 0.611/0.822"
+    },
+    {
+      "lista2": "AXN",
+      "url": "http://200.7.99.59:8000/play/a0pn/index.m3u8",
+      "canal_lista1": "AXN Chile",
+      "evidencia": "imagen 0.954/0.699, audio 0.98/0.936"
+    },
+    {
+      "lista2": "AXN HD",
+      "url": "http://187.245.231.226:8000/play/a0uk/index.m3u8",
+      "canal_lista1": "AXN Centroamérica",
+      "evidencia": "imagen 1.0/1.0, audio 1.0/1.0"
+    },
+    {
+      "lista2": "CANAL 76 AXN HD",
+      "url": "http://45.5.118.152:8000/play/a09f/index.m3u8",
+      "canal_lista1": "AXN Centroamérica",
+      "evidencia": "imagen 1.0/1.0, audio 1.0/1.0"
+    },
+    {
+      "lista2": "HBO Plus HD",
+      "url": "http://187.245.231.226:8000/play/a0ms/index.m3u8",
+      "canal_lista1": "HBO Plus",
+      "evidencia": "imagen 0.996/0.999, audio 1.0/1.0"
+    },
+    {
+      "lista2": "Sony Movies HD",
+      "url": "http://187.245.231.226:8000/play/a0mg/index.m3u8",
+      "canal_lista1": "Sony Movies",
+      "evidencia": "imagen 0.983/0.808, audio 0.554/0.963"
+    },
+    {
+      "lista2": "GOLDEN EDGE",
+      "url": "http://181.78.8.199:8000/play/a0ab/index.m3u8",
+      "canal_lista1": "Golden Edge",
+      "evidencia": "imagen 0.925/0.729, audio 0.778/0.665"
+    },
+    {
+      "lista2": "Goldenedge",
+      "url": "http://181.78.8.199:8000/play/a0ck/index.m3u8",
+      "canal_lista1": "Golden Edge",
+      "evidencia": "imagen 0.773/0.777, audio 0.678/0.718"
+    },
+    {
+      "lista2": "CNN Internacional",
+      "url": "http://45.5.118.152:8000/play/a0ek/index.m3u8",
+      "canal_lista1": "CNN",
+      "evidencia": "imagen 0.839/0.947, audio 0.704/0.305"
+    },
+    {
+      "lista2": "ESPN 3",
+      "url": "http://200.7.99.59:8000/play/a0pz/index.m3u8",
+      "canal_lista1": "ESPN 3",
+      "evidencia": "imagen 0.895/0.799, audio 0.991/0.998"
+    },
+    {
+      "lista2": "UNIVERSAL PREMIERE HD",
+      "url": "http://187.245.231.226:8000/play/a0oq/index.m3u8",
+      "canal_lista1": "Universal Premiere Sur",
+      "evidencia": "imagen 1.0/1.0, audio 1.0/1.0"
+    },
+    {
+      "lista2": "UNIVERSAL PREMIERE O HD",
+      "url": "http://187.245.231.226:8000/play/a0or/index.m3u8",
+      "canal_lista1": "Universal Premiere México",
+      "evidencia": "imagen 1.0/0.864, audio 1.0/0.987"
+    },
+    {
+      "lista2": "HBO",
+      "url": "http://200.7.99.59:8000/play/a0pk/index.m3u8",
+      "canal_lista1": "HBO Chile",
+      "evidencia": "imagen 0.988/0.885, audio 0.979/1.0"
+    },
+    {
+      "lista2": "HISTORY",
+      "url": "http://200.115.120.1:8000/play/ca392/index.m3u8",
+      "canal_lista1": "History Centroamérica",
+      "evidencia": "imagen 0.909/0.963, audio 0.995/0.967"
+    },
+    {
+      "lista2": "History Channel",
+      "url": "http://187.245.231.226:8000/play/a0o4/index.m3u8",
+      "canal_lista1": "History Centroamérica",
+      "evidencia": "imagen 0.972/0.826, audio 0.976/0.884"
+    },
+    {
+      "lista2": "History HD",
+      "url": "http://187.245.231.226:8000/play/a0ml/index.m3u8",
+      "canal_lista1": "History Centroamérica",
+      "evidencia": "imagen 0.809/0.79, audio 0.992/0.968"
+    },
+    {
+      "lista2": "STAR CHANNEL",
+      "url": "http://187.245.231.226:8000/play/a0u3/index.m3u8",
+      "canal_lista1": "Star Channel",
+      "evidencia": "imagen 0.906/0.681, audio 0.684/0.547"
+    },
+    {
+      "lista2": "STAR CHANNEL HD",
+      "url": "http://187.245.231.226:8000/play/a0oa/index.m3u8",
+      "canal_lista1": "Star Channel",
+      "evidencia": "imagen 0.785/0.806, audio 0.681/0.548"
+    },
+    {
+      "lista2": "H2",
+      "url": "http://187.245.231.226:8000/play/a0n7/index.m3u8",
+      "canal_lista1": "History Channel 2",
+      "evidencia": "imagen 0.522/0.474, audio 0.972/0.992"
+    },
+    {
+      "lista2": "History 2",
+      "url": "http://200.7.99.59:8000/play/a0qs/index.m3u8",
+      "canal_lista1": "History Channel 2",
+      "evidencia": "imagen 0.936/0.98, audio 0.969/0.988"
+    },
+    {
+      "lista2": "History2",
+      "url": "http://181.78.8.199:8000/play/a0cq/index.m3u8",
+      "canal_lista1": "History Channel 2",
+      "evidencia": "imagen 0.918/0.927, audio 0.734/0.651"
+    },
+    {
+      "lista2": "Discovery Turbo",
+      "url": "http://187.245.231.226:8000/play/a0u4/index.m3u8",
+      "canal_lista1": "Discovery Turbo",
+      "evidencia": "imagen 0.919/0.894, audio 1.0/0.962"
+    },
+    {
+      "lista2": "Discovery Turbo",
+      "url": "http://200.7.99.59:8000/play/a0px/index.m3u8",
+      "canal_lista1": "Discovery Turbo",
+      "evidencia": "imagen 0.74/0.769, audio 0.977/0.968"
+    },
+    {
+      "lista2": "Golden Premiere HD",
+      "url": "http://45.5.118.152:8000/play/a0eq/index.m3u8",
+      "canal_lista1": "Golden Premiere",
+      "evidencia": "imagen 0.948/1.0, audio 0.941/1.0"
+    },
+    {
+      "lista2": "Space",
+      "url": "http://200.7.99.59:8000/play/a0po/index.m3u8",
+      "canal_lista1": "Space Chile",
+      "evidencia": "imagen 0.854/0.99, audio 0.747/0.992"
+    },
+    {
+      "lista2": "HBO2 HD",
+      "url": "http://187.245.231.226:8000/play/a0qj/index.m3u8",
+      "canal_lista1": "HBO 2",
+      "evidencia": "imagen 0.8/0.965, audio 0.978/0.991"
+    },
+    {
+      "lista2": "TCM",
+      "url": "http://187.245.231.226:8000/play/a0ni/index.m3u8",
+      "canal_lista1": "TCM",
+      "evidencia": "imagen 0.938/0.982, audio 0.984/0.994"
+    },
+    {
+      "lista2": "TCM",
+      "url": "http://200.7.99.59:8000/play/a0r4/index.m3u8",
+      "canal_lista1": "TCM",
+      "evidencia": "imagen 0.964/0.938, audio 0.681/0.54"
+    },
+    {
+      "lista2": "TNT Series",
+      "url": "http://200.7.99.59:8000/play/a0q9/index.m3u8",
+      "canal_lista1": "TNT Series",
+      "evidencia": "imagen 0.888/0.668, audio 0.971/0.989"
+    },
+    {
+      "lista2": "TNT Series",
+      "url": "http://187.245.231.226:8000/play/a0ln/index.m3u8",
+      "canal_lista1": "TNT Series",
+      "evidencia": "imagen 0.858/0.759, audio 0.974/0.986"
+    },
+    {
+      "lista2": "Playboy",
+      "url": "http://187.245.231.226:8000/play/a0mv/index.m3u8",
+      "canal_lista1": "Playboy",
+      "evidencia": "imagen 0.937/0.967, audio 0.973/0.983"
+    }
+  ],
+  "fuera_de_lista2_por_url_de_respaldo": [
+    "ESPN 1>TLVVD",
+    "ESPN 4HD",
+    "ESPN 5HD",
+    "ESPN 6HD"
+  ],
+  "quedan_en_lista2": "7 confirmados solo por imagen (HBO Family, HBO Plus ×2, Universal Cinema SD ×3, Universal Premiere SD), 9 dudosos, 2 ESPN 2 sin feed distinguible, 4 no clones (France 24, France24, SONY, SONY HD) y el resto del bloque."
+}
