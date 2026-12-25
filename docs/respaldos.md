@@ -91,6 +91,10 @@
   (`is_espn` en `scripts/backup_ranking.py`): sus 480i no van a la papelera. Feeds medidos desde el
   PC del usuario: ESPN 2 Chile = 200.7.99.59 a0jl (720p60) + 480i de 190.60.46.228 a05x,
   190.108.91.206 a0cm, 158.172.217.18 a02u y 45.170.130.224 a01p; las demás ESPN 2 son Colombia o Norte.
+- **Cine y series por feed** (2026-12-25): TNT Centroamérica/Sur, Space Chile/Colombia/México, Warner
+  Chile/Centroamérica/Sur e History Chile/Centroamérica. Los 1080i de 190.60.46.228, 190.108.91.206,
+  190.108.83.69 y 181.224.200.5 son feed Chile o Sur; 177.234.218.66 es Centroamérica o Colombia. Cada
+  feed lleva su guía y respaldos solo de su feed; en `trial`, la guía sale por `EPG_TRIAL_GUIDE_IDS`.
 - **Respaldo quitado en la app** (2026-12-15, «como elimino un backup que es una señal que no
   corresponde?»): pedido `trash-backup` {rowKey, backupTvgId}; la copia pasa a `papelera` del canal con
   `papelera_motivo: "quitado en la app"`. La medición no la devuelve aunque abra (solo a mano, moviéndola

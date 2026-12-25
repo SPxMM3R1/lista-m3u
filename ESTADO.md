@@ -18,8 +18,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   español; 3 mediciones/día; servidores alternados; TV cifrada (`tv`, cortes por hora si la app
   manda `visto`); cortes simultáneos de GitHub no cuentan; 90 s a las 3 que compiten. Gana (+10) 2 fechas, salvo a
   mano. Papelera: 7 días sin abrir (si abrió en GitHub) o ESPN no 720p60 (`docs/respaldos.md`); «quitado en la app» (pedido `trash-backup`) y «feed no Chile» no vuelven solos.
-- **Por feed** (24-12, REGLAS): ESPN y ESPN 2 Chile/Colombia/Norte, ESPN 5 Chile/Norte, AXN
-  Chile/Centroamérica. Falta el resto.
+- **Por feed** (REGLAS, `docs/respaldos.md`): ESPN, ESPN 2, ESPN 5, AXN, TNT, Space, Warner e
+  History. Falta el resto.
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits sigue en Lista 1.
   Rock x Metal en papelera (app).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública
