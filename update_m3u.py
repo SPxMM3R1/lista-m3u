@@ -1217,9 +1217,9 @@ ZAPPING_EPG_CHANNELS = {
     # Paraguay (epg-overrides.json).
     "ESPN7.co@Direct181": "espn6cl",
     "PublicDirect.ac1fca2303c88b6a69359958": "espn7cl",
-    # History y History 2 con la parrilla de Chile (2026-11-21, fotograma: «Grandes escapes con
-    # Morgan Freeman» en History; la guía colombiana tenía otra programación).
-    "PublicDirect.8da65ba545fa9fd2512f9901": "history",
+    # History 2 con la parrilla de Chile (2026-11-21). History ya no (2026-12-25, pedido del
+    # usuario «hisory esta dando civilizacion perdida»): la señal no es la de Chile y Zapping
+    # tapaba en las horas cercanas la guía de Panamá de epg-overrides.json.
     "PublicDirect.39057ce89326a34e33998e2e": "h2",
 }
 # Canales cuya parrilla manda otra fuente (La Red, solo su oficial; Arirang y
