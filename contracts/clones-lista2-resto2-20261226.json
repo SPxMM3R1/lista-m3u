@@ -1,0 +1,49 @@
+{
+ "fecha": "2026-12-26",
+ "pedido": "Oye pero hay un monton de canaes como fx star warner etc, porque no ves si son clones y si no los pasa coo nuevos feed?",
+ "metodo": "3.a ronda desde GitHub (18:48Z), 150 s de imagen y audio; clon = coincide en 2 de las 3 rondas con el mismo desfase de imagen y de audio.",
+ "clones": [
+  {
+   "l1": "AMC",
+   "l2": "AMC HD",
+   "u1": "http://45.171.64.30:6060/play/a02h/index.m3u8",
+   "u2": "http://187.245.231.226:8000/play/a0mc/index.m3u8",
+   "audio": "2.a y 3.a ronda: imagen 1.00/0.98, audio 1.00/0.42, desfase 0 (en la 1.a no abrió)"
+  },
+  {
+   "l1": "Europa Europa",
+   "l2": "Europa HD",
+   "u1": "https://iptv.bitred.cl/EUROPAEUROPA_HD/index.m3u8",
+   "u2": "http://187.245.231.226:8000/play/a0mf/index.m3u8",
+   "audio": "2.a y 3.a ronda: imagen 0.75/0.97, audio 0.97/0.98, mismo desfase (en la 1.a no abrió)"
+  },
+  {
+   "l1": "FX",
+   "l2": "FX HD",
+   "u1": "http://190.60.46.228:8888/play/a02o/index.m3u8",
+   "u2": "http://187.245.231.226:8000/play/a0me/index.m3u8",
+   "audio": "2.a y 3.a ronda: imagen 0.68/0.90, audio 0.90/0.97, mismo desfase (en la 1.a no abrió)"
+  },
+  {
+   "l1": "Discovery Colombia",
+   "l2": "DISCOVERY CHANNEL",
+   "u1": "http://177.234.218.66:8084/play/a09l/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0c4/index.m3u8",
+   "audio": "2.a y 3.a ronda: imagen 0.58/0.70, audio 0.60/0.58, mismo desfase; no calza con Discovery Chile ni World"
+  },
+  {
+   "l1": "National Geographic",
+   "l2": "Nat Geo HD",
+   "u1": "http://138.59.177.78:9999/play/a086/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a093/index.m3u8",
+   "audio": "2.a y 3.a ronda: imagen 0.72/0.76, audio 0.46/0.39, mismo desfase"
+  },
+  {
+   "l1": "Star Channel",
+   "l2": "STARCHANNEL NUEVO",
+   "u1": "http://190.60.46.228:8888/play/a02p/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0kd/index.m3u8",
+   "audio": "2.a y 3.a ronda: imagen 0.88/0.79, audio 0.69/0.59, mismo desfase"
+  }
+ ]
+}
