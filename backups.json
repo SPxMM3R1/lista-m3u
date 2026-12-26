@@ -24853,6 +24853,20 @@
         }
       ]
     },
+    "PublicDirect.7725e3c80f88ed0e6f4d1fd5": {
+      "display_name": "Space Chile",
+      "list": "Lista 1",
+      "number": 65,
+      "group": "Cine",
+      "source_name": "Space HD [IP 190.108.83.69]",
+      "guide": {
+        "source": "cl",
+        "source_id": "Canal.Space.(Chile).cl"
+      },
+      "verified": "2026-12-26 (pedido del usuario «porque no ves si son clones y si no los pasa como nuevos feed?»): 1080 líneas. Avisos con teléfono y web de Chile; 18:49 UTC anuncia «A continuación: Red de corrupción», que CL1 pone después de Los Duros. Space Colombia daba otra película.",
+      "backups": [],
+      "principal_quality": {}
+    },
     "PublicDirect.7af273823473ac60f6ed4a64": {
       "display_name": "Space Colombia",
       "list": "Lista 1",
@@ -27295,6 +27309,35 @@
           }
         }
       ]
+    },
+    "PublicDirect.56d2612adc49c532525bb686": {
+      "display_name": "Warner Colombia",
+      "list": "Lista 1",
+      "number": 69,
+      "group": "Cine",
+      "source_name": "WARNER [IP 181.78.8.199]",
+      "guide": {
+        "source": "co1",
+        "source_id": "Warner.Channel.co"
+      },
+      "verified": "2026-12-26 (pedido del usuario «porque no ves si son clones y si no los pasa como nuevos feed?»): 1080 líneas. Two and a Half Men empezó a las 18:48 UTC, como CO1 Warner.Channel.co (Panamá y México, 18:57). Warner Venezuela daba Shrek. Las 2 copias dan la misma imagen con segundos de diferencia.",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.f66129b6da183e9f",
+          "display_name": "Warner Colombia",
+          "source_name": "warner [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 0,
+          "group": "Cine",
+          "logo": "logos/lista2/b3ed65890466.png",
+          "url": "http://181.78.8.199:8000/play/a0cb/index.m3u8",
+          "guide": {
+            "source": "co1",
+            "source_id": "Warner.Channel.co"
+          }
+        }
+      ],
+      "principal_quality": {}
     },
     "PublicDirect.376c74e4d0452f743fd2c811": {
       "display_name": "Sony Movies",
@@ -31563,10 +31606,141 @@
         }
       }
     },
+    "PublicDirect.fba307b139358706f62fcd0b": {
+      "display_name": "Warner Sur",
+      "list": "Lista 1",
+      "number": 73,
+      "group": "Cine",
+      "source_name": "Warner [IP 158.172.217.18]",
+      "guide": {
+        "source": "cl",
+        "source_id": "Canal.Warner.TV.(Chile).cl"
+      },
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: The Big Bang Theory empezó entre las 03:11:24 y las 03:11:56 UTC; EPGShare CL1 la da a las 03:11 y UY1 WARNER.HD.uy a las 03:08; el capítulo siguiente empezó cerca de las 03:35 (CL1 03:34, UY1 03:30). Es el horario de Chile; falta ver un aviso chileno.",
+      "backups": [],
+      "papelera": [
+        {
+          "tvg_id": "PublicDirect.b11f49a2d95f758abaeb20b6",
+          "display_name": "Warner Sur",
+          "source_name": "Warner [IP 181.78.211.244]",
+          "from_list": "Lista 2",
+          "from_number": 1386,
+          "group": "Cine",
+          "logo": "",
+          "url": "http://181.78.211.244:8000/play/a08k/index.m3u8",
+          "guide": {
+            "source": "cl",
+            "source_id": "Canal.Warner.TV.(Chile).cl"
+          },
+          "quality": {
+            "height": 480,
+            "width": 720,
+            "fps": 29.97,
+            "kbps": 1322,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 1800,
+            "visual": {
+              "bpp": 0.12764,
+              "block": 2.733,
+              "blur": 4.796,
+              "score": 92.2
+            },
+            "calidad": {
+              "dias": [
+                72.5,
+                71.8
+              ],
+              "puntaje": 72.2,
+              "hasta": "2026-12-26"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                25
+              ],
+              "puntaje": 88,
+              "cortes": 1,
+              "errores": 19
+            }
+          },
+          "papelera_desde": "2026-12-26",
+          "papelera_motivo": "bajo 720p"
+        },
+        {
+          "tvg_id": "PublicDirect.9a2c7dacf1a14de6bdf92dba",
+          "display_name": "Warner Sur",
+          "source_name": "Warner [IP 45.170.130.224]",
+          "from_list": "Lista 2",
+          "from_number": 1385,
+          "group": "Cine",
+          "logo": "",
+          "url": "http://45.170.130.224:8000/play/a01u/index.m3u8",
+          "guide": {
+            "source": "cl",
+            "source_id": "Canal.Warner.TV.(Chile).cl"
+          },
+          "quality": {
+            "height": 480,
+            "width": 720,
+            "fps": 29.97,
+            "kbps": 1325,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 2374,
+            "visual": {
+              "bpp": 0.12792,
+              "block": 2.781,
+              "blur": 5.499,
+              "score": 90.6
+            },
+            "calidad": {
+              "dias": [
+                69,
+                71.0
+              ],
+              "puntaje": 70.0,
+              "hasta": "2026-12-26"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "papelera_desde": "2026-12-26",
+          "papelera_motivo": "bajo 720p"
+        }
+      ]
+    },
     "PublicDirect.2abd3aff445429e27097a124": {
       "display_name": "Golden Premiere",
       "list": "Lista 2",
-      "number": 72,
+      "number": 74,
       "group": "Deportes",
       "source_name": "GOLDEN PREMIER-IXP [IP 138.59.177.78]",
       "guide": {
@@ -32031,141 +32205,10 @@
         }
       ]
     },
-    "PublicDirect.fba307b139358706f62fcd0b": {
-      "display_name": "Warner Sur",
-      "list": "Lista 1",
-      "number": 73,
-      "group": "Cine",
-      "source_name": "Warner [IP 158.172.217.18]",
-      "guide": {
-        "source": "cl",
-        "source_id": "Canal.Warner.TV.(Chile).cl"
-      },
-      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: The Big Bang Theory empezó entre las 03:11:24 y las 03:11:56 UTC; EPGShare CL1 la da a las 03:11 y UY1 WARNER.HD.uy a las 03:08; el capítulo siguiente empezó cerca de las 03:35 (CL1 03:34, UY1 03:30). Es el horario de Chile; falta ver un aviso chileno.",
-      "backups": [],
-      "papelera": [
-        {
-          "tvg_id": "PublicDirect.b11f49a2d95f758abaeb20b6",
-          "display_name": "Warner Sur",
-          "source_name": "Warner [IP 181.78.211.244]",
-          "from_list": "Lista 2",
-          "from_number": 1386,
-          "group": "Cine",
-          "logo": "",
-          "url": "http://181.78.211.244:8000/play/a08k/index.m3u8",
-          "guide": {
-            "source": "cl",
-            "source_id": "Canal.Warner.TV.(Chile).cl"
-          },
-          "quality": {
-            "height": 480,
-            "width": 720,
-            "fps": 29.97,
-            "kbps": 1322,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 1800,
-            "visual": {
-              "bpp": 0.12764,
-              "block": 2.733,
-              "blur": 4.796,
-              "score": 92.2
-            },
-            "calidad": {
-              "dias": [
-                72.5,
-                71.8
-              ],
-              "puntaje": 72.2,
-              "hasta": "2026-12-26"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                25
-              ],
-              "puntaje": 88,
-              "cortes": 1,
-              "errores": 19
-            }
-          },
-          "papelera_desde": "2026-12-26",
-          "papelera_motivo": "bajo 720p"
-        },
-        {
-          "tvg_id": "PublicDirect.9a2c7dacf1a14de6bdf92dba",
-          "display_name": "Warner Sur",
-          "source_name": "Warner [IP 45.170.130.224]",
-          "from_list": "Lista 2",
-          "from_number": 1385,
-          "group": "Cine",
-          "logo": "",
-          "url": "http://45.170.130.224:8000/play/a01u/index.m3u8",
-          "guide": {
-            "source": "cl",
-            "source_id": "Canal.Warner.TV.(Chile).cl"
-          },
-          "quality": {
-            "height": 480,
-            "width": 720,
-            "fps": 29.97,
-            "kbps": 1325,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 2374,
-            "visual": {
-              "bpp": 0.12792,
-              "block": 2.781,
-              "blur": 5.499,
-              "score": 90.6
-            },
-            "calidad": {
-              "dias": [
-                69,
-                71.0
-              ],
-              "puntaje": 70.0,
-              "hasta": "2026-12-26"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "papelera_desde": "2026-12-26",
-          "papelera_motivo": "bajo 720p"
-        }
-      ]
-    },
     "PublicDirect.4d0e0db3fdae2beb2450408b": {
       "display_name": "DHE",
       "list": "Lista 2",
-      "number": 73,
+      "number": 75,
       "group": "Películas",
       "source_name": "DHE-IXP [IP 138.59.177.78]",
       "guide": {
@@ -33543,7 +33586,7 @@
     "PublicDirect.549107ff20f3eafa0f8c9580": {
       "display_name": "Europa Europa (1080p)",
       "list": "Lista 2",
-      "number": 74,
+      "number": 76,
       "group": "Series",
       "source_name": "Europa Europa [IP iptv.bitred.cl]",
       "guide": {
@@ -34814,7 +34857,7 @@
     "PublicDirect.a52c913a30233f55dc54d10c": {
       "display_name": "TCM",
       "list": "Lista 2",
-      "number": 79,
+      "number": 81,
       "group": "Películas",
       "source_name": "Z TCM [IP 177.234.218.66]",
       "guide": {
@@ -41944,6 +41987,77 @@
         }
       ]
     },
+    "PublicDirect.d0ee5354a75d4bf0fe91c9c0": {
+      "display_name": "ALCATEL BITME MD1",
+      "list": "Lista 2",
+      "number": 88,
+      "group": "Misceláneos",
+      "source_name": "ALCATEL BITME MD1 [IP 177.234.218.66]",
+      "guide": {
+        "source": "",
+        "source_id": ""
+      },
+      "verified": "2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.752c78c1625e51b3999ab40f",
+          "display_name": "Bitme",
+          "source_name": "BITME [IP 167.249.23.102]",
+          "from_list": "Lista 2",
+          "from_number": 132,
+          "group": "Misceláneos",
+          "logo": "",
+          "url": "http://167.249.23.102:8000/play/a0ii/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 672,
+            "fails": 64,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "audio_corr": 0.727
+        }
+      ]
+    },
     "PublicDirect.e8011d31755f4f2f3f8bb82c": {
       "display_name": "Discovery Chile",
       "list": "Lista 1",
@@ -42367,77 +42481,6 @@
               "errores": 0
             }
           }
-        }
-      ]
-    },
-    "PublicDirect.d0ee5354a75d4bf0fe91c9c0": {
-      "display_name": "ALCATEL BITME MD1",
-      "list": "Lista 2",
-      "number": 88,
-      "group": "Misceláneos",
-      "source_name": "ALCATEL BITME MD1 [IP 177.234.218.66]",
-      "guide": {
-        "source": "",
-        "source_id": ""
-      },
-      "verified": "2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.752c78c1625e51b3999ab40f",
-          "display_name": "Bitme",
-          "source_name": "BITME [IP 167.249.23.102]",
-          "from_list": "Lista 2",
-          "from_number": 132,
-          "group": "Misceláneos",
-          "logo": "",
-          "url": "http://167.249.23.102:8000/play/a0ii/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 672,
-            "fails": 64,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "audio_corr": 0.727
         }
       ]
     },
@@ -43454,7 +43497,7 @@
     "PublicDirect.c4712375281c919db4593df8": {
       "display_name": "Discovery World",
       "list": "Lista 2",
-      "number": 89,
+      "number": 91,
       "group": "Misceláneos",
       "source_name": "Discovery World HD [IP 138.59.177.78]",
       "guide": {
@@ -44801,7 +44844,7 @@
     "PublicDirect.375a0c2e7f0b6d3d1fb8c5c4": {
       "display_name": "Discovery Science",
       "list": "Lista 2",
-      "number": 90,
+      "number": 92,
       "group": "Misceláneos",
       "source_name": "DISCOVERY SCIENCE [IP 138.59.177.78]",
       "guide": {
@@ -45087,7 +45130,7 @@
     "PublicDirect.7e4fe7ff47c91a001130c27b": {
       "display_name": "Discovery Turbo",
       "list": "Lista 2",
-      "number": 91,
+      "number": 93,
       "group": "Misceláneos",
       "source_name": "Z DISCOVERY TURBO [IP 177.234.218.66]",
       "guide": {
@@ -47243,7 +47286,7 @@
     "PublicDirect.5fa93eee31589e2105958c0e": {
       "display_name": "National Geographic",
       "list": "Lista 2",
-      "number": 93,
+      "number": 95,
       "group": "Misceláneos",
       "source_name": "NAT GEO-IXP [IP 138.59.177.78]",
       "guide": {
@@ -49341,6 +49384,76 @@
         }
       ]
     },
+    "PublicDirect.4ded1fad9c0f880605cfe8fa": {
+      "display_name": "ESPN",
+      "list": "Lista 2",
+      "number": 96,
+      "group": "Deportes",
+      "source_name": "ESPN 1 ENVIO [IP 181.79.86.130]",
+      "guide": {
+        "source": "claro-guia",
+        "source_id": "claro:colombia:788650"
+      },
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.3ad2ef9940e2175f07ba53b9",
+          "display_name": "ESPN",
+          "source_name": "ESPN 1 ENVIO [IP 138.94.3.106]",
+          "from_list": "Lista 2",
+          "from_number": 94,
+          "group": "Deportes",
+          "logo": "logos/catalogue/espn-lam.png",
+          "url": "http://138.94.3.106:8000/play/a02l/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:788650"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 30061,
+            "fails": 64,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ]
+    },
     "PublicDirect.8da65ba545fa9fd2512f9901": {
       "display_name": "History Centroamérica",
       "list": "Lista 1",
@@ -50799,76 +50912,6 @@
         }
       ]
     },
-    "PublicDirect.4ded1fad9c0f880605cfe8fa": {
-      "display_name": "ESPN",
-      "list": "Lista 2",
-      "number": 96,
-      "group": "Deportes",
-      "source_name": "ESPN 1 ENVIO [IP 181.79.86.130]",
-      "guide": {
-        "source": "claro-guia",
-        "source_id": "claro:colombia:788650"
-      },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.3ad2ef9940e2175f07ba53b9",
-          "display_name": "ESPN",
-          "source_name": "ESPN 1 ENVIO [IP 138.94.3.106]",
-          "from_list": "Lista 2",
-          "from_number": 94,
-          "group": "Deportes",
-          "logo": "logos/catalogue/espn-lam.png",
-          "url": "http://138.94.3.106:8000/play/a02l/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:788650"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 30061,
-            "fails": 64,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ]
-    },
     "PublicDirect.39057ce89326a34e33998e2e": {
       "display_name": "History Channel 2",
       "list": "Lista 1",
@@ -51609,54 +51652,6 @@
         }
       ]
     },
-    "PublicDirect.bd18d55255a7773b5d6a78ca": {
-      "display_name": "Love Nature en Español",
-      "list": "Lista 1",
-      "number": 101,
-      "group": "Documentales",
-      "source_name": "LOVE NATURE [IP 200.115.120.1]",
-      "guide": {
-        "source": "roku",
-        "source_id": "03a419fc4dff59b39b176d9f76b09e38"
-      },
-      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: otro logo y otra programación que Love Nature. Lobos marinos desde las 21:53 UTC y leones a las 22:46:34, como Roku «Love Nature Spanish» (21:45 y 22:45). Falta ver un segundo cambio.",
-      "backups": [],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.97,
-        "kbps": 4317,
-        "ok": true,
-        "interlaced": false,
-        "audio": "aac",
-        "ac3": false,
-        "abre_ms": 3336,
-        "visual": {
-          "bpp": 0.06947,
-          "block": 1.407,
-          "blur": 5.943,
-          "score": 80.8
-        },
-        "calidad": {
-          "dias": [
-            83.4
-          ],
-          "puntaje": 83.4,
-          "hasta": "2026-12-26"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            100,
-            100,
-            100
-          ],
-          "puntaje": 100,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
-    },
     "PublicDirect.d30ff94217cc1ff6ba74dcc5": {
       "display_name": "Film & Arts",
       "list": "Lista 2",
@@ -52131,6 +52126,141 @@
         }
       ]
     },
+    "PublicDirect.bd18d55255a7773b5d6a78ca": {
+      "display_name": "Love Nature en Español",
+      "list": "Lista 1",
+      "number": 101,
+      "group": "Documentales",
+      "source_name": "LOVE NATURE [IP 200.115.120.1]",
+      "guide": {
+        "source": "roku",
+        "source_id": "03a419fc4dff59b39b176d9f76b09e38"
+      },
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: otro logo y otra programación que Love Nature. Lobos marinos desde las 21:53 UTC y leones a las 22:46:34, como Roku «Love Nature Spanish» (21:45 y 22:45). Falta ver un segundo cambio.",
+      "backups": [],
+      "principal_quality": {
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 4317,
+        "ok": true,
+        "interlaced": false,
+        "audio": "aac",
+        "ac3": false,
+        "abre_ms": 3336,
+        "visual": {
+          "bpp": 0.06947,
+          "block": 1.407,
+          "blur": 5.943,
+          "score": 80.8
+        },
+        "calidad": {
+          "dias": [
+            83.4
+          ],
+          "puntaje": 83.4,
+          "hasta": "2026-12-26"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            100,
+            100,
+            100
+          ],
+          "puntaje": 100,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
+    },
+    "PublicDirect.f9e1ffa26fdc6d876cf201ad": {
+      "display_name": "Cartoonito",
+      "list": "Lista 1",
+      "number": 101,
+      "group": "Infantil",
+      "source_name": "Cartoonito [IP 177.234.218.66]",
+      "guide": {
+        "source": "",
+        "source_id": ""
+      },
+      "verified": "2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): CARTOONITO ENVIADO [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.98).",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.650d90a8e7dcf8af",
+          "display_name": "Cartoonito",
+          "source_name": "CARTOONITO ENVIADO [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 84,
+          "group": "Infantil",
+          "logo": "logos/lista2/2d451f00ca7a.png",
+          "url": "http://181.78.8.199:8000/play/a09f/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 720,
+            "width": 1280,
+            "fps": 30.0,
+            "kbps": 2321,
+            "ok": true,
+            "interlaced": false,
+            "audio": "aac",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 9008,
+            "visual": {
+              "bpp": 0.08395,
+              "block": 1.708,
+              "blur": 4.875,
+              "score": 89.2
+            },
+            "calidad": {
+              "dias": [
+                77.5,
+                71.2,
+                73.4,
+                79.1
+              ],
+              "puntaje": 75.3,
+              "hasta": "2026-12-26"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                0,
+                100,
+                25,
+                25,
+                100,
+                25,
+                25,
+                50,
+                50,
+                42,
+                42,
+                92,
+                42,
+                100,
+                90,
+                100,
+                77,
+                80,
+                100,
+                53
+              ],
+              "puntaje": 63,
+              "cortes": 2,
+              "errores": 18
+            }
+          }
+        }
+      ]
+    },
     "IPTVOrg.LoveNature.ca-4K": {
       "display_name": "Love Nature 4K (2160p) [Geo-blocked]",
       "list": "Lista 1",
@@ -52323,93 +52453,6 @@
           "errores": 0
         }
       }
-    },
-    "PublicDirect.f9e1ffa26fdc6d876cf201ad": {
-      "display_name": "Cartoonito",
-      "list": "Lista 1",
-      "number": 101,
-      "group": "Infantil",
-      "source_name": "Cartoonito [IP 177.234.218.66]",
-      "guide": {
-        "source": "",
-        "source_id": ""
-      },
-      "verified": "2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): CARTOONITO ENVIADO [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.98).",
-      "backups": [
-        {
-          "tvg_id": "Nuevo.650d90a8e7dcf8af",
-          "display_name": "Cartoonito",
-          "source_name": "CARTOONITO ENVIADO [IP 181.78.8.199]",
-          "from_list": "Lista 2",
-          "from_number": 84,
-          "group": "Infantil",
-          "logo": "logos/lista2/2d451f00ca7a.png",
-          "url": "http://181.78.8.199:8000/play/a09f/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 30.0,
-            "kbps": 2321,
-            "ok": true,
-            "interlaced": false,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 9008,
-            "visual": {
-              "bpp": 0.08395,
-              "block": 1.708,
-              "blur": 4.875,
-              "score": 89.2
-            },
-            "calidad": {
-              "dias": [
-                77.5,
-                71.2,
-                73.4,
-                79.1
-              ],
-              "puntaje": 75.3,
-              "hasta": "2026-12-26"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                0,
-                100,
-                25,
-                25,
-                100,
-                25,
-                25,
-                50,
-                50,
-                42,
-                42,
-                92,
-                42,
-                100,
-                90,
-                100,
-                77,
-                80,
-                100,
-                53
-              ],
-              "puntaje": 63,
-              "cortes": 2,
-              "errores": 18
-            }
-          }
-        }
-      ]
     },
     "PublicDirect.ea6278a3b9f88ecd64a19d76": {
       "display_name": "Discovery Home & Health",
@@ -55229,6 +55272,132 @@
         }
       ]
     },
+    "PublicDirect.b944cbda127f265385bb249c": {
+      "display_name": "TNT",
+      "list": "Lista 2",
+      "number": 116,
+      "group": "Películas",
+      "source_name": "TNT ENVIO [IP 138.94.3.106]",
+      "guide": {
+        "source": "claro-guia",
+        "source_id": "claro:colombia:773875"
+      },
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.f553b5e40a98fe0541bb7a9a",
+          "display_name": "TNT",
+          "source_name": "TNT [IP 190.61.47.54]",
+          "from_list": "Lista 2",
+          "from_number": 674,
+          "group": "Películas",
+          "logo": "logos/lista2/ffdb88d6fb18.png",
+          "url": "http://190.61.47.54:8000/play/a01s/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:773875"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 608,
+            "fails": 64,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.1c5997c7377eb743c31ffa2c",
+          "display_name": "TNT",
+          "source_name": "TNT ENVIO [IP 181.79.86.130]",
+          "from_list": "Lista 2",
+          "from_number": 673,
+          "group": "Películas",
+          "logo": "logos/lista2/ffdb88d6fb18.png",
+          "url": "http://181.79.86.130:8000/play/a02j/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:773875"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 30063,
+            "fails": 64,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ]
+    },
     "PublicDirect.650a768cd537cb17d491e369": {
       "display_name": "Stingray iConcerts",
       "list": "Lista 1",
@@ -55571,132 +55740,6 @@
         "url": "https://dash4.antik.sk/live/test_stingray_iconcerts_hd_hevc50/playlist.m3u8",
         "desde": "2026-12-21"
       }
-    },
-    "PublicDirect.b944cbda127f265385bb249c": {
-      "display_name": "TNT",
-      "list": "Lista 2",
-      "number": 116,
-      "group": "Películas",
-      "source_name": "TNT ENVIO [IP 138.94.3.106]",
-      "guide": {
-        "source": "claro-guia",
-        "source_id": "claro:colombia:773875"
-      },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.f553b5e40a98fe0541bb7a9a",
-          "display_name": "TNT",
-          "source_name": "TNT [IP 190.61.47.54]",
-          "from_list": "Lista 2",
-          "from_number": 674,
-          "group": "Películas",
-          "logo": "logos/lista2/ffdb88d6fb18.png",
-          "url": "http://190.61.47.54:8000/play/a01s/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:773875"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 608,
-            "fails": 64,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.1c5997c7377eb743c31ffa2c",
-          "display_name": "TNT",
-          "source_name": "TNT ENVIO [IP 181.79.86.130]",
-          "from_list": "Lista 2",
-          "from_number": 673,
-          "group": "Películas",
-          "logo": "logos/lista2/ffdb88d6fb18.png",
-          "url": "http://181.79.86.130:8000/play/a02j/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:773875"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 30063,
-            "fails": 64,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ]
     },
     "PublicDirect.a4e711feeaae6c78b06460eb": {
       "display_name": "Playboy",
@@ -61961,49 +62004,6 @@
           }
         }
       ]
-    },
-    "PublicDirect.7725e3c80f88ed0e6f4d1fd5": {
-      "display_name": "Space Chile",
-      "list": "Lista 1",
-      "number": 65,
-      "group": "Cine",
-      "source_name": "Space HD [IP 190.108.83.69]",
-      "guide": {
-        "source": "cl",
-        "source_id": "Canal.Space.(Chile).cl"
-      },
-      "verified": "2026-12-26 (pedido del usuario «porque no ves si son clones y si no los pasa como nuevos feed?»): 1080 líneas. Avisos con teléfono y web de Chile; 18:49 UTC anuncia «A continuación: Red de corrupción», que CL1 pone después de Los Duros. Space Colombia daba otra película.",
-      "backups": [],
-      "principal_quality": {}
-    },
-    "PublicDirect.56d2612adc49c532525bb686": {
-      "display_name": "Warner Colombia",
-      "list": "Lista 1",
-      "number": 69,
-      "group": "Cine",
-      "source_name": "WARNER [IP 181.78.8.199]",
-      "guide": {
-        "source": "co1",
-        "source_id": "Warner.Channel.co"
-      },
-      "verified": "2026-12-26 (pedido del usuario «porque no ves si son clones y si no los pasa como nuevos feed?»): 1080 líneas. Two and a Half Men empezó a las 18:48 UTC, como CO1 Warner.Channel.co (Panamá y México, 18:57). Warner Venezuela daba Shrek. Las 2 copias dan la misma imagen con segundos de diferencia.",
-      "backups": [
-        {
-          "tvg_id": "Nuevo.f66129b6da183e9f",
-          "display_name": "Warner Colombia",
-          "source_name": "warner [IP 181.78.8.199]",
-          "from_list": "Lista 2",
-          "from_number": 0,
-          "group": "Cine",
-          "logo": "logos/lista2/b3ed65890466.png",
-          "url": "http://181.78.8.199:8000/play/a0cb/index.m3u8",
-          "guide": {
-            "source": "co1",
-            "source_id": "Warner.Channel.co"
-          }
-        }
-      ],
-      "principal_quality": {}
     }
   },
   "quality_measured": "2026-12-26 17:01 UTC"
