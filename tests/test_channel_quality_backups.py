@@ -118,7 +118,8 @@ class EspnChilePlacementTest(unittest.TestCase):
         # 2026-12-20: papelera desde la app antes de Deportes (layout renumerado): TNT Sports 4 en 41.
         # 2026-12-24: ESPN por feed («Agrega ambos, con nombre del feed»): entran ESPN Colombia, ESPN Norte,
         # ESPN 2 Colombia, ESPN 2 Norte y ESPN 5 Norte: TNT Sports 4 en 46.
-        self.assertEqual(46, tnt4["number"])
+        # 2026-12-25: entran ESPN 3 Norte y ESPN 4 Norte (canal por feed): TNT Sports 4 en 48.
+        self.assertEqual(48, tnt4["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed; desde 2026-12-24 los ESPN con más de un feed lo llevan.
         self.assertEqual("ESPN Chile", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
@@ -256,19 +257,21 @@ class Espn4PlacementTest(unittest.TestCase):
         # 2026-12-15: papelera desde la app de ESPN B, ESPN C, ESPN Norte y ESPN 3 B: ESPN 3 queda
         # en 25 y ESPN 4 en 26, inmediatamente después.
         # 2026-12-24: ESPN por feed («Agrega ambos, con nombre del feed»): ESPN 3 en 29 y ESPN 4 en 30.
-        self.assertEqual(30, target["number"])
+        # 2026-12-25: ESPN 3 Norte entra tras ESPN 3 Chile (canal por feed): ESPN 4 Chile en 31.
+        self.assertEqual(31, target["number"])
         self.assertEqual(29, espn3["number"])
-        self.assertEqual("ESPN 4", target["displayName"])
-        self.assertEqual(target, ordered[ordered.index(espn3) + 1])
+        self.assertEqual("ESPN 4 Chile", target["displayName"])
+        self.assertEqual("ESPN 3 Norte", ordered[ordered.index(espn3) + 1]["displayName"])
+        self.assertEqual(target, ordered[ordered.index(espn3) + 2])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
 
         presentation = json.loads((ROOT / "presentation-overrides.json").read_text(encoding="utf-8"))
         for playlist_name in ("1.m3u", "m3u.m3u"):
             order = presentation["orders"][playlist_name]
             target_index = order.index(self.TARGET_ID)
-            self.assertEqual(self.ESPN3_ID, order[target_index - 1])
+            self.assertEqual(self.ESPN3_ID, order[target_index - 2])
             channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
-            self.assertEqual("ESPN 4", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
+            self.assertEqual("ESPN 4 Chile", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
 if __name__ == "__main__":

@@ -8,16 +8,16 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git; `datos-generados.yml` sube el snapshot.
-- **Lista 1**: 109 canales sin huecos (5 TvVoo, clave en `orders`). 2026-12-13: las 54 ocultas de Lista 2 pasaron a definitivas, junto a su canal con letra o al final de su grupo; A&E, Discovery Theater y la copia oculta de Playboy a la papelera; las 97 filas de Adultos en papelera pasaron a activas; 2026-12-14: 22 respaldos de FX, 5 de Playboy y 10 de Venus volvieron a `backups.json` y sus copias con letra a la papelera. Protegidos por `contracts/respaldos-protegidos.json` (717). Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine, Series, Documentales, Infantil, Música, Adultos; español. Clones con letra: 17 a respaldo (2026-12-18).
-- **Lista 2**: 3 Stingray (`trial`) y 347 del bloque de nuevas (escaneo de IPs del 25-dic,
-  `contracts/lista2-bulk-20261225.json`; 72 clones a respaldo, 132 sin abrir a la papelera).
+- **Lista 1**: 125 canales sin huecos (5 TvVoo, clave en `orders`). 2026-12-13: las 54 ocultas de Lista 2 pasaron a definitivas, junto a su canal con letra o al final de su grupo; A&E, Discovery Theater y la copia oculta de Playboy a la papelera; las 97 filas de Adultos en papelera pasaron a activas; 2026-12-14: 22 respaldos de FX, 5 de Playboy y 10 de Venus volvieron a `backups.json` y sus copias con letra a la papelera. Protegidos por `contracts/respaldos-protegidos.json` (717). Grupos en orden: Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine, Series, Documentales, Infantil, Música, Adultos; español. Clones con letra: 17 a respaldo (2026-12-18).
+- **Lista 2**: 3 Stingray (`trial`) y 338 del bloque de nuevas (escaneo de IPs del 25-dic,
+  `contracts/lista2-bulk-20261225.json`; 72 clones a respaldo, 132 mudas a la papelera).
 - Respaldos que no son canales: CHV HD (91.206 y 83.69) y Adult Swim IXP. Sin audio por
   pedido: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - **Mejor versión**: estable (≥90) primero, luego 50/50, AC3, apertura, 1080i, fps, audio
   español; 3 mediciones/día; servidores alternados; TV cifrada (`tv`, cortes por hora si la app
   manda `visto`); cortes simultáneos de GitHub no cuentan; 90 s a las 3 que compiten. Gana (+10) 2 fechas, salvo a
   mano. Papelera: 7 días sin abrir (si abrió en GitHub) o ESPN no 720p60 (`docs/respaldos.md`); «quitado en la app» (pedido `trash-backup`) y «feed no Chile» no vuelven solos.
-- **Por feed** (REGLAS, `docs/respaldos.md`): ESPN, ESPN 2/5, AXN, HBO, TNT, Space, Warner,
+- **Por feed** (REGLAS, `docs/respaldos.md`): ESPN, ESPN 2–5, AXN, HBO, TNT, Space, Warner,
   History, USA, Discovery y Universal Premiere.
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits sigue en Lista 1.
   Rock x Metal en papelera (app).
