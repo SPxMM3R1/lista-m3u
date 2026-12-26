@@ -1,0 +1,63 @@
+{
+ "fecha": "2026-12-26",
+ "pedido": "Oye pero hay un monton de canaes como fx star warner etc, porque no ves si son clones y si no los pasa coo nuevos feed?",
+ "metodo": "2 rondas desde GitHub (15:50Z y 16:30Z), 150 s de imagen (64x36, 2 fps) y envolvente de audio, desfase hasta ±90 s, contra todos los feeds del canal en Lista 1 y entre ellas. Clon = coincide en las dos rondas con el mismo desfase de imagen y de audio.",
+ "clones": [
+  {
+   "l1": "Cinecanal",
+   "l2": "cinecanal",
+   "u1": "http://138.59.177.78:9999/play/a0lf/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0bz/index.m3u8",
+   "audio": "imagen 0.80/0.66, audio 0.42/0.41, mismo desfase de imagen y audio en las dos rondas"
+  },
+  {
+   "l1": "Cinecanal",
+   "l2": "Cinecanal HD",
+   "u1": "http://138.59.177.78:9999/play/a0lf/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a094/index.m3u8",
+   "audio": "imagen 0.73/0.64, audio 0.40/0.43, mismo desfase de imagen y audio en las dos rondas"
+  },
+  {
+   "l1": "National Geographic",
+   "l2": "Natgeo",
+   "u1": "http://138.59.177.78:9999/play/a086/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0c7/index.m3u8",
+   "audio": "imagen 0.85/0.73, audio 0.61/0.37, mismo desfase de imagen y audio en las dos rondas"
+  },
+  {
+   "l1": "Sony Channel",
+   "l2": "SONY CHANNEL",
+   "u1": "http://177.234.218.66:8084/play/a07n/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0e6/index.m3u8",
+   "audio": "imagen 0.71/0.89, audio 0.62/0.54, mismo desfase de imagen y audio en las dos rondas"
+  },
+  {
+   "l1": "Sony Channel",
+   "l2": "SONY CHANNEL",
+   "u1": "http://177.234.218.66:8084/play/a07n/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0ao/index.m3u8",
+   "audio": "imagen 0.67/0.85, audio 0.56/0.68, mismo desfase de imagen y audio en las dos rondas"
+  },
+  {
+   "l1": "Sony Channel",
+   "l2": "SONY CHANNEL (PRINCIPAL)",
+   "u1": "http://177.234.218.66:8084/play/a07n/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0k6/index.m3u8",
+   "audio": "imagen 0.68/0.91, audio 0.41/0.56, mismo desfase de imagen y audio en las dos rondas"
+  },
+  {
+   "l1": "Space Colombia",
+   "l2": "SPACE HD",
+   "u1": "http://177.234.218.66:8084/play/a09e/index.m3u8",
+   "u2": "http://187.245.231.226:8000/play/a0ul/index.m3u8",
+   "audio": "imagen 0.79/0.79, audio 0.98/0.99"
+  },
+  {
+   "l1": "Star Channel",
+   "l2": "starchannel",
+   "u1": "http://190.60.46.228:8888/play/a02p/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0c9/index.m3u8",
+   "audio": "imagen 0.75/0.88, audio 0.71/0.55, mismo desfase de imagen y audio en las dos rondas"
+  }
+ ]
+}
