@@ -39825,6 +39825,20 @@
         }
       ]
     },
+    "PublicDirect.58ea257f46ae089abc03d60b": {
+      "display_name": "Universal TV Colombia",
+      "list": "Lista 1",
+      "number": 89,
+      "group": "Series",
+      "source_name": "UNIVERSAL [IP 181.78.8.199]",
+      "guide": {
+        "source": "co1",
+        "source_id": "Universal.TV.co"
+      },
+      "verified": "2026-12-26 (pedido del usuario «Los que no son clones pasalos como algun feed vee cual»): aviso de Médicos Sin Fronteras en pesos colombianos ($39.000 mensuales) cerca de las 19:48 UTC, mientras Universal TV daba avisos de Honduras y República Dominicana. Maratón Chicago Fire, como CO1.",
+      "backups": [],
+      "principal_quality": {}
+    },
     "PublicDirect.1701b6c4abbcc431fb481536": {
       "display_name": "USA Network",
       "list": "Lista 1",
@@ -43722,7 +43736,7 @@
     "PublicDirect.c4712375281c919db4593df8": {
       "display_name": "Discovery World",
       "list": "Lista 2",
-      "number": 94,
+      "number": 95,
       "group": "Misceláneos",
       "source_name": "Discovery World HD [IP 138.59.177.78]",
       "guide": {
@@ -45069,7 +45083,7 @@
     "PublicDirect.375a0c2e7f0b6d3d1fb8c5c4": {
       "display_name": "Discovery Science",
       "list": "Lista 2",
-      "number": 95,
+      "number": 96,
       "group": "Misceláneos",
       "source_name": "DISCOVERY SCIENCE [IP 138.59.177.78]",
       "guide": {
@@ -45352,10 +45366,80 @@
         "ultima": "2026-12-26 17:01 UTC"
       }
     },
+    "PublicDirect.4ded1fad9c0f880605cfe8fa": {
+      "display_name": "ESPN",
+      "list": "Lista 2",
+      "number": 96,
+      "group": "Deportes",
+      "source_name": "ESPN 1 ENVIO [IP 181.79.86.130]",
+      "guide": {
+        "source": "claro-guia",
+        "source_id": "claro:colombia:788650"
+      },
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.3ad2ef9940e2175f07ba53b9",
+          "display_name": "ESPN",
+          "source_name": "ESPN 1 ENVIO [IP 138.94.3.106]",
+          "from_list": "Lista 2",
+          "from_number": 94,
+          "group": "Deportes",
+          "logo": "logos/catalogue/espn-lam.png",
+          "url": "http://138.94.3.106:8000/play/a02l/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:788650"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 30061,
+            "fails": 64,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ]
+    },
     "PublicDirect.7e4fe7ff47c91a001130c27b": {
       "display_name": "Discovery Turbo",
       "list": "Lista 2",
-      "number": 96,
+      "number": 97,
       "group": "Misceláneos",
       "source_name": "Z DISCOVERY TURBO [IP 177.234.218.66]",
       "guide": {
@@ -45708,76 +45792,6 @@
                 100
               ],
               "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ]
-    },
-    "PublicDirect.4ded1fad9c0f880605cfe8fa": {
-      "display_name": "ESPN",
-      "list": "Lista 2",
-      "number": 96,
-      "group": "Deportes",
-      "source_name": "ESPN 1 ENVIO [IP 181.79.86.130]",
-      "guide": {
-        "source": "claro-guia",
-        "source_id": "claro:colombia:788650"
-      },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.3ad2ef9940e2175f07ba53b9",
-          "display_name": "ESPN",
-          "source_name": "ESPN 1 ENVIO [IP 138.94.3.106]",
-          "from_list": "Lista 2",
-          "from_number": 94,
-          "group": "Deportes",
-          "logo": "logos/catalogue/espn-lam.png",
-          "url": "http://138.94.3.106:8000/play/a02l/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:colombia:788650"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 30061,
-            "fails": 64,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
               "cortes": 0,
               "errores": 0
             }
@@ -47581,7 +47595,7 @@
     "PublicDirect.5fa93eee31589e2105958c0e": {
       "display_name": "National Geographic",
       "list": "Lista 2",
-      "number": 98,
+      "number": 99,
       "group": "Misceláneos",
       "source_name": "NAT GEO-IXP [IP 138.59.177.78]",
       "guide": {
@@ -49679,6 +49693,480 @@
         }
       ]
     },
+    "PublicDirect.d30ff94217cc1ff6ba74dcc5": {
+      "display_name": "Film & Arts",
+      "list": "Lista 2",
+      "number": 100,
+      "group": "Películas",
+      "source_name": "CANAL 114 Film & arts HD [IP 45.5.118.152]",
+      "guide": {
+        "source": "uy1",
+        "source_id": "FILM.and.ARTS.HD.uy"
+      },
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.7eddab771710fba70f46bb14",
+          "display_name": "Film & Arts",
+          "source_name": "Film & arts HD [IP 45.171.64.30]",
+          "from_list": "Lista 2",
+          "from_number": 534,
+          "group": "Películas",
+          "logo": "logos/catalogue/filmarts-ar.png",
+          "url": "http://45.171.64.30:6060/play/a02f/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "FILM.and.ARTS.HD.uy"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 2415,
+            "ok": true,
+            "interlaced": true,
+            "audio": "aac",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 2061,
+            "visual": {
+              "bpp": 0.03886,
+              "block": 3.597,
+              "blur": 7.056,
+              "score": 52.8
+            },
+            "calidad": {
+              "dias": [
+                59.8,
+                60.2,
+                59.5,
+                58.5
+              ],
+              "puntaje": 59.5,
+              "hasta": "2026-12-26"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                85,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                95,
+                100,
+                97,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                92
+              ],
+              "puntaje": 99,
+              "cortes": 1,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.9a7c739578b53a5f8ad00277",
+          "display_name": "Film & Arts",
+          "source_name": "Film & arts HD [IP 181.78.106.127]",
+          "from_list": "Lista 2",
+          "from_number": 535,
+          "group": "Películas",
+          "logo": "logos/lista2/0c9de14638b7.png",
+          "url": "http://181.78.106.127:5000/play/a0pl/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "FILM.and.ARTS.HD.uy"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 2234,
+            "ok": true,
+            "interlaced": true,
+            "audio": "aac",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 1815,
+            "visual": {
+              "bpp": 0.03595,
+              "block": 2.651,
+              "blur": 7.272,
+              "score": 55.7
+            },
+            "calidad": {
+              "dias": [
+                56,
+                61.5,
+                59.3,
+                59.2
+              ],
+              "puntaje": 59.0,
+              "hasta": "2026-12-26"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                92,
+                100,
+                100,
+                78,
+                100,
+                87,
+                100,
+                100
+              ],
+              "puntaje": 98,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.ef5fb2416be4526114638e33",
+          "display_name": "Film & Arts",
+          "source_name": "Film & arts HD [IP 138.59.177.78]",
+          "from_list": "Lista 2",
+          "from_number": 531,
+          "group": "Películas",
+          "logo": "logos/lista2/0c9de14638b7.png",
+          "url": "http://138.59.177.78:9999/play/a0o0/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "FILM.and.ARTS.HD.uy"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 2234,
+            "ok": true,
+            "interlaced": true,
+            "audio": "aac",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 1522,
+            "visual": {
+              "bpp": 0.03595,
+              "block": 8.343,
+              "blur": 5.883,
+              "score": 39.2
+            },
+            "calidad": {
+              "dias": [
+                57.9,
+                51.9,
+                60.3,
+                50.9
+              ],
+              "puntaje": 55.3,
+              "hasta": "2026-12-26"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                85,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                85,
+                100,
+                90,
+                100
+              ],
+              "puntaje": 98,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.31fae56ce31e5399986ccd51",
+          "display_name": "Film & Arts",
+          "source_name": "Film & arts HD [IP 181.119.177.253]",
+          "from_list": "Lista 2",
+          "from_number": 536,
+          "group": "Películas",
+          "logo": "logos/lista2/0c9de14638b7.png",
+          "url": "http://181.119.177.253:8000/play/a0de/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "FILM.and.ARTS.HD.uy"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 2234,
+            "ok": true,
+            "interlaced": true,
+            "audio": "aac",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 1361,
+            "visual": {
+              "bpp": 0.03595,
+              "block": 1.423,
+              "blur": 5.012,
+              "score": 65.9
+            },
+            "calidad": {
+              "dias": [
+                59.2,
+                59.7,
+                57.2,
+                64.3
+              ],
+              "puntaje": 60.1,
+              "hasta": "2026-12-26"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                85,
+                100,
+                100,
+                100,
+                100,
+                85,
+                0,
+                100,
+                85,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                0,
+                0,
+                100,
+                100
+              ],
+              "puntaje": 79,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.380c4bcac7f4976082c5df09",
+          "display_name": "Film & Arts",
+          "source_name": "Film & arts HD [IP 190.61.90.17]",
+          "from_list": "Lista 2",
+          "from_number": 533,
+          "group": "Películas",
+          "logo": "logos/lista2/0c9de14638b7.png",
+          "url": "http://190.61.90.17:40000/play/a0gs/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "FILM.and.ARTS.HD.uy"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 487,
+            "fails": 64,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.e4c5695fc7aeed3e0879b8a1",
+          "display_name": "Film & Arts",
+          "source_name": "Film & arts HD [IP 167.249.23.102]",
+          "from_list": "Lista 2",
+          "from_number": 537,
+          "group": "Películas",
+          "logo": "logos/lista2/0c9de14638b7.png",
+          "url": "http://167.249.23.102:8000/play/a0gf/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "FILM.and.ARTS.HD.uy"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 488,
+            "fails": 64,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.76b437a3fc2eea4ffb9d74b5",
+          "display_name": "Film & Arts",
+          "source_name": "Film & arts HD [IP 72.1.184.5]",
+          "from_list": "Lista 2",
+          "from_number": 532,
+          "group": "Películas",
+          "logo": "logos/lista2/0c9de14638b7.png",
+          "url": "http://72.1.184.5:8089/play/a05e/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "FILM.and.ARTS.HD.uy"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 270,
+            "fails": 64,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ]
+    },
     "PublicDirect.8da65ba545fa9fd2512f9901": {
       "display_name": "History Centroamérica",
       "list": "Lista 1",
@@ -51137,475 +51625,88 @@
         }
       ]
     },
-    "PublicDirect.d30ff94217cc1ff6ba74dcc5": {
-      "display_name": "Film & Arts",
-      "list": "Lista 2",
-      "number": 100,
-      "group": "Películas",
-      "source_name": "CANAL 114 Film & arts HD [IP 45.5.118.152]",
+    "PublicDirect.f9e1ffa26fdc6d876cf201ad": {
+      "display_name": "Cartoonito",
+      "list": "Lista 1",
+      "number": 101,
+      "group": "Infantil",
+      "source_name": "Cartoonito [IP 177.234.218.66]",
       "guide": {
-        "source": "uy1",
-        "source_id": "FILM.and.ARTS.HD.uy"
+        "source": "",
+        "source_id": ""
       },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
+      "verified": "2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): CARTOONITO ENVIADO [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.98).",
       "backups": [
         {
-          "tvg_id": "PublicDirect.7eddab771710fba70f46bb14",
-          "display_name": "Film & Arts",
-          "source_name": "Film & arts HD [IP 45.171.64.30]",
+          "tvg_id": "Nuevo.650d90a8e7dcf8af",
+          "display_name": "Cartoonito",
+          "source_name": "CARTOONITO ENVIADO [IP 181.78.8.199]",
           "from_list": "Lista 2",
-          "from_number": 534,
-          "group": "Películas",
-          "logo": "logos/catalogue/filmarts-ar.png",
-          "url": "http://45.171.64.30:6060/play/a02f/index.m3u8",
+          "from_number": 84,
+          "group": "Infantil",
+          "logo": "logos/lista2/2d451f00ca7a.png",
+          "url": "http://181.78.8.199:8000/play/a09f/index.m3u8",
           "guide": {
-            "source": "uy1",
-            "source_id": "FILM.and.ARTS.HD.uy"
+            "source": "",
+            "source_id": ""
           },
           "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 2415,
+            "height": 720,
+            "width": 1280,
+            "fps": 30.0,
+            "kbps": 2321,
             "ok": true,
-            "interlaced": true,
+            "interlaced": false,
             "audio": "aac",
             "ac3": false,
             "audio_langs": [
               "spa"
             ],
-            "abre_ms": 2061,
+            "abre_ms": 9008,
             "visual": {
-              "bpp": 0.03886,
-              "block": 3.597,
-              "blur": 7.056,
-              "score": 52.8
+              "bpp": 0.08395,
+              "block": 1.708,
+              "blur": 4.875,
+              "score": 89.2
             },
             "calidad": {
               "dias": [
-                59.8,
-                60.2,
-                59.5,
-                58.5
+                77.5,
+                71.2,
+                73.4,
+                79.1
               ],
-              "puntaje": 59.5,
-              "hasta": "2026-12-26"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                85,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                95,
-                100,
-                97,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                92
-              ],
-              "puntaje": 99,
-              "cortes": 1,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.9a7c739578b53a5f8ad00277",
-          "display_name": "Film & Arts",
-          "source_name": "Film & arts HD [IP 181.78.106.127]",
-          "from_list": "Lista 2",
-          "from_number": 535,
-          "group": "Películas",
-          "logo": "logos/lista2/0c9de14638b7.png",
-          "url": "http://181.78.106.127:5000/play/a0pl/index.m3u8",
-          "guide": {
-            "source": "uy1",
-            "source_id": "FILM.and.ARTS.HD.uy"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 2234,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 1815,
-            "visual": {
-              "bpp": 0.03595,
-              "block": 2.651,
-              "blur": 7.272,
-              "score": 55.7
-            },
-            "calidad": {
-              "dias": [
-                56,
-                61.5,
-                59.3,
-                59.2
-              ],
-              "puntaje": 59.0,
+              "puntaje": 75.3,
               "hasta": "2026-12-26"
             },
             "estabilidad": {
               "v": 2,
               "dias": [
                 100,
+                0,
                 100,
+                25,
+                25,
                 100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
+                25,
+                25,
+                50,
+                50,
+                42,
+                42,
                 92,
-                100,
-                100,
-                78,
-                100,
-                87,
-                100,
-                100
-              ],
-              "puntaje": 98,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.ef5fb2416be4526114638e33",
-          "display_name": "Film & Arts",
-          "source_name": "Film & arts HD [IP 138.59.177.78]",
-          "from_list": "Lista 2",
-          "from_number": 531,
-          "group": "Películas",
-          "logo": "logos/lista2/0c9de14638b7.png",
-          "url": "http://138.59.177.78:9999/play/a0o0/index.m3u8",
-          "guide": {
-            "source": "uy1",
-            "source_id": "FILM.and.ARTS.HD.uy"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 2234,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 1522,
-            "visual": {
-              "bpp": 0.03595,
-              "block": 8.343,
-              "blur": 5.883,
-              "score": 39.2
-            },
-            "calidad": {
-              "dias": [
-                57.9,
-                51.9,
-                60.3,
-                50.9
-              ],
-              "puntaje": 55.3,
-              "hasta": "2026-12-26"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                85,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                85,
+                42,
                 100,
                 90,
-                100
+                100,
+                77,
+                80,
+                100,
+                53
               ],
-              "puntaje": 98,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.31fae56ce31e5399986ccd51",
-          "display_name": "Film & Arts",
-          "source_name": "Film & arts HD [IP 181.119.177.253]",
-          "from_list": "Lista 2",
-          "from_number": 536,
-          "group": "Películas",
-          "logo": "logos/lista2/0c9de14638b7.png",
-          "url": "http://181.119.177.253:8000/play/a0de/index.m3u8",
-          "guide": {
-            "source": "uy1",
-            "source_id": "FILM.and.ARTS.HD.uy"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 2234,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 1361,
-            "visual": {
-              "bpp": 0.03595,
-              "block": 1.423,
-              "blur": 5.012,
-              "score": 65.9
-            },
-            "calidad": {
-              "dias": [
-                59.2,
-                59.7,
-                57.2,
-                64.3
-              ],
-              "puntaje": 60.1,
-              "hasta": "2026-12-26"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                85,
-                100,
-                100,
-                100,
-                100,
-                85,
-                0,
-                100,
-                85,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                0,
-                0,
-                100,
-                100
-              ],
-              "puntaje": 79,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.380c4bcac7f4976082c5df09",
-          "display_name": "Film & Arts",
-          "source_name": "Film & arts HD [IP 190.61.90.17]",
-          "from_list": "Lista 2",
-          "from_number": 533,
-          "group": "Películas",
-          "logo": "logos/lista2/0c9de14638b7.png",
-          "url": "http://190.61.90.17:40000/play/a0gs/index.m3u8",
-          "guide": {
-            "source": "uy1",
-            "source_id": "FILM.and.ARTS.HD.uy"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 487,
-            "fails": 64,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.e4c5695fc7aeed3e0879b8a1",
-          "display_name": "Film & Arts",
-          "source_name": "Film & arts HD [IP 167.249.23.102]",
-          "from_list": "Lista 2",
-          "from_number": 537,
-          "group": "Películas",
-          "logo": "logos/lista2/0c9de14638b7.png",
-          "url": "http://167.249.23.102:8000/play/a0gf/index.m3u8",
-          "guide": {
-            "source": "uy1",
-            "source_id": "FILM.and.ARTS.HD.uy"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 488,
-            "fails": 64,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.76b437a3fc2eea4ffb9d74b5",
-          "display_name": "Film & Arts",
-          "source_name": "Film & arts HD [IP 72.1.184.5]",
-          "from_list": "Lista 2",
-          "from_number": 532,
-          "group": "Películas",
-          "logo": "logos/lista2/0c9de14638b7.png",
-          "url": "http://72.1.184.5:8089/play/a05e/index.m3u8",
-          "guide": {
-            "source": "uy1",
-            "source_id": "FILM.and.ARTS.HD.uy"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 270,
-            "fails": 64,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
+              "puntaje": 63,
+              "cortes": 2,
+              "errores": 18
             }
           }
         }
@@ -52351,93 +52452,6 @@
         }
       ]
     },
-    "PublicDirect.f9e1ffa26fdc6d876cf201ad": {
-      "display_name": "Cartoonito",
-      "list": "Lista 1",
-      "number": 101,
-      "group": "Infantil",
-      "source_name": "Cartoonito [IP 177.234.218.66]",
-      "guide": {
-        "source": "",
-        "source_id": ""
-      },
-      "verified": "2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): CARTOONITO ENVIADO [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.98).",
-      "backups": [
-        {
-          "tvg_id": "Nuevo.650d90a8e7dcf8af",
-          "display_name": "Cartoonito",
-          "source_name": "CARTOONITO ENVIADO [IP 181.78.8.199]",
-          "from_list": "Lista 2",
-          "from_number": 84,
-          "group": "Infantil",
-          "logo": "logos/lista2/2d451f00ca7a.png",
-          "url": "http://181.78.8.199:8000/play/a09f/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 30.0,
-            "kbps": 2321,
-            "ok": true,
-            "interlaced": false,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 9008,
-            "visual": {
-              "bpp": 0.08395,
-              "block": 1.708,
-              "blur": 4.875,
-              "score": 89.2
-            },
-            "calidad": {
-              "dias": [
-                77.5,
-                71.2,
-                73.4,
-                79.1
-              ],
-              "puntaje": 75.3,
-              "hasta": "2026-12-26"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                0,
-                100,
-                25,
-                25,
-                100,
-                25,
-                25,
-                50,
-                50,
-                42,
-                42,
-                92,
-                42,
-                100,
-                90,
-                100,
-                77,
-                80,
-                100,
-                53
-              ],
-              "puntaje": 63,
-              "cortes": 2,
-              "errores": 18
-            }
-          }
-        }
-      ]
-    },
     "PublicDirect.ea6278a3b9f88ecd64a19d76": {
       "display_name": "Discovery Home & Health",
       "list": "Lista 1",
@@ -53136,6 +53150,148 @@
         }
       }
     },
+    "PublicDirect.1b3c38cc1cae4e7c001a8806": {
+      "display_name": "Max Anime",
+      "list": "Lista 2",
+      "number": 108,
+      "group": "Misceláneos",
+      "source_name": "Max Anime [IP 181.79.86.130]",
+      "guide": {
+        "source": "",
+        "source_id": ""
+      },
+      "verified": "2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
+      "backups": [
+        {
+          "tvg_id": "IPTVOrg.MAXAnime.ve-SD",
+          "display_name": "Max Anime",
+          "source_name": "MAX Anime (1080p)",
+          "from_list": "Lista 2",
+          "from_number": 241,
+          "group": "Animación",
+          "logo": "",
+          "url": "https://cdnlive.klicgo.net/maxanime/live/playlist.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.99,
+            "kbps": 4626,
+            "ok": true,
+            "interlaced": false,
+            "audio": "aac",
+            "ac3": false,
+            "abre_ms": 2886,
+            "visual": {
+              "bpp": 0.07439,
+              "block": 4.373,
+              "blur": 11.876,
+              "score": 57.1
+            },
+            "calidad": {
+              "dias": [
+                75.7,
+                72.9,
+                80.1,
+                72.8
+              ],
+              "puntaje": 75.4,
+              "hasta": "2026-12-26"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                92,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "audio_corr": 0.905
+        },
+        {
+          "tvg_id": "PublicDirect.4cc955676f3165215cdeb3b0",
+          "display_name": "Max Anime",
+          "source_name": "Max Anime [IP 138.94.3.106]",
+          "from_list": "Lista 2",
+          "from_number": 240,
+          "group": "Misceláneos",
+          "logo": "",
+          "url": "http://138.94.3.106:8000/play/a07z/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 30062,
+            "fails": 64,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "audio_corr": 0.911
+        }
+      ]
+    },
     "PublicDirect.5914629f04aa0a50b078495a": {
       "display_name": "Animal Planet",
       "list": "Lista 1",
@@ -53589,148 +53745,6 @@
               "errores": 0
             }
           }
-        }
-      ]
-    },
-    "PublicDirect.1b3c38cc1cae4e7c001a8806": {
-      "display_name": "Max Anime",
-      "list": "Lista 2",
-      "number": 108,
-      "group": "Misceláneos",
-      "source_name": "Max Anime [IP 181.79.86.130]",
-      "guide": {
-        "source": "",
-        "source_id": ""
-      },
-      "verified": "2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
-      "backups": [
-        {
-          "tvg_id": "IPTVOrg.MAXAnime.ve-SD",
-          "display_name": "Max Anime",
-          "source_name": "MAX Anime (1080p)",
-          "from_list": "Lista 2",
-          "from_number": 241,
-          "group": "Animación",
-          "logo": "",
-          "url": "https://cdnlive.klicgo.net/maxanime/live/playlist.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.99,
-            "kbps": 4626,
-            "ok": true,
-            "interlaced": false,
-            "audio": "aac",
-            "ac3": false,
-            "abre_ms": 2886,
-            "visual": {
-              "bpp": 0.07439,
-              "block": 4.373,
-              "blur": 11.876,
-              "score": 57.1
-            },
-            "calidad": {
-              "dias": [
-                75.7,
-                72.9,
-                80.1,
-                72.8
-              ],
-              "puntaje": 75.4,
-              "hasta": "2026-12-26"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                92,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "audio_corr": 0.905
-        },
-        {
-          "tvg_id": "PublicDirect.4cc955676f3165215cdeb3b0",
-          "display_name": "Max Anime",
-          "source_name": "Max Anime [IP 138.94.3.106]",
-          "from_list": "Lista 2",
-          "from_number": 240,
-          "group": "Misceláneos",
-          "logo": "",
-          "url": "http://138.94.3.106:8000/play/a07z/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 30062,
-            "fails": 64,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "audio_corr": 0.911
         }
       ]
     },
@@ -55029,6 +55043,90 @@
         }
       }
     },
+    "IPTVOrg.MTVBiggestPop.us-US": {
+      "display_name": "MTV Biggest Pop (1080p)",
+      "list": "Lista 2",
+      "number": 114,
+      "group": "Música",
+      "source_name": "MTV Biggest Pop (1080p)",
+      "guide": {
+        "source": "",
+        "source_id": ""
+      },
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
+      "backups": [
+        {
+          "tvg_id": "IPTVOrg.MTVBiggestPop.us-LatAm",
+          "display_name": "MTV Biggest Pop LatAm (1080p)",
+          "source_name": "MTV Biggest Pop LatAm (1080p)",
+          "from_list": "Lista 2",
+          "from_number": 445,
+          "group": "Música",
+          "logo": "",
+          "url": "https://jmp2.uk/plu-6047fabfce6e8e00070bcc9f.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 720,
+            "width": 1280,
+            "fps": 30.0,
+            "kbps": 2497,
+            "ok": true,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 1139,
+            "visual": {
+              "bpp": 0.09031,
+              "block": 1.86,
+              "blur": 10.353,
+              "score": 80.7
+            },
+            "calidad": {
+              "dias": [
+                79,
+                49.9,
+                79.6,
+                76.0
+              ],
+              "puntaje": 71.1,
+              "hasta": "2026-12-26"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                75,
+                0,
+                0,
+                75,
+                0,
+                75,
+                75,
+                100,
+                75,
+                83,
+                92,
+                92,
+                92,
+                92,
+                0,
+                83,
+                100,
+                0,
+                0,
+                92
+              ],
+              "puntaje": 57,
+              "cortes": 1,
+              "errores": 0
+            }
+          }
+        }
+      ]
+    },
     "TelehitMusica.mx@SD": {
       "display_name": "Telehit Música",
       "list": "Lista 1",
@@ -55243,90 +55341,6 @@
           "errores": 0
         }
       }
-    },
-    "IPTVOrg.MTVBiggestPop.us-US": {
-      "display_name": "MTV Biggest Pop (1080p)",
-      "list": "Lista 2",
-      "number": 114,
-      "group": "Música",
-      "source_name": "MTV Biggest Pop (1080p)",
-      "guide": {
-        "source": "",
-        "source_id": ""
-      },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
-      "backups": [
-        {
-          "tvg_id": "IPTVOrg.MTVBiggestPop.us-LatAm",
-          "display_name": "MTV Biggest Pop LatAm (1080p)",
-          "source_name": "MTV Biggest Pop LatAm (1080p)",
-          "from_list": "Lista 2",
-          "from_number": 445,
-          "group": "Música",
-          "logo": "",
-          "url": "https://jmp2.uk/plu-6047fabfce6e8e00070bcc9f.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 720,
-            "width": 1280,
-            "fps": 30.0,
-            "kbps": 2497,
-            "ok": true,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 1139,
-            "visual": {
-              "bpp": 0.09031,
-              "block": 1.86,
-              "blur": 10.353,
-              "score": 80.7
-            },
-            "calidad": {
-              "dias": [
-                79,
-                49.9,
-                79.6,
-                76.0
-              ],
-              "puntaje": 71.1,
-              "hasta": "2026-12-26"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                75,
-                0,
-                0,
-                75,
-                0,
-                75,
-                75,
-                100,
-                75,
-                83,
-                92,
-                92,
-                92,
-                92,
-                0,
-                83,
-                100,
-                0,
-                0,
-                92
-              ],
-              "puntaje": 57,
-              "cortes": 1,
-              "errores": 0
-            }
-          }
-        }
-      ]
     },
     "IPTVOrg.MTVFlowLatino.us-SD": {
       "display_name": "MTV Flow Latino (720p)",
@@ -55588,6 +55602,76 @@
             "audio": "",
             "ac3": false,
             "abre_ms": 30063,
+            "fails": 64,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ]
+    },
+    "PublicDirect.fd9760d46756a2caf2496601": {
+      "display_name": "ESPN 5",
+      "list": "Lista 2",
+      "number": 120,
+      "group": "Deportes",
+      "source_name": "ESPN 5 HD [IP 181.78.197.59]",
+      "guide": {
+        "source": "co1",
+        "source_id": "ESPN.5.co"
+      },
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.e952ec3a95b11de9bde9e2f4",
+          "display_name": "ESPN 5",
+          "source_name": "ESPN 5 HD [IP 190.61.90.17]",
+          "from_list": "Lista 2",
+          "from_number": 154,
+          "group": "Deportes",
+          "logo": "logos/lista2/a8d7ca91a64e.png",
+          "url": "http://190.61.90.17:40000/play/a0ix/index.m3u8",
+          "guide": {
+            "source": "co1",
+            "source_id": "ESPN.5.co"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 489,
             "fails": 64,
             "sin_senal_desde": "2026-12-08",
             "estabilidad": {
@@ -55965,76 +56049,6 @@
         "url": "https://dash4.antik.sk/live/test_stingray_iconcerts_hd_hevc50/playlist.m3u8",
         "desde": "2026-12-21"
       }
-    },
-    "PublicDirect.fd9760d46756a2caf2496601": {
-      "display_name": "ESPN 5",
-      "list": "Lista 2",
-      "number": 120,
-      "group": "Deportes",
-      "source_name": "ESPN 5 HD [IP 181.78.197.59]",
-      "guide": {
-        "source": "co1",
-        "source_id": "ESPN.5.co"
-      },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.e952ec3a95b11de9bde9e2f4",
-          "display_name": "ESPN 5",
-          "source_name": "ESPN 5 HD [IP 190.61.90.17]",
-          "from_list": "Lista 2",
-          "from_number": 154,
-          "group": "Deportes",
-          "logo": "logos/lista2/a8d7ca91a64e.png",
-          "url": "http://190.61.90.17:40000/play/a0ix/index.m3u8",
-          "guide": {
-            "source": "co1",
-            "source_id": "ESPN.5.co"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 489,
-            "fails": 64,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ]
     },
     "PublicDirect.a4e711feeaae6c78b06460eb": {
       "display_name": "Playboy",
@@ -62229,20 +62243,6 @@
           }
         }
       ]
-    },
-    "PublicDirect.58ea257f46ae089abc03d60b": {
-      "display_name": "Universal TV Colombia",
-      "list": "Lista 1",
-      "number": 89,
-      "group": "Series",
-      "source_name": "UNIVERSAL [IP 181.78.8.199]",
-      "guide": {
-        "source": "co1",
-        "source_id": "Universal.TV.co"
-      },
-      "verified": "2026-12-26 (pedido del usuario «Los que no son clones pasalos como algun feed vee cual»): aviso de Médicos Sin Fronteras en pesos colombianos ($39.000 mensuales) cerca de las 19:48 UTC, mientras Universal TV daba avisos de Honduras y República Dominicana. Maratón Chicago Fire, como CO1.",
-      "backups": [],
-      "principal_quality": {}
     }
   },
   "quality_measured": "2026-12-26 17:01 UTC"
