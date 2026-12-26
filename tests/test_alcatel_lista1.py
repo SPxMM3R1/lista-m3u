@@ -25,7 +25,8 @@ ALCATEL_LISTA1 = {
         "trial": False,
     },
     "PublicDirect.9c28a0d10a09856e98930cdc": {
-        "name": "Sony Channel",
+        # 2026-12-26: un canal por feed: «Sony Channel Chile» y «Sony Channel Centroamérica».
+        "name": "Sony Channel Chile",
         "logo": "logos/catalogue/sonychannelandes-us.png",
         "trial": False,
     },

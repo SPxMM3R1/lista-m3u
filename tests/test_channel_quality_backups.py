@@ -120,7 +120,8 @@ class EspnChilePlacementTest(unittest.TestCase):
         # ESPN 2 Colombia, ESPN 2 Norte y ESPN 5 Norte: TNT Sports 4 en 46.
         # 2026-12-25: entran ESPN 3 Norte y ESPN 4 Norte (canal por feed): TNT Sports 4 en 48.
         # 2026-12-26: ESPN Norte (480i) a la papelera («Todo lo confirmado sub mándalo a papelera»): TNT Sports 4 en 47.
-        self.assertEqual(47, tnt4["number"])
+        # 2026-12-26: entra ESPN 5 Sudamérica (canal por feed): TNT Sports 4 en 48.
+        self.assertEqual(48, tnt4["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed; desde 2026-12-24 los ESPN con más de un feed lo llevan.
         self.assertEqual("ESPN Chile", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
