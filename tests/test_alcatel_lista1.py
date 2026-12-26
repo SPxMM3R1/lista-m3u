@@ -47,7 +47,8 @@ ALCATEL_LISTA1 = {
         "trial": False,
     },
     "PublicDirect.bf407e29eec656d628dfa2d7": {
-        "name": "Universal TV",
+        # 2026-12-26: un canal por feed: «Universal TV Centroamérica» y «Universal TV Colombia».
+        "name": "Universal TV Centroamérica",
         "logo": "logos/catalogue/universaltvlatinamerica-us.png",
         "trial": False,
     },
