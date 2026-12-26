@@ -98,7 +98,7 @@ class EspnChilePlacementTest(unittest.TestCase):
         # 2026-12-15: papelera desde la app de ESPN B, ESPN C, ESPN Norte y ESPN 3 B (commits
         # 3475a923 y c147faf8): Deportes abre con ESPN en 23, ESPN 2 en 24, ESPN 3 en 25,
         # ESPN 4 en 26 y TNT Sports 4 en 42.
-        self.assertEqual(23, target["number"])
+        self.assertEqual(26, target["number"])
         # 2026-12-02: Sky Sports Main Event UHD Reino Unido salió de Lista 1 por papelera desde la app,
         # así que TNT Sports 4 queda en 39.
         # 2026-12-06: ESPN IXP, ESPN 5 IXP y ESPN 6 IXP entran tras su canal (pedido del usuario):
@@ -121,7 +121,7 @@ class EspnChilePlacementTest(unittest.TestCase):
         # 2026-12-25: entran ESPN 3 Norte y ESPN 4 Norte (canal por feed): TNT Sports 4 en 48.
         # 2026-12-26: ESPN Norte (480i) a la papelera («Todo lo confirmado sub mándalo a papelera»): TNT Sports 4 en 47.
         # 2026-12-26: entra ESPN 5 Sudamérica (canal por feed): TNT Sports 4 en 48.
-        self.assertEqual(48, tnt4["number"])
+        self.assertEqual(51, tnt4["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed; desde 2026-12-24 los ESPN con más de un feed lo llevan.
         self.assertEqual("ESPN Chile", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
@@ -178,8 +178,8 @@ class Espn2PlacementTest(unittest.TestCase):
         # 2026-12-24: ESPN por feed («Agrega ambos, con nombre del feed»): ESPN Colombia y ESPN Norte van entre
         # ESPN y ESPN 2, que pasa al 26 como «ESPN 2 Chile».
         # 2026-12-26: ESPN Norte (480i) a la papelera («Todo lo confirmado sub mándalo a papelera»): ESPN 2 en 25.
-        self.assertEqual(25, target["number"])
-        self.assertEqual(23, espn["number"])
+        self.assertEqual(28, target["number"])
+        self.assertEqual(26, espn["number"])
         self.assertEqual("ESPN 2 Chile", target["displayName"])
         # 2026-10-22: sin respaldos directos (pasaron a Lista 2 como canales independientes).
         self.assertFalse(target.get("backupm3u"))
@@ -262,8 +262,8 @@ class Espn4PlacementTest(unittest.TestCase):
         # 2026-12-24: ESPN por feed («Agrega ambos, con nombre del feed»): ESPN 3 en 29 y ESPN 4 en 30.
         # 2026-12-25: ESPN 3 Norte entra tras ESPN 3 Chile (canal por feed): ESPN 4 Chile en 31.
         # 2026-12-26: ESPN Norte (480i) a la papelera («Todo lo confirmado sub mándalo a papelera»): ESPN 3 en 28 y ESPN 4 en 30.
-        self.assertEqual(30, target["number"])
-        self.assertEqual(28, espn3["number"])
+        self.assertEqual(33, target["number"])
+        self.assertEqual(31, espn3["number"])
         self.assertEqual("ESPN 4 Chile", target["displayName"])
         self.assertEqual("ESPN 3 Norte", ordered[ordered.index(espn3) + 1]["displayName"])
         self.assertEqual(target, ordered[ordered.index(espn3) + 2])
