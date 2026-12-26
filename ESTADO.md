@@ -37,7 +37,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   (`EPG_SOURCE_LIMITED_COVERAGE`); ninguna otra coincide (Roku, Pluto, EPGShare).
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
 - Nuevos de Lista 1 (2026-12-13): Studio Universal ×3 y TVMAX (PA1), Win Sports ×3 (CO1), Universal
-  Cinema (MX1 −120 min). Sin guía aún: RT en Español, Syfy, Claro Sports 2, Win Sports+.
+  Cinema (MX1 −120 min). Sin guía aún: Syfy, Claro Sports 2, Win Sports+.
 - Atrescine: mi.tv `ar/a3cine` (fuente `mitv`, pedido 2026-12-20) con respaldo GatoTV `a3cine`.
 - **TVN3**: Zapping `nowplaying` (~2–5 h); sin Claro Chile, EPGShare ni GatoTV. La grabación
   nocturna + OCR (`tvn3-parrilla.yml`) quedó solo a mano: la parrilla de madrugada era de NTV.
