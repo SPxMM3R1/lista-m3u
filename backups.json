@@ -8168,7 +8168,7 @@
         "source": "claro-guia",
         "source_id": "claro:paraguay:952450"
       },
-      "verified": "2026-10-25 (2.ª búsqueda): ESPN 5 HD [IP 45.173.231.22] · señal 2 misma señal por audio (0.736); 2026-10-25 (2.ª búsqueda): ESPN 5 HD [IP 190.60.46.228] misma señal por audio (0.618); 2026-10-25 (2.ª búsqueda): L3E2 - ESPN 5 [IP 190.128.214.97] misma señal por audio (0.963); 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-11 (pedido del usuario «los clones sean backups, no eliminarlos»): fotogramas idénticos (distancia aHash 0) de Nuevo.41c39214897e1c1c y Nuevo.4eb1d5c4b4f50915 contra la principal (misma ruta a032 en espejo 190.108.83.69 y copia 181.224.200.5); Nuevo.387f2f5f479f5bd5 era la misma URL de la principal y se retiró del bloque sin duplicar la copia.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 5HD [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.97).; 2026-12-24 (pedido del usuario «deja todo en chile»): ESPN 5-IXP [IP 138.59.177.78] es feed Norte (Betis–Como y Lecce–Inter con horarios «PAN/MÉX»): papelera con motivo «feed no Chile».",
+      "verified": "2026-10-25 (2.ª búsqueda): ESPN 5 HD [IP 45.173.231.22] · señal 2 misma señal por audio (0.736); 2026-10-25 (2.ª búsqueda): ESPN 5 HD [IP 190.60.46.228] misma señal por audio (0.618); 2026-10-25 (2.ª búsqueda): L3E2 - ESPN 5 [IP 190.128.214.97] misma señal por audio (0.963); 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-11 (pedido del usuario «los clones sean backups, no eliminarlos»): fotogramas idénticos (distancia aHash 0) de Nuevo.41c39214897e1c1c y Nuevo.4eb1d5c4b4f50915 contra la principal (misma ruta a032 en espejo 190.108.83.69 y copia 181.224.200.5); Nuevo.387f2f5f479f5bd5 era la misma URL de la principal y se retiró del bloque sin duplicar la copia.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 5HD [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.97).; 2026-12-24 (pedido del usuario «deja todo en chile»): ESPN 5-IXP [IP 138.59.177.78] es feed Norte (Betis–Como y Lecce–Inter con horarios «PAN/MÉX»): papelera con motivo «feed no Chile».; 2026-12-26 (pedido del usuario «Los que no son clones pasalos como algun feed vee cual» (2026-12-26)): ESPN 5 NUEVO [IP 181.78.8.199] misma señal (mismo programa en pantalla que la guía de ESPN 5 Chile (Moto3, GP de Italia, 26-12 19:22–19:34Z, hilo de feeds); imagen con ESPN 5 Chile 0.83/0.91/0.57/0.47).; 2026-12-26 (pedido del usuario «Los que no son clones pasalos como algun feed vee cual» (2026-12-26)): ESPN 4 [IP 181.78.8.199] misma señal (mismo programa en pantalla que la guía de ESPN 5 Chile (Moto3, GP de Italia, 26-12 19:22–19:34Z, hilo de feeds); se llama «ESPN 4» pero es ESPN 5; imagen con ESPN 5 Chile 0.62/0.47, audio 0.59 con el mismo desfase en la 1.a ronda).",
       "backups": [
         {
           "tvg_id": "PublicDirect.c89ec6435039defded0a1de2",
@@ -8953,6 +8953,34 @@
               "cortes": 0,
               "errores": 0
             }
+          }
+        },
+        {
+          "tvg_id": "Nuevo.79510f31cb620ede",
+          "display_name": "ESPN 5 Chile",
+          "source_name": "ESPN 5 NUEVO [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 58,
+          "group": "Deportes",
+          "logo": "logos/espn-5.png",
+          "url": "http://181.78.8.199:8000/play/a0kg/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:paraguay:952450"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.06abba81bc08541d",
+          "display_name": "ESPN 5 Chile",
+          "source_name": "ESPN 4 [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 57,
+          "group": "Deportes",
+          "logo": "logos/espn-5.png",
+          "url": "http://181.78.8.199:8000/play/a0do/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:paraguay:952450"
           }
         }
       ],
