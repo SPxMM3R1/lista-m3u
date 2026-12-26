@@ -1,0 +1,33 @@
+name: Temporal golden
+on:
+  push:
+    branches: [claude/project-thread-5a3y93]
+    paths: [.github/workflows/temporal-golden.yml]
+permissions:
+  contents: read
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          mkdir fotos
+          cat > urls <<'U'
+          L_Golden_a06x http://177.234.218.66:8084/play/a06x/index.m3u8
+          L_GoldenEdge_a07x http://177.234.218.66:8084/play/a07x/index.m3u8
+          L_GoldenPremiere_a095 http://138.59.177.78:9999/play/a095/index.m3u8
+          N_EDGEPRINCIPAL_a0k2 http://181.78.8.199:8000/play/a0k2/index.m3u8
+          N_GOLDENPRINCIPAL_a0km http://181.78.8.199:8000/play/a0km/index.m3u8
+          N_GoldenPremiere2H_a0er http://45.5.118.152:8000/play/a0er/index.m3u8
+          U
+          while [ "1921" != "-" ] && [ "$(date -u +%H%M)" -lt "1921" ]; do sleep 5; done
+          for v in $(seq 14); do
+            while read n u; do
+              timeout 25 ffmpeg -nostdin -loglevel error -i "$u" -frames:v 1 -vf scale=480:-2 "fotos/${n}_$(date -u +%d%H%M%S).jpg" </dev/null || echo "falla $n $(date -u +%T)" | tee -a fotos/fallas.txt
+            done < urls
+            sleep 20
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: fotos, path: fotos, retention-days: 2}

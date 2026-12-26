@@ -1,0 +1,95 @@
+name: Temporal barrido
+on:
+  push:
+    branches: [claude/project-thread-5a3y93]
+    paths: [.github/workflows/temporal-barrido.yml]
+permissions:
+  contents: read
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          mkdir fotos
+          cat > urls <<'U'
+          L_AXNChile_a07m http://177.234.218.66:8084/play/a07m/index.m3u8
+          L_AXNCentroamérica_a0kf http://138.59.177.78:9999/play/a0kf/index.m3u8
+          N_AXN_a0am http://181.78.8.199:8000/play/a0am/index.m3u8
+          N_AXNPRINCIPAL_a0k1 http://181.78.8.199:8000/play/a0k1/index.m3u8
+          L_SonyMovies_a07l http://177.234.218.66:8084/play/a07l/index.m3u8
+          L_SonyChannel_a07n http://177.234.218.66:8084/play/a07n/index.m3u8
+          L_StarChannel_a02p http://190.60.46.228:8888/play/a02p/index.m3u8
+          N_STARCHANNEL_a0i9 http://181.78.8.199:8000/play/a0i9/index.m3u8
+          N_STARCHANNELNUEVO_a0kd http://181.78.8.199:8000/play/a0kd/index.m3u8
+          L_FX_a02o http://190.60.46.228:8888/play/a02o/index.m3u8
+          N_FX_a0ds http://181.78.8.199:8000/play/a0ds/index.m3u8
+          N_FXHD_a0me http://187.245.231.226:8000/play/a0me/index.m3u8
+          L_HistoryChile_a02f http://190.60.46.228:8888/play/a02f/index.m3u8
+          L_HistoryCentroamé_a07k http://177.234.218.66:8084/play/a07k/index.m3u8
+          L_HistoryChannel2_a07z http://177.234.218.66:8084/play/a07z/index.m3u8
+          L_AutenticHistory_x https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/playlist.m3u8
+          N_history_a0cv http://181.78.8.199:8000/play/a0cv/index.m3u8
+          L_DiscoveryChile_a044 http://190.108.91.206:9050/play/a044/index.m3u8
+          L_DiscoveryColombi_a09l http://177.234.218.66:8084/play/a09l/index.m3u8
+          N_DISCOVERYCHANNEL_a0c4 http://181.78.8.199:8000/play/a0c4/index.m3u8
+          N_DiscoveryHD_a09a http://181.78.8.199:8000/play/a09a/index.m3u8
+          N_NatGeoHD_a093 http://181.78.8.199:8000/play/a093/index.m3u8
+          N_NATGEONUEVO_a0kc http://181.78.8.199:8000/play/a0kc/index.m3u8
+          L_Cinecanal_a0lf http://138.59.177.78:9999/play/a0lf/index.m3u8
+          N_CINECANALNUEVO_a0kb http://181.78.8.199:8000/play/a0kb/index.m3u8
+          L_Golden_a06x http://177.234.218.66:8084/play/a06x/index.m3u8
+          L_GoldenEdge_a07x http://177.234.218.66:8084/play/a07x/index.m3u8
+          L_GoldenPremiere_a095 http://138.59.177.78:9999/play/a095/index.m3u8
+          N_EDGEPRINCIPAL_a0k2 http://181.78.8.199:8000/play/a0k2/index.m3u8
+          N_GOLDENPRINCIPAL_a0km http://181.78.8.199:8000/play/a0km/index.m3u8
+          N_GoldenPremiere2H_a0er http://45.5.118.152:8000/play/a0er/index.m3u8
+          L_ESPN6_a01u http://190.60.46.228:8888/play/a01u/index.m3u8
+          L_ESPN7_a02i http://190.60.46.228:8888/play/a02i/index.m3u8
+          N_ESPN2HD_a08z http://181.78.8.199:8000/play/a08z/index.m3u8
+          N_ESPN2NUEVO_a0ka http://181.78.8.199:8000/play/a0ka/index.m3u8
+          N_ESPN3HD_a07f http://181.78.8.199:8000/play/a07f/index.m3u8
+          N_ESPN6NUEVO_a0kh http://181.78.8.199:8000/play/a0kh/index.m3u8
+          N_ESPN7NUEVO_a0ki http://181.78.8.199:8000/play/a0ki/index.m3u8
+          N_ESPNHD_a08y http://181.78.8.199:8000/play/a08y/index.m3u8
+          N_ESPN6_a0bw http://181.78.8.199:8000/play/a0bw/index.m3u8
+          N_ESPN7_a0bx http://181.78.8.199:8000/play/a0bx/index.m3u8
+          N_lifetime_a0cr http://181.78.8.199:8000/play/a0cr/index.m3u8
+          N_ComedyCentralHD_a0on http://187.245.231.226:8000/play/a0on/index.m3u8
+          N_comedycentral_a0c0 http://181.78.8.199:8000/play/a0c0/index.m3u8
+          N_UNIVERSALCOMEDY_c391 http://200.115.120.1:8000/play/c391/index.m3u8
+          N_UniversalComedyH_a0fo http://190.108.83.69:8000/play/a0fo/index.m3u8
+          N_UNIVERSALCOMEDYH_a0ou http://187.245.231.226:8000/play/a0ou/index.m3u8
+          L_TNTCentroamérica_a08o http://177.234.218.66:8084/play/a08o/index.m3u8
+          L_TNTSur_a02h http://190.60.46.228:8888/play/a02h/index.m3u8
+          L_TNTSeries_a09c http://177.234.218.66:8084/play/a09c/index.m3u8
+          N_TNTNOVELAS_a0bq http://181.78.8.199:8000/play/a0bq/index.m3u8
+          N_TNTNovelasHD_a09h http://181.78.8.199:8000/play/a09h/index.m3u8
+          N_MTV_a0ad http://181.78.8.199:8000/play/a0ad/index.m3u8
+          L_AMC_a02h http://45.171.64.30:6060/play/a02h/index.m3u8
+          N_AMCHD_a0mc http://187.245.231.226:8000/play/a0mc/index.m3u8
+          L_EuropaEuropa_x https://iptv.bitred.cl/EUROPAEUROPA_HD/index.m3u8
+          N_EuropaHD_a0mf http://187.245.231.226:8000/play/a0mf/index.m3u8
+          N_FilmartsHD_a0ma http://187.245.231.226:8000/play/a0ma/index.m3u8
+          L_UniversalCinema_a06g http://45.5.118.152:8000/play/a06g/index.m3u8
+          L_UniversalPremier_a0nr http://138.59.177.78:9999/play/a0nr/index.m3u8
+          L_UniversalPremier_a0nq http://138.59.177.78:9999/play/a0nq/index.m3u8
+          L_UniversalTV_a082 http://177.234.218.66:8084/play/a082/index.m3u8
+          N_STUDIOUNIVERSAL_a01b http://200.115.120.1:8000/play/a01b/index.m3u8
+          N_UNIVERSAL_a09t http://181.78.8.199:8000/play/a09t/index.m3u8
+          N_Universal_a0ce http://181.78.8.199:8000/play/a0ce/index.m3u8
+          N_UniversalCrimeHD_a0fp http://190.108.83.69:8000/play/a0fp/index.m3u8
+          N_UNIVERSALCRIMEHD_a0ot http://187.245.231.226:8000/play/a0ot/index.m3u8
+          N_UNIVERSALREALITY_a0os http://187.245.231.226:8000/play/a0os/index.m3u8
+          U
+          while [ "-" != "-" ] && [ "$(date -u +%H%M)" -lt "0" ]; do sleep 5; done
+          for v in $(seq 2); do
+            while read n u; do
+              timeout 25 ffmpeg -nostdin -loglevel error -i "$u" -frames:v 1 -vf scale=480:-2 "fotos/${n}_$(date -u +%d%H%M%S).jpg" </dev/null || echo "falla $n $(date -u +%T)" | tee -a fotos/fallas.txt
+            done < urls
+            sleep 1
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: fotos, path: fotos, retention-days: 2}
