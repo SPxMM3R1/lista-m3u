@@ -1,0 +1,59 @@
+name: Temporal duda2
+on:
+  push:
+    branches: [claude/project-thread-5a3y93]
+    paths: [.github/workflows/temporal-duda2.yml]
+permissions:
+  contents: read
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          mkdir fotos
+          cat > urls <<'U'
+          L_1chile http://190.60.46.228:8888/play/a02b/index.m3u8
+          L_1col http://181.224.200.5:2277/play/aa07/index.m3u8
+          N_1_a08y http://181.78.8.199:8000/play/a08y/index.m3u8
+          L_2chile http://200.7.99.59:8000/play/a0jl/index.m3u8
+          L_2col http://190.60.46.228:8888/play/a062/index.m3u8
+          L_2norte http://187.245.231.226:8000/play/a0tk/index.m3u8
+          N_2_a08z http://181.78.8.199:8000/play/a08z/index.m3u8
+          N_2_a0ka http://181.78.8.199:8000/play/a0ka/index.m3u8
+          L_3chile http://190.108.91.206:9050/play/a039/index.m3u8
+          L_3norte http://200.115.120.1:8000/play/ca387/index.m3u8
+          N_3_a07f http://181.78.8.199:8000/play/a07f/index.m3u8
+          L_4chile http://190.60.46.228:8888/play/a061/index.m3u8
+          L_4norte http://187.245.231.226:8000/play/a0ti/index.m3u8
+          N_4_a0kf http://181.78.8.199:8000/play/a0kf/index.m3u8
+          N_4_a0bv http://181.78.8.199:8000/play/a0bv/index.m3u8
+          L_5chile http://190.108.91.206:9050/play/a032/index.m3u8
+          L_5norte http://138.59.177.78:9999/play/a07x/index.m3u8
+          N_5_a0kg http://181.78.8.199:8000/play/a0kg/index.m3u8
+          N_5_a0do http://181.78.8.199:8000/play/a0do/index.m3u8
+          N_5_a0qa http://200.7.99.59:8000/play/a0qa/index.m3u8
+          L_6 http://190.60.46.228:8888/play/a01u/index.m3u8
+          N_6_a0kh http://181.78.8.199:8000/play/a0kh/index.m3u8
+          N_6_a0bw http://181.78.8.199:8000/play/a0bw/index.m3u8
+          L_7 http://190.60.46.228:8888/play/a02i/index.m3u8
+          N_7_a0ki http://181.78.8.199:8000/play/a0ki/index.m3u8
+          N_7_a0bx http://181.78.8.199:8000/play/a0bx/index.m3u8
+          L_sony http://177.234.218.66:8084/play/a07n/index.m3u8
+          N_sony_a0oc http://187.245.231.226:8000/play/a0oc/index.m3u8
+          L_axnchile http://177.234.218.66:8084/play/a07m/index.m3u8
+          L_axnca http://138.59.177.78:9999/play/a0kf/index.m3u8
+          N_axn_a0am http://181.78.8.199:8000/play/a0am/index.m3u8
+          N_axn_a0k1 http://181.78.8.199:8000/play/a0k1/index.m3u8
+          U
+          while [ "1922" != "-" ] && [ "$(date -u +%H%M)" -lt "1922" ]; do sleep 5; done
+          for v in $(seq 3); do
+            while read n u; do
+              timeout 25 ffmpeg -nostdin -loglevel error -i "$u" -frames:v 1 -vf scale=480:-2 "fotos/${n}_$(date -u +%d%H%M%S).jpg" </dev/null || echo "falla $n $(date -u +%T)" | tee -a fotos/fallas.txt
+            done < urls
+            sleep 240
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: fotos, path: fotos, retention-days: 2}
