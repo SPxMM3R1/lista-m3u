@@ -1,0 +1,800 @@
+{
+ "fecha": "2026-12-25",
+ "pedido": "De la lista 2 elimina todo lo que no abra, prueba 3 veces, 1 cada 3 minutos, si es que no abren...",
+ "prueba": "GitHub: 4 intentos (1 + 3 separados por 3 min); PC de Roberto en Chile: 3 rondas con curl, una señal a la vez. Ninguna abrió.",
+ "destino": "data/lista2-nuevas-papelera.m3u (recuperable copiando la entrada de vuelta a data/lista2-nuevas.m3u)",
+ "senales": [
+  {
+   "id": "Nuevo.5ba47dd973bff4e5",
+   "name": "@DIG - TELEANTIOQUIA SD",
+   "url": "http://181.78.14.26:4000/play/a01y/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.44abd6c35f41cc06",
+   "name": "CNN en Español",
+   "url": "http://158.172.155.130:8000/play/a0do/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.41c5b1c33939e6b0",
+   "name": "E! Entertainment",
+   "url": "http://158.172.155.130:8000/play/a0dk/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.399f4cd19fd50e61",
+   "name": "HBO Family-AR-OK",
+   "url": "http://158.172.155.130:8000/play/a0a8/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.a312f35bdc81e7d2",
+   "name": "MTV",
+   "url": "http://158.172.155.130:8000/play/a009/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.33d04ddb364ce27e",
+   "name": "Nat Geo",
+   "url": "http://158.172.155.130:8000/play/a0dm/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.fbf4ed628e3727a3",
+   "name": "Pasiones - OK",
+   "url": "http://158.172.155.130:8000/play/a08g/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.d55ef5f1d7fdc83e",
+   "name": "SONY - OK",
+   "url": "http://158.172.155.130:8000/play/a0dc/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.ad1fd944e31540a9",
+   "name": "UNIVERSAL EZ-NET",
+   "url": "http://138.59.177.78:9999/play/a0i5/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.6b158f8916192081",
+   "name": "UP",
+   "url": "http://181.224.200.5:2277/play/a0d2/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.8c590084786a3c05",
+   "name": "Canal 5 El Lider",
+   "url": "http://138.59.177.78:9999/play/a0b7/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.7c807929de259ee2",
+   "name": "Discovery Channel-AR",
+   "url": "http://158.172.155.130:8000/play/a0ag/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.675c5e67ebd1b7c1",
+   "name": "ESPN 3 HD-OK",
+   "url": "http://158.172.155.130:8000/play/a0ds/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.55e35b1b7c99f454",
+   "name": "Estrella TV",
+   "url": "http://45.166.93.156:9999/play/a00a/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.0c8bfa70a168ac79",
+   "name": "Fox Sports 2",
+   "url": "http://158.172.155.130:8000/play/a0da/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.4845eaec475fe9e7",
+   "name": "FX-OK",
+   "url": "http://158.172.155.130:8000/play/a005/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.445e1c3b1f4c38e5",
+   "name": "HBO Signature - ok",
+   "url": "http://158.172.155.130:8000/play/a08m/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.30a4c0ec9ba4411b",
+   "name": "Hola TV - OK",
+   "url": "http://158.172.155.130:8000/play/a087/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.f417f550ca761320",
+   "name": "Lifetime-OK",
+   "url": "http://158.172.155.130:8000/play/a00l/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.2f9934024a6cabd8",
+   "name": "Multicinema",
+   "url": "http://138.59.177.78:9999/play/a0dh/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.dda9bec4115a46b6",
+   "name": "Natgeo OK",
+   "url": "http://158.172.155.130:8000/play/a082/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.eae09c5f2929d744",
+   "name": "RADIO PBO",
+   "url": "http://190.108.91.206:9050/play/a042/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.fff1e982f85fd4aa",
+   "name": "Sony HD",
+   "url": "http://158.172.155.130:8000/play/a0du/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.f50049dc822484c8",
+   "name": "Telefe HD",
+   "url": "http://158.172.155.130:8000/play/a00h/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.a2815ff7f08b46fc",
+   "name": "TELEMUNDO MIAMI-IXP",
+   "url": "http://138.59.177.78:9999/play/a05g/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.004cd7dec772c016",
+   "name": "TNT HD-OK",
+   "url": "http://158.172.155.130:8000/play/a00i/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.0a419c62936a35b3",
+   "name": "ATB HD",
+   "url": "http://158.172.155.130:8000/play/a003/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.59eb57f1be61ff04",
+   "name": "CINE MEXICANO",
+   "url": "http://190.108.91.206:9050/play/a05s/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.7ce11c5b21126944",
+   "name": "ESPN",
+   "url": "http://158.172.155.130:8000/play/a0d8/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.4f1b76efb34990ce",
+   "name": "History 2-OK",
+   "url": "http://158.172.155.130:8000/play/a008/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.8d008daa058e487d",
+   "name": "MTV Live",
+   "url": "http://190.108.91.206:9050/play/a0cr/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.81ae061248cb6128",
+   "name": "Nickelodeon",
+   "url": "http://158.172.155.130:8000/play/a0di/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.0f1f7a5913bdff33",
+   "name": "PRUEBA 1",
+   "url": "http://138.59.177.78:9999/play/a0gw/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.a10aaaed72045277",
+   "name": "TLC",
+   "url": "http://181.78.8.199:8000/play/a0ch/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.18c2409f235e0479",
+   "name": "TNT Series HD",
+   "url": "http://158.172.155.130:8000/play/a0ar/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.a4eec97691d1a61e",
+   "name": "A&E HD",
+   "url": "http://158.172.155.130:8000/play/a0dz/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.608294db58360a7f",
+   "name": "ATV SUR HD",
+   "url": "http://190.108.91.206:9050/play/a05n/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.eae1e2d457ab8d4f",
+   "name": "Bolivision HD",
+   "url": "http://158.172.155.130:8000/play/a0e8/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.47bca65da2e15666",
+   "name": "CANAL 87 (TELEVISION CHICHICASTECA)",
+   "url": "http://45.5.118.152:8000/play/a085/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.12869c3d3efb8fa5",
+   "name": "Comedy Central",
+   "url": "http://158.172.155.130:8000/play/a00f/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.bc9c246c5b5041f8",
+   "name": "FOX SPORT 3-IXP",
+   "url": "http://138.59.177.78:9999/play/a082/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.d0daa098eec095ed",
+   "name": "HBO POP",
+   "url": "http://158.172.155.130:8000/play/a007/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.7d70356894841eac",
+   "name": "History Channel - OK",
+   "url": "http://158.172.155.130:8000/play/a083/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.b1d3dc2822fc9327",
+   "name": "TNT",
+   "url": "http://158.172.155.130:8000/play/a0a0/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.5d5e1debe9987ac8",
+   "name": "Bolivia Tv HD",
+   "url": "http://158.172.155.130:8000/play/a0e4/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.3bd9a6b4e3706130",
+   "name": "Disney Channel - OK",
+   "url": "http://158.172.155.130:8000/play/a00c/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.70042d13ff046b27",
+   "name": "EL CONGRESO",
+   "url": "http://190.108.91.206:9050/play/a0di/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.1e2aeb1a64e2f99a",
+   "name": "ESPN 2",
+   "url": "http://158.172.155.130:8000/play/a0d7/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.b4fb039b3cccc47d",
+   "name": "HBO",
+   "url": "http://158.172.155.130:8000/play/a00g/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.2b3a4713ac470a16",
+   "name": "HBO Plus-AR",
+   "url": "http://158.172.155.130:8000/play/a0a6/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.c1da5eb0c36afd61",
+   "name": "History Channel",
+   "url": "http://158.172.155.130:8000/play/a0dl/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.e1d3ea165ce4b07f",
+   "name": "MTV LIVE HD",
+   "url": "http://158.172.155.130:8000/play/a08o/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.b6beadf11321fb08",
+   "name": "NICKELODEON-IXP",
+   "url": "http://138.59.177.78:9999/play/a01s/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.260783338f050f03",
+   "name": "PRUEBA 2",
+   "url": "http://138.59.177.78:9999/play/a0gv/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.d1922ce7115bd9c4",
+   "name": "Space HD-ok",
+   "url": "http://158.172.155.130:8000/play/a00s/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.8d712abf2577b503",
+   "name": "Sun Channel - OK",
+   "url": "http://158.172.155.130:8000/play/a08f/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.b71fdf6b1019c618",
+   "name": "TLNovelas-AR",
+   "url": "http://158.172.155.130:8000/play/a0af/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.19d4355280f24fe9",
+   "name": "Animal Planet-OK",
+   "url": "http://158.172.155.130:8000/play/a081/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.99a80d1ae7f730d7",
+   "name": "AXN-OK",
+   "url": "http://158.172.155.130:8000/play/a0df/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.c136ebe435c806d5",
+   "name": "Cartoon Network-OK",
+   "url": "http://158.172.155.130:8000/play/a080/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.7689df7c177e6457",
+   "name": "CNN Chile",
+   "url": "http://190.108.91.206:9050/play/a03p/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.f05cee49a532b629",
+   "name": "Discovery Turbo",
+   "url": "http://158.172.155.130:8000/play/a00k/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.c49c67417a645320",
+   "name": "Encuentro",
+   "url": "http://158.172.155.130:8000/play/a00n/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.7219632d02cf170b",
+   "name": "Eventos HD",
+   "url": "http://158.172.155.130:8000/play/a0e2/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.9ce580cb7dbd1d76",
+   "name": "Fox Sports-AR-AR",
+   "url": "http://158.172.155.130:8000/play/a09x/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.da9172c96d4929e6",
+   "name": "Las Estrellas-OK",
+   "url": "http://158.172.155.130:8000/play/a086/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.45d4d9d5aebe6757",
+   "name": "Paramount-OK",
+   "url": "http://158.172.155.130:8000/play/a006/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.2a565238e8929a0c",
+   "name": "Red Uno SCZ HD",
+   "url": "http://158.172.155.130:8000/play/a0e5/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.643ac26505c9332b",
+   "name": "Space",
+   "url": "http://158.172.155.130:8000/play/a00o/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.cf097fcd1be520b9",
+   "name": "Warner Channel HD",
+   "url": "http://158.172.155.130:8000/play/a0dv/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.e37314ed698e6494",
+   "name": "A&E OK",
+   "url": "http://158.172.155.130:8000/play/a08d/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.b8a7111daa321f95",
+   "name": "America TV",
+   "url": "http://158.172.155.130:8000/play/a0d5/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.ef601494be1def27",
+   "name": "CANAL 57 (TELEVISION CHICHICASTECA)",
+   "url": "http://45.5.118.152:8000/play/a08i/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.a9035a14b4763118",
+   "name": "Disney Junior",
+   "url": "http://158.172.155.130:8000/play/a0dh/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.079a46b0602b05a5",
+   "name": "El Gourmet OK",
+   "url": "http://158.172.155.130:8000/play/a084/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.0be20814fed2636a",
+   "name": "Fox Sports 2 HD",
+   "url": "http://158.172.155.130:8000/play/a0dt/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.dfe281d861fdf621",
+   "name": "Gen HD",
+   "url": "http://158.172.217.18:8000/play/a0oa/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.3a2ac9f09474dffc",
+   "name": "HBO Xtreme",
+   "url": "http://158.172.155.130:8000/play/a00e/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.d25441f223bd1718",
+   "name": "NATIVA HD",
+   "url": "http://190.108.91.206:9050/play/a05r/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.5490ae87ae3a4c3d",
+   "name": "Sony Movies HD",
+   "url": "http://158.172.155.130:8000/play/a0e1/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.faba69b3152409b2",
+   "name": "TCM",
+   "url": "http://158.172.155.130:8000/play/a00r/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.ab1af24c80d79030",
+   "name": "TNT HD-OK",
+   "url": "http://158.172.155.130:8000/play/a04v/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.2a20506aaa2c92c9",
+   "name": "PlayBoy Latino",
+   "url": "http://138.59.177.78:9999/play/a0ak/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.23022c39d465c031",
+   "name": "Adult swim HD-AR",
+   "url": "http://158.172.155.130:8000/play/a0as/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.ab048b8b5851dc89",
+   "name": "America TV HD-OK",
+   "url": "http://158.172.155.130:8000/play/a03c/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.e624001efc93a0a1",
+   "name": "AXN HD",
+   "url": "http://158.172.155.130:8000/play/a0dw/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.645a0225e9aec2c9",
+   "name": "Cadena A HD",
+   "url": "http://158.172.155.130:8000/play/a0e9/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.6fda690564f136f4",
+   "name": "CANAL 118 MUSICA RADIO EN LINEA",
+   "url": "http://45.5.118.152:8000/play/a083/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.e1c9f885c79036e6",
+   "name": "Cartoon Network-AR",
+   "url": "http://158.172.155.130:8000/play/a0a9/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.b477dda826875dbd",
+   "name": "Cinecanal-AR",
+   "url": "http://158.172.155.130:8000/play/a09z/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.e680f72bc969fde1",
+   "name": "CNBC",
+   "url": "http://138.59.177.78:9999/play/a0f4/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.844cebcc4635bbf9",
+   "name": "Discovery H&H HD",
+   "url": "http://158.172.155.130:8000/play/a0au/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.19ce78ade1eefdd9",
+   "name": "Discovery Science",
+   "url": "http://158.172.155.130:8000/play/a00j/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.cd906498353b1022",
+   "name": "DTV",
+   "url": "http://158.172.155.130:8000/play/a0ea/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.f4eae0fd3656aacb",
+   "name": "Fox Sports HD-AR",
+   "url": "http://158.172.155.130:8000/play/a0an/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.90e0f98696d7b82d",
+   "name": "GOL TV",
+   "url": "http://158.172.217.18:8000/play/a00v/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.37f42fd5b339a64f",
+   "name": "Sony-OK",
+   "url": "http://158.172.155.130:8000/play/a08b/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.206cfab62b07db8d",
+   "name": "The History Channel HD",
+   "url": "http://158.172.155.130:8000/play/a0dy/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.9b6b099416326377",
+   "name": "TNT NOVELAS",
+   "url": "http://158.172.155.130:8000/play/a09s/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.e1a9274f89a6d717",
+   "name": "UNIVERSAL CHANNEL - OK",
+   "url": "http://158.172.155.130:8000/play/a08n/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.dda97bf7752b92b8",
+   "name": "Warner Channel",
+   "url": "http://158.172.155.130:8000/play/a0dd/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.3b150b2558e4b377",
+   "name": "Baby TV",
+   "url": "http://158.172.155.130:8000/play/a00d/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.5b18ba8555495446",
+   "name": "CABLE SUR",
+   "url": "http://190.108.91.206:9050/play/a05x/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.9f70204f26cd538c",
+   "name": "Cartoon Network HD",
+   "url": "http://158.172.155.130:8000/play/a0ak/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.a7d2731a911f81c2",
+   "name": "Cinecanal HD-AR-OK",
+   "url": "http://158.172.155.130:8000/play/a0ap/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.cf29b9e2b97a3220",
+   "name": "CNBC",
+   "url": "http://45.166.93.156:9999/play/a0fd/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.5a551ce3f468f94b",
+   "name": "Discovery H&H",
+   "url": "http://158.172.155.130:8000/play/a00t/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.ebe13be943014123",
+   "name": "Discovery Kids-AR",
+   "url": "http://158.172.155.130:8000/play/a0aa/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.2629f85f62d9fb31",
+   "name": "El Gourmet-AR",
+   "url": "http://158.172.155.130:8000/play/a0ac/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.b794817ae0241e1c",
+   "name": "ESPN 2 HD-OK",
+   "url": "http://158.172.155.130:8000/play/a0dq/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.c00717fc8e51b6e3",
+   "name": "Fox Sports 3 HD - OK",
+   "url": "http://158.172.155.130:8000/play/a04x/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.57d4670b299023b3",
+   "name": "HBO 2-AR-OK",
+   "url": "http://158.172.155.130:8000/play/a0a7/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.c1a8830c9defc500",
+   "name": "Sony Movies HD",
+   "url": "http://158.172.155.130:8000/play/a00m/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.914f7686ec9faa9e",
+   "name": "Universal",
+   "url": "http://158.172.155.130:8000/play/a0de/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.c058f11415ba4acc",
+   "name": "SexTream",
+   "url": "http://138.59.177.78:9999/play/a0aj/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.c0e168d5dcecad81",
+   "name": "A&E",
+   "url": "http://158.172.155.130:8000/play/a0dg/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.5b9989ab8f390ad4",
+   "name": "AMC",
+   "url": "http://158.172.155.130:8000/play/a00p/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.ce396911c1c4c217",
+   "name": "Canal de las Estrellas Mexico",
+   "url": "http://138.59.177.78:9999/play/a0fr/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.ec7703df8e79857d",
+   "name": "Cinemax-OK",
+   "url": "http://158.172.155.130:8000/play/a0db/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.4c1521ac8cb45fa3",
+   "name": "DHE HD-OK",
+   "url": "http://158.172.155.130:8000/play/a024/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.ccb18fedf258b084",
+   "name": "Discovery HD-AR-OK",
+   "url": "http://158.172.155.130:8000/play/a0av/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.a651f4d870d7eaa4",
+   "name": "ESPN 3",
+   "url": "http://158.172.155.130:8000/play/a0d9/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.3a914e33527da79d",
+   "name": "ESPN 4 HD-AR-OK",
+   "url": "http://158.172.155.130:8000/play/a0am/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.524dbf6680b4a23a",
+   "name": "ESPN HD-OK",
+   "url": "http://158.172.155.130:8000/play/a0dr/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.f310fbc70f6bb0d4",
+   "name": "HTV",
+   "url": "http://158.172.155.130:8000/play/a00b/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.fbf1c9ee6171a4fd",
+   "name": "Latina HD-OK",
+   "url": "http://158.172.155.130:8000/play/a03d/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.a939d63707b981a0",
+   "name": "MTV 00s - OK",
+   "url": "http://158.172.155.130:8000/play/a08q/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.5ba6e2eb10a97556",
+   "name": "Nat Geo HD",
+   "url": "http://158.172.155.130:8000/play/a0dx/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.606dc0318dbf23bb",
+   "name": "Nick Jr-AR-OK",
+   "url": "http://158.172.155.130:8000/play/a0ab/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.0815e04a1eb938ca",
+   "name": "POPU TV",
+   "url": "http://190.108.91.206:9050/play/a0dh/index.m3u8",
+   "motivo": "404 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.0a518a1b87b731f4",
+   "name": "TNT Novelas HD-AR",
+   "url": "http://158.172.155.130:8000/play/a0at/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  },
+  {
+   "id": "Nuevo.fa4f713f02a9674e",
+   "name": "Universal HD",
+   "url": "http://158.172.155.130:8000/play/a0e0/index.m3u8",
+   "motivo": "403 desde EE. UU. y Chile"
+  }
+ ]
+}
