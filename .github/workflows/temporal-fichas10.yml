@@ -1,0 +1,38 @@
+name: Temporal fichas 10
+on:
+  push:
+    branches: [claude/project-thread-5a3y93]
+    paths: [.github/workflows/temporal-fichas10.yml]
+permissions:
+  contents: write
+jobs:
+  fichas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: m3u-publisher
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 datos_release.py pull channel-catalog.m3u
+      - run: |
+          python3 - <<'P'
+          import json, hashlib
+          F = json.loads('''[["Golden Premiere 2", "PublicDirect.2abd3aff445429e27097a124", "Cine", "logos/golden-familia/golden-premier.png", "http://45.5.118.152:8000/play/a0er/index.m3u8"]]''')
+          t = open('channel-catalog.m3u', encoding='utf-8', newline='').read()
+          nl = '\r\n' if '\r\n' in t else '\n'
+          lines = t.split(nl)
+          for name, base, group, logo, u in F:
+              i = next(k for k, l in enumerate(lines) if f'tvg-id="{base}"' in l) + 2
+              tid = 'PublicDirect.' + hashlib.sha1(u.encode()).hexdigest()[:24]
+              if tid in t:
+                  print('ya', tid); continue
+              assert lines[i - 1].startswith('http')
+              lines[i:i] = [f'#EXTINF:-1 tvg-id="{tid}" group-title="{group}" tvg-logo="https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/{logo}",{name}', u]
+              print('+', tid, name, u)
+          open('channel-catalog.m3u', 'w', encoding='utf-8', newline='').write(nl.join(lines))
+          P
+      - run: python3 datos_release.py push channel-catalog.m3u
