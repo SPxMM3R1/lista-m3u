@@ -394,6 +394,51 @@ class VibeM3USelectionTest(unittest.TestCase):
             "https://papacito.cfd/m3u/tennis-847291/live.m3u8", lines[2]
         )
 
+    def test_highfly_reference_follows_identity_after_catalog_shift(self) -> None:
+        # 2026-12-26: con fichas nuevas en el catálogo, la posición conciliada apuntaba a otra
+        # fila y ESPN 5 quedó con el resolutor de Sky Sports Premier League.
+        path = self.write_manifest(
+            self.base_manifest(
+                [
+                    {
+                        "provider": "highfly",
+                        "catalogKey": "SkySportsTennis.uk",
+                        "providerResourceId": "leaf:tennis-847291",
+                        "resolverSlug": "tennis-847291",
+                        "name": "Sky Sports Tennis",
+                        "group": "Deportes",
+                        "category": "Tennis",
+                        "identityState": "canonical",
+                        "order": 1,
+                    }
+                ]
+            )
+        )
+        espn = [
+            '#EXTINF:-1 tvg-id="WinPlusFutbol.co@Direct181",ESPN 5 Chile',
+            "http://192.0.2.1/espn5.m3u8",
+        ]
+        tennis = [
+            '#EXTINF:-1 tvg-id="SkySportsTennis.uk" x-resolver="highfly" '
+            'x-resolver-id="old-123456",Sky Sports Tennis',
+            "https://papacito.cfd/m3u/old-123456/live.m3u8",
+        ]
+        previous_runtime_map = dict(update_m3u.HIGHFLY_RUNTIME_RESOLVER_CHANNELS)
+        self.addCleanup(
+            lambda: (
+                update_m3u.HIGHFLY_RUNTIME_RESOLVER_CHANNELS.clear(),
+                update_m3u.HIGHFLY_RUNTIME_RESOLVER_CHANNELS.update(previous_runtime_map),
+            )
+        )
+        before = ["#EXTM3U", *tennis, *espn]
+        reconciliation = vibem3u_selection.reconcile_selection(
+            vibem3u_selection.load_selection(path), update_m3u.parse_channels(before), before
+        )
+        after = ["#EXTM3U", *espn, *tennis]
+        update_m3u.apply_vibem3u_selection(after, reconciliation)
+        self.assertEqual(espn, after[1:3])
+        self.assertIn('x-resolver-id="tennis-847291"', after[3])
+
 
 if __name__ == "__main__":
     unittest.main()

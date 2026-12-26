@@ -818,6 +818,8 @@ EPG_SOURCES = {
     "it1": "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz",
     # Music Box Hits y Classic de Lista 1 (2026-11-08): EPGShare CZ1 trae su parrilla.
     "cz1": "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz",
+    # RT News y RT Documentary (2026-12-26): la parrilla en inglés solo viene completa en RS1.
+    "rs1": "https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz",
     # PlutoTV es la fuente de parrilla real para los canales lineales Pluto
     # usados por MTV. No se generan bloques de continuidad para esos IDs.
     "pluto": "https://i.mjh.nz/PlutoTV/all.xml.gz",
@@ -4047,6 +4049,7 @@ def apply_vibem3u_selection(
         if item.row.provider == "tvvoo"
     }
     channels = parse_channels(lines)
+    channels_by_id = {channel.tvg_id: channel for channel in channels}
     for channel in channels:
         desired = channel.tvg_id in selected_ids
         current = vibem3u_selection.selection_marker_is_managed(
@@ -4069,7 +4072,11 @@ def apply_vibem3u_selection(
     for item in reconciliation.matched:
         if item.row.provider != "highfly":
             continue
-        channel = channels[item.catalog_index]
+        # Por identidad, no por posición (2026-12-26): si el catálogo se reordenó o recibió una
+        # ficha después de conciliar, la posición apunta a otra fila y ESPN 5 abría Sky Sports.
+        channel = channels_by_id.get(item.catalog_id)
+        if channel is None:
+            continue
         current_resolver = resolver_attributes_for(channel).get("x-resolver", "")
         if current_resolver and current_resolver != "highfly":
             # La fila del catálogo usa otro resolutor. La selección Highfly la marca
