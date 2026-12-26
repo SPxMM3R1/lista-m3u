@@ -777,6 +777,8 @@ EPG_ALLOWED_EMPTY_IDS = NO_EPG_CHANNEL_IDS | OPTIONAL_EPG_CHANNEL_IDS
 NHK_WORLD_LIVE_PAGE = "https://www3.nhk.or.jp/nhkworld/en/live_tv/"
 NHK_WORLD_EPG_BASE_URL = "https://masterpl.hls.nhkworld.jp/epg/w"
 NHK_OFFICIAL_EPG_SOURCE = "nhk-world-oficial"
+RT_SPANISH_OFFICIAL_EPG_SOURCE = "rt-espanol-oficial"
+RT_SPANISH_CHANNEL_ID = "PublicDirect.7ccea0e282204a1c47420f10"
 FRANCE24_ES_1080_URL = (
     "https://live.france24.com/hls/live/2037220/F24_ES_HI_HLS/master_5000.m3u8"
 )
@@ -1407,6 +1409,8 @@ EPG_NON_MAIN_MINIMUM_FUTURE = timedelta(hours=24)
 EPG_SOURCE_LIMITED_COVERAGE: dict[str, timedelta] = {
     "RedBullChileEspanol.cl": EPG_MAIN_MINIMUM_FUTURE,
     "RedBullWorldEnglish.int": EPG_MAIN_MINIMUM_FUTURE,
+    # RT solo publica hoy y mañana (UTC): cerca de la medianoche quedan menos de 24 h.
+    RT_SPANISH_CHANNEL_ID: EPG_MAIN_MINIMUM_FUTURE,
 }
 
 
@@ -7082,6 +7086,10 @@ OFFICIAL_EPG_SOURCES: tuple[OfficialEpgSource, ...] = (
         replaces=(("cl", "Canal.NHK.World.cl"),),
     ),
     OfficialEpgSource(
+        RT_SPANISH_OFFICIAL_EPG_SOURCE, "fetch_rt_spanish_epg",
+        {RT_SPANISH_CHANNEL_ID: RT_SPANISH_CHANNEL_ID},
+    ),
+    OfficialEpgSource(
         LA_RED_OFFICIAL_EPG_SOURCE, "fetch_la_red_official_epg", {"0102": "0102"},
         replaces=(("cl", "Canal.La.Red.(Chile).cl"), (ZAPPING_EPG_SOURCE, "0102")),
     ),
@@ -8277,6 +8285,7 @@ def apply_epg_overrides(path: Path = EPG_OVERRIDES_PATH) -> dict[str, tuple[str,
         DW_ENGLISH_OFFICIAL_EPG_SOURCE,
         DW_SPANISH_OFFICIAL_EPG_SOURCE,
         NHK_OFFICIAL_EPG_SOURCE,
+        RT_SPANISH_OFFICIAL_EPG_SOURCE,
         SKY_OFFICIAL_EPG_SOURCE,
         AUTENTIC_HISTORY_EPG_SOURCE,
         CLARO_GUIDE_PART,
@@ -12795,6 +12804,7 @@ from epg_sources.la_red import *  # noqa: E402,F401,F403
 from epg_sources.chv import *  # noqa: E402,F401,F403
 from epg_sources.dw import *  # noqa: E402,F401,F403
 from epg_sources.nhk import *  # noqa: E402,F401,F403
+from epg_sources.rt import *  # noqa: E402,F401,F403
 from epg_sources.canal13 import *  # noqa: E402,F401,F403
 from epg_sources.sky import *  # noqa: E402,F401,F403
 from epg_sources.autentic import *  # noqa: E402,F401,F403
