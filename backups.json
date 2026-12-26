@@ -3310,7 +3310,7 @@
         "source": "co1",
         "source_id": "ESPN.2.co"
       },
-      "verified": "2026-12-24 (pedido del usuario «Agrega ambos, con nombre del feed, los 480p igual. Haz lo mismo con todos los canales que encuentres otros feed»): feed Colombia por fotograma y audio a las 17:05, 17:32 y 18:05 UTC («The Last Dance» de Teófilo Gutiérrez = EPGShare CO1 ESPN.2.co).",
+      "verified": "2026-12-24 (pedido del usuario «Agrega ambos, con nombre del feed, los 480p igual. Haz lo mismo con todos los canales que encuentres otros feed»): feed Colombia por fotograma y audio a las 17:05, 17:32 y 18:05 UTC («The Last Dance» de Teófilo Gutiérrez = EPGShare CO1 ESPN.2.co).; 2026-12-26 (pedido del usuario «COntinua si son otros feed haz lo iso que ayer» (2026-12-26)): ESPN 2 [IP 200.7.99.59] misma señal en 2 rondas desde GitHub (imagen y audio con el mismo retraso) (imagen 0.899/0.849, audio 0.972/0.97).; 2026-12-26 (pedido del usuario «COntinua si son otros feed haz lo iso que ayer» (2026-12-26)): ESPN 2 [IP 181.78.8.199] misma señal en 2 rondas desde GitHub (imagen y audio con el mismo retraso) (imagen 0.807/0.652, audio 0.651/0.942).",
       "regla_espn": false,
       "backups": [
         {
@@ -4074,6 +4074,34 @@
               "cortes": 0,
               "errores": 0
             }
+          }
+        },
+        {
+          "tvg_id": "Nuevo.a18ff94e6c47b7f2",
+          "display_name": "ESPN 2 Colombia",
+          "source_name": "ESPN 2 [IP 200.7.99.59]",
+          "from_list": "Lista 2",
+          "from_number": 136,
+          "group": "Deportes",
+          "logo": "logos/espn-2.png",
+          "url": "http://200.7.99.59:8000/play/a0qy/index.m3u8",
+          "guide": {
+            "source": "co1",
+            "source_id": "ESPN.2.co"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.e9349c819c808208",
+          "display_name": "ESPN 2 Colombia",
+          "source_name": "ESPN 2 [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 137,
+          "group": "Deportes",
+          "logo": "logos/espn-2.png",
+          "url": "http://181.78.8.199:8000/play/a0b2/index.m3u8",
+          "guide": {
+            "source": "co1",
+            "source_id": "ESPN.2.co"
           }
         }
       ],
@@ -4903,7 +4931,7 @@
         "source": "claro-guia",
         "source_id": "claro:chile:907763"
       },
-      "verified": "2026-10-25 (2.ª búsqueda): ESPN 3 HD [IP 45.173.231.22] · señal 2 misma señal por audio (0.972); 2026-10-25 (2.ª búsqueda): ESPN 3 [IP 38.87.224.19] misma señal por audio (0.801); 2026-10-25: ESPN 3 HD [IP 181.78.211.244] audio dudoso (0.578), respaldo por decisión del usuario; 2026-10-25: ESPN 3 HD [IP 190.60.46.228] audio dudoso (0.522), respaldo por decisión del usuario; 2026-10-25: ESPN 3 HD [IP 181.224.200.5] audio dudoso (0.516), respaldo por decisión del usuario; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): ESPN 3 [IP 38.134.250.110] misma señal por audio en español medido desde Chile (audio tramo continuo de 101 s 0,96).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): ESPN 3 [IP 200.7.99.59] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.895/0.799, audio 0.991/0.998).; 2026-12-25 (pedido del usuario «si son otros feed haz lo mismo que ayer y pásalos a l1 con el nombre de su feed»): pasa a llamarse ESPN 3 Chile al sumar ESPN 3 Norte.",
+      "verified": "2026-10-25 (2.ª búsqueda): ESPN 3 HD [IP 45.173.231.22] · señal 2 misma señal por audio (0.972); 2026-10-25 (2.ª búsqueda): ESPN 3 [IP 38.87.224.19] misma señal por audio (0.801); 2026-10-25: ESPN 3 HD [IP 181.78.211.244] audio dudoso (0.578), respaldo por decisión del usuario; 2026-10-25: ESPN 3 HD [IP 190.60.46.228] audio dudoso (0.522), respaldo por decisión del usuario; 2026-10-25: ESPN 3 HD [IP 181.224.200.5] audio dudoso (0.516), respaldo por decisión del usuario; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): ESPN 3 [IP 38.134.250.110] misma señal por audio en español medido desde Chile (audio tramo continuo de 101 s 0,96).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): ESPN 3 [IP 200.7.99.59] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.895/0.799, audio 0.991/0.998).; 2026-12-25 (pedido del usuario «si son otros feed haz lo mismo que ayer y pásalos a l1 con el nombre de su feed»): pasa a llamarse ESPN 3 Chile al sumar ESPN 3 Norte.; 2026-12-26 (pedido del usuario «COntinua si son otros feed haz lo iso que ayer» (2026-12-26)): ESPN 3 [IP 181.78.8.199] misma señal en 2 rondas desde GitHub (imagen y audio con el mismo retraso) (imagen 0.753/0.928, audio 0.845/0.92).; 2026-12-26 (pedido del usuario «COntinua si son otros feed haz lo iso que ayer» (2026-12-26)): ESPN 3 NUEVO [IP 181.78.8.199] misma señal en 2 rondas desde GitHub (imagen y audio con el mismo retraso) (imagen 0.853/0.912, audio 0.839/0.848).",
       "backups": [
         {
           "tvg_id": "PublicDirect.dc6855efb9035607de683047",
@@ -5672,6 +5700,34 @@
           "group": "Deportes",
           "logo": "logos/espn-3.png",
           "url": "http://200.7.99.59:8000/play/a0pz/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:chile:907763"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.f6614b41045897df",
+          "display_name": "ESPN 3 Chile",
+          "source_name": "ESPN 3 [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 140,
+          "group": "Deportes",
+          "logo": "logos/espn-3.png",
+          "url": "http://181.78.8.199:8000/play/a0b3/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:chile:907763"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.b3d1cbc28473d8e1",
+          "display_name": "ESPN 3 Chile",
+          "source_name": "ESPN 3 NUEVO [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 142,
+          "group": "Deportes",
+          "logo": "logos/espn-3.png",
+          "url": "http://181.78.8.199:8000/play/a0ke/index.m3u8",
           "guide": {
             "source": "claro-guia",
             "source_id": "claro:chile:907763"
@@ -8038,7 +8094,7 @@
         "source": "mx1",
         "source_id": "ESPN.5.mx"
       },
-      "verified": "2026-12-24 (pedido del usuario «Agrega ambos, con nombre del feed, los 480p igual. Haz lo mismo con todos los canales que encuentres otros feed»): feed Norte (Betis–Como y Lecce–Inter con horarios «PAN/MÉX», 2026-12-23).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): ESPN 5 [IP 187.245.231.226] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.887/0.849, audio 0.935/0.885).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): ESPN 5 HD [IP 187.245.231.226] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.734/0.793, audio 0.884/0.468).",
+      "verified": "2026-12-24 (pedido del usuario «Agrega ambos, con nombre del feed, los 480p igual. Haz lo mismo con todos los canales que encuentres otros feed»): feed Norte (Betis–Como y Lecce–Inter con horarios «PAN/MÉX», 2026-12-23).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): ESPN 5 [IP 187.245.231.226] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.887/0.849, audio 0.935/0.885).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): ESPN 5 HD [IP 187.245.231.226] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.734/0.793, audio 0.884/0.468).; 2026-12-26 (pedido del usuario «COntinua si son otros feed haz lo iso que ayer» (2026-12-26)): ESPN 5 [IP 200.115.120.1] misma señal en 2 rondas desde GitHub (imagen y audio con el mismo retraso) (imagen 0.924/0.885, audio 0.956/0.297).",
       "regla_espn": false,
       "backups": [
         {
@@ -8064,6 +8120,20 @@
           "group": "Deportes",
           "logo": "logos/espn-5.png",
           "url": "http://187.245.231.226:8000/play/a0um/index.m3u8",
+          "guide": {
+            "source": "mx1",
+            "source_id": "ESPN.5.mx"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.a0ebce8c34cb0de6",
+          "display_name": "ESPN 5 Norte",
+          "source_name": "ESPN 5 [IP 200.115.120.1]",
+          "from_list": "Lista 2",
+          "from_number": 145,
+          "group": "Deportes",
+          "logo": "logos/espn-5.png",
+          "url": "http://200.115.120.1:8000/play/ca389/index.m3u8",
           "guide": {
             "source": "mx1",
             "source_id": "ESPN.5.mx"
@@ -8141,7 +8211,7 @@
         "source": "claro-guia",
         "source_id": "claro:chile:793440"
       },
-      "verified": "2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 190.61.90.17] misma señal por audio (0.878); 2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 181.78.197.59] misma señal por audio (0.628); 2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 72.1.184.5] misma señal por audio (0.843); 2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 181.119.177.253] misma señal por audio (0.998); 2026-10-25 (2.ª búsqueda): ESPN-6HD [IP 167.249.23.102] misma señal por audio (0.93); 2026-10-25: ESPN 6 [IP 38.134.250.110] audio dudoso (0.483), respaldo por decisión del usuario; 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (tercera ronda, «Da otra pasada de búsqueda de clones»; regla: «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261103c); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 [IP 181.78.106.127] misma señal por fotograma simultáneo y audio en español (audio 0.71).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 [IP 181.119.177.253] misma señal por fotograma simultáneo y audio en español (audio 0.75).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 [IP 187.245.231.226] misma señal por fotograma simultáneo y audio en español (audio 0.74).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 4k [IP 138.59.177.78] misma señal por fotograma simultáneo y audio en español (audio 0.74).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6HD [IP 181.224.200.5] misma señal por fotograma simultáneo y audio en español (audio 0.83).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6HD [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.76).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6HD [IP 190.108.91.206] misma señal por fotograma simultáneo y audio en español (audio 0.89).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): ESPN 6 [IP 45.171.64.30] misma señal por audio en español medido desde Chile (audio 0,80; tramos 0,80 y 0,95).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): ESPN 6HD [IP 190.108.83.69] misma señal por audio en español medido desde Chile (audio 0,72; tramos 0,90 y 0,97).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): ESPN 6 [IP 187.245.231.226] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.84/0.914, audio 0.948/0.989).",
+      "verified": "2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 190.61.90.17] misma señal por audio (0.878); 2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 181.78.197.59] misma señal por audio (0.628); 2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 72.1.184.5] misma señal por audio (0.843); 2026-10-25 (2.ª búsqueda): ESPN 6 HD [IP 181.119.177.253] misma señal por audio (0.998); 2026-10-25 (2.ª búsqueda): ESPN-6HD [IP 167.249.23.102] misma señal por audio (0.93); 2026-10-25: ESPN 6 [IP 38.134.250.110] audio dudoso (0.483), respaldo por decisión del usuario; 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (tercera ronda, «Da otra pasada de búsqueda de clones»; regla: «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261103c); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 [IP 181.78.106.127] misma señal por fotograma simultáneo y audio en español (audio 0.71).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 [IP 181.119.177.253] misma señal por fotograma simultáneo y audio en español (audio 0.75).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 [IP 187.245.231.226] misma señal por fotograma simultáneo y audio en español (audio 0.74).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6 4k [IP 138.59.177.78] misma señal por fotograma simultáneo y audio en español (audio 0.74).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6HD [IP 181.224.200.5] misma señal por fotograma simultáneo y audio en español (audio 0.83).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6HD [IP 181.78.8.199] misma señal por fotograma simultáneo y audio en español (audio 0.76).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 6HD [IP 190.108.91.206] misma señal por fotograma simultáneo y audio en español (audio 0.89).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): ESPN 6 [IP 45.171.64.30] misma señal por audio en español medido desde Chile (audio 0,80; tramos 0,80 y 0,95).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): ESPN 6HD [IP 190.108.83.69] misma señal por audio en español medido desde Chile (audio 0,72; tramos 0,90 y 0,97).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): ESPN 6 [IP 187.245.231.226] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.84/0.914, audio 0.948/0.989).; 2026-12-26 (pedido del usuario «COntinua si son otros feed haz lo iso que ayer» (2026-12-26)): ESPN 6 [IP 200.115.120.1] misma señal en 2 rondas desde GitHub (imagen y audio con el mismo retraso) (imagen 0.55/0.892, audio 0.663/0.949, mismo retraso de ~30 s en las dos).",
       "backups": [
         {
           "tvg_id": "PublicDirect.a2393059934691816e983c51",
@@ -8777,6 +8847,20 @@
           "group": "Deportes",
           "logo": "logos/espn-6.png",
           "url": "http://187.245.231.226:8000/play/a0th/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:chile:793440"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.2a0ae9c6cb5a3b01",
+          "display_name": "ESPN 6",
+          "source_name": "ESPN 6 [IP 200.115.120.1]",
+          "from_list": "Lista 2",
+          "from_number": 148,
+          "group": "Deportes",
+          "logo": "logos/espn-6.png",
+          "url": "http://200.115.120.1:8000/play/ca390/index.m3u8",
           "guide": {
             "source": "claro-guia",
             "source_id": "claro:chile:793440"
@@ -9528,7 +9612,7 @@
         "source": "claro-guia",
         "source_id": "claro:paraguay:953254"
       },
-      "verified": "Captura 2026-10-24 (2.ª): mismo partido Charlton 1-2 Norwich, min 73, logo ESPN 7 en 7 copias.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 7 [IP 177.234.218.66] misma señal por fotograma simultáneo y audio en español (audio 0.78).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 7HD [IP 190.108.83.69] misma señal por fotograma simultáneo y audio en español (audio 0.80).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 7HD [IP 190.108.91.206] misma señal por fotograma simultáneo y audio en español (audio 0.83).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): ESPN 7 [IP 181.78.12.119] misma señal por audio en español medido desde Chile (audio 0,70).",
+      "verified": "Captura 2026-10-24 (2.ª): mismo partido Charlton 1-2 Norwich, min 73, logo ESPN 7 en 7 copias.; 2026-11-04 (pedido del usuario «Revisa la lista 1 con los que agrupaste en lista 2»): mismo canal por fotograma simultáneo idéntico o audio ≥ 0,6 con la pista en español (outputs/l1-vs-l2-20261103); las rondas de noviembre comparaban solo imagen y no los detectaron.; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 7 [IP 177.234.218.66] misma señal por fotograma simultáneo y audio en español (audio 0.78).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 7HD [IP 190.108.83.69] misma señal por fotograma simultáneo y audio en español (audio 0.80).; 2026-12-13 (pedido del usuario «Los 83 pasalos a clones»): ESPN 7HD [IP 190.108.91.206] misma señal por fotograma simultáneo y audio en español (audio 0.83).; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): ESPN 7 [IP 181.78.12.119] misma señal por audio en español medido desde Chile (audio 0,70).; 2026-12-26 (pedido del usuario «COntinua si son otros feed haz lo iso que ayer» (2026-12-26)): ESPN 7 [IP 200.7.99.59] misma señal en 2 rondas desde GitHub (imagen y audio con el mismo retraso) (imagen 0.83/0.835, audio 0.997/0.967).",
       "backups": [
         {
           "tvg_id": "PublicDirect.846158e9de0c9b067fc3a8fe",
@@ -10200,6 +10284,20 @@
               "cortes": 0,
               "errores": 0
             }
+          }
+        },
+        {
+          "tvg_id": "Nuevo.cea3edab4f120638",
+          "display_name": "ESPN 7",
+          "source_name": "ESPN 7 [IP 200.7.99.59]",
+          "from_list": "Lista 2",
+          "from_number": 150,
+          "group": "Deportes",
+          "logo": "logos/espn-7.png",
+          "url": "http://200.7.99.59:8000/play/a0qp/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:paraguay:953254"
           }
         }
       ],
