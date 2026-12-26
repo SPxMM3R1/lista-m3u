@@ -77,8 +77,9 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
   de feeds con programación distinta (Chile, Colombia, Norte…), cada feed es un canal aparte con el
   feed en el nombre, sus respaldos solo de ese feed y su propia guía; Chile va primero. Nunca se
   mezclan feeds en los respaldos. Feed = otra programación medida (fotograma + audio en dos
-  momentos), no cada copia. Esos canales llevan `"regla_espn": false` en `backups.json` (entran
-  480i). Una copia de otro feed sacada a mano queda en papelera como «feed no Chile».
+  momentos), no cada copia. Esos canales llevan `"regla_espn": false` en `backups.json`. Lo
+  bajo 720p que el usuario mandó a la papelera (`contracts/bajo-720p-papelera-20261226.json`) no se
+  repone sin pedido nuevo. Una copia de otro feed sacada a mano queda en papelera como «feed no Chile».
 - **TvVoo UK**: lista cerrada de equivalencias BT/TNT verificadas por fotograma (`UK_VERIFIED_SIGNALS`,
   `TVVOO_UK_EQUIVALENCIAS.md`): BT ESPN = TNT 4, BT SPORT 3 HD = TNT 3 (sumada a pedido del usuario),
   TNT SPORTS ESPN excluido. No generalizar SPORT=SPORTS ni añadir HD/BACKUP sin verificar.

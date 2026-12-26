@@ -146,7 +146,9 @@ TRASH_NO_SIGNAL, TRASH_ESPN = "sin señal 7 días", "regla ESPN"
 TRASH_MANUAL = "quitado en la app"
 # ESPN de otro feed (Norte/Sur), sacado a mano (2026-12-23, «deja todo en chile»): no vuelve solo.
 TRASH_FEED = "feed no Chile"
-TRASH_STAYS = {TRASH_MANUAL, TRASH_FEED}
+# Bajo 720p, sacado por pedido (2026-12-26, «Todo lo confirmado sub mándalo a papelera»): no vuelve solo.
+TRASH_SD = "bajo 720p"
+TRASH_STAYS = {TRASH_MANUAL, TRASH_FEED, TRASH_SD}
 
 
 def stability_band(quality: dict | None) -> int:
