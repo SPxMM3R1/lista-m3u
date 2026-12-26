@@ -1,0 +1,84 @@
+{
+ "fecha": "2026-12-26",
+ "pedido": "Los que no son clones pasalos como algun feed vee cual",
+ "metodo": "3 rondas desde GitHub (15:50Z, 16:30Z y 18:48Z). 181.78.8.199 entrega audio degradado: clon = imagen ≥ 0,6 en las 3 rondas con desfase estable y < 0,45 contra los otros feeds del canal.",
+ "clones": [
+  {
+   "l1": "FX",
+   "l2": "FX",
+   "u1": "http://190.60.46.228:8888/play/a02o/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0ds/index.m3u8",
+   "audio": "imagen ≥ 0,6 en las 3 rondas con desfase estable (imagen 0.66/0.71/0.71); audio de 181.78.8.199 degradado"
+  },
+  {
+   "l1": "Golden",
+   "l2": "GOLDEN (PRINCIPAL)",
+   "u1": "http://177.234.218.66:8084/play/a06x/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0km/index.m3u8",
+   "audio": "imagen ≥ 0,6 en las 3 rondas con desfase estable (imagen 0.77/0.90/0.79); audio de 181.78.8.199 degradado"
+  },
+  {
+   "l1": "Golden Edge",
+   "l2": "EDGE (PRINCIPAL)",
+   "u1": "http://177.234.218.66:8084/play/a07x/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0k2/index.m3u8",
+   "audio": "imagen ≥ 0,6 en las 3 rondas con desfase estable (imagen 0.69/0.82/0.62); audio de 181.78.8.199 degradado"
+  },
+  {
+   "l1": "Telehit Música",
+   "l2": "TELEHIT MUSICA",
+   "u1": "http://177.234.218.66:8084/play/a071/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0g7/index.m3u8",
+   "audio": "imagen ≥ 0,6 en las 3 rondas con desfase estable (imagen 0.65/0.77/0.90); audio de 181.78.8.199 degradado"
+  },
+  {
+   "l1": "Discovery Turbo",
+   "l2": "TURBO",
+   "u1": "http://177.234.218.66:8084/play/a09r/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0ci/index.m3u8",
+   "audio": "imagen ≥ 0,6 en las 3 rondas con desfase estable (imagen 0.75/0.89/0.78); audio de 181.78.8.199 degradado"
+  },
+  {
+   "l1": "Discovery Turbo",
+   "l2": "TURBO",
+   "u1": "http://177.234.218.66:8084/play/a09r/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0a5/index.m3u8",
+   "audio": "imagen 0.56/0.73/0.92 con desfase estable; audio 0.65 en la 3.a ronda con el mismo desfase"
+  },
+  {
+   "l1": "Star Channel",
+   "l2": "STARCHANNEL",
+   "u1": "http://190.60.46.228:8888/play/a02p/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0i9/index.m3u8",
+   "audio": "imagen ≥ 0,6 en las 3 rondas con desfase estable (imagen 0.70/0.83/0.73); audio de 181.78.8.199 degradado"
+  },
+  {
+   "l1": "National Geographic",
+   "l2": "NATGEO NUEVO",
+   "u1": "http://138.59.177.78:9999/play/a086/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0kc/index.m3u8",
+   "audio": "imagen ≥ 0,6 en las 3 rondas con desfase estable (imagen 0.75/0.72/0.88); audio de 181.78.8.199 degradado"
+  },
+  {
+   "l1": "Discovery Colombia",
+   "l2": "Discovery HD",
+   "u1": "http://177.234.218.66:8084/play/a09l/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a09a/index.m3u8",
+   "audio": "imagen ≥ 0,6 en las 3 rondas con desfase estable (imagen 0.75/0.61/0.76; con Discovery Chile y World < 0,45); audio de 181.78.8.199 degradado"
+  },
+  {
+   "l1": "History Centroamérica",
+   "l2": "history",
+   "u1": "http://177.234.218.66:8084/play/a07k/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0cv/index.m3u8",
+   "audio": "imagen 0.58/0.81/0.68 con desfase estable (-20 a -27 s); audio 0.63 en la 2.a ronda con el mismo desfase; con History Chile < 0,45"
+  },
+  {
+   "l1": "ESPN 4 Chile",
+   "l2": "ESPN5",
+   "u1": "http://190.60.46.228:8888/play/a061/index.m3u8",
+   "u2": "http://181.78.8.199:8000/play/a0bv/index.m3u8",
+   "audio": "se llama «ESPN5» pero es ESPN 4 (logo y programa); imagen 0.64/0.76, audio 0.58/0.53 con el mismo desfase en las 2 rondas"
+  }
+ ]
+}
