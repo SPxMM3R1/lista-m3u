@@ -17496,7 +17496,7 @@
         "source": "claro-guia",
         "source_id": "claro:colombia:773940"
       },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-12-18: Cinecanal C (Cinecanal.co@Direct181): el principal Cinecanal no abre desde GitHub (timeout); contra respaldos confirmados de Cinecanal: 837128? audio 1.000 y 0.682 (desfase 3,6 y 2,4 s) y 1f3b6e? 0.992 y 0.980 (desfase ?1,0 y ?3,8 s), mismo promo en pantalla.; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): CINECANAL HD [IP 187.245.231.226] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.999/0.985, audio 0.611/0.822).; 2026-12-26 (pedido del usuario «Oye pero hay un monton de canaes como fx star warner etc, porque no ves si son clones y si no los pasa coo nuevos feed?» (2026-12-26)): cinecanal [IP 181.78.8.199] misma señal en 2 rondas desde GitHub (imagen y audio con el mismo retraso) (imagen 0.80/0.66, audio 0.42/0.41, mismo desfase de imagen y audio en las dos rondas).; 2026-12-26 (pedido del usuario «Oye pero hay un monton de canaes como fx star warner etc, porque no ves si son clones y si no los pasa coo nuevos feed?» (2026-12-26)): Cinecanal HD [IP 181.78.8.199] misma señal en 2 rondas desde GitHub (imagen y audio con el mismo retraso) (imagen 0.73/0.64, audio 0.40/0.43, mismo desfase de imagen y audio en las dos rondas).",
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-12-18: Cinecanal C (Cinecanal.co@Direct181): el principal Cinecanal no abre desde GitHub (timeout); contra respaldos confirmados de Cinecanal: 837128? audio 1.000 y 0.682 (desfase 3,6 y 2,4 s) y 1f3b6e? 0.992 y 0.980 (desfase ?1,0 y ?3,8 s), mismo promo en pantalla.; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): CINECANAL HD [IP 187.245.231.226] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.999/0.985, audio 0.611/0.822).; 2026-12-26 (pedido del usuario «Oye pero hay un monton de canaes como fx star warner etc, porque no ves si son clones y si no los pasa coo nuevos feed?» (2026-12-26)): cinecanal [IP 181.78.8.199] misma señal en 2 rondas desde GitHub (imagen y audio con el mismo retraso) (imagen 0.80/0.66, audio 0.42/0.41, mismo desfase de imagen y audio en las dos rondas).; 2026-12-26 (pedido del usuario «Oye pero hay un monton de canaes como fx star warner etc, porque no ves si son clones y si no los pasa coo nuevos feed?» (2026-12-26)): Cinecanal HD [IP 181.78.8.199] misma señal en 2 rondas desde GitHub (imagen y audio con el mismo retraso) (imagen 0.73/0.64, audio 0.40/0.43, mismo desfase de imagen y audio en las dos rondas).; 2026-12-26 (pedido del usuario «Los que no son clones pasalos como algun feed vee cual» (2026-12-26)): CINE CANAL NUEVO [IP 181.78.8.199] misma señal (3 rondas desde GitHub (21:08–21:20Z): imagen con Cinecanal 0.61/0.54/0.60 con desfase estable (-6,5/-5/-4,5 s) y con su respaldo a0bz 0.59/0.56/0.59 (+8,5/+9 s); otro feed daría < 0,3. Audio de 181.78.8.199 degradado.).",
       "backups": [
         {
           "tvg_id": "PublicDirect.7940b761f0f2702c83e8d761",
@@ -18765,6 +18765,20 @@
           "group": "Películas",
           "logo": "logos/cinecanal-c-solo.png",
           "url": "http://181.78.8.199:8000/play/a094/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:773940"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.dd6a0665d9bc3c39",
+          "display_name": "Cinecanal",
+          "source_name": "CINE CANAL NUEVO [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 33,
+          "group": "Películas",
+          "logo": "logos/cinecanal-c-solo.png",
+          "url": "http://181.78.8.199:8000/play/a0kb/index.m3u8",
           "guide": {
             "source": "claro-guia",
             "source_id": "claro:colombia:773940"
