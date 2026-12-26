@@ -318,6 +318,14 @@ class TrashTest(unittest.TestCase):
         self.assertEqual((0, 0), ranking.move_dead_copies(entry, "2026-12-24 09:15 UTC"))
         self.assertEqual(["a"], [item["tvg_id"] for item in entry["papelera"]])
 
+    def test_copy_below_720p_trashed_on_request_does_not_come_back(self):
+        # 2026-12-26: «Todo lo confirmado sub mándalo a papelera»: aunque abra, no vuelve sola.
+        sd = copy("a", q())
+        sd.update(papelera_desde="2026-12-26", papelera_motivo=ranking.TRASH_SD)
+        entry = {"backups": [copy("b", q())], "papelera": [sd]}
+        self.assertEqual((0, 0), ranking.move_dead_copies(entry, "2026-12-27 09:15 UTC"))
+        self.assertEqual(["a"], [item["tvg_id"] for item in entry["papelera"]])
+
     def test_copy_that_never_opened_from_github_stays(self):
         # 2026-12-13: «evita que se caigan si no abren solo desde GitHub». Sin last_ok nunca abrió
         # desde EE. UU. (puede funcionar solo en Chile): se queda al final, no va a la papelera.

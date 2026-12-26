@@ -88,7 +88,8 @@
   (`TRASH_FEED` en `scripts/backup_ranking.py`). Se distinguen por fotograma (horarios «COL»,
   «PAN/MÉX», «#ESPNF90Chile») y audio en español comparado al mismo tiempo, no por la imagen sola.
 - **Feeds aparte** (2026-12-24): «ESPN 2 Chile» y los canales Colombia/Norte llevan `"regla_espn": false`
-  (`is_espn` en `scripts/backup_ranking.py`): sus 480i no van a la papelera. Feeds medidos desde el
+  (`is_espn` en `scripts/backup_ranking.py`): sus 480i no van solos a la papelera (los medidos el 2026-12-26 salieron por pedido, motivo
+  `bajo 720p`, `TRASH_SD`, que no vuelve solo; ESPN 2 Chile quedó con a0jl). Feeds medidos desde el
   PC del usuario: ESPN 2 Chile = 200.7.99.59 a0jl (720p60) + 480i de 190.60.46.228 a05x,
   190.108.91.206 a0cm, 158.172.217.18 a02u y 45.170.130.224 a01p; las demás ESPN 2 son Colombia o Norte.
 - **Cine y series por feed** (2026-12-25): TNT Centroamérica/Sur, Space Chile/Colombia/México, Warner
