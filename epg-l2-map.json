@@ -1,25 +1,25 @@
 {
   "schema": 2,
-  "generatedAt": "2026-10-24",
+  "generatedAt": "2026-12-27",
   "source": "Lista 2: guía Claro Video por familia (una por canal real) + EPGShare de respaldo; nombres exactos + alias manuales",
-  "count": 648,
+  "count": 687,
   "bySource": {
-    "claro-guia": 902,
-    "mx1": 29,
-    "co1": 36,
-    "gatotv": 14,
-    "uy1": 7,
-    "us2": 6,
+    "claro-guia": 515,
+    "co1": 79,
+    "mx1": 31,
+    "uy1": 15,
+    "us2": 4,
     "es": 8,
-    "fr": 3,
-    "es2": 2,
-    "nl": 2,
+    "gatotv": 5,
     "de": 1,
+    "nl": 2,
+    "es2": 2,
+    "fr": 2,
     "uk1": 2,
-    "cl": 1,
-    "pa1": 1,
-    "pt1": 0,
-    "ar1": 1
+    "cl": 8,
+    "pluto": 5,
+    "ar1": 7,
+    "pa1": 1
   },
   "channels": {
     "GoldenEdge.co@Direct181": {
@@ -7651,6 +7651,241 @@
       "backup": {
         "source": "es",
         "source_id": "Playboy.TV.es"
+      }
+    },
+    "Nuevo.b277c5aee680b3a2": {
+      "source": "claro-guia",
+      "source_id": "claro:chile:1325979",
+      "source_name": "MEGA 2 (Claro chile)",
+      "l2_name": "Mega 2 HD",
+      "group": "Nacionales",
+      "confidence": "claro-familia · familia reutilizada 2026-12-27"
+    },
+    "Nuevo.6dfe875200171c02": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:1160519",
+      "source_name": "CLARO SPORTS (Claro colombia)",
+      "l2_name": "Claro Sports 1 HD",
+      "group": "Deportes",
+      "confidence": "claro-familia · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Claro.Sports.1.mx"
+      }
+    },
+    "Nuevo.e9239a68699eb69f": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:1160519",
+      "source_name": "CLARO SPORTS (Claro colombia)",
+      "l2_name": "Claro Sports 1 HD",
+      "group": "Deportes",
+      "confidence": "claro-familia · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Claro.Sports.1.mx"
+      }
+    },
+    "Nuevo.87614870e3b06bff": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:778894",
+      "source_name": "FILM AND ARTS HD (Claro colombia)",
+      "l2_name": "Film & arts HD",
+      "group": "Cine",
+      "confidence": "claro-familia · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "ar1",
+        "source_id": "Canal.Film.&.Arts.ar"
+      }
+    },
+    "Nuevo.729be07262caf857": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:927654",
+      "source_name": "STUDIO UNIVERSAL (Claro colombia)",
+      "l2_name": "STUDIO UNIVERSAL",
+      "group": "Cine",
+      "confidence": "claro-familia · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Canal.Studio.Universal.(México).mx"
+      }
+    },
+    "Nuevo.2477d41ff333bfee": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:927654",
+      "source_name": "STUDIO UNIVERSAL (Claro colombia)",
+      "l2_name": "Studiouniversal",
+      "group": "Cine",
+      "confidence": "claro-familia · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Canal.Studio.Universal.(México).mx"
+      }
+    },
+    "Nuevo.8c06011355008267": {
+      "source": "claro-guia",
+      "source_id": "claro:argentina:762204",
+      "source_name": "AE MUNDO HD (Claro argentina)",
+      "l2_name": "A&E (PRINCIPAL)",
+      "group": "Series",
+      "confidence": "claro-familia · verificada con fotograma 2026-10-24 · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Canal.A&E.(México).mx"
+      }
+    },
+    "Nuevo.f0baf1e175d5dea2": {
+      "source": "claro-guia",
+      "source_id": "claro:argentina:762204",
+      "source_name": "AE MUNDO HD (Claro argentina)",
+      "l2_name": "A&E HD",
+      "group": "Series",
+      "confidence": "claro-familia · verificada con fotograma 2026-10-24 · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Canal.A&E.(México).mx"
+      }
+    },
+    "Nuevo.26b5ae4371a7c2a9": {
+      "source": "claro-guia",
+      "source_id": "claro:argentina:762204",
+      "source_name": "AE MUNDO HD (Claro argentina)",
+      "l2_name": "AE",
+      "group": "Series",
+      "confidence": "claro-familia · verificada con fotograma 2026-10-24 · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Canal.A&E.(México).mx"
+      }
+    },
+    "Nuevo.f48ce68925247769": {
+      "source": "claro-guia",
+      "source_id": "claro:argentina:762204",
+      "source_name": "AE MUNDO HD (Claro argentina)",
+      "l2_name": "AE",
+      "group": "Series",
+      "confidence": "claro-familia · verificada con fotograma 2026-10-24 · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Canal.A&E.(México).mx"
+      }
+    },
+    "Nuevo.3ab5f3ed7148ea18": {
+      "source": "mx1",
+      "source_id": "Canal.BitMe.mx",
+      "l2_name": "BITME",
+      "group": "Series",
+      "confidence": "fotograma-20261107 · familia reutilizada 2026-12-27"
+    },
+    "Nuevo.0f4d8e7cc3e769b5": {
+      "source": "mx1",
+      "source_id": "Canal.Comedy.Central.(México).mx",
+      "source_name": "Canal Comedy Central (México)",
+      "l2_name": "Comedy Central HD",
+      "group": "Series",
+      "confidence": "exact · familia reutilizada 2026-12-27"
+    },
+    "Nuevo.90f1ca0c700caa11": {
+      "source": "mx1",
+      "source_id": "Canal.Comedy.Central.(México).mx",
+      "source_name": "Canal Comedy Central (México)",
+      "l2_name": "comedycentral",
+      "group": "Series",
+      "confidence": "exact · familia reutilizada 2026-12-27"
+    },
+    "Nuevo.94aee328faeed30e": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:1192229",
+      "source_name": "UNIVERSAL COMEDY HD (Claro colombia)",
+      "l2_name": "UNIVERSAL COMEDY",
+      "group": "Series",
+      "confidence": "claro-familia · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Canal.Universal.Comedy.mx"
+      }
+    },
+    "Nuevo.2dfaf70d8b0745a5": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:1192229",
+      "source_name": "UNIVERSAL COMEDY HD (Claro colombia)",
+      "l2_name": "Universal Comedy HD",
+      "group": "Series",
+      "confidence": "claro-familia · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Canal.Universal.Comedy.mx"
+      }
+    },
+    "Nuevo.594df80d28ae03d9": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:1192229",
+      "source_name": "UNIVERSAL COMEDY HD (Claro colombia)",
+      "l2_name": "UNIVERSAL COMEDY HD",
+      "group": "Series",
+      "confidence": "claro-familia · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Canal.Universal.Comedy.mx"
+      }
+    },
+    "Nuevo.65aca4c84dcff525": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:1192228",
+      "source_name": "UNIVERSAL CRIME HD (Claro colombia)",
+      "l2_name": "Universal Crime HD",
+      "group": "Series",
+      "confidence": "claro-familia · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Canal.Universal.Crime.mx"
+      }
+    },
+    "Nuevo.bea6225ec620a84d": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:1192228",
+      "source_name": "UNIVERSAL CRIME HD (Claro colombia)",
+      "l2_name": "UNIVERSAL CRIME HD",
+      "group": "Series",
+      "confidence": "claro-familia · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Canal.Universal.Crime.mx"
+      }
+    },
+    "Nuevo.d63a843d743764b2": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:1193455",
+      "source_name": "UNIVERSAL REALITY HD (Claro colombia)",
+      "l2_name": "UNIVERSAL REALITY HD",
+      "group": "Series",
+      "confidence": "claro-familia · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "mx1",
+        "source_id": "Canal.Universal.Reality.mx"
+      }
+    },
+    "Nuevo.a7318e2bd8cf7a89": {
+      "source": "cl",
+      "source_id": "Canal.Lifetime.(Chile).cl",
+      "source_name": "Lifetime (cl)",
+      "l2_name": "lifetime",
+      "group": "Series",
+      "confidence": "fotograma-20261210 · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "claro-guia",
+        "source_id": "claro:colombia:927559"
+      }
+    },
+    "Nuevo.33248493757694d5": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:778900",
+      "source_name": "De Película (claro-guia)",
+      "l2_name": "DEPELICULA",
+      "group": "Cine",
+      "confidence": "fotograma-20261210 · familia reutilizada 2026-12-27",
+      "backup": {
+        "source": "uy1",
+        "source_id": "[DEPEL].De.Película.uy"
       }
     }
   },

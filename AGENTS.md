@@ -112,9 +112,10 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
 - Catálogo: al agregar o quitar registros de `channel-catalog.m3u`, mantener
   `orders["channel-catalog.m3u"]`, aplicar el orden antes de filtrar y volver a parsear tras
   reordenar (`test_catalog_filter_reparses_line_offsets_after_presentation_reorder`).
-- **Lista 2**: un solo bloque A–Z por `displayName` (NFD sin tildes, casefold, sin símbolos
-  iniciales; empate por calidad medida: alto, ancho, kbps; sin medir al final;
-  `tests/test_lista2_order.py`). Unificar variantes cambia solo `displayName` según
+- **Lista 2**: por los grupos de Lista 1, A–Z dentro de cada grupo (`LISTA2_GROUP_ORDER`,
+  `tests/test_lista2_order.py`); los ajenos (Relajación, TvVoo) al final en orden relativo.
+  Sin religiosos, infantiles, latinos de EE. UU., NTN 24 ni Internacional en el bloque.
+  Unificar variantes cambia solo `displayName` según
   `contracts/lista2-nombres-oficiales-20261022.json`; las señales regionales no se unen. Filtrar
   bajas permanentes antes de importar candidatos (`tests/test_iptvorg_exclusions.py`) y traducir las
   categorías de iptv-org con `data/iptvorg-categories.json`. Lista vacía = solo `#EXTM3U`.

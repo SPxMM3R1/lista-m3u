@@ -1,75 +1,94 @@
-"""Orden de Lista 2: todo en un solo bloque A–Z, sin separar los con respaldos (2026-11-09)."""
-import json
+"""Orden de Lista 2: por grupos en el mismo orden de Lista 1, A-Z dentro de cada grupo
+(pedido del usuario, 2026-12-27; reemplaza el bloque único A-Z del 2026-11-09). Los grupos
+fuera de la lista de Lista 1 (Relajación, países del bloque TvVoo) van al final en su orden
+relativo. El bloque de nuevas ya no publica religiosos, latinos de EE. UU. ni infantiles."""
 import re
 import unicodedata
 import unittest
 from pathlib import Path
 
+import update_m3u
+
 ROOT = Path(__file__).resolve().parents[1]
-LAYOUT_PATH = ROOT / "data/channel-editor-layout.json"
+BLOCK_PATH = ROOT / "data/lista2-nuevas.m3u"
+GROUP_ORDER = list(update_m3u.LISTA2_GROUP_ORDER)
+
+REMOVED_NAMES = {
+    # Religiosos
+    "CRISTOVISION", "ENLACE", "EWTN", "TELEAMIGA",
+    # Infantiles
+    "Discovery Kids HD", "Discoverykids", "Nick HD", "NICKJR", "CINE INFANTIL",
+    # Latinos de EE. UU.
+    "UNIVISION", "UNIVISION (PRINCIPAL)", "Univision HD", "UNIMAS",
+    "telemundo", "TELEMUNDO", "Telemundo HD",
+    # NTN 24 y el grupo Internacional (pedido del usuario, 2026-12-27)
+    "NTN 24", "Canal Claro HD", "CANAL DE LAS ESTRELLAS", "CANALESTRELLAS", "CARACOL",
+    "CARACOL (PRINCIPAL)", "ESTRELLAS (PRINCIPAL)", "HOLA TV HD", "HOLA! TV HD", "IVC",
+    "NUESTRATELE", "SUN CHANNEL", "TELEISLAS", "Unicanal HD", "TVAGRO",
+}
+
+
+def fold(text):
+    text = unicodedata.normalize("NFD", str(text or ""))
+    return "".join(char for char in text if not unicodedata.combining(char)).casefold().lstrip("@#*-_. ")
+
+
+def rank(group):
+    return GROUP_ORDER.index(group) if group in GROUP_ORDER else len(GROUP_ORDER)
+
+
+def entries_from_lines(lines):
+    entries = []
+    for line in lines:
+        if line.startswith("#EXTINF"):
+            group_match = re.search(r'\bgroup-title="([^"]*)"', line)
+            entries.append({
+                "group": group_match.group(1) if group_match else "",
+                "name": line.rsplit(",", 1)[-1].strip(),
+            })
+    return entries
+
+
+def block_entries():
+    return entries_from_lines(BLOCK_PATH.read_text(encoding="utf-8-sig").splitlines())
 
 
 class Lista2OrderTest(unittest.TestCase):
-    def test_lista2_is_alphabetical_in_one_block(self):
-        document = json.loads(LAYOUT_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(document["channels"], sorted(document["channels"], key=lambda row: row["order"]))
-        # Los respaldos de otro canal no se ven en la app y van al final (normalizeLists).
-        linked = {
-            target
-            for row in document["channels"]
-            if row["state"] == "active"
-            for target in list(row.get("backupm3u", [])) + ([row["preferredM3u"]] if row.get("preferredM3u") else [])
-        }
-        block = [
-            row
-            for row in document["channels"]
-            if row["state"] == "active" and row.get("sourceList") == "2.m3u" and row.get("tvgId") not in linked
-        ]
-        # El bloque TvVoo del 2026-11-17 (catálogo completo por país, pedido del usuario) va al final
-        # de Lista 2 y no sigue A–Z: se verifica aparte, abajo. El resto del bloque sí sigue A–Z.
-        tvvoo_block = [row for row in block if row.get("kind") == "provider" and row.get("provider") == "tvvoo"]
-        block = [row for row in block if not (row.get("kind") == "provider" and row.get("provider") == "tvvoo")]
-        # Dentro de un mismo nombre, la de más calidad medida primero (2026-10-31); sin medir al final.
-        measured = {
-            item["tvg_id"]: item
-            for item in json.loads((ROOT / "contracts/bitrate-lista2-20261031.json").read_text(encoding="utf-8"))
-            if item.get("ok") and item.get("height")
-        }
+    def test_block_has_no_removed_categories(self):
+        names = {entry["name"] for entry in block_entries()}
+        self.assertTrue(REMOVED_NAMES.isdisjoint(names), REMOVED_NAMES & names)
 
-        def fold(text):
-            text = unicodedata.normalize("NFD", str(text or ""))
-            return "".join(char for char in text if not unicodedata.combining(char)).casefold().lstrip("@#*-_. ")
-
-        def rank(row):
-            item = measured.get(row.get("tvgId"))
-            quality = (1, 0, 0, 0) if item is None else (
-                0, -item["height"], -(item.get("width") or 0), -(item.get("kbps") or 0))
-            return (fold(row.get("displayName") or row.get("name")),
-                    quality, str(row.get("tvgId")))
-
-        # Pedido del usuario (2026-11-09: «reordena toda la lista 2 por orden alfabético»): reemplaza
-        # el bloque «con respaldos primero» del 2026-11-03. Un canal nuevo o renombrado obliga a reordenar.
-        ranks = [rank(row) for row in block]
+    def test_block_follows_lista1_group_order(self):
+        entries = block_entries()
+        self.assertTrue(entries)
+        self.assertNotIn("Nuevas", {entry["group"] for entry in entries})
+        ranks = [rank(entry["group"]) for entry in entries]
         self.assertEqual(ranks, sorted(ranks))
+        for group in GROUP_ORDER:
+            names = [fold(entry["name"]) for entry in entries if entry["group"] == group]
+            self.assertEqual(names, sorted(names), group)
 
-        # Bloque TvVoo (2026-11-17): va después de todas las demás filas de Lista 2, agrupado por
-        # país (Reino Unido, España, luego el resto por nombre en español) y por nombre dentro del país.
-        lista2 = [
-            row
-            for row in document["channels"]
-            if row["state"] == "active" and row.get("sourceList") == "2.m3u"
+    def test_published_merge_interleaves_stingray_by_group(self):
+        base = [
+            "#EXTM3U",
+            '#EXTINF:-1 tvg-id="s1" group-title="Relajación",ZenLIFE by Stingray',
+            "http://example.invalid/zen.m3u8",
+            '#EXTINF:-1 tvg-id="s2" group-title="Música",Pluto TV Shows por Stingray',
+            "http://example.invalid/pluto.m3u8",
+            '#EXTINF:-1 tvg-id="s3" group-title="Música",Movie Music by Stingray',
+            "http://example.invalid/movie.m3u8",
+            '#EXTINF:-1 tvg-id="s4" group-title="Reino Unido",Aunque Sea Reino Unido',
+            "http://example.invalid/uk.m3u8",
         ]
-        if tvvoo_block:
-            first = lista2.index(tvvoo_block[0])
-            self.assertEqual(lista2[first:], tvvoo_block, "el bloque TvVoo debe ir al final de Lista 2")
-            countries = []
-            for row in tvvoo_block:
-                if not countries or countries[-1] != row["countryKey"]:
-                    self.assertNotIn(row["countryKey"], countries, "cada país del bloque va en un solo tramo")
-                    countries.append(row["countryKey"])
-            self.assertEqual(countries[:2], ["unitedkingdom", "spain"])
-            # Dentro del país el orden es el de localeCompare("es") de JS (símbolos, espacios y
-            # paréntesis incluidos), que Python no reproduce: no se verifica aquí.
+        merged = entries_from_lines(update_m3u.with_lista2_new_block(base))
+        ranks = [rank(entry["group"]) for entry in merged]
+        self.assertEqual(ranks, sorted(ranks))
+        musica = [fold(entry["name"]) for entry in merged if entry["group"] == "Música"]
+        self.assertEqual(musica, sorted(musica))
+        # Los grupos no conocidos quedan al final, en su orden relativo (ZenLIFE, luego el sintético).
+        self.assertEqual([entry["name"] for entry in merged[-2:]],
+                         ["ZenLIFE by Stingray", "Aunque Sea Reino Unido"])
+
 
 if __name__ == "__main__":
     unittest.main()

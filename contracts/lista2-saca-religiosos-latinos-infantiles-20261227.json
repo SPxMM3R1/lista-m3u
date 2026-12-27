@@ -1,0 +1,181 @@
+{
+  "fecha": "2026-12-27",
+  "pedido_usuario": "Ordenar Lista 2 por el mismo orden que sigue Lista 1 (grupos) y sacar del bloque de nuevas los religiosos, latinos (solo EE. UU. hispanos) e infantiles. Segunda tanda del mismo dia: «Elimina ntn24 y los internacionales». Tercera tanda: «Eliminalo» por TV Agro.",
+  "criterio": "data/lista2-nuevas.m3u: salen 18 entradas a data/lista2-nuevas-papelera.m3u (recuperables copiandolas de vuelta): religiosos CRISTOVISION, ENLACE, EWTN, TELEAMIGA; infantiles Discovery Kids HD x2, Discoverykids, Nick HD, NICKJR, CINE INFANTIL; latinos EE. UU. UNIVISION x2, UNIVISION (PRINCIPAL), Univision HD, UNIMAS, telemundo, TELEMUNDO, Telemundo HD. Las 63 restantes cambian group-title de Nuevas al grupo de Lista 1 segun genero/marca y se ordenan A-Z dentro del grupo; el runner (with_lista2_new_block) ordena la Lista 2 completa por GROUP_ORDER de Lista 1 al publicar. IVC y SUN CHANNEL salieron en la segunda tanda sin confirmar por fotograma. Segunda tanda: salen tambien NTN 24 y las 13 del grupo Internacional (Canal Claro HD, CANAL DE LAS ESTRELLAS, CANALESTRELLAS, CARACOL x2, ESTRELLAS (PRINCIPAL), HOLA TV HD, HOLA! TV HD, IVC, NUESTRATELE, SUN CHANNEL, TELEISLAS, Unicanal HD) a la papelera del bloque; sus entradas EPG recien agregadas (Las Estrellas x3, Hola TV x2, Sun Channel) salen de epg-l2-map.json. Quedan 49 en el bloque (52 con las 3 Stingray del layout).",
+  "quedan_bloque": 48,
+  "por_grupo": {
+    "Nacionales": 1,
+    "Deportes": 7,
+    "Cine": 10,
+    "Series": 21,
+    "Documentales": 6,
+    "Música": 3
+  },
+  "eliminadas": [
+    {
+      "categoria": "infantil",
+      "nombre": "CINE INFANTIL",
+      "tvg_id": "Nuevo.4c120dcfc150faef"
+    },
+    {
+      "categoria": "religioso",
+      "nombre": "CRISTOVISION",
+      "tvg_id": "Nuevo.01b1f36b4c6d0eb9"
+    },
+    {
+      "categoria": "infantil",
+      "nombre": "Discovery Kids HD",
+      "tvg_id": "Nuevo.a9bf8841a820ff5e"
+    },
+    {
+      "categoria": "infantil",
+      "nombre": "Discovery Kids HD",
+      "tvg_id": "Nuevo.c45fee5987d8c05d"
+    },
+    {
+      "categoria": "infantil",
+      "nombre": "Discoverykids",
+      "tvg_id": "Nuevo.22c577c78a89b63c"
+    },
+    {
+      "categoria": "religioso",
+      "nombre": "ENLACE",
+      "tvg_id": "Nuevo.90611f1515f6d612"
+    },
+    {
+      "categoria": "religioso",
+      "nombre": "EWTN",
+      "tvg_id": "Nuevo.8dece6af12ec1b58"
+    },
+    {
+      "categoria": "infantil",
+      "nombre": "Nick HD",
+      "tvg_id": "Nuevo.8c0a521c9e6c5bb3"
+    },
+    {
+      "categoria": "infantil",
+      "nombre": "NICKJR",
+      "tvg_id": "Nuevo.af128d58ffa7fd7a"
+    },
+    {
+      "categoria": "religioso",
+      "nombre": "TELEAMIGA",
+      "tvg_id": "Nuevo.df79fdaad1ff003c"
+    },
+    {
+      "categoria": "latino-eeuu",
+      "nombre": "telemundo",
+      "tvg_id": "Nuevo.3f0d7dfbadf25b83"
+    },
+    {
+      "categoria": "latino-eeuu",
+      "nombre": "TELEMUNDO",
+      "tvg_id": "Nuevo.9ca2bbe1d56add37"
+    },
+    {
+      "categoria": "latino-eeuu",
+      "nombre": "Telemundo HD",
+      "tvg_id": "Nuevo.98d09e8fd853b1ee"
+    },
+    {
+      "categoria": "latino-eeuu",
+      "nombre": "UNIMAS",
+      "tvg_id": "Nuevo.26f4f93cae4292c9"
+    },
+    {
+      "categoria": "latino-eeuu",
+      "nombre": "UNIVISION",
+      "tvg_id": "Nuevo.1424e106537926f3"
+    },
+    {
+      "categoria": "latino-eeuu",
+      "nombre": "UNIVISION",
+      "tvg_id": "Nuevo.afbd7e53c9e74ef3"
+    },
+    {
+      "categoria": "latino-eeuu",
+      "nombre": "UNIVISION (PRINCIPAL)",
+      "tvg_id": "Nuevo.99fefc0a3451eff7"
+    },
+    {
+      "categoria": "latino-eeuu",
+      "nombre": "Univision HD",
+      "tvg_id": "Nuevo.b68120ced516466e"
+    },
+    {
+      "categoria": "ntn24",
+      "nombre": "NTN 24",
+      "tvg_id": "Nuevo.67e5c773be877d56"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "Canal Claro HD",
+      "tvg_id": "Nuevo.e98d1bab8e66c3ab"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "CANAL DE LAS ESTRELLAS",
+      "tvg_id": "Nuevo.07def553445b0d93"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "CANALESTRELLAS",
+      "tvg_id": "Nuevo.0a5b2cf20a100477"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "CARACOL",
+      "tvg_id": "Nuevo.12413d72899b8767"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "CARACOL (PRINCIPAL)",
+      "tvg_id": "Nuevo.c00e04a267a9588b"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "ESTRELLAS (PRINCIPAL)",
+      "tvg_id": "Nuevo.a504148a58360d3f"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "HOLA TV HD",
+      "tvg_id": "Nuevo.d523a92dfebbfe62"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "HOLA! TV HD",
+      "tvg_id": "Nuevo.df4c3f9c6637b2a6"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "IVC",
+      "tvg_id": "Nuevo.48178fb26d843963"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "NUESTRATELE",
+      "tvg_id": "Nuevo.5925dd8c1a55fb18"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "SUN CHANNEL",
+      "tvg_id": "Nuevo.7ad5a9b05fb556b1"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "TELEISLAS",
+      "tvg_id": "Nuevo.e73da15e732fd56f"
+    },
+    {
+      "categoria": "internacional",
+      "nombre": "Unicanal HD",
+      "tvg_id": "Nuevo.e4bfa7caebb8471f"
+    },
+    {
+      "categoria": "pedido-directo",
+      "nombre": "TVAGRO",
+      "tvg_id": "Nuevo.05c6b349d53fe0f4"
+    }
+  ]
+}

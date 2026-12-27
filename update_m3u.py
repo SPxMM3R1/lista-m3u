@@ -51,6 +51,22 @@ TVVOO_CATALOG_BLOCK_PATH = Path(__file__).with_name("data") / "lista2-tvvoo-bloq
 TVVOO_CATALOG_BLOCK_ATTRIBUTE = "x-vibem3u-block"
 LISTA2_NEW_BLOCK_PATH = Path(__file__).with_name("data") / "lista2-nuevas.m3u"
 LISTA2_NEW_BLOCK_ATTRIBUTE = "x-vibem3u-block"
+# Orden de grupos de Lista 2 = el de Lista 1 (pedido del usuario, 2026-12-27): reemplaza el
+# bloque único A-Z del 2026-11-09. Un grupo fuera de esta lista (Relajación, los países del
+# bloque TvVoo) queda al final en su orden relativo actual.
+LISTA2_GROUP_ORDER = (
+    "Nacionales",
+    "Noticias nacionales",
+    "Noticias internacionales",
+    "Internacional",
+    "Deportes",
+    "Cine",
+    "Series",
+    "Documentales",
+    "Infantil",
+    "Música",
+    "Adultos",
+)
 # 2026-11-19: pedido del usuario «Elimina todos los vavoo en lista 2 por ahora». Con esto en
 # False la Lista 2 se publica sin el bloque (las filas ya publicadas se quitan al escribirla);
 # el archivo del bloque se conserva generado para reactivarlo poniendo True, sin más cambios.
@@ -4280,22 +4296,54 @@ def strip_lista2_new_block(lines: list[str]) -> list[str]:
     return result
 
 
+def _lista2_fold_name(text: str) -> str:
+    folded = unicodedata.normalize("NFD", text or "")
+    return "".join(char for char in folded if not unicodedata.combining(char)).casefold().lstrip("@#*-_. ")
+
+
+def _sort_lista2_by_group(lines: list[str]) -> list[str]:
+    """Ordena las entradas de Lista 2 por el orden de grupos de Lista 1 y, dentro de cada
+    grupo conocido, A-Z por nombre visible. Los grupos no conocidos van al final en su
+    orden relativo (estable), para no romper el bloque TvVoo por países."""
+    preamble: list[str] = []
+    entries: list[list[str]] = []
+    for line in lines:
+        if line.startswith("#EXTINF"):
+            entries.append([line])
+        elif entries:
+            entries[-1].append(line)
+        else:
+            preamble.append(line)
+
+    def key(item: tuple[int, list[str]]) -> tuple[int, str, int]:
+        index, entry = item
+        line = entry[0]
+        group_match = re.search(r'\bgroup-title="([^"]*)"', line)
+        group = group_match.group(1) if group_match else ""
+        rank = LISTA2_GROUP_ORDER.index(group) if group in LISTA2_GROUP_ORDER else len(LISTA2_GROUP_ORDER)
+        name = line.rsplit(",", 1)[-1].strip()
+        return (rank, _lista2_fold_name(name) if rank < len(LISTA2_GROUP_ORDER) else "", index)
+
+    ordered = [entry for _, entry in sorted(enumerate(entries), key=key)]
+    return preamble + [line for entry in ordered for line in entry]
+
+
 def with_lista2_new_block(lines: list[str], path: Path | None = None) -> list[str]:
-    """La lista con el bloque manual de señales nuevas al final, una sola vez."""
+    """La lista con el bloque manual de señales nuevas, ordenada por grupos de Lista 1."""
     base = strip_lista2_new_block(lines)
     while base and not base[-1].strip():
         base.pop()
     block_path = LISTA2_NEW_BLOCK_PATH if path is None else path
     if not block_path.is_file():
-        return base
+        return _sort_lista2_by_group(base)
     block = [
         line
         for line in block_path.read_text(encoding="utf-8-sig").splitlines()
         if line and not line.startswith("#EXTM3U")
     ]
     if not block:
-        return base
-    return base + [""] + block
+        return _sort_lista2_by_group(base)
+    return _sort_lista2_by_group(base + [""] + block)
 
 
 def external_publication_channel_ids(
