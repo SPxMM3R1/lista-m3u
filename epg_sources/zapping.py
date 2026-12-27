@@ -6,8 +6,10 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import subprocess
+import threading
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
@@ -267,6 +269,24 @@ def fetch_zapping_page_bytes(url: str) -> bytes:
         "User-Agent": BROWSER_USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,*/*",
     }
+    # Relay por Cloudflare Worker, solo TVN3 y solo si el repo lo configuro
+    # (variables ZAPPING_PAGE_RELAY_URL/TOKEN; ver tools/zapping-page-relay/).
+    # Sin variables el comportamiento es el de siempre; si el relay falla o
+    # responde error, se sigue con el flujo directo/frontales/nowplaying.
+    relay_base = os.environ.get("ZAPPING_PAGE_RELAY_URL", "").rstrip("/")
+    if relay_base and urlparse(url).path.strip("/") == "tvn3":
+        relay_headers = dict(headers)
+        relay_token = os.environ.get("ZAPPING_PAGE_RELAY_TOKEN", "")
+        if relay_token:
+            relay_headers["X-Relay-Token"] = relay_token
+        try:
+            status, body, _ = fetch_bytes(
+                f"{relay_base}/tvn3/", relay_headers, timeout=60, limit=6_000_000
+            )
+            if status == 200 and body:
+                return body
+        except Exception:  # noqa: BLE001 - el relay es un intento mas, no un requisito
+            pass
     primary_error: Exception | None = None
     try:
         status, body, _ = fetch_bytes(url, headers, timeout=60, limit=6_000_000)
@@ -391,12 +411,31 @@ def fetch_zapping_epg(
     except Exception as error:
         nowplaying_error = f"{type(error).__name__}: {error}"
 
+    # Interruptor de la pagina completa (2026-12-27): desde los runners de GitHub la
+    # pagina rebota por pais en TODOS los canales (geo-bloqueo por IP de origen; ni el
+    # header X-Forwarded-For ni los frontales regionales lo mueven, probado). Tras dos
+    # paginas fallidas seguidas se deja de intentar la pagina en esta corrida y el resto
+    # va directo al nowplaying, que si responde global: ahorra decenas de pedidos
+    # condenados. Un solo fallo aislado no corta (puede ser de ese canal nomas).
+    page_failures = 0
+    page_lock = threading.Lock()
+
     def fetch_target(
         target_id: str, slug: str
     ) -> tuple[str, list[tuple[datetime, datetime, str]], str | None]:
+        nonlocal page_failures
         url = f"{ZAPPING_EPG_BASE_URL}/{slug}/"
         try:
-            body = fetch_zapping_page_bytes(url)
+            with page_lock:
+                blocked = page_failures >= 2
+            if blocked:
+                raise RuntimeError("pagina completa omitida: geo-bloqueo ya confirmado en esta corrida")
+            try:
+                body = fetch_zapping_page_bytes(url)
+            except Exception:
+                with page_lock:
+                    page_failures += 1
+                raise
             page = decode_web_text(body)
             rows = zapping_schedule_rows(page)
             descriptions_by_target[target_id] = zapping_schedule_descriptions(page)

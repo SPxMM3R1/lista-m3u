@@ -1,0 +1,38 @@
+name: Probar relay Zapping (manual)
+# Diagnostico de una sola vez: mide desde el runner de GitHub en que pais/colo
+# ejecuta el Worker de tools/zapping-page-relay/ y si la pagina de TVN3 responde.
+# Sin schedule: no cuesta nada en reposo. Borrar cuando la prueba concluya.
+on:
+  workflow_dispatch:
+    inputs:
+      relay_url:
+        description: "URL del Worker (sin barra final)"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Consultar __debug y la pagina de TVN3 via relay
+        env:
+          RELAY_URL: ${{ inputs.relay_url }}
+          RELAY_TOKEN: ${{ secrets.ZAPPING_PAGE_RELAY_TOKEN }}
+        run: |
+          base="${RELAY_URL%/}"
+          auth=()
+          if [ -n "$RELAY_TOKEN" ]; then auth=(-H "X-Relay-Token: $RELAY_TOKEN"); fi
+          echo "== /__debug =="
+          curl -s "${auth[@]}" "$base/__debug" || true
+          echo
+          echo "== /tvn3/ =="
+          code=$(curl -s -o tvn3.html -w "%{http_code}" "${auth[@]}" "$base/tvn3/")
+          items=$(grep -a -o "zp-schedule-item" tvn3.html | wc -l)
+          echo "HTTP $code, zp-schedule-item: $items"
+          if [ "$code" = "200" ] && [ "$items" -gt 20 ]; then
+            echo "RESULTADO: el relay sirve la pagina completa desde GitHub."
+          else
+            echo "RESULTADO: el relay no sirve (geo-bloqueo o error); no activar."
+          fi

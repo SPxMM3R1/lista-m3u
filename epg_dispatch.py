@@ -28,6 +28,9 @@ PART_INTERVALS = {
     "red-bull": timedelta(hours=2),
     # Guías FAST (i.mjh.nz): Samsung TV Plus publica ~7 h hacia adelante.
     "fast": timedelta(hours=2),
+    # nowplaying trae solo ~3 h hacia adelante: cada hora se refresca para que la
+    # guia corta no decaiga a cero entre descargas (2026-12-27).
+    "zapping-guia-publica": timedelta(hours=1),
 }
 FIRST_RETRY = timedelta(minutes=30)
 INDEX_PATH = ROOT / "epg" / "indice.json"
