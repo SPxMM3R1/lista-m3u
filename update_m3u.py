@@ -7918,7 +7918,6 @@ def build_epg(
     coverage_required_ids: set[str] | None = None,
     optional_empty_ids: set[str] | frozenset[str] | None = None,
 ) -> tuple[bytes, dict]:
-    refresh_epg_failover_state()
     expected_ids = {channel.tvg_id for channel in channels if channel.tvg_id}
     if len(expected_ids) != len(channels):
         raise ValueError("todos los canales necesitan un tvg-id unico")
@@ -8973,14 +8972,22 @@ def refresh_epg(
         )
 
     generation_now = datetime.now(timezone.utc).replace(microsecond=0)
-    output, epg_status = build_epg(
-        source_documents,
-        channels,
-        red_bull_schedules,
-        now=generation_now,
-        coverage_required_ids=main_ids,
-        optional_empty_ids=extra_ids,
-    )
+    # Failover por salud solo en la corrida real, y devolviendo el global como
+    # estaba al salir (asi las pruebas unitarias no dependen de epg/estado.json).
+    previous_failover = dict(EPG_FAILOVER_FAILURES)
+    try:
+        refresh_epg_failover_state()
+        output, epg_status = build_epg(
+            source_documents,
+            channels,
+            red_bull_schedules,
+            now=generation_now,
+            coverage_required_ids=main_ids,
+            optional_empty_ids=extra_ids,
+        )
+    finally:
+        EPG_FAILOVER_FAILURES.clear()
+        EPG_FAILOVER_FAILURES.update(previous_failover)
     output, _ = filter_epg_to_channel_ids(output, expected_ids)
     output = add_app_epg_aliases(output)
     main_status = validate_main_playlist_epg(
@@ -9085,9 +9092,12 @@ EPG_FAILOVER_MIN_FAILURES = 3
 EPG_FAILOVER_FAILURES: dict[str, int] = {}
 
 
-def refresh_epg_failover_state(state_path: Path | None = None) -> dict[str, int]:
-    """Lee epg/estado.json (partes y feeds) y deja los fallos seguidos por nombre."""
-    path = state_path or Path(__file__).with_name("epg") / "estado.json"
+EPG_STATE_PATH = Path(__file__).with_name("epg") / "estado.json"
+
+
+def load_epg_failover_failures(state_path: Path | None = None) -> dict[str, int]:
+    """Lee epg/estado.json (partes y feeds) y devuelve los fallos seguidos por nombre."""
+    path = state_path or EPG_STATE_PATH
     failures: dict[str, int] = {}
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
@@ -9099,6 +9109,12 @@ def refresh_epg_failover_state(state_path: Path | None = None) -> dict[str, int]
                 if isinstance(entry, dict):
                     count = int(entry.get("failures", 0) or 0)
                     failures[str(name)] = max(failures.get(str(name), 0), count)
+    return failures
+
+
+def refresh_epg_failover_state(state_path: Path | None = None) -> dict[str, int]:
+    """Carga el estado de fallos en el global (lo usa refresh_epg, con restauración)."""
+    failures = load_epg_failover_failures(state_path)
     EPG_FAILOVER_FAILURES.clear()
     EPG_FAILOVER_FAILURES.update(failures)
     return failures
@@ -9277,7 +9293,6 @@ def build_epg_fragments(
     """
     import tempfile
 
-    refresh_epg_failover_state()
     now = (now or datetime.now(timezone.utc)).replace(microsecond=0)
     with tempfile.TemporaryDirectory() as temporary_dir:
         base = Path(temporary_dir) / "base.xml"
