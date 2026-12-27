@@ -82,6 +82,13 @@ Secuencias para las tareas editoriales típicas. Las reglas duras viven en `REGL
    ver `docs/respaldos.md`).
 3. Sin confirmación suficiente queda como canal independiente; no se elimina por sospecha.
 
+## Restaurar un canal con todos sus clones
+
+1. Ver la entidad y sus clones: `python scripts/papelera_entidades.py list "<canal>"` (o `--json`). Agrupa las cuatro papeleras (respaldos, bloque, layout y TvVoo) sin mezclar feeds activos distintos.
+2. Revisar el dry-run: `python scripts/papelera_entidades.py restore "<canal>"` (sin `--apply` no toca archivos). Si la consulta es ambigua, precisar el `tvg-id` que muestra la lista.
+3. Aplicar: `python scripts/papelera_entidades.py restore "<canal>" --apply`. Mueve las copias de `backups.json` a `backups`, el bloque a `data/lista2-nuevas.m3u`, las filas borradas de canal del layout a `active` (re-sella el layout `chat` y sincroniza `presentation-overrides.json`) y quita las claves TvVoo de su papelera.
+4. Revisar el diff (las copias de respaldo siguen `deleted` en el layout), correr suites y publicar con `targeted_update.py` o el workflow dirigido según corresponda.
+
 ## Promover un respaldo a principal
 
 - Desde la TV: el usuario elige «Promover a principal» en el selector y la app deja un pedido

@@ -14,6 +14,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   `contracts/respaldos-protegidos.json` (717).
 - **Lista 2**: 40 (EPG 36/40; faltan Claro Sports 3, DC, Marvel y Paramount); fuera religiosos, infantiles, latinos, NTN 24, Internacional y TV Agro.
 - Bajo 720p a papelera (contrato 20261226).
+- **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).
 - Respaldos que no son canales: CHV HD (91.206 y 83.69) y Adult Swim IXP. Sin audio por
   pedido: TVN, Telehit, Mega (3 IP, Movistar), Warner.
 - **Mejor versión**: estable (≥90) primero, luego 50/50, AC3, 5.1 (+5), motion blur (−15 visual), apertura, 1080i, fps, audio

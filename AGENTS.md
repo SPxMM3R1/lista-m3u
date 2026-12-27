@@ -51,15 +51,14 @@ Estado de hoy y pendientes: `ESTADO.md`.
   verdadero. Un agente sella con `approveLayout(layout, "chat")` solo al aplicar un cambio que el
   usuario pidió en el chat, citándolo en el commit; nunca para silenciar una prueba ni con origen
   `editor`/`app`. Con el sello viejo corren las pruebas `@live_catalog` contra
-  `contracts/editorial-baseline-20261012.json`: es la protección, no un error a silenciar.
+  `contracts/editorial-baseline-20261012.json` (protección, no error a silenciar).
 
 ## Pruebas y commits
 
 - Antes de commitear: `python -m unittest discover -s tests -p "test_*.py"` y
-  `node --test tests/*.mjs` (sin conteos acá: envejecen solos). Las pruebas solo usan la biblioteca estándar
-  (el CI no instala PIL ni otras).
+  `node --test tests/*.mjs`. Las pruebas solo usan la biblioteca estándar (el CI no instala PIL ni otras).
 - Validar el editor sin tocar el repo: `python scripts/build_site_data.py --output <carpeta temp>`.
-- Ramas: al unir un PR se puede borrar su rama; `ref/*` y `backup/*` se conservan; las viejas sin PR quedan como tag `archivo/<rama>`.
+- Ramas: un PR unido puede borrar su rama; `ref/*`/`backup/*` se conservan; sin PR, tag `archivo/<rama>`.
 - Commits en español con prefijo: `feat(editor)`, `fix(resolvers)`, `feat(epg)`, `fix(catalogo)`,
   `chore(...)`.
 - Cambios del editor: primero `editor-core.mjs`/`provider-catalog.mjs` con test, luego
@@ -81,6 +80,7 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   una borrada ni cambiar el orden (`tests/derived-drift.test.mjs`). Las filas TvVoo van con la clave
   del layout, no con el id `…@TvVoo`.
 - **Respaldos protegidos** (2026-12-14): una fila de la papelera que es respaldo en `backups.json` no se activa como canal suelto al pasar filas a una lista; `tests/test_respaldos_protegidos.py` falla si un respaldo de `contracts/respaldos-protegidos.json` deja de serlo sin estar en `salidas_aprobadas` (con el pedido del usuario). Respaldo nuevo: `python tests/test_respaldos_protegidos.py --sumar`.
+- Papelera por entidad: `scripts/papelera_entidades.py` (`docs/respaldos.md`).
 - **Mover un canal entre listas**: publicar con `targeted_update.py --mode presentation` (el
   mantenimiento programado solo reescribe Lista 1). Corregir el `group-title` de su línea guardada
   en `info_lines` y revisar que `content_category_for` no lo mande a otra categoría por el nombre.

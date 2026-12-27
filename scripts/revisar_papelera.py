@@ -369,7 +369,9 @@ def build_report(candidates: list[dict], summary: dict, generated_at: str) -> tu
         lines += [
             "",
             "Son candidatos por nombre y señal: antes de restaurar hay que confirmar que son clones "
-            "del mismo feed (audio/fotograma) y revisar que no estén en papelera por una decisión explícita.",
+            "del mismo feed (audio/fotograma) y revisar que no estén en papelera por una decisión explícita. "
+            "Para agrupar por entidad y restaurar todos los clones juntos: "
+            "`python scripts/papelera_entidades.py list` / `restore \"canal\" --apply`.",
         ]
     return report, "\n".join(lines) + "\n"
 

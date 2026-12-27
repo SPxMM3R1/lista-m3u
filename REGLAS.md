@@ -80,6 +80,9 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
   momentos), no cada copia. Esos canales llevan `"regla_espn": false` en `backups.json`. Lo
   bajo 720p que el usuario mandó a la papelera (`contracts/bajo-720p-papelera-20261226.json`) no se
   repone sin pedido nuevo. Una copia de otro feed sacada a mano queda en papelera como «feed no Chile».
+- **Papelera por entidad**: canales clones entre sí (respaldos, contratos verificados, nombre/URL) son
+  una entidad; pedir devolver uno restaura todos sus clones con `scripts/papelera_entidades.py restore`;
+  los feeds activos distintos nunca se unen.
 - **TvVoo UK**: lista cerrada de equivalencias BT/TNT verificadas por fotograma (`UK_VERIFIED_SIGNALS`,
   `TVVOO_UK_EQUIVALENCIAS.md`): BT ESPN = TNT 4, BT SPORT 3 HD = TNT 3 (sumada a pedido del usuario),
   TNT SPORTS ESPN excluido. No generalizar SPORT=SPORTS ni añadir HD/BACKUP sin verificar.
