@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import html
 import json
-import os
 import re
 import subprocess
 import threading
@@ -269,24 +268,6 @@ def fetch_zapping_page_bytes(url: str) -> bytes:
         "User-Agent": BROWSER_USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,*/*",
     }
-    # Relay por Cloudflare Worker, solo TVN3 y solo si el repo lo configuro
-    # (variables ZAPPING_PAGE_RELAY_URL/TOKEN; ver tools/zapping-page-relay/).
-    # Sin variables el comportamiento es el de siempre; si el relay falla o
-    # responde error, se sigue con el flujo directo/frontales/nowplaying.
-    relay_base = os.environ.get("ZAPPING_PAGE_RELAY_URL", "").rstrip("/")
-    if relay_base and urlparse(url).path.strip("/") == "tvn3":
-        relay_headers = dict(headers)
-        relay_token = os.environ.get("ZAPPING_PAGE_RELAY_TOKEN", "")
-        if relay_token:
-            relay_headers["X-Relay-Token"] = relay_token
-        try:
-            status, body, _ = fetch_bytes(
-                f"{relay_base}/tvn3/", relay_headers, timeout=60, limit=6_000_000
-            )
-            if status == 200 and body:
-                return body
-        except Exception:  # noqa: BLE001 - el relay es un intento mas, no un requisito
-            pass
     primary_error: Exception | None = None
     try:
         status, body, _ = fetch_bytes(url, headers, timeout=60, limit=6_000_000)

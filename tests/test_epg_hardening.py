@@ -7,8 +7,6 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import os  # noqa: E402
-
 import epg_dispatch  # noqa: E402
 import update_m3u  # noqa: E402
 from epg_sources import claro, zapping  # noqa: E402
@@ -128,40 +126,6 @@ class ZappingPageBreakerTests(unittest.TestCase):
             {p.get("channel") for p in root.findall("programme")},
             {tid for tid, _slug in items},
         )
-
-
-class ZappingRelayTests(unittest.TestCase):
-    def test_relay_first_for_tvn3_when_configured(self):
-        calls = []
-
-        def fake_fetch(url, headers=None, **_kwargs):
-            calls.append((url, dict(headers or {})))
-            return 200, b"<html>relay-ok</html>", url
-
-        env = {"ZAPPING_PAGE_RELAY_URL": "https://relay.example.test/",
-               "ZAPPING_PAGE_RELAY_TOKEN": "sekret"}
-        with patch.dict(os.environ, env), patch.object(zapping, "fetch_bytes", side_effect=fake_fetch):
-            body = zapping.fetch_zapping_page_bytes("https://guia.zappingtv.com/tvn3/")
-        self.assertEqual(body, b"<html>relay-ok</html>")
-        self.assertEqual(calls[0][0], "https://relay.example.test/tvn3/")
-        self.assertEqual(calls[0][1].get("X-Relay-Token"), "sekret")
-        self.assertEqual(len(calls), 1)
-
-    def test_relay_skipped_without_env_and_for_other_slugs(self):
-        calls = []
-
-        def fake_fetch(url, *_args, **_kwargs):
-            calls.append(url)
-            return 200, b"<html>directo</html>", url
-
-        with patch.dict(os.environ, {"ZAPPING_PAGE_RELAY_URL": "https://relay.example.test"}), \
-                patch.object(zapping, "fetch_bytes", side_effect=fake_fetch):
-            zapping.fetch_zapping_page_bytes("https://guia.zappingtv.com/mega/")
-        with patch.dict(os.environ, {}, clear=True), \
-                patch.object(zapping, "fetch_bytes", side_effect=fake_fetch):
-            zapping.fetch_zapping_page_bytes("https://guia.zappingtv.com/tvn3/")
-        self.assertEqual(calls[:2], ["https://guia.zappingtv.com/mega/",
-                                     "https://guia.zappingtv.com/tvn3/"])
 
 
 if __name__ == "__main__":
