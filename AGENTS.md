@@ -150,7 +150,7 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   30 min), `update-highfly.yml`, `targeted-changes.yml`, `app-layout.yml`, `app-requests.yml`,
   `backup-quality.yml`, `backup-numbers.yml`, `epg-alertas.yml` (issue «Fuentes
   EPG caídas»), `deploy-site.yml` (editor en GitHub Pages), `restaurar-recuperables.yml` (diaria),
-  `revisar-papelera.yml` (papelera semanal).
+  `revisar-papelera.yml` (papelera semanal), `revisar-servidores.yml` (servidores semanal).
 - `highfly_live.py` copia en cada corrida el id vigente de cada `catalogKey` al layout y a la
   selección (`sync_files`) y renueva el sello con el mismo origen; un editor abierto de antes puede
   republicar el id viejo y la corrida siguiente lo corrige. `data/highfly-live.json` renueva
@@ -160,19 +160,19 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   `promote-backup`) los aplica `app-requests.yml` con `scripts/apply_app_requests.mjs` (usa
   editor-core). `promote-backup` fija la URL del respaldo en `stream-overrides.json` sin cambiar el
   tvg-id y se publica con `targeted_update.py --mode stream`. `scripts/build_app_layout.py --check`
-  dice si `data/app-layout.json` está al día. Sin acciones nuevas sin contraparte en la app ni cambios a mano; el editor conserva esas
-  bajas (`mergeRemoteDeletions`). Filas borradas desde la app no se recrean sin pedido.
+  dice si `data/app-layout.json` está al día. Sin acciones nuevas sin contraparte en la app; el editor
+  conserva esas bajas (`mergeRemoteDeletions`). Filas borradas desde la app no se recrean sin pedido.
 - Verificar publicaciones con `git show origin/main:<archivo>` o raw fijado al SHA.
 
 ## Documentos de referencia
 
 - `docs/decisiones-por-canal.md`: decisiones vigentes de canales puntuales (buscar por nombre o
   tvg-id antes de tocar un canal).
-- Canales recuperables (XITE, M1/M2): `data/canales-recuperables.json` y `docs/canales-recuperables.md`; el workflow
+- Canales recuperables (XITE, M1/M2): `data/canales-recuperables.json` y `docs/canales-recuperables.md`;
   `restaurar-recuperables.yml` busca, verifica dos veces y auto-mergea con pruebas; a mano, igual.
 - `docs/epg.md` (fuentes, overrides, alertas), `docs/respaldos.md`, `docs/tvvoo.md`.
-- `docs/recetas.md` (secuencias editoriales paso a paso), `docs/entorno.md` (setup de ambos
-  repos) y `docs/glosario.md` (términos de la operación diaria).
+- `docs/recetas.md` (secuencias paso a paso), `docs/entorno.md` (setup de ambos
+  repos) y `docs/glosario.md` (términos diarios).
 - `VIBEM3U_ID_CONTRACT_EPG_LOGOS.md`, `RESOLVER_RECIPE_CONTRACT.md`, `TVVOO_UK_EQUIVALENCIAS.md`,
   `LOCAL_CATALOG_EDITOR.md`, `PRODUCT.md`, `README.md`.
 - Historia (contexto, no reglas): `docs/historial-operativo.md`,

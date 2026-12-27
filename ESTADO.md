@@ -50,11 +50,10 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 ## Robots (Actions)
 
-- Pruebas sin total fijo de Lista 1 (la papelera de la app lo cambia); nada corre tras un
-  pedido cancelado.
-- `bitrate-lista2.yml` retirado (Lista 2 vacía); `tools/probe_bitrate.py --playlist` sigue.
-- `revisar-papelera.yml` (semanal): cruza nombres de todas las papeleras contra activos y
-  respaldos, prueba con ffprobe y deja issue `papelera-clones`; no restaura solo.
+- Sin total fijo de Lista 1 en pruebas; nada corre tras pedido cancelado.
+- `bitrate-lista2.yml` retirado; `tools/probe_bitrate.py --playlist` sigue.
+- `revisar-papelera.yml` (semanal): papeleras contra activos y respaldos, ffprobe, issue `papelera-clones`; no restaura solo.
+- `revisar-servidores.yml` (semanal): `/playlist.m3u8` de servidores conocidos; señales nuevas de canales presentes a issue `servidores-senales`.
 
 ## Pendientes y decisiones abiertas
 

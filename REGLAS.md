@@ -174,4 +174,5 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
   lo bloquea (papacito da el video «stream could not be verified»), se saca otro en
   `sports.highfly.to/configure` (no se automatiza la verificación). Premium se pega en cada TV. La app abre el enlace directo y, si la hoja rotó,
   usa su resolutor.
+- `revisar-servidores.yml` (semanal): consulta el catálogo público de los servidores ya usados y reporta señales nuevas de canales conocidos; no cambia listas.
 - El Raw de GitHub cachea minutos: verificar con `git show origin/main:<archivo>`.

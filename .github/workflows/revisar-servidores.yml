@@ -1,0 +1,85 @@
+name: Revisar servidores (señales nuevas semanales)
+
+# Revisión semanal de servidores ya usados por Lista 1, Lista 2, respaldos y papeleras:
+# consulta una vez el catálogo público /playlist.m3u8 de cada host conocido (IPs y hosts
+# con rutas /play/), compara URLs contra el inventario y reporta como candidatas solo las
+# señales nuevas cuyo nombre coincide con un canal conocido. Prueba las candidatas con
+# ffprobe; no modifica el catálogo ni las listas (deja issue y artefacto para revisar).
+on:
+  schedule:
+    - cron: "0 13 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: revisar-servidores
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Descargar catálogo publicado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python datos_release.py pull
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Revisar servidores
+        env:
+          REPORT_JSON: ${{ runner.temp }}/servidores.json
+          REPORT_MD: ${{ runner.temp }}/servidores.md
+        run: |
+          python scripts/revisar_servidores.py \
+            --out-json "$REPORT_JSON" --out-md "$REPORT_MD" \
+            --timeout 10 --workers 16 \
+            --probe-timeout 12 --probe-workers 24 --per-host 2 --max-probe 600
+      - name: Guardar reporte
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revision-servidores
+          path: |
+            ${{ runner.temp }}/servidores.json
+            ${{ runner.temp }}/servidores.md
+          retention-days: 14
+      - name: Abrir, actualizar o cerrar la issue
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT_JSON: ${{ runner.temp }}/servidores.json
+          REPORT_MD: ${{ runner.temp }}/servidores.md
+        shell: bash
+        run: |
+          label=servidores-senales
+          gh label create "$label" --color 0E8A16 --description "Servidores: nuevas señales de canales conocidos" 2>/dev/null || true
+          count=$(python -c 'import json,os; print(json.load(open(os.environ["REPORT_JSON"]))["summary"]["abren"])')
+          number=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+          if [ "${count:-0}" -gt 0 ]; then
+            python - "$REPORT_MD" <<'PY'
+          import sys
+          text = open(sys.argv[1], encoding="utf-8").read()
+          if len(text) > 55000:
+              text = text[:55000] + "\n\n(Recortado; reporte completo en el artefacto `revision-servidores`.)\n"
+          open(sys.argv[1], "w", encoding="utf-8").write(text)
+          PY
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$REPORT_MD"
+            else
+              gh issue create --title "Servidores: nuevas señales de canales conocidos" --label "$label" --body-file "$REPORT_MD"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "Ninguna señal nueva de canal conocido abrió en la revisión semanal de servidores."
+          fi
