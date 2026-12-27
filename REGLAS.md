@@ -105,12 +105,14 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
   (6 h de pasado). La de arriba manda donde tiene programas; las demás rellenan huecos y un bloque
   ya al aire se recorta. Oficial incompleta (CHV, `EPG_INCOMPLETE_OFFICIAL_IDS`) = solo relleno.
 - Si en una corrida no se descargó la fuente principal de un canal, se conserva su guía anterior
-  mientras le queden ≥ 12 h (`EPG_BACKUP_ONLY_KEEP_HORIZON`).
+  mientras le queden ≥ 24 h (`EPG_BACKUP_ONLY_KEEP_HORIZON`). Una parte con ≥3 fallos seguidos en
+  `epg/estado.json` baja al final de la cadena de ese canal hasta volver a descargar bien.
 - `shift_minutes` en `epg-overrides.json` (−120..120, ≠ 0) corre solo la fuente principal del
   override; nunca el respaldo ni la guía publicada anterior.
 - Objetivo ≥ 24 h por canal (12 h para las fuentes cortas de `EPG_SOURCE_LIMITED_COVERAGE`, hoy
   Red Bull), hasta 8 días; las fuentes de Lista 1 se adelantan al quedar < 25 h.
-  Claro limita por inicio consultado: si queda corta, se consulta otra ventana a +18 h.
+  Claro limita por inicio consultado: se encadenan ventanas a +18 h hasta 96 h si las trae.
+  Una parte no se descarga mientras todos sus canales sigan sobre su cobertura requerida.
 - Sinopsis (`donate_epg_descriptions`, `<desc>` ≤ 600 caracteres): se toma de otra fuente del
   mismo canal si se superpone ≥ la mitad y el título coincide (o mismo título a < 3 h); nunca de
   otro día ni inventada. Donantes que no entran a la parrilla: Zapping y Claro Video (`authpt` se

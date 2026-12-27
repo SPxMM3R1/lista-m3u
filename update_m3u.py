@@ -7723,6 +7723,22 @@ def epg_source_chain(target_id: str) -> list[tuple[str, str]]:
     for key in chain:
         if key not in forbidden and key not in unique:
             unique.append(key)
+    if EPG_FAILOVER_FAILURES:
+        tail: list[tuple[str, str]] = []
+        body = unique
+        if body and body[-1][0] == PUBLISHED_EPG_FALLBACK_SOURCE and target_id not in NO_EPG_CHANNEL_IDS:
+            tail = body[-1:]
+            body = body[:-1]
+
+        def _failing(key: tuple[str, str]) -> bool:
+            part = epg_part_for_source(key[0])
+            failures = max(
+                EPG_FAILOVER_FAILURES.get(key[0], 0),
+                EPG_FAILOVER_FAILURES.get(part or "", 0),
+            )
+            return failures >= EPG_FAILOVER_MIN_FAILURES
+
+        unique = [key for key in body if not _failing(key)] + [key for key in body if _failing(key)] + tail
     return unique
 
 
@@ -7902,6 +7918,7 @@ def build_epg(
     coverage_required_ids: set[str] | None = None,
     optional_empty_ids: set[str] | frozenset[str] | None = None,
 ) -> tuple[bytes, dict]:
+    refresh_epg_failover_state()
     expected_ids = {channel.tvg_id for channel in channels if channel.tvg_id}
     if len(expected_ids) != len(channels):
         raise ValueError("todos los canales necesitan un tvg-id unico")
@@ -9056,8 +9073,35 @@ def epg_primary_part(channel_id: str) -> str | None:
 
 
 # Si en una corrida solo se descargó el respaldo de un canal, su guía anterior (de la
-# fuente principal) se conserva mientras le queden estas horas de guía real.
-EPG_BACKUP_ONLY_KEEP_HORIZON = timedelta(hours=12)
+# fuente principal) se conserva mientras le queden estas horas de guía real (2026-12-27:
+# de 12 h a 24 h, para que una caída de un día no deje sin guía al canal).
+EPG_BACKUP_ONLY_KEEP_HORIZON = timedelta(hours=24)
+
+# Failover por salud (2026-12-27): una parte con 3+ fallos seguidos en epg/estado.json
+# baja al final de la cadena de ese canal (antes del respaldo publicado) hasta que
+# vuelva a descargar bien. Lo puebla build_epg/build_epg_fragments al partir; las
+# pruebas y los procesos sin estado no ven ningún cambio.
+EPG_FAILOVER_MIN_FAILURES = 3
+EPG_FAILOVER_FAILURES: dict[str, int] = {}
+
+
+def refresh_epg_failover_state(state_path: Path | None = None) -> dict[str, int]:
+    """Lee epg/estado.json (partes y feeds) y deja los fallos seguidos por nombre."""
+    path = state_path or Path(__file__).with_name("epg") / "estado.json"
+    failures: dict[str, int] = {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        payload = {}
+    if isinstance(payload, dict):
+        for section in ("parts", "feeds"):
+            for name, entry in (payload.get(section) or {}).items():
+                if isinstance(entry, dict):
+                    count = int(entry.get("failures", 0) or 0)
+                    failures[str(name)] = max(failures.get(str(name), 0), count)
+    EPG_FAILOVER_FAILURES.clear()
+    EPG_FAILOVER_FAILURES.update(failures)
+    return failures
 
 
 def epg_scope_order() -> tuple[list[str], set[str]]:
@@ -9233,6 +9277,7 @@ def build_epg_fragments(
     """
     import tempfile
 
+    refresh_epg_failover_state()
     now = (now or datetime.now(timezone.utc)).replace(microsecond=0)
     with tempfile.TemporaryDirectory() as temporary_dir:
         base = Path(temporary_dir) / "base.xml"

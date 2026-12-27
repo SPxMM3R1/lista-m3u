@@ -152,7 +152,7 @@ class DispatcherTest(unittest.TestCase):
             state = epg_dispatch.record(state, ["cae"], {"cae": False}, NOW)
         rows = epg_dispatch.failing_sources(state)
         self.assertEqual(["cae"], [row["part"] for row in rows])
-        self.assertIn("| `cae` | 8 | nunca registrado |", epg_dispatch.alert_body(rows))
+        self.assertIn(f"| `cae` | {epg_dispatch.ALERT_MIN_FAILURES} | nunca registrado |", epg_dispatch.alert_body(rows))
         state = epg_dispatch.record(state, ["cae"], {"cae": True}, NOW)
         self.assertEqual([], epg_dispatch.failing_sources(state))
 

@@ -162,7 +162,8 @@ def fetch_claro_guide_epg(
         return None, {}
     app_key = claro_web_app_key()
     begin = (now - timedelta(hours=6)).astimezone(timezone.utc)
-    end = (now + timedelta(days=2)).astimezone(timezone.utc)
+    # Hasta 96 h (2026-12-27): la ventana de Claro se encadena en _fetch_claro_region.
+    end = (now + timedelta(days=4)).astimezone(timezone.utc)
     programmes: dict[str, list[tuple[datetime, datetime, str, str]]] = {}
     errors: dict[str, str] = {}
     for region, wanted in sorted(wanted_by_region.items()):
@@ -201,20 +202,34 @@ def _fetch_claro_region(
     key: str, region: str, wanted: dict[str, str], begin: datetime, end: datetime
 ) -> dict[str, list[tuple[datetime, datetime, str, str]]]:
     programmes = _fetch_claro_window(key, region, wanted, begin, end)
-    # Claro limita la ventana según date_from aunque date_to pida dos días.
+    # Claro limita la ventana según date_from aunque date_to pida dos días: se
+    # encadena de a 18 h hasta cubrir `end` (96 h en la guía; 2026-12-27) o hasta
+    # que una ventana no traiga nada nuevo (sin repetir pasos si ya no hay más).
     resume = begin + timedelta(hours=18)
-    short = {channel: wanted[channel] for channel, items in programmes.items()
-             if max(item[1] for item in items) < begin + timedelta(hours=36)}
-    if not short or resume >= end:
-        return programmes
-    try:
-        following = _fetch_claro_window(key, region, short, resume, end)
-    except (OSError, ValueError, RuntimeError):
-        return programmes
-    for channel, items in following.items():
-        by_start = {event[0]: event for event in programmes[channel]}
-        by_start.update((event[0], event) for event in items)
-        programmes[channel] = [by_start[start] for start in sorted(by_start)]
+    for _ in range(8):
+        short = {channel: wanted[channel] for channel, items in programmes.items()
+                 if items and max(item[1] for item in items) < resume + timedelta(hours=36)}
+        if not short or resume >= end:
+            break
+        try:
+            following = _fetch_claro_window(key, region, short, resume, end)
+        except (OSError, ValueError, RuntimeError):
+            break
+        if not following:
+            break
+        gained = False
+        for channel, items in following.items():
+            previous = programmes.get(channel, [])
+            prev_stop = max((item[1] for item in previous), default=None)
+            by_start = {event[0]: event for event in previous}
+            by_start.update((event[0], event) for event in items)
+            merged = [by_start[start] for start in sorted(by_start)]
+            if merged and (prev_stop is None or max(item[1] for item in merged) > prev_stop):
+                gained = True
+            programmes[channel] = merged
+        resume += timedelta(hours=18)
+        if not gained:
+            break
     return programmes
 
 

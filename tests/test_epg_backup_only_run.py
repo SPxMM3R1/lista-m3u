@@ -63,6 +63,16 @@ class BackupOnlyRunTests(unittest.TestCase):
         result = self.run_build(old, {update_m3u.EPGSHARE_PART})
         self.assertEqual(result["changed"], [CHANNEL])
 
+    def test_keep_horizon_is_24h_since_2026_12_27(self):
+        # Con el piso de 12 h una guía de 13 h se habría reemplazado; con 24 h se conserva
+        # solo desde las 24 h: 13 h rellena y 25 h se conserva.
+        old13 = guide({CHANNEL: [(-1, 1, "De Claro"), (1, 13, "De Claro 2")]}, "claro-guia")
+        self.assertEqual(self.run_build(old13, {update_m3u.EPGSHARE_PART})["changed"], [CHANNEL])
+        old25 = guide({CHANNEL: [(-1, 1, "De Claro"), (1, 25, "De Claro 2")]}, "claro-guia")
+        result = self.run_build(old25, {update_m3u.EPGSHARE_PART})
+        self.assertEqual(result["changed"], [])
+        self.assertIn(CHANNEL, result["kept"])
+
 
 if __name__ == "__main__":
     unittest.main()

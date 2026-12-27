@@ -1,5 +1,5 @@
 name: Alertas de fuentes EPG
-# Dos veces al día revisa epg/estado.json y epg-pending.json: si una fuente lleva ALERT_MIN_FAILURES (8)
+# Dos veces al día revisa epg/estado.json y epg-pending.json: si una fuente lleva ALERT_MIN_FAILURES (3)
 # o más fallos seguidos o un canal de Lista 1 tiene menos de 6 h de guía, abre o actualiza la issue
 # (etiqueta epg-fuentes-caidas) con la lista de canales de una sola fuente. Si no queda nada, la cierra.
 on:

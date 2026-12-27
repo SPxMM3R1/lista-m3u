@@ -35,6 +35,9 @@ INDEX_PATH = ROOT / "epg" / "indice.json"
 # queda un aviso; con RENEW_LEAD o menos, sus fuentes se adelantan antes de quedar sin guía.
 AVISO_HORIZON = timedelta(hours=6)
 RENEW_LEAD = timedelta(hours=2)
+# Cobertura por canal (2026-12-27): la parte se omite mientras TODOS sus canales sigan
+# sobre su cobertura requerida según el índice (sea 72 h u 8 días lo que la fuente trajo);
+# vuelve sola en cuanto algún canal baje de su mínimo (su nextDue ya quedó en el pasado).
 
 
 def now_utc() -> datetime:
@@ -102,10 +105,16 @@ def due_parts(
     *,
     needed: set[str] = frozenset(),
     forced: set[str] = frozenset(),
+    covered: set[str] = frozenset(),
 ) -> list[str]:
-    """Partes vencidas, pedidas a mano o que necesita un canal sin fragmento."""
+    """Partes vencidas, pedidas a mano o que necesita un canal sin fragmento.
+
+    ``covered`` (todos sus canales sobre su cobertura requerida) se omite salvo pedido
+    expreso o necesidad de un canal urgente, sin tocar su próximo vencimiento."""
     due = []
     for part in all_parts:
+        if part in covered and part not in forced and part not in needed:
+            continue
         entry = state["parts"].get(part, {})
         next_due = parse(entry.get("nextDue"))
         last_attempt = parse(entry.get("lastAttempt"))
@@ -179,7 +188,7 @@ def record(state: dict, planned: list[str], results: dict[str, bool], now: datet
     return state
 
 
-ALERT_MIN_FAILURES = 8
+ALERT_MIN_FAILURES = 3
 
 
 def record_feeds(state: dict, ok: set[str], failed: dict[str, str], now: datetime) -> dict:
@@ -254,6 +263,7 @@ def command_plan(args: argparse.Namespace) -> int:
     if args.all:
         forced = set(all_parts)
     needed: set[str] = set()
+    covered: set[str] = set()
     unused: set[str] = set()
     try:
         scope_ids, main_ids = update_m3u.epg_scope_order()
@@ -272,6 +282,24 @@ def command_plan(args: argparse.Namespace) -> int:
             target_hours = (required + 2 * FIRST_RETRY).total_seconds() / 3600
             if hours is not None and hours < target_hours:
                 needed |= update_m3u.epg_channel_parts(channel_id)
+        # Partes cuyos canales ya cumplen su cobertura requerida: no se descargan
+        # hasta que alguno baje de su mínimo (2026-12-27; sin umbral fijo de horas).
+        part_channels: dict[str, list[str]] = {}
+        for channel_id in scope_ids:
+            for part in update_m3u.epg_channel_parts(channel_id):
+                part_channels.setdefault(part, []).append(channel_id)
+
+        def _covered(channel_id: str) -> bool:
+            info = horizons.get(channel_id)
+            if info is None or info["hours"] is None:
+                return False
+            required = update_m3u.epg_required_coverage(channel_id, main_ids)
+            return info["hours"] >= (required + FIRST_RETRY).total_seconds() / 3600
+
+        covered = {
+            part for part, channel_ids in part_channels.items()
+            if channel_ids and all(_covered(channel_id) for channel_id in channel_ids)
+        }
         notices = build_notices(horizons)
         print_notices(notices)
         for channel_id in urgent_channels(notices) & set(scope_ids):
@@ -281,7 +309,9 @@ def command_plan(args: argparse.Namespace) -> int:
     if unused:
         print("Fuentes oficiales sin canales (no se piden): " + ", ".join(sorted(unused)))
     candidates = [part for part in all_parts if part not in unused or part in forced]
-    parts = due_parts(load_state(), candidates, now_utc(), needed=needed, forced=forced)
+    if covered:
+        print("Partes con cobertura completa (se omiten): " + ", ".join(sorted(covered)))
+    parts = due_parts(load_state(), candidates, now_utc(), needed=needed, forced=forced, covered=covered)
     print("Partes a renovar: " + (", ".join(parts) if parts else "ninguna"))
     write_output("parts", json.dumps(parts))
     write_output("any", "true" if parts else "false")
