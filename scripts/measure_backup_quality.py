@@ -87,6 +87,10 @@ def audio_fields(result: dict) -> dict:
         fields["audio_langs"] = langs
     if isinstance(result.get("abre_ms"), (int, float)):
         fields["abre_ms"] = int(result["abre_ms"])
+    # 2026-12-27: canales de la primera pista de audio (6 = 5.1, suma en backup_ranking).
+    channels = result.get("audio_channels")
+    if isinstance(channels, int) and channels > 0:
+        fields["audio_channels"] = channels
     return fields
 
 

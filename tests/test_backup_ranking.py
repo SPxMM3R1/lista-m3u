@@ -29,6 +29,16 @@ class RankKeyTest(unittest.TestCase):
         self.assertEqual(ranking.score(q(1080)) + 5, ranking.score(q(1080, ac3=True)))
         self.assertLess(ranking.rank_key(q(480, kbps=800, ac3=True)), ranking.rank_key(q(1080, kbps=6000)))
 
+    def test_51_audio_gives_positive_points(self):
+        self.assertEqual(ranking.score(q(1080)) + 5,
+                         ranking.score(q(1080, audio_channels=6)))
+        self.assertEqual(ranking.score(q(1080)) + 5,
+                         ranking.score(q(1080, audio_channels=8)))
+        self.assertEqual(ranking.score(q(1080)), ranking.score(q(1080, audio_channels=2)))
+        # AC3 y 5.1 suman aparte (+5 cada uno).
+        self.assertEqual(ranking.score(q(1080, ac3=True, audio_channels=6)),
+                         ranking.score(q(1080)) + 10)
+
     def test_ac3_host_gives_preference_to_all_its_versions(self):
         # «las señales que vengan de la misma IP que viene Cartoon Network ahora con AC3».
         versions = [(f"http://177.234.218.66:8084/{n}/index.m3u8", q(ac3=True)) for n in range(4)]

@@ -31,6 +31,14 @@ class MeasureBackupQualityTest(unittest.TestCase):
             {"ok": True, "height": 1080, "width": 1920, "fps": "60000/1001", "fps_measured": 29.97, "kbps": 3000}
         )["fps"])
 
+    def test_summary_stores_audio_channels_for_51_bonus(self):
+        summary = measure.summary(
+            {"ok": True, "height": 1080, "width": 1920, "fps": "30000/1001", "kbps": 3000,
+             "audio_codec": "ac3", "audio_codecs": ["ac3"], "audio_channels": 6}
+        )
+        self.assertEqual(6, summary["audio_channels"])
+        self.assertTrue(summary["ac3"])
+
     def test_summary_marks_interlaced(self):
         # 2026-11-02: VibeM3U 0.6.55 muestra «1080i» con interlaced = True.
         self.assertTrue(measure.summary(

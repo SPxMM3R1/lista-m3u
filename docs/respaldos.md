@@ -37,11 +37,14 @@
   alto (1080 → 100, 720 → 80, 576 → 60, 480 → 50, 360 → 35, menos → 20) + 25% puntos de Mbps contra
   lo que ese alto necesita (6 Mbps en 1080, 4 en 720, 2,5 abajo, tope 100) + 50% probe visual; sin
   probe visual, 40% alto + 60% Mbps. El probe visual (5 s decodificados) combina 50% bpp, 25%
-  bloqueo (`blockdetect`) y 25% desenfoque (`blurdetect`); es una estimación sin referencia, no VMAF
+  bloqueo (`blockdetect`) y 25% desenfoque (`blurdetect`), menos hasta 15 puntos por **motion
+  blur** (`motion_blur`, 0–100: exceso de blur en cuadros con movimiento `vmafmotion`, descartando
+  el 5 % de cortes; 2026-12-27); es una estimación sin referencia, no VMAF
   absoluto. La calidad que ordena es el promedio de las últimas 4 mediciones buenas (una por
   fecha; auditoría 2026-12-11), porque una ventana de 8 s y un probe de 5 s saltan mucho
   entre días. Así un 720p de 3.807 kbps puede superar a un 1080p de 2.487 kbps. Estabilidad sin medir = 75; sin
-  audio = máx. 40; una que no abre dos veces seguidas va al final. AC3 suma (ver abajo); en la
+  audio = máx. 40; una que no abre dos veces seguidas va al final. AC3 suma +5 (ver abajo) y
+  audio 5.1 o más (`audio_channels` ≥ 6) suma +5 aparte (2026-12-27); en la
   mañana del 2026-12-08 no contaba («el parámetro ac3 sácalo»); `ac3` también da la etiqueta de la app.
 - Estabilidad (`tools/probe_stability.py`): cada versión que abre se lee 30 s en vivo con ffmpeg
   (copia a null, máx. 3 a la vez por servidor). Puntaje del día: 100 − 25 por corte (el video

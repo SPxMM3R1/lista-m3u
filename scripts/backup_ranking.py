@@ -141,6 +141,8 @@ GOOD_KBPS = ((1080, 6000), (720, 4000), (1, 2500))
 ESPN_MAX_WIDTH, ESPN_MAX_HEIGHT, ESPN_MIN_FPS = 1280, 720, 59
 AC3_BONUS, AC3_HOST_BONUS = 5, 10
 AC3_HOST_SHARE, AC3_HOST_MIN = 0.8, 3
+# Audio 5.1 (o más canales, 2026-12-27): empujón de +5 puntos, igual que AC3.
+SURROUND_BONUS, SURROUND_MIN_CHANNELS = 5, 6
 TRASH_NO_SIGNAL, TRASH_ESPN = "sin señal 7 días", "regla ESPN"
 # Quitado a mano desde la app (scripts/apply_app_requests.mjs, «trash-backup»): no vuelve solo.
 TRASH_MANUAL = "quitado en la app"
@@ -288,6 +290,14 @@ def open_penalty(value: dict, tv: dict | None = None) -> float:
     return next((points for limit, points in OPEN_PENALTIES if opening > limit), 0.0)
 
 
+def is_surround(value: dict) -> bool:
+    """La primera pista trae 5.1 o más canales (6+; medido en ``audio_channels``)."""
+    try:
+        return int(value.get("audio_channels") or 0) >= SURROUND_MIN_CHANNELS
+    except (TypeError, ValueError):
+        return False
+
+
 def lacks_spanish(value: dict) -> bool:
     """Las pistas traen idioma y ninguna es español (sin etiquetas no se juzga)."""
     langs = [str(lang).strip().casefold() for lang in value.get("audio_langs") or []]
@@ -315,6 +325,8 @@ def score(quality: dict | None, url: str | None = None, hosts: frozenset[str] = 
         points -= NO_SPANISH_PENALTY
     if value.get("ac3"):
         points += AC3_BONUS
+    if is_surround(value):
+        points += SURROUND_BONUS
     if url and host_of(url) in hosts:
         points += AC3_HOST_BONUS
     return round(points, 1)
