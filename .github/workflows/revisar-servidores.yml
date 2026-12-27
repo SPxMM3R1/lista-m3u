@@ -2,16 +2,17 @@ name: Revisar servidores (señales nuevas semanales)
 
 # Revisión semanal de servidores ya usados por Lista 1, Lista 2, respaldos y papeleras:
 # consulta una vez el catálogo público /playlist.m3u8 de cada host conocido (IPs y hosts
-# con rutas /play/), compara URLs contra el inventario y reporta como candidatas solo las
-# señales nuevas cuyo nombre coincide con un canal conocido. Prueba las candidatas con
-# ffprobe; no modifica el catálogo ni las listas (deja issue y artefacto para revisar).
+# con rutas /play/), compara URLs contra el inventario y el estado semanal
+# (data/servidores-estado.json) y reporta como candidatas solo las señales nuevas cuyo
+# nombre coincide con un canal activo conocido. Prueba las candidatas con ffprobe; no
+# modifica listas ni respaldos (deja issue, artefacto y el estado actualizado).
 on:
   schedule:
     - cron: "0 13 * * 0"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 concurrency:
@@ -26,6 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - name: Descargar catálogo publicado
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,6 +45,7 @@ jobs:
           REPORT_MD: ${{ runner.temp }}/servidores.md
         run: |
           python scripts/revisar_servidores.py \
+            --state data/servidores-estado.json \
             --out-json "$REPORT_JSON" --out-md "$REPORT_MD" \
             --timeout 10 --workers 16 \
             --probe-timeout 12 --probe-workers 24 --per-host 2 --max-probe 600
@@ -55,6 +58,25 @@ jobs:
             ${{ runner.temp }}/servidores.json
             ${{ runner.temp }}/servidores.md
           retention-days: 14
+      - name: Guardar estado de catálogos
+        if: success()
+        shell: bash
+        run: |
+          if [ -z "$(git status --porcelain -- data/servidores-estado.json)" ]; then
+            echo "Estado sin cambios."
+            exit 0
+          fi
+          git config user.name "Actualizador de servidores"
+          git config user.email "m3u-bot@users.noreply.github.com"
+          git add data/servidores-estado.json
+          git commit -m "chore(servidores): estado semanal de catalogos [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; git reset --hard origin/main; exit 1; }
+          done
+          echo "No se pudo publicar el estado."
+          exit 1
       - name: Abrir, actualizar o cerrar la issue
         if: success()
         env:

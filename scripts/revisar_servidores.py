@@ -337,6 +337,16 @@ def entity_state(entity: dict) -> str:
     return "solo papelera"
 
 
+def is_active_entity(entity: dict) -> bool:
+    return entity_state(entity).startswith("Lista ")
+
+
+def state_endpoint_key(host: str, endpoint: tuple[str, str, str]) -> str:
+    netloc, path, query = endpoint
+    prefix = "" if netloc == host else f"//{netloc}"
+    return prefix + (path or "/") + (("?" + query) if query else "")
+
+
 def match_entity(label: str, key_to_entity: dict[str, dict]) -> tuple[dict | None, str]:
     for key in server_label_keys(label):
         entity = key_to_entity.get(key)
@@ -345,8 +355,41 @@ def match_entity(label: str, key_to_entity: dict[str, dict]) -> tuple[dict | Non
     return None, ""
 
 
-def analyze_playlists(inventory: dict, entities: dict[str, dict], fetched: dict[str, dict]) -> dict:
-    """Compara las listas bajadas con el inventario y arma los candidatos."""
+def load_state(path: Path | None) -> dict:
+    if path is None or not Path(path).is_file():
+        return {"schema": 1, "hosts": {}}
+    doc = _read_json(Path(path), {})
+    if not isinstance(doc, dict) or not isinstance(doc.get("hosts"), dict):
+        return {"schema": 1, "hosts": {}}
+    return doc
+
+
+def write_state(path: Path, doc: dict) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
+    try:
+        original = path.read_bytes()
+        crlf = b"\r\n" in original
+    except OSError:
+        crlf = False
+    if crlf:
+        text = text.replace("\n", "\r\n")
+    path.write_bytes(text.encode("utf-8"))
+
+
+def analyze_playlists(
+    inventory: dict,
+    entities: dict[str, dict],
+    fetched: dict[str, dict],
+    previous_state: dict[str, list[str]] | None = None,
+) -> dict:
+    """Compara las listas bajadas con el inventario y arma los candidatos.
+
+    Si ``previous_state`` no es None, cada host desconocido entra en línea base
+    (se guardan sus endpoints sin reportarlos) y en los hosts ya vistos solo se
+    reportan endpoints nuevos para canales activos.
+    """
     key_to_entity, id_to_entity = build_entity_index(entities)
 
     host_entity_endpoints: dict[str, dict[str, set]] = defaultdict(lambda: defaultdict(set))
@@ -362,6 +405,7 @@ def analyze_playlists(inventory: dict, entities: dict[str, dict], fetched: dict[
 
     servers: list[dict] = []
     candidates: list[dict] = []
+    state_updates: dict[str, list[str]] = {}
     seen_candidate_endpoints: set[tuple[str, str, str]] = set()
     for host_info in inventory["candidate_hosts"]:
         host = host_info["host"]
@@ -373,7 +417,9 @@ def analyze_playlists(inventory: dict, entities: dict[str, dict], fetched: dict[
             "error": result.get("error") or "",
             "entries": 0,
             "known": 0,
+            "seen": 0,
             "new": 0,
+            "baseline": False,
             "new_known_channel": 0,
             "new_other": 0,
         }
@@ -388,17 +434,40 @@ def analyze_playlists(inventory: dict, entities: dict[str, dict], fetched: dict[
             server["error"] = "sin entradas de canal"
             servers.append(server)
             continue
-        server["ok"] = True
-        server["entries"] = len(items)
-        listed_endpoints = {canonical_endpoint(item["url"]) for item in items}
+        unique_items: list[dict] = []
+        unique_endpoints: set[tuple[str, str, str]] = set()
         for item in items:
             endpoint = canonical_endpoint(item["url"])
+            if endpoint in unique_endpoints:
+                continue
+            unique_endpoints.add(endpoint)
+            unique_items.append(item)
+        server["ok"] = True
+        server["entries"] = len(unique_items)
+        listed_endpoints = unique_endpoints
+        current_keys = sorted(state_endpoint_key(host, endpoint) for endpoint in listed_endpoints)
+        if previous_state is not None:
+            if host not in previous_state:
+                server["baseline"] = True
+                prev_keys: set[str] = set()
+            else:
+                prev_keys = set(previous_state.get(host) or [])
+            state_updates[host] = sorted(prev_keys | set(current_keys))
+        else:
+            prev_keys = set()
+            state_updates[host] = current_keys
+        for item in unique_items:
+            endpoint = canonical_endpoint(item["url"])
+            key = state_endpoint_key(host, endpoint)
             if endpoint in inventory["known_endpoints"]:
                 server["known"] += 1
                 continue
+            if server["baseline"] or key in prev_keys:
+                server["seen"] += 1
+                continue
             server["new"] += 1
             entity, matched_key = match_entity(item["name"], key_to_entity)
-            if entity is None:
+            if entity is None or not is_active_entity(entity):
                 server["new_other"] += 1
                 continue
             if endpoint in seen_candidate_endpoints:
@@ -429,13 +498,20 @@ def analyze_playlists(inventory: dict, entities: dict[str, dict], fetched: dict[
         "servidores_consultados": len(fetched),
         "servidores_con_lista": sum(1 for item in servers if item["ok"]),
         "servidores_error": sum(1 for item in servers if not item["ok"]),
+        "baseline_hosts": sum(1 for item in servers if item["baseline"]),
         "entradas_servidores": sum(item["entries"] for item in servers),
         "urls_conocidas": sum(item["known"] for item in servers),
+        "urls_ya_vistas": sum(item["seen"] for item in servers),
         "urls_nuevas": sum(item["new"] for item in servers),
         "nuevas_canales_conocidos": len(candidates),
         "nuevas_sin_coincidencia": sum(item["new_other"] for item in servers),
     }
-    return {"servers": servers, "candidates": candidates, "totals": totals}
+    return {
+        "servers": servers,
+        "candidates": candidates,
+        "totals": totals,
+        "state_updates": state_updates,
+    }
 
 
 def _probe_candidates(candidates: list[dict], probe_fn, *, timeout: float, workers: int,
@@ -469,12 +545,23 @@ def run_scan(
     probe_workers: int = 24,
     per_host: int = 2,
     max_probe: int = 600,
+    state_path: Path | None = None,
+    update_state: bool = False,
 ) -> tuple[dict, str, dict]:
     """Corre inventario, consulta de servidores y sondeo de candidatos."""
     root = Path(root)
     inventory = collect_inventory(root, catalog_path)
     entities = pe.build_entities(root, catalog_path)
     fetch_fn = fetch_fn or fetch_playlist_text
+
+    state_doc = load_state(state_path) if state_path is not None else None
+    previous_state = None
+    if state_doc is not None:
+        previous_state = {
+            str(host): [str(item) for item in entries]
+            for host, entries in (state_doc.get("hosts") or {}).items()
+            if isinstance(entries, list)
+        }
 
     fetched: dict[str, dict] = {}
 
@@ -490,7 +577,7 @@ def run_scan(
             for host, result in pool.map(work, inventory["candidate_hosts"]):
                 fetched[host] = result
 
-    analysis = analyze_playlists(inventory, entities, fetched)
+    analysis = analyze_playlists(inventory, entities, fetched, previous_state)
     candidates = analysis["candidates"]
     pfn = probe_fn or rp.probe_candidates
     if probe_enabled and candidates:
@@ -502,17 +589,35 @@ def run_scan(
         for item in candidates:
             item["result"] = None
 
+    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    state_changed = False
+    if state_doc is not None and update_state and analysis.get("state_updates"):
+        hosts = state_doc.setdefault("hosts", {})
+        for host, endpoints in sorted(analysis["state_updates"].items()):
+            old = hosts.get(host)
+            old_list = sorted(str(item) for item in old) if isinstance(old, list) else None
+            new_list = sorted(str(item) for item in endpoints)
+            if old_list != new_list:
+                hosts[host] = new_list
+                state_changed = True
+        if state_changed:
+            state_doc["schema"] = 1
+            state_doc["updated"] = now
+            state_doc["hosts"] = dict(sorted(hosts.items()))
+            if state_path is not None:
+                write_state(Path(state_path), state_doc)
+
     summary = {
         **analysis["totals"],
         "urls_inventario": inventory["urls_distintas"],
         "fuentes": inventory["sources"],
+        "estado_actualizado": state_changed,
         "probados": sum(1 for item in candidates if item.get("result")),
         "abren": sum(1 for item in candidates if (item.get("result") or {}).get("ok")),
         "no_abren": sum(1 for item in candidates
                         if item.get("result") and not (item.get("result") or {}).get("ok")),
         "sin_probar": sum(1 for item in candidates if not item.get("result")),
     }
-    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     report, markdown = build_report(candidates, analysis["servers"], summary, now)
     return report, markdown, inventory
 
@@ -544,8 +649,10 @@ def build_report(candidates: list[dict], servers: list[dict], summary: dict,
         f"- URLs conocidas en el inventario: **{summary.get('urls_inventario', 0)}**",
         f"- Entradas en listas de servidores: **{summary.get('entradas_servidores', 0)}** · "
         f"ya conocidas: **{summary.get('urls_conocidas', 0)}** · "
+        f"ya vistas antes: **{summary.get('urls_ya_vistas', 0)}** · "
         f"URLs nuevas: **{summary.get('urls_nuevas', 0)}**",
-        f"- Nuevas señales de canales conocidos: **{summary.get('nuevas_canales_conocidos', 0)}** · "
+        f"- Hosts en línea base (primera lectura): **{summary.get('baseline_hosts', 0)}**",
+        f"- Nuevas señales de canales activos conocidos: **{summary.get('nuevas_canales_conocidos', 0)}** · "
         f"abren: **{summary.get('abren', 0)}** · no abren: **{summary.get('no_abren', 0)}**",
         "- Entradas del inventario por fuente: "
         + ", ".join(f"{name}={count}" for name, count in sorted((summary.get("fuentes") or {}).items())),
@@ -601,6 +708,10 @@ def main() -> int:
     parser.add_argument("--catalog", type=Path, default=None)
     parser.add_argument("--out-json", type=Path)
     parser.add_argument("--out-md", type=Path)
+    parser.add_argument("--state", type=Path, default=None,
+                        help="estado semanal por host (por defecto data/servidores-estado.json)")
+    parser.add_argument("--no-state", action="store_true",
+                        help="ignora el estado y reporta todo lo que no está en el inventario")
     parser.add_argument("--no-probe", action="store_true")
     parser.add_argument("--timeout", type=float, default=10.0)
     parser.add_argument("--workers", type=int, default=16)
@@ -609,11 +720,15 @@ def main() -> int:
     parser.add_argument("--per-host", type=int, default=2)
     parser.add_argument("--max-probe", type=int, default=600)
     args = parser.parse_args()
+    state_path = None
+    if not args.no_state:
+        state_path = args.state or (args.root / "data" / "servidores-estado.json")
     report, markdown, _inventory = run_scan(
         args.root, args.catalog,
         fetch_timeout=args.timeout, fetch_workers=args.workers,
         probe_enabled=not args.no_probe, probe_timeout=args.probe_timeout,
         probe_workers=args.probe_workers, per_host=args.per_host, max_probe=args.max_probe,
+        state_path=state_path, update_state=state_path is not None,
     )
     if args.out_json:
         args.out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -629,9 +744,10 @@ def main() -> int:
     )
     print(
         f"Entradas={summary.get('entradas_servidores', 0)} conocidas={summary.get('urls_conocidas', 0)} "
-        f"nuevas={summary.get('urls_nuevas', 0)} "
+        f"vistas_antes={summary.get('urls_ya_vistas', 0)} nuevas={summary.get('urls_nuevas', 0)} "
         f"de_canales_conocidos={summary.get('nuevas_canales_conocidos', 0)} "
-        f"abren={summary.get('abren', 0)} no_abren={summary.get('no_abren', 0)}",
+        f"abren={summary.get('abren', 0)} no_abren={summary.get('no_abren', 0)} "
+        f"estado_cambiado={summary.get('estado_actualizado', False)}",
         flush=True,
     )
     return 0

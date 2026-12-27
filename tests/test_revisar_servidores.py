@@ -208,6 +208,77 @@ class InventoryAndAnalysisTest(unittest.TestCase):
         self.assertEqual("http://203.0.113.10:8000/play/a200/index.m3u8",
                          report["candidates"][0]["url"])
 
+    def test_state_baselines_first_scan_and_reports_only_new_endpoints(self):
+        root = self.make_root()
+        state_path = root / "data" / "servidores-estado.json"
+
+        def playlist(*extra):
+            lines = [
+                "#EXTM3U",
+                "#EXTINF:-1,CANAL UNO",
+                "http://203.0.113.10:8000/play/a100/index.m3u8",
+                "#EXTINF:-1,CANAL UNO",
+                "http://203.0.113.10:8000/play/a200/index.m3u8",
+            ]
+            for token in extra:
+                lines += ["#EXTINF:-1,CANAL UNO", f"http://203.0.113.10:8000/play/{token}/index.m3u8"]
+            return {"ok": True, "status": 200, "text": "\n".join(lines) + "\n"}
+
+        def fetch_ok_with_extra(url, timeout=10.0):
+            if "203.0.113.10:8000" in url:
+                return playlist(*args_extra)
+            return {"ok": False, "status": None, "error": "sin respuesta"}
+
+        def fetch_error(url, timeout=10.0):
+            return {"ok": False, "status": None, "error": "sin respuesta"}
+
+        args_extra: tuple[str, ...] = ()
+        # Primera lectura: línea base silenciosa (guarda endpoints, no reporta).
+        report, _md, _inv = rv.run_scan(
+            root, root / "channel-catalog.m3u", fetch_fn=fetch_ok_with_extra,
+            probe_enabled=False, state_path=state_path, update_state=True,
+        )
+        self.assertEqual([], report["candidates"])
+        self.assertTrue(report["summary"]["estado_actualizado"])
+        self.assertGreaterEqual(report["summary"]["baseline_hosts"], 1)
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        self.assertIn("/play/a100/index.m3u8", state["hosts"]["203.0.113.10:8000"])
+        self.assertIn("/play/a200/index.m3u8", state["hosts"]["203.0.113.10:8000"])
+
+        # Segunda lectura con error: conserva el estado anterior y no reporta nada.
+        report, _md, _inv = rv.run_scan(
+            root, root / "channel-catalog.m3u", fetch_fn=fetch_error,
+            probe_enabled=False, state_path=state_path, update_state=True,
+        )
+        self.assertEqual([], report["candidates"])
+        self.assertFalse(report["summary"]["estado_actualizado"])
+        state_after_error = json.loads(state_path.read_text(encoding="utf-8"))
+        self.assertEqual(state["hosts"], state_after_error["hosts"])
+
+        # Tercera lectura: aparece a300; a200 ya estaba visto y no se reporta como nuevo.
+        args_extra = ("a300",)
+        report, _md, _inv = rv.run_scan(
+            root, root / "channel-catalog.m3u", fetch_fn=fetch_ok_with_extra,
+            probe_enabled=False, state_path=state_path, update_state=True,
+        )
+        self.assertEqual(["http://203.0.113.10:8000/play/a300/index.m3u8"],
+                         [item["url"] for item in report["candidates"]])
+        self.assertTrue(report["summary"]["estado_actualizado"])
+        state_final = json.loads(state_path.read_text(encoding="utf-8"))
+        self.assertIn("/play/a300/index.m3u8", state_final["hosts"]["203.0.113.10:8000"])
+
+    def test_trash_only_channels_are_not_reported_as_known_active_signals(self):
+        root = self.make_root()
+        inv = rv.collect_inventory(root)
+        entities = pe.build_entities(root, root / "channel-catalog.m3u")
+        fetched = {"203.0.113.10:8000": {"ok": True, "status": 200, "text": (
+            "#EXTM3U\n"
+            "#EXTINF:-1,CANAL VIEJO\nhttp://203.0.113.10:8000/play/viejo/index.m3u8\n"
+        )}}
+        result = rv.analyze_playlists(inv, entities, fetched)
+        self.assertEqual([], result["candidates"])
+        self.assertEqual(1, result["totals"]["nuevas_sin_coincidencia"])
+
     def test_probe_limit_marks_remaining_as_unprobed(self):
         candidates = [
             {"url": f"http://h/{index}", "channel": f"Canal {index}"} for index in range(4)
