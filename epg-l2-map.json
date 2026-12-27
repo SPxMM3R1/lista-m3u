@@ -2,11 +2,11 @@
   "schema": 2,
   "generatedAt": "2026-12-27",
   "source": "Lista 2: guía Claro Video por familia (una por canal real) + EPGShare de respaldo; nombres exactos + alias manuales",
-  "count": 701,
+  "count": 706,
   "bySource": {
     "claro-guia": 529,
-    "co1": 79,
-    "mx1": 31,
+    "co1": 80,
+    "mx1": 32,
     "uy1": 15,
     "us2": 4,
     "es": 8,
@@ -17,9 +17,10 @@
     "fr": 2,
     "uk1": 2,
     "cl": 8,
-    "pluto": 5,
+    "pluto": 6,
     "ar1": 7,
-    "pa1": 1
+    "pa1": 1,
+    "samsung": 2
   },
   "channels": {
     "GoldenEdge.co@Direct181": {
@@ -7999,6 +8000,58 @@
       "l2_name": "Universal",
       "group": "Series",
       "confidence": "fotograma-20261227"
+    },
+    "Nuevo.b50f718ae77fea08": {
+      "source": "mx1",
+      "source_id": "Canal.Sky.Sports.16.mx",
+      "source_name": "Canal Sky Sports 16 (México)",
+      "l2_name": "SKYSPORT",
+      "group": "Deportes",
+      "confidence": "fotograma-20261227",
+      "backup": {
+        "source": "sv1",
+        "source_id": "Canal.Sky.Sports.16.sv"
+      }
+    },
+    "Nuevo.522e52961119e8b7": {
+      "source": "co1",
+      "source_id": "RCN.Novelas.co",
+      "source_name": "RCN Novelas (co1)",
+      "l2_name": "RCN NOVELAS",
+      "group": "Series",
+      "confidence": "fotograma-20261227",
+      "backup": {
+        "source": "cl",
+        "source_id": "Canal.RCN.Novelas.cl"
+      }
+    },
+    "IPTVOrg.MovieMusicbyStingray.ca-HD": {
+      "source": "samsung",
+      "source_id": "CA4700002IH",
+      "source_name": "Stingray Movie Music (Samsung CA)",
+      "l2_name": "Movie Music by Stingray",
+      "group": "Música",
+      "confidence": "identidad-url-samsungtvplus"
+    },
+    "IPTVOrg.ZenLIFEbyStingray.ca-HD": {
+      "source": "samsung",
+      "source_id": "CA600002VE",
+      "source_name": "ZenLIFE by Stingray (Samsung CA)",
+      "l2_name": "ZenLIFE by Stingray",
+      "group": "Relajación",
+      "confidence": "identidad-url-samsungtvplus",
+      "backup": {
+        "source": "pluto",
+        "source_id": "696998dfa2b623e8b20125a3"
+      }
+    },
+    "IPTVOrg.PlutoTVShowsporStingray.us-BR": {
+      "source": "pluto",
+      "source_id": "604b91e0692f770007d9f33f",
+      "source_name": "Pluto TV Shows por Stingray (Pluto)",
+      "l2_name": "Pluto TV Shows por Stingray",
+      "group": "Música",
+      "confidence": "identidad-url-pluto"
     }
   },
   "unresolvedNames": [

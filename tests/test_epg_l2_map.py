@@ -28,7 +28,7 @@ class Lista2EpgMapTest(unittest.TestCase):
                     self.assertTrue(source_id.startswith(update_m3u.GATOTV_ID_PREFIX))
                     self.assertIn(target_id, update_m3u.GATOTV_CHANNELS)
                 else:
-                    self.assertIn(source, update_m3u.EPG_SOURCES)
+                    self.assertIn(source, {**update_m3u.EPG_SOURCES, **update_m3u.FAST_EPG_SOURCES})
                 self.assertTrue(source_id)
 
     def test_scope_includes_the_mapped_lista2_channels(self):
