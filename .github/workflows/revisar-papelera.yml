@@ -1,0 +1,83 @@
+name: Revisar papelera (clones semanales)
+
+# Revisión semanal de todas las papeleras (2026-12-27): backups.json -> papelera,
+# data/lista2-nuevas-papelera.m3u, filas deleted del layout con URL del catálogo y
+# tvvoo-papelera. Empareja por nombre con canales activos y dueños de respaldos y
+# prueba con ffprobe si recuperaron señal. No restaura: deja reporte e issue.
+on:
+  schedule:
+    - cron: "0 12 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: revisar-papelera
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Descargar catálogo publicado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python datos_release.py pull
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Revisar papelera
+        env:
+          REPORT_JSON: ${{ runner.temp }}/papelera.json
+          REPORT_MD: ${{ runner.temp }}/papelera.md
+        run: |
+          python scripts/revisar_papelera.py \
+            --out-json "$REPORT_JSON" --out-md "$REPORT_MD" \
+            --timeout 12 --workers 24 --per-host 2
+      - name: Guardar reporte
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revision-papelera
+          path: |
+            ${{ runner.temp }}/papelera.json
+            ${{ runner.temp }}/papelera.md
+          retention-days: 14
+      - name: Abrir, actualizar o cerrar la issue
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT_JSON: ${{ runner.temp }}/papelera.json
+          REPORT_MD: ${{ runner.temp }}/papelera.md
+        shell: bash
+        run: |
+          label=papelera-clones
+          gh label create "$label" --color 1D76DB --description "Papelera: clones candidatos con señal" 2>/dev/null || true
+          count=$(python -c 'import json,os; print(json.load(open(os.environ["REPORT_JSON"]))["summary"]["abren"])')
+          number=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+          if [ "${count:-0}" -gt 0 ]; then
+            python - "$REPORT_MD" <<'PY'
+          import os, sys
+          text = open(sys.argv[1], encoding="utf-8").read()
+          if len(text) > 55000:
+              text = text[:55000] + "\n\n(Recortado; reporte completo en el artefacto `revision-papelera`.)\n"
+          open(sys.argv[1], "w", encoding="utf-8").write(text)
+          PY
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$REPORT_MD"
+            else
+              gh issue create --title "Papelera: clones candidatos con señal" --label "$label" --body-file "$REPORT_MD"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "Ningún candidato de la papelera abrió en la revisión semanal."
+          fi

@@ -149,8 +149,8 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   `python update_m3u.py --fetch-channel-part <proveedor>`), `update-epg.yml` (despachador cada
   30 min), `update-highfly.yml`, `targeted-changes.yml`, `app-layout.yml`, `app-requests.yml`,
   `backup-quality.yml`, `backup-numbers.yml`, `epg-alertas.yml` (issue «Fuentes
-  EPG caídas»), `deploy-site.yml` (editor en GitHub Pages), `restaurar-recuperables.yml` (búsqueda diaria de
-  canales recuperables).
+  EPG caídas»), `deploy-site.yml` (editor en GitHub Pages), `restaurar-recuperables.yml` (diaria),
+  `revisar-papelera.yml` (papelera semanal).
 - `highfly_live.py` copia en cada corrida el id vigente de cada `catalogKey` al layout y a la
   selección (`sync_files`) y renueva el sello con el mismo origen; un editor abierto de antes puede
   republicar el id viejo y la corrida siguiente lo corrige. `data/highfly-live.json` renueva
