@@ -10,8 +10,6 @@ on:
       - Publicar cambios dirigidos
       - Actualizar canales M3U
     types: [completed]
-  schedule:
-    - cron: "40 5 * * *"
   workflow_dispatch:
 
 permissions:
