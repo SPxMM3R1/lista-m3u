@@ -297,8 +297,19 @@ def probe_candidates(candidates: list[dict], *, timeout: float = 12.0, workers: 
             result = probe_url(candidate["url"], timeout)
         return {**candidate, "host": host, "result": result}
 
+    # Intercalar por servidor: si van agrupados por canal, los hilos se quedan
+    # esperando el cupo de un mismo host mientras otros no se usan.
+    queues: dict[str, list[dict]] = {}
+    for candidate in candidates:
+        queues.setdefault(urlparse(candidate["url"]).netloc, []).append(candidate)
+    ordered: list[dict] = []
+    while queues:
+        for host in list(queues):
+            ordered.append(queues[host].pop(0))
+            if not queues[host]:
+                del queues[host]
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        return list(pool.map(work, candidates))
+        return list(pool.map(work, ordered))
 
 
 def build_report(candidates: list[dict], summary: dict, generated_at: str) -> tuple[dict, str]:
