@@ -31,7 +31,16 @@ jobs:
       - name: Descargar catálogo publicado
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python datos_release.py pull
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            python datos_release.py pull
+            if [ -s channel-catalog.m3u ]; then exit 0; fi
+            echo "Catálogo sin descargar; reintento $attempt/3 en 10 s."
+            sleep 10
+          done
+          echo "No se pudo descargar channel-catalog.m3u del release datos."
+          exit 1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
