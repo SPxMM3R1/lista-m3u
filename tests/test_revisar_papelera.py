@@ -24,6 +24,15 @@ class NormalizeNameTest(unittest.TestCase):
         self.assertEqual(revisar_papelera.normalize_name("TNT Series HD"), "tntseries")
         self.assertEqual(revisar_papelera.normalize_name("Space México [IP 1.2.3.4]"), "spacemexico")
         self.assertEqual(revisar_papelera.normalize_name("24 Horas (720p)"), "24horas")
+        self.assertEqual(revisar_papelera.normalize_name("A&E (PRINCIPAL)"), "ae")
+        self.assertNotEqual(
+            revisar_papelera.normalize_name("Cartoon Network (Turkiye)"),
+            revisar_papelera.normalize_name("Cartoon Network"),
+        )
+        self.assertNotEqual(
+            revisar_papelera.normalize_name("AMC (Afghanistan)"),
+            revisar_papelera.normalize_name("AMC"),
+        )
 
 
 class CollectCandidatesTest(unittest.TestCase):

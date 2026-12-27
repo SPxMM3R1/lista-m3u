@@ -39,10 +39,14 @@ ATTR = re.compile(r'(\S+?)="([^"]*)"')
 
 
 def normalize_name(text: str) -> str:
-    """Clave corta para emparejar nombres de canal (sin tildes, signos, calidad ni sufijos)."""
+    """Clave corta para emparejar nombres de canal (sin tildes, signos ni calidades).
+
+    Conserva los paréntesis de país/feed («Cartoon Network (Turkiye)» no es el canal
+    latino); solo se quitan las palabras de calidad/estado y los corchetes de origen.
+    """
     value = unicodedata.normalize("NFD", str(text or ""))
     value = "".join(char for char in value if not unicodedata.combining(char)).casefold()
-    value = re.split(r"\s*\[ip|\s*\||\s*·|\s+-\s+|\s*\(", value)[0]
+    value = re.split(r"\s*\[ip|\s*\[geo|\s*\||\s*·|\s+-\s+", value)[0]
     value = QUALITY_WORDS.sub(" ", value)
     return re.sub(r"[^a-z0-9]+", "", value)
 
