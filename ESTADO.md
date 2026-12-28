@@ -33,15 +33,12 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 ## Guía (EPG)
 
-- Lista 1: todos con programación y dos fuentes independientes por canal. Con una sola fuente
-  (ninguna guía pública coincide aún): La Red, Star TVE, ESPN Premium ×2, Universal TV,
-  Discovery, ID, Warner, Real Wild, XITE Hits Germany, Music Box ×2, Qello, Stingray
-  iConcerts, RedBull TV Español, Venus y Brazzers.
+- Lista 1: todos con programación; 30 canales tienen una sola fuente porque ninguna segunda
+  guía pública coincide aún (`epg_single_source_channels`; el detalle sale en la issue
+  `epg-fuentes-caidas`).
 - Red Bull TV Español y World: fuente de 16–24 h, exigencia 12 h
   (`EPG_SOURCE_LIMITED_COVERAGE`); ninguna otra coincide (Roku, Pluto, EPGShare).
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
-- Nuevos de Lista 1 (2026-12-13): Studio Universal ×3 y TVMAX (PA1), Win Sports ×3 (CO1), Universal
-  Cinema (MX1 −120 min). Sin guía aún: Syfy, Claro Sports 2, Win Sports+.
 - Atrescine: mi.tv `ar/a3cine` (fuente `mitv`, pedido 2026-12-20) con respaldo GatoTV `a3cine`.
 - **TVN3**: Zapping `nowplaying` (~2–5 h); sin Claro Chile, EPGShare ni GatoTV. La grabación
   nocturna + OCR (`tvn3-parrilla.yml`) quedó solo a mano: la parrilla de madrugada era de NTV.

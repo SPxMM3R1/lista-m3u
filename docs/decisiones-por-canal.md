@@ -27,7 +27,7 @@
 
 ## Límites
 
-- **Respaldo EPG español (2026-10-20)**: EPGShare ES1 puede quedar sin futuro para señales españolas. `EPG_SOURCES["es2"]` apunta a `https://oscarbc96.github.io/epg-spain/guide.xml.gz` (Movistar/Orange, diario) y `EPGSHARE_BACKUP_CHANNELS` cubre `AlJazeera.qa`→`AlJazeera.qa`, `DAZNF1.es@TvVoo`→`DAZNF1.uk`, `Vavoo.es.EUROSPORT1@TvVoo`→`Eurosport1.fr` y `Eurosport2.es@TvVoo`→`Eurosport2.fr`. Es2 solo rellena después de ES1; no reemplaza la primaria ni justifica quitar el respaldo. Regresión `tests/test_epg_es_backups.py`; registro `contracts/epg-es-movistar-backup-20261020.json`.
+- **Respaldo EPG español (2026-10-20; `es2` retirado el 2026-12-28)**: EPGShare ES1 puede quedar sin futuro para señales españolas; `AlJazeera.qa` usa `de`/`Al.Jazeera.de`. `es2` (`oscarbc96.github.io/epg-spain`) murió el 2026-11-06 y se quitó de `EPG_SOURCES`, `EPGSHARE_BACKUP_CHANNELS` y `epg-l2-map.json`. Regresión `tests/test_epg_es_backups.py`.
 
 ## Cómo trabajar
 
@@ -192,7 +192,7 @@
   `Red.Bull.TV.cz` de respaldo (la API da 404 desde Actions). Red Bull TV Español: página es_CL.
 - Autentic History: WhaleTV+ por la API v2 firmada (~120 h), con Samsung TV Plus GB
   `GB3200005SO` de respaldo (parte `fast`, confirmada con fotograma). Al Jazeera English: ES1 con respaldo DE1.
-- Eurosport 1 (directa `IPTVOrg.Eurosport1.fr-Spain`): `es`/`Eurosport.1.es` más relleno `es2`.
+- Eurosport 1 (directa `IPTVOrg.Eurosport1.fr-Spain`): `es`/`Eurosport.1.es` y la oficial de Movistar Plus (`es2` retirado).
 - DAZN F1 y Eurosport 1/2 de España: también la parrilla directa de Movistar Plus.
 
 ### Señales y respaldos
