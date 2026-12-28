@@ -8,7 +8,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git; `datos-generados.yml` sube el snapshot.
-- **Lista 1**: 125 canales sin huecos (5 TvVoo, clave en `orders`). Grupos en orden:
+- **Lista 1**: 124 canales sin huecos (5 TvVoo, clave en `orders`). Grupos en orden:
   Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música, Adultos; español. Protegidos por
   `contracts/respaldos-protegidos.json` (889).
@@ -56,7 +56,6 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 ## Pendientes y decisiones abiertas
 
-- **Europa**: probando la variante directa MP2 en el emulador.
 - **Meganoticias**: código listo en ambos; falta publicar la APK (vigente 0.7.17).
 - **EPG según fuente**: La Red de madrugada puede figurar con «hueco» sin faltar guía.
 - **RWND**: `/senal/m3u/playlist.m3u8` (ver docs); falta confirmarla en la TV.

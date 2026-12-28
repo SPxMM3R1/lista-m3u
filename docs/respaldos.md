@@ -138,7 +138,8 @@
 - **HLS que no declara el audio (2026-12-28)**: si el master declara solo video en `CODECS` (caso
   Europa Europa con `iptv.bitred.cl`), la app muestra video sin audio aunque el TS traiga MP2 y el
   probe sí vea la pista; no es «sin audio confirmado». La app sí reproduce MP2 cuando el HLS lo
-  declara (ESPN 4) y AAC (CNN en Español), comprobado en `VibeTV`.
+  declara (ESPN 4) y AAC (CNN en Español), comprobado en `VibeTV`. La variante directa
+  `tracks-v1a1/mono.ts.m3u8` evita ese master y deja el MP2 con audio en la app.
 
 ## Estable primero (2026-12-24, «Los canales que está eligiendo la lista por calidades se están pegando»; tarjeta «Sí, estable primero»)
 

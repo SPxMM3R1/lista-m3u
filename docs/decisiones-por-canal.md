@@ -205,13 +205,14 @@
   La guía oficial, Zapping, Claro y el logo de Mega están amarrados a `0105`: no cambiar su tvg-id.
   Su HLS publica el audio AAC español en una representación aparte (`EXT-X-MEDIA`); el probe lo lee
   de la lista maestra y no debe marcarlo sin audio (2026-12-28).
-- **Europa Europa: vuelve el respaldo AAC (2026-12-28)**: la app había promovido
-  `IPTVOrg.EuropaEuropa.ar-SD` (181.78.106.127) en lugar de
-  `https://iptv.bitred.cl/EUROPAEUROPA_HD/index.m3u8`. A pedido se probó la señal antigua en `VibeTV`:
-  da video pero la app no activa audio, porque su master HLS declara solo `CODECS="avc1.640029"`; el
-  TS sí trae MP2 y el probe lo ve. CNN (AAC) y ESPN 4 (MP2) sí dejaron `AudioTrack` activo, así que
-  no es falta del decodificador. Se revirtió la prueba y quedó de nuevo el respaldo AAC como
-  principal; la URL antigua no está en `backups.papelera` (el `promote-backup` la descarta).
+- **Europa Europa: recuperada por la variante directa (2026-12-28)**: la app había promovido
+  `IPTVOrg.EuropaEuropa.ar-SD` (181.78.106.127) en lugar de la señal MP2 de
+  `iptv.bitred.cl/EUROPAEUROPA_HD`. El master `index.m3u8` declara solo `CODECS="avc1.640029"` y la
+  app no activa audio aunque el TS traiga MP2. En `VibeTV`, con la app local 0.7.17 instalada
+  limpia, la variante directa `tracks-v1a1/mono.ts.m3u8` decodificó MP2 por software, dejó
+  `AudioTrack` activo y reprodujo 75 s sin cortes ni errores; una prueba previa tuvo un 404 puntual
+  que se recuperó solo. Queda como principal en `stream-overrides.json`; el respaldo AAC vuelve a
+  `backups.json`. La URL master no se usa ni queda en `backups.papelera`.
 - National Geographic: principal `PublicDirect.5fa93eee31589e2105958c0e` (1080p 59,94); los otros
   tres (`f753ad9e`, `8a5d0371`, `956ee9e1`) son respaldos en `backups.json`.
 - ESPN y ESPN 2 tienen que ser la señal de Chile (pedido del usuario). ESPN `ESPN.co@Direct181`
