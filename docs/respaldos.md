@@ -100,7 +100,7 @@
   PC del usuario: ESPN 2 Chile = 200.7.99.59 a0jl (720p60) + 480i de 190.60.46.228 a05x,
   190.108.91.206 a0cm, 158.172.217.18 a02u y 45.170.130.224 a01p; las demás ESPN 2 son Colombia o Norte.
 - **Cine y series por feed** (2026-12-25, nombres FTA reales el 2026-12-28): TNT Am?rica Latina/Argentina,
-  Space Chile/Latinoam?rica, Warner Channel Atl?ntico Sur/Panregional, HBO Chile/Latinoam?rica,
+  Space, Warner Channel Atl?ntico Sur/Panregional, HBO Chile/Latinoam?rica,
   Universal Premiere/Universal Premiere +3, Discovery Channel Chile/Latinoam?rica, Love Nature en Espa?ol
   (gu?a Roku), USA Network +1 (la misma programaci?n 60 min despu?s) e History Atl?ntico Sur/Latinoam?rica.
   Warner Channel Atl?ntico Sur (158.172.217.18 a00q) sigue la gu?a de Chile; la se?al de Venezuela
