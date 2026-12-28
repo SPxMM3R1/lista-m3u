@@ -220,6 +220,12 @@
   que Rewind da a las listas M3U (la publica m3u.cl). Media playlist 1080p h264+AAC, sin cookies,
   token, cabeceras ni resolutor. `/stream/hls/playlist.m3u8` es la del reproductor web: desde
   2026-12-09 da 502 de Cloudflare a todo cliente que no sea navegador (curl, ffmpeg, la TV).
+- Red Bull TV World (`RedBullWorldEnglish.int`): usa el feed internacional en inglés
+  `https://freqsyndlin.redbull.com/1723/rbtv/hls/master/playlist.m3u8` (en `stream-overrides.json`).
+  El 2026-12-28 el antiguo `rbmn-live.../BoRB-AT` seguía devolviendo master 200, pero sus seis
+  variantes daban 404; el canal llevaba 61 chequeos fallidos desde el 2026-12-08 15:02 UTC. El
+  feed 1723 coincide con la API global de EPG; el 644 de EE. UU. tiene otra parrilla y el 957 es
+  el español. Se conservan nombre e identidad.
 - Lista 2: 16 filas que no abren y no se publican (14 «HBO», Telehit Latino, Band Sports).
 
 ### Adultos (Lista 2)

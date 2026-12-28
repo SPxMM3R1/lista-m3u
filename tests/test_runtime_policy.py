@@ -48,6 +48,14 @@ class RuntimePolicyTests(unittest.TestCase):
             "https://api-sitios.megamedia.cl/api/v1/mdstrm",
         )
 
+    def test_red_bull_world_uses_current_international_feed(self) -> None:
+        expected = "https://freqsyndlin.redbull.com/1723/rbtv/hls/master/playlist.m3u8"
+        self.assertEqual(update_m3u.RED_BULL_WORLD_URL, expected)
+        self.assertEqual(
+            update_m3u.stream_override_urls().get("RedBullWorldEnglish.int"),
+            expected,
+        )
+
     def test_expired_certificate_scope_is_only_known_tvvoo_hls(self) -> None:
         self.assertTrue(
             update_m3u.is_tvvoo_hls_candidate_url(

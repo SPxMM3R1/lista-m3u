@@ -1318,7 +1318,7 @@ RED_BULL_OFFICIAL_EPG_URL = "https://api.redbull.tv/v3/epg?complete=true"
 # different regional schedule; do not use the global v3 EPG as the primary
 # source for RedBullChileEspanol.cl.
 RED_BULL_SPANISH_EPG_PAGE = "https://www.redbull.tv/es_CL/epg"
-# TV World (RedBullWorldEnglish.int, señal BoRB-AT) usa la API global y, si falla, el relay
+# TV World (RedBullWorldEnglish.int, feed internacional) usa la API global y, si falla, el relay
 # (canal 10001). Del 2026-10-24 al 2026-11-07 usó la página en_CL, pero el 2026-11-07 esa
 # página anunciaba pádel mientras la señal daba escalada, igual que la API (fotogramas
 # 12:57 y 13:10 UTC). Además el import faltaba y el runner caía a Pluto, que también daba pádel.
@@ -1388,8 +1388,10 @@ RED_BULL_CHANNEL_LOCALES = {
     RED_BULL_WORLD_ID: "en",
     RED_BULL_CHILE_ID: "es",
 }
+# Feed internacional en inglés; el antiguo rbmn-live BoRB-AT conserva el
+# master pero sus seis variantes dan 404 (2026-12-28).
 RED_BULL_WORLD_URL = (
-    "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"
+    "https://freqsyndlin.redbull.com/1723/rbtv/hls/master/playlist.m3u8"
 )
 RED_BULL_CHILE_URL = (
     "https://freqsyndlin.redbull.com/957/rbtv/hls/master/playlist.m3u8"

@@ -37,7 +37,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   guía pública coincide aún (`epg_single_source_channels`; el detalle sale en la issue
   `epg-fuentes-caidas`).
 - Red Bull TV Español y World: fuente de 16–24 h, exigencia 12 h
-  (`EPG_SOURCE_LIMITED_COVERAGE`); ninguna otra coincide (Roku, Pluto, EPGShare).
+  (`EPG_SOURCE_LIMITED_COVERAGE`); World usa el feed internacional 1723 (el Akamai viejo
+  quedó sin variantes); ninguna otra coincide (Roku, Pluto, EPGShare).
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
 - Atrescine: mi.tv `ar/a3cine` (fuente `mitv`, pedido 2026-12-20) con respaldo GatoTV `a3cine`.
 - RT en Español: Claro Colombia `claro:colombia:1393998` (principal); la oficial de RT, de respaldo.
