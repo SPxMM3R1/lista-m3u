@@ -30,9 +30,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 ## Guía (EPG)
 
-- Lista 1: todos con programación; 29 canales tienen una sola fuente porque ninguna segunda
-  guía pública coincide aún (`epg_single_source_channels`; el detalle sale en la issue
-  `epg-fuentes-caidas`).
+- Lista 1: todos con programación; 29 canales tienen una sola fuente (`epg_single_source_channels`; detalle en la issue `epg-fuentes-caidas`).
 - Red Bull TV Español y World: guía de 16–24 h, exigencia 12 h; World usa el feed 1723.
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
 - Atrescine: mi.tv `ar/a3cine` (fuente `mitv`, pedido 2026-12-20) con respaldo GatoTV `a3cine`.
@@ -53,6 +51,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 ## Pendientes y decisiones abiertas
 
 - **5.1**: 4 canales lo tienen solo como pista secundaria.
+- **Bitred**: búsqueda profunda sin señales nuevas; 7 slugs abren y `mega` no (`docs/bitred-senales-publicas.md`).
 - **Meganoticias**: código listo en ambos; falta publicar la APK (vigente 0.7.17).
 - **EPG según fuente**: La Red de madrugada puede figurar con «hueco» sin faltar guía.
 - **RWND**: `/senal/m3u/playlist.m3u8` (ver docs); falta confirmarla en la TV.
@@ -80,7 +79,6 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 - Windows; repos en `D:\Users\SP4MM3R\Documents\Proyectos IA\` (`Lista M3U`, `VibeM3U`); Git Bash,
   PowerShell y `gh` autenticado.
-- Disco D: se ha llenado más de una vez: si un commit falla por espacio, avisar al usuario y no
-  borrar nada suyo. Manda `origin/main`, no una copia vieja en otro disco.
+- Disco D: se ha llenado; si falla un commit por espacio, avisar y no borrar nada del usuario. Manda `origin/main`, no una copia vieja.
 - Mockups: HTML renderizado con Edge headless (`Start-Process msedge.exe --headless=new
   --screenshot=... -Wait`, con `--user-data-dir` nuevo por captura).
