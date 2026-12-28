@@ -56,7 +56,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 ## Pendientes y decisiones abiertas
 
-- **Europa**: la MP2 antigua no da audio en la app; queda AAC.
+- **Europa**: probando la variante directa MP2 en el emulador.
 - **Meganoticias**: código listo en ambos; falta publicar la APK (vigente 0.7.17).
 - **EPG según fuente**: La Red de madrugada puede figurar con «hueco» sin faltar guía.
 - **RWND**: `/senal/m3u/playlist.m3u8` (ver docs); falta confirmarla en la TV.
