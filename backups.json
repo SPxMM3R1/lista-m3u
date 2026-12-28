@@ -20240,7 +20240,7 @@
       "list": "Lista 2",
       "number": 64,
       "group": "Películas",
-      "source_name": "CINECANAL-IXP [IP 138.59.177.78]",
+      "source_name": "CINE CANAL NUEVO [IP 181.78.8.199]",
       "guide": {
         "source": "claro-guia",
         "source_id": "claro:colombia:773940"
@@ -20383,43 +20383,42 @@
         {
           "tvg_id": "Nuevo.dd6a0665d9bc3c39",
           "display_name": "Cinecanal",
-          "source_name": "CINE CANAL NUEVO [IP 181.78.8.199]",
+          "source_name": "CINECANAL-IXP [IP 138.59.177.78]",
           "from_list": "Lista 2",
           "from_number": 33,
           "group": "Películas",
           "logo": "logos/cinecanal-c-solo.png",
-          "url": "http://181.78.8.199:8000/play/a0kb/index.m3u8",
+          "url": "http://138.59.177.78:9999/play/a06y/index.m3u8",
           "guide": {
             "source": "claro-guia",
             "source_id": "claro:colombia:773940"
           },
           "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 4632,
+            "height": 720,
+            "width": 1280,
+            "fps": 26.93,
+            "kbps": 3529,
             "ok": true,
             "interlaced": false,
             "audio": "aac",
             "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 1863,
+            "abre_ms": 1124,
             "audio_channels": 2,
             "visual": {
-              "bpp": 0.07453,
-              "block": 2.498,
-              "blur": 7,
-              "motion_blur": 1.2,
-              "score": 76.1
+              "bpp": 0.14219,
+              "block": 1.132,
+              "blur": 6.015,
+              "motion_blur": 20.6,
+              "score": 92.9
             },
             "calidad": {
               "dias": [
-                83.7,
-                82.3
+                90.8,
+                90.5,
+                88.7,
+                88.5
               ],
-              "puntaje": 83,
+              "puntaje": 89.6,
               "hasta": "2026-12-28"
             },
             "estabilidad": {
@@ -20427,11 +20426,27 @@
               "dias": [
                 100,
                 100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
                 0,
+                0,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
                 100,
                 100
               ],
-              "puntaje": 80,
+              "puntaje": 90,
               "cortes": 0,
               "errores": 0
             }
@@ -21714,31 +21729,32 @@
         }
       ],
       "principal_quality": {
-        "height": 720,
-        "width": 1280,
-        "fps": 26.93,
-        "kbps": 3529,
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 4632,
         "ok": true,
         "interlaced": false,
         "audio": "aac",
         "ac3": false,
-        "abre_ms": 1124,
+        "audio_langs": [
+          "spa"
+        ],
+        "abre_ms": 1863,
         "audio_channels": 2,
         "visual": {
-          "bpp": 0.14219,
-          "block": 1.132,
-          "blur": 6.015,
-          "motion_blur": 20.6,
-          "score": 92.9
+          "bpp": 0.07453,
+          "block": 2.498,
+          "blur": 7,
+          "motion_blur": 1.2,
+          "score": 76.1
         },
         "calidad": {
           "dias": [
-            90.8,
-            90.5,
-            88.7,
-            88.5
+            83.7,
+            82.3
           ],
-          "puntaje": 89.6,
+          "puntaje": 83,
           "hasta": "2026-12-28"
         },
         "estabilidad": {
@@ -21746,27 +21762,11 @@
           "dias": [
             100,
             100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
             0,
-            0,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
             100,
             100
           ],
-          "puntaje": 90,
+          "puntaje": 80,
           "cortes": 0,
           "errores": 0
         }
@@ -21862,11 +21862,9 @@
           "papelera_motivo": "sin señal 7 días"
         }
       ],
-      "candidata": {
-        "url": "http://181.78.8.199:8000/play/a094/index.m3u8",
-        "tvg_id": "Nuevo.25ebf326b8efdd65",
-        "mediciones": 1,
-        "ultima": "2026-12-28 09:53 UTC"
+      "principal_manual": {
+        "url": "http://181.78.8.199:8000/play/a0kb/index.m3u8",
+        "desde": "2026-12-28"
       }
     },
     "PublicDirect.389f219f3c7fdbbda989bda5": {
@@ -36627,7 +36625,7 @@
                 53.7,
                 56.3
               ],
-              "puntaje": 58.0,
+              "puntaje": 58,
               "hasta": "2026-12-28"
             },
             "estabilidad": {
@@ -36702,7 +36700,7 @@
                 63.2,
                 54.6
               ],
-              "puntaje": 61.0,
+              "puntaje": 61,
               "hasta": "2026-12-28"
             },
             "estabilidad": {
@@ -36752,7 +36750,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -36971,7 +36969,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -37027,7 +37025,7 @@
           "quality": {
             "height": 0,
             "width": 0,
-            "fps": 0.0,
+            "fps": 0,
             "kbps": 0,
             "ok": false,
             "interlaced": false,
@@ -37091,7 +37089,7 @@
             84.8,
             81.8,
             85.7,
-            84.0
+            84
           ],
           "puntaje": 84.1,
           "hasta": "2026-12-28"
