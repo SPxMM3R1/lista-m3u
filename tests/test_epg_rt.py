@@ -49,5 +49,17 @@ class RtSpanishEpgTest(unittest.TestCase):
         self.assertIn("demasiado corta", error)
 
 
+class RtSpanishGuideSourceTest(unittest.TestCase):
+    def test_claro_colombia_is_primary_and_official_stays_as_backup(self) -> None:
+        update_m3u.apply_epg_overrides()
+        channel_id = update_m3u.RT_SPANISH_CHANNEL_ID
+        self.assertEqual(("colombia", "1393998"), update_m3u.CLARO_GUIDE_CHANNELS[channel_id])
+        chain = update_m3u.epg_source_chain(channel_id)
+        self.assertEqual(("claro-guia", "claro:colombia:1393998"), chain[0])
+        self.assertIn(
+            (update_m3u.RT_SPANISH_OFFICIAL_EPG_SOURCE, channel_id), chain)
+        self.assertIn("claro-guia", update_m3u.epg_channel_parts(channel_id))
+
+
 if __name__ == "__main__":
     unittest.main()
