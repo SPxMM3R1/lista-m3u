@@ -12,16 +12,12 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música, Adultos; español. Protegidos por
   `contracts/respaldos-protegidos.json` (889).
-- **Lista 2**: 4 canales: tres Stingray (Movie Music, Pluto TV Shows y ZenLIFE) y Claro Sports 1
-  HD (bloque de nuevas). Los tres Stingray tienen guía corta (bajo 18 h). Los clones internos
-  anteriores quedan en `backups.json`. Las 4 se miden.
+- **Lista 2**: 4 canales: tres Stingray (Movie Music, Pluto TV Shows y ZenLIFE; guía <18 h) y
+  Claro Sports 1 HD (bloque de nuevas). Clones internos en `backups.json`; las 4 se miden.
 - Bajo 720p a papelera (contrato 20261226).
 - **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).
 - Respaldos que no son canales: CHV HD (91.206 y 83.69) y Adult Swim IXP.
-- **Mejor versión**: estable (≥90) primero, luego 50/50 (estabilidad sin medir: 65), AC3, 5.1 (+5), motion blur (−15 visual), apertura, 1080i, fps, audio
-  español (sin pista confirmada: 0; MP2 cuenta como audio); 3 mediciones/día; servidores alternados; TV cifrada (`tv`, cortes por hora si la app
-  manda `visto`); cortes simultáneos de GitHub no cuentan; 90 s a las 3 que compiten. Gana (+10) 2 fechas, salvo a
-  mano. Papelera: 7 días sin abrir (si abrió en GitHub) o ESPN no 720p60 (`docs/respaldos.md`); «quitado en la app» (pedido `trash-backup`) y «feed no Chile» no vuelven solos.
+- **Mejor versión**: estable (≥90) primero, luego 50/50 (sin medir: 65), AC3, 5.1 (+5), motion blur (−15 visual), apertura, progresivo antes que entrelazado, fps, audio español (sin pista: 0; MP2 cuenta); 3 mediciones/día; servidores alternados; TV cifrada (`tv`, cortes/hora si la app manda `visto`); cortes simultáneos de GitHub no cuentan; 90 s a las 3 que compiten. Gana (+10) 2 fechas, salvo a mano. Papelera: 7 días sin abrir (si abrió en GitHub) o ESPN no 720p60; «quitado en la app» y «feed no Chile» no vuelven solos.
 - **Por feed** (REGLAS, `docs/respaldos.md`): ESPN, ESPN 2–5, AXN, Sony, HBO, TNT, Space, Warner,
   History, USA, Discovery, Universal TV y Premiere.
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits sigue en Lista 1.
@@ -30,8 +26,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   retirada); Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL`. El runner
   ya no consulta la señal Highfly: la app la consulta al abrir el canal (Premium se pega en cada TV). Nauta y M6Foot no existen.
 - Nombres de feed: 34 confirmados; ESPN 2/4/5 Norte y Love Nature sin ficha en LyngSat.
-- La app lee `data/app-layout.json` (activas y ocultas); el layout completo tiene ~16.000
-  filas casi todas borradas, `order` 1..N sin repetir.
+- La app lee `data/app-layout.json`; el layout completo (~16.000 filas, casi todas borradas) tiene `order` 1..N sin repetir.
 
 ## Guía (EPG)
 
@@ -41,6 +36,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Red Bull TV Español y World: guía de 16–24 h, exigencia 12 h; World usa el feed 1723.
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
 - Atrescine: mi.tv `ar/a3cine` (fuente `mitv`, pedido 2026-12-20) con respaldo GatoTV `a3cine`.
+- DHE: Claro Colombia `claro:colombia:778928`, EPGShare de respaldo; este daba «2030» en vez de «7500».
 - RT en Español: Claro Colombia `claro:colombia:1393998` (principal); la oficial de RT, de respaldo.
 - **TVN3**: Zapping `nowplaying` (~2–5 h); sin Claro Chile, EPGShare ni GatoTV. La grabación
   nocturna + OCR (`tvn3-parrilla.yml`) quedó solo a mano: la parrilla de madrugada era de NTV.

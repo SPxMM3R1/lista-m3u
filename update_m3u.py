@@ -1374,6 +1374,9 @@ EPG_EXTRA_BACKUP_CHANNELS: dict[str, list[tuple[str, str]]] = {
     "ArirangTV.kr": [("kr1", "Arirang.World.kr")],  # 45/45
     "BBCNews.uk": [("gr1", "BBC.News.gr")],  # 44/45 inicios, 42/45 títulos
     "PublicDirect.fd80dec5e49afad511890000": [("cl", "Canal.Cinecanal.(Chile).cl")],  # 12/12
+    # DHE (2026-12-28): la principal es Claro Colombia 778928 (epg-overrides.json; marca
+    # «7500» 18:15–19:50). EPGShare CO1 (respaldo del override) y CL comparten parrilla y
+    # publicaban «2030» en ese bloque; CL sigue como segunda copia de EPGShare.
     "PublicDirect.4d0e0db3fdae2beb2450408b": [("cl", "Canal.DHE.cl")],  # 13/13
     "IPTVOrg.LoveNature.ca-4K": [("roku", "479fe0d11f3f5132a3f36b617547da3b")],  # 33/33
     "XITENuevoLatino.us": [("plex-mjh", "647f8d22a2fc3fadb4721685-6889479e67ddc0ef2cdbf501")],
