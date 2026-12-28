@@ -203,6 +203,8 @@
 
 - Mega `0105`: la señal VTR/Claro de siempre; `PublicDirect.f4e53f…` (45.173.231.22) es respaldo.
   La guía oficial, Zapping, Claro y el logo de Mega están amarrados a `0105`: no cambiar su tvg-id.
+  Su HLS publica el audio AAC español en una representación aparte (`EXT-X-MEDIA`); el probe lo lee
+  de la lista maestra y no debe marcarlo sin audio (2026-12-28).
 - National Geographic: principal `PublicDirect.5fa93eee31589e2105958c0e` (1080p 59,94); los otros
   tres (`f753ad9e`, `8a5d0371`, `956ee9e1`) son respaldos en `backups.json`.
 - ESPN y ESPN 2 tienen que ser la señal de Chile (pedido del usuario). ESPN `ESPN.co@Direct181`

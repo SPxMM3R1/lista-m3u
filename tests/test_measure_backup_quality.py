@@ -1,6 +1,7 @@
 """scripts/measure_backup_quality.py (2026-10-31): medición de respaldos para el selector de la app."""
 
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -107,6 +108,25 @@ class MeasureBackupQualityTest(unittest.TestCase):
         # La medición buena de hoy estrena el historial de calidad promediada.
         self.assertEqual({"dias": [59.0], "puntaje": 59.0, "hasta": "2026-12-09"}, quality.pop("calidad"))
         self.assertEqual(good, quality)
+
+    def test_every_direct_list_two_channel_is_measured(self):
+        # 2026-12-28: las 4 activas de Lista 2 (incluidas las 3 Stingray sin copias) tienen entrada
+        # y entran al medidor; el workflow lee las principales directas de ambas listas.
+        layout = json.loads((ROOT / "data" / "channel-editor-layout.json").read_text(encoding="utf-8"))
+        backups = json.loads((ROOT / "backups.json").read_text(encoding="utf-8"))
+        streams = json.loads((ROOT / "stream-overrides.json").read_text(encoding="utf-8"))
+        urls = measure.published_principal_urls(streams=streams)
+        list_two = {row.get("tvgId") for row in layout["channels"]
+                    if row.get("state") == "active" and row.get("sourceList") == "2.m3u"}
+        block = ROOT / "data" / "lista2-nuevas.m3u"
+        if block.is_file():
+            for line in block.read_text(encoding="utf-8-sig").splitlines():
+                if line.startswith("#EXTINF") and 'tvg-id="' in line:
+                    list_two.add(line.split('tvg-id="', 1)[1].split('"', 1)[0])
+        direct = {key for key in list_two if key in urls}
+        self.assertTrue(direct)
+        measured = {key for key, _, _ in measure.targets(backups, urls)}
+        self.assertEqual(set(), direct - measured)
 
     def test_trash_copies_are_measured_once_a_day(self):
         doc = {"channels": {"b": {"display_name": "AXN", "backups": [{"tvg_id": "c", "url": "http://x/c"}],

@@ -67,8 +67,16 @@ class RankKeyTest(unittest.TestCase):
         self.assertEqual(78.5, ranking.score(q(720, kbps=2000, stable=95)))    # (95 + (80·0,4 + 50·0,6)) / 2
         self.assertGreater(ranking.score(q(1080, kbps=6000, stable=80)), ranking.score(q(360, kbps=600, stable=100)))
         ordered = [q(1080, kbps=6000, stable=100), q(720, kbps=4000, stable=95), q(1080, kbps=9000, stable=70),
-                   q(1080, kbps=9000, audio="", stable=100), q(480, kbps=800, stable=60), q(ok=False)]
+                   q(480, kbps=800, stable=60), q(1080, kbps=9000, audio="", stable=100), q(ok=False)]
         self.assertEqual(ordered, sorted(ordered, key=ranking.rank_key, reverse=True))
+
+    def test_confirmed_no_audio_scores_zero_total(self):
+        # 2026-12-28: «si algo no tiene audio (confirmado) obtenga 0 puntos totales».
+        silent = q(1080, kbps=9000, stable=100, audio="")
+        self.assertEqual(0.0, ranking.score(silent))
+        self.assertEqual(0.0, ranking.score(silent, "http://177.234.218.66:8084/x.m3u8",
+                                             frozenset({"177.234.218.66"}), True))
+        self.assertEqual(40, ranking.stability_points(silent))
 
 
     def test_high_bitrate_720_beats_low_bitrate_1080(self):
@@ -165,6 +173,14 @@ class OrderChannelTest(unittest.TestCase):
         entry = self.entry(q(1080, kbps=6000, stable=92), copy("a", q(1080, kbps=6000, stable=100)))
         ranking.order_channel(entry, "http://x/p.m3u8", "d1")
         self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
+
+    def test_confirmed_silent_copy_cannot_replace_audio_principal(self):
+        # Antes del 2026-12-28 esta copia habría ganado por 13 puntos; sin audio confirmado vale 0.
+        entry = self.entry(q(720, kbps=800, stable=70),
+                           copy("silent", q(1080, kbps=6000, stable=100, audio="")))
+        for day in ("d1", "d2", "d3"):
+            self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", day))
+        self.assertNotIn("candidata", entry)
 
     def test_stable_first(self):
         # 2026-12-24 («se están pegando»; tarjeta «Sí, estable primero»): una copia que se corta no

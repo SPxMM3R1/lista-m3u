@@ -3,6 +3,9 @@
 Se corría en GitHub Actions por fragmentos; hoy se lanza a mano con ``--playlist`` (sirve con cualquier M3U).
 Por canal: resolución, FPS y bitrate de video+audio medido con los paquetes de los primeros
 SECONDS segundos (bytes / duración). Canales con x-resolver se omiten (dependen del resolutor).
+
+Si la variante de video no trae audio (HLS lo publica como `EXT-X-MEDIA` aparte, p. ej. Mega),
+las pistas se leen de la lista maestra antes de concluir que no hay audio (2026-12-28).
 """
 from __future__ import annotations
 
@@ -76,16 +79,43 @@ def best_variant(url: str) -> tuple[str, int]:
     return (best[1], count) if best and count > 1 else (url, count)
 
 
+def read_streams(url: str, deadline: float, audio_only: bool = False) -> dict:
+    """`ffprobe -show_streams` de una URL; con audio_only pide solo las pistas de audio."""
+    command = ["ffprobe", "-v", "error", "-print_format", "json", "-show_streams",
+               "-analyzeduration", "4000000", "-probesize", "2000000"]
+    if audio_only:
+        command += ["-select_streams", "a"]
+    command.append(url)
+    return json.loads(run(command, deadline) or "{}")
+
+
+def complete_separate_audio(info: dict, master_url: str, variant_url: str, deadline: float) -> bool:
+    """HLS con audio aparte: completa `info["streams"]` desde la lista maestra si la variante
+    elegida (solo video) no trae pistas de audio (2026-12-28, Mega)."""
+    streams = info.setdefault("streams", [])
+    if master_url == variant_url or any(s.get("codec_type") == "audio" for s in streams):
+        return False
+    try:
+        extra = read_streams(master_url, deadline, audio_only=True).get("streams", [])
+    except (subprocess.TimeoutExpired, OSError, json.JSONDecodeError):
+        return False
+    audio = [stream for stream in extra if stream.get("codec_type") == "audio"]
+    if not audio:
+        return False
+    streams.extend(audio)
+    return True
+
+
 def probe(item):
     tvg_id, name, url = item
     result = {"tvg_id": tvg_id, "name": name, "url": url, "ok": False}
     started = time.monotonic()
     deadline = started + SIGNAL_BUDGET
     try:
+        master_url = url
         url, result["variantes"] = best_variant(url)
         result["variant_url"] = url
-        info = json.loads(run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams",
-                               "-analyzeduration", "4000000", "-probesize", "2000000", url], deadline) or "{}")
+        info = read_streams(url, deadline)
         video = next((s for s in info.get("streams", []) if s.get("codec_type") == "video"), None)
         audio = next((s for s in info.get("streams", []) if s.get("codec_type") == "audio"), None)
         # 2026-12-13: lo que tardó en abrir (lista maestra + primera lectura) para el ranking.
@@ -94,6 +124,8 @@ def probe(item):
             # No abrió: no se gastan dos lecturas más en una señal muerta.
             result["error"] = "no abre"
             return result
+        if complete_separate_audio(info, master_url, url, deadline):
+            audio = next((s for s in info.get("streams", []) if s.get("codec_type") == "audio"), None)
         if video:
             result.update(width=video.get("width"), height=video.get("height"),
                           fps=video.get("avg_frame_rate"), video_codec=video.get("codec_name"))

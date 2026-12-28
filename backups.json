@@ -3,8 +3,8 @@
   "updated": "2026-12-28",
   "description": "Copias (casi todas de Lista 2) que respaldan a un canal de Lista 1: misma señal, confirmada con captura. Esas copias ya no se publican en Lista 2; la app las prueba en orden si la señal principal falla.",
   "fields": {
-    "channels.<clave>": "tvg-id del canal principal en Lista 1 (la identidad estable; el número puede cambiar).",
-    "display_name / list / number / group": "Cómo se ve el canal principal hoy (number = número en Lista 1 a la fecha de updated).",
+    "channels.<clave>": "tvg-id del canal principal en Lista 1 o Lista 2 (la identidad estable; el número puede cambiar).",
+    "display_name / list / number / group": "Cómo se ve el canal principal hoy (number = número en su lista a la fecha de updated; list = Lista 1 o Lista 2).",
     "source_name": "Nombre original en la fuente, con su IP.",
     "guide": "Guía EPG del canal (fuente e id); vacía si no tiene.",
     "verified": "Cómo y cuándo se confirmó que las copias son la misma señal.",
@@ -12,9 +12,9 @@
     "backups[].tvg_id / display_name / source_name": "Identidad, nombre visible y nombre original de la copia.",
     "backups[].from_list / from_number": "Lista y número que tenía la copia antes de pasar a respaldo.",
     "backups[].group / logo / url / guide": "Grupo, logo, dirección de reproducción y guía de la copia.",
-    "principal_quality / backups[].quality": "Medición de la señal (variante HLS mayor): height, width, fps, kbps, ok (abrió y se midió), audio (códec de la primera pista), ac3 (alguna pista AC3/E-AC3; solo la muestra la app), estabilidad (dias: puntaje de 30 s en vivo de los últimos 7 días; puntaje: su promedio; cortes y errores de hoy); calidad (dias: puntaje de calidad de las últimas mediciones buenas, una por fecha; puntaje: su promedio); si no abrió, fails (fallas seguidas), sin_senal_desde (fecha) y last_ok (última medición buena). La app VibeM3U dibuja con esto las barras del selector de respaldos.",
+    "principal_quality / backups[].quality": "Medición de la señal (variante HLS mayor): height, width, fps, kbps, ok (abrió y se midió), audio (códec de la primera pista; vacío = sin pista tras revisar la variante y la maestra), ac3 (alguna pista AC3/E-AC3; solo la muestra la app), estabilidad (dias: puntaje de 30 s en vivo de los últimos 7 días; puntaje: su promedio; cortes y errores de hoy); calidad (dias: puntaje de calidad de las últimas mediciones buenas, una por fecha; puntaje: su promedio); si no abrió, fails (fallas seguidas), sin_senal_desde (fecha) y last_ok (última medición buena). La app VibeM3U dibuja con esto las barras del selector de respaldos.",
     "quality_measured": "Fecha y hora UTC de la última medición (scripts/measure_backup_quality.py).",
-    "backups[] (orden)": "La medición diaria ordena las copias (scripts/backup_ranking.py) por puntaje = (estabilidad + calidad) / 2; calidad = 25% alto + 25% Mbps + 50% visual (bpp/bloqueo/desenfoque) cuando hay probe visual; si no, 40% alto + 60% Mbps; con historial manda el promedio de calidad de las últimas 4 mediciones buenas. Sin audio = estabilidad máx. 40; si no abre, al final; +5 con AC3 y +10 en un servidor donde casi todo trae AC3. ESPN: solo ≤1280×720 progresivo ≥59 fps.",
+    "backups[] (orden)": "La medición diaria ordena las copias (scripts/backup_ranking.py) por puntaje = (estabilidad + calidad) / 2; calidad = 25% alto + 25% Mbps + 50% visual (bpp/bloqueo/desenfoque) cuando hay probe visual; si no, 40% alto + 60% Mbps; con historial manda el promedio de calidad de las últimas 4 mediciones buenas. Sin audio confirmado = 0 puntos totales (estabilidad máx. 40); si no abre, al final; +5 con AC3 y +10 en un servidor donde casi todo trae AC3. ESPN: solo ≤1280×720 progresivo ≥59 fps.",
     "candidata": "Copia que le ganó a la principal en la última medición; a la segunda seguida pasa a ser la principal (URL en stream-overrides.json). orden_fijo: true lo impide.",
     "papelera": "Copias que no abrieron 7 días seguidos o ESPN fuera de regla (papelera_desde = fecha, papelera_motivo). La app no las prueba; la medición diaria sí, y vuelven a backups[] el día que abren (y, en un ESPN, cumplen la regla)."
   },
@@ -612,7 +612,7 @@
         "kbps": 4046,
         "ok": true,
         "interlaced": false,
-        "audio": "",
+        "audio": "aac",
         "ac3": false,
         "abre_ms": 6391,
         "visual": {
@@ -660,7 +660,11 @@
           "puntaje": 100,
           "cortes": 0,
           "errores": 0
-        }
+        },
+        "audio_channels": 2,
+        "audio_langs": [
+          "es"
+        ]
       }
     },
     "0106": {
@@ -58921,7 +58925,7 @@
             "kbps": 1913,
             "ok": true,
             "interlaced": false,
-            "audio": "",
+            "audio": "aac",
             "ac3": false,
             "abre_ms": 988,
             "visual": {
@@ -58969,7 +58973,8 @@
               "puntaje": 68,
               "cortes": 0,
               "errores": 0
-            }
+            },
+            "audio_channels": 2
           }
         }
       ]
@@ -59006,7 +59011,7 @@
             "kbps": 2343,
             "ok": true,
             "interlaced": false,
-            "audio": "",
+            "audio": "aac",
             "ac3": false,
             "abre_ms": 586,
             "visual": {
@@ -59054,7 +59059,11 @@
               "puntaje": 69,
               "cortes": 2,
               "errores": 0
-            }
+            },
+            "audio_channels": 2,
+            "audio_langs": [
+              "en"
+            ]
           }
         }
       ]
@@ -62182,6 +62191,32 @@
         }
       ]
     },
+    "IPTVOrg.MovieMusicbyStingray.ca-HD": {
+      "display_name": "Movie Music by Stingray",
+      "list": "Lista 2",
+      "number": 126,
+      "group": "Música",
+      "source_name": "Movie Music by Stingray (1080p)",
+      "guide": {
+        "source": "samsung",
+        "source_id": "CA4700002IH"
+      },
+      "verified": "2026-12-28: principal de Lista 2; sin copias en backups.json. Se agrega al medidor de calidad del selector.",
+      "backups": []
+    },
+    "IPTVOrg.PlutoTVShowsporStingray.us-BR": {
+      "display_name": "Pluto TV Shows por Stingray",
+      "list": "Lista 2",
+      "number": 127,
+      "group": "Música",
+      "source_name": "Pluto TV Shows por Stingray (720p)",
+      "guide": {
+        "source": "pluto",
+        "source_id": "604b91e0692f770007d9f33f"
+      },
+      "verified": "2026-12-28: principal de Lista 2; sin copias en backups.json. Se agrega al medidor de calidad del selector.",
+      "backups": []
+    },
     "PublicDirect.49854aa2ac00919d765f58d5": {
       "display_name": "Universal Comedy",
       "list": "Lista 2",
@@ -62756,6 +62791,19 @@
           }
         }
       ]
+    },
+    "IPTVOrg.ZenLIFEbyStingray.ca-HD": {
+      "display_name": "ZenLIFE by Stingray",
+      "list": "Lista 2",
+      "number": 128,
+      "group": "Relajación",
+      "source_name": "ZenLIFE by Stingray (1080p)",
+      "guide": {
+        "source": "samsung",
+        "source_id": "CA600002VE"
+      },
+      "verified": "2026-12-28: principal de Lista 2; sin copias en backups.json. Se agrega al medidor de calidad del selector.",
+      "backups": []
     },
     "PublicDirect.d48635571a0af3b28d47db03": {
       "display_name": "Universal Crime",

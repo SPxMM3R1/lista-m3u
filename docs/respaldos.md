@@ -26,6 +26,7 @@
 - **Respaldo TvVoo (`backupTvVoo`)**: válido en filas M3U y en filas Highfly (2026-10-17), nunca en filas TvVoo. Formato `paisclave|vavoo_…%7Cgroup%3Axx`; para Sky UK solo `unitedkingdom`/`group:uk` con nombre exacto. Un cambio hecho desde el chat se sella con `approval.source = "chat"` (ver `tests/catalog_approval.py`).
 - **Formato de `backups.json` (2026-10-24)**: clave = tvg-id del principal en Lista 1 o Lista 2; `fields` explica cada campo. Cada copia lleva `tvg_id`, `display_name`, `url`, `group` (los que lee la app), `source_name`, `from_list` y `from_number` (de dónde venía). `number` es informativo: lo pone al día el workflow «Actualizar números de respaldos» (`backup-numbers.yml`, `scripts/refresh_backup_numbers.py`), que corre al final, cuando terminan los workflows del catálogo; el emparejamiento es siempre por tvg-id. `tests/test_backups_json.py` exige que el principal tenga fila en el layout activa (o histórica si se recupera) y que las copias estén fuera de las listas.
 - **Clones internos de Lista 2 (2026-12-28)**: un principal de Lista 2 puede tener sus clones en `backups.json` (la app los lee por tvg-id). Si el principal vive en el bloque de señales nuevas (`data/lista2-nuevas.m3u`, id `Nuevo.…`) necesita una fila activa en el layout (`sourceList: 2.m3u`, solo posición y backupm3u; el editor no la pone en `orders`), porque la app sólo adjunta `backups.json` a filas configuradas. Cada copia sale de `data/lista2-nuevas.m3u`, `2.m3u`, `m3u-externa.m3u` y `epg-l2-map.json`, queda `deleted` en el layout y en `backups.json` con `guide` y evidencia. La medición diaria (`scripts/measure_backup_quality.py`) lee las principales directas de `m3u.m3u` y `m3u-externa.m3u`; el ranking también puede cambiarles la principal con `stream-overrides.json`, que se aplica a `data/lista2-nuevas.m3u`. Los pedidos de la app para esas filas usan `m3u:<id>` y leen la URL fija de ambas listas (`scripts/apply_app_requests.mjs`). Pruebas: `tests/test_backups_json.py`, `tests/test_measure_backup_quality.py`, `tests/test_targeted_update.py`, `tests/app-requests.test.mjs`.
+- **Lista 2 en el medidor de calidad (2026-12-28)**: todo canal activo y directo de Lista 2 tiene entrada en `backups.json` aunque no tenga copias (las tres Stingray), para que la medición diaria mida su principal; `tests/test_measure_backup_quality.py` lo exige.
 - **Respaldos de Lista 2 en `backups.json` (2026-10-24)**: `backups.json` (raíz) guarda por canal de Lista 1 sus copias de Lista 2 con la misma familia y la misma guía exacta (`source_id` igual), confirmadas con captura de ambos lados. Esas copias pasan a papelera (`state=deleted`) y salen de `2.m3u`; la app las prueba en orden si la principal falla. Una copia nueva solo entra con captura y guía exacta; si la guía difiere, no es clon.
 - **Respaldos por detector de clones (2026-10-28)**: una copia de Lista 2 pasa a respaldo de un canal de Lista 1 solo si abre al primer intento, graba 60 s seguidos, tiene la misma resolución y fps (comparar `r_frame_rate` y además contar cuadros reales: `avg_frame_rate` de HLS da valores falsos como 23,08 o 56) y su audio correlaciona ≥ 0,6 con la de Lista 1 grabada en paralelo. No lanzar varias familias contra el mismo servidor a la vez: 181.78.12.119 dejó de aceptar conexiones. Si la referencia de Lista 1 no graba 60 s, la familia queda sin comparar.
 - **Revisión semanal de papelera (2026-12-27)**: `revisar-papelera.yml` (domingos) corre `scripts/revisar_papelera.py`: cruza por nombre normalizado todas las papeleras (`backups.json`→`papelera`, `data/lista2-nuevas-papelera.m3u`, filas `deleted` del layout con URL del catálogo y `data/lista2-tvvoo-papelera.json`) contra canales activos y dueños de respaldos; descarta URLs activas o de respaldo vigente y prueba con ffprobe 1,5 s (máx. 2 conexiones por servidor). Los que abren van a una issue con etiqueta `papelera-clones` y al artefacto `revision-papelera`; no restaura solos: confirmar clon por audio/fotograma antes.
@@ -45,8 +46,9 @@
   el 5 % de cortes; 2026-12-27); es una estimación sin referencia, no VMAF
   absoluto. La calidad que ordena es el promedio de las últimas 4 mediciones buenas (una por
   fecha; auditoría 2026-12-11), porque una ventana de 8 s y un probe de 5 s saltan mucho
-  entre días. Así un 720p de 3.807 kbps puede superar a un 1080p de 2.487 kbps. Estabilidad sin medir = 65; sin
-  audio = máx. 40; una que no abre dos veces seguidas va al final. AC3 suma +5 (ver abajo) y
+  entre días. Así un 720p de 3.807 kbps puede superar a un 1080p de 2.487 kbps. Estabilidad sin medir = 65; una
+  versión con audio confirmado ausente (medición buena con `audio` vacío) puntúa 0 total y su estabilidad
+  queda en máx. 40; una que no abre dos veces seguidas va al final. AC3 suma +5 (ver abajo) y
   audio 5.1 o más (`audio_channels` ≥ 6) suma +5 aparte (2026-12-27); en la
   mañana del 2026-12-08 no contaba («el parámetro ac3 sácalo»); `ac3` también da la etiqueta de la app.
 - Estabilidad (`tools/probe_stability.py`): cada versión que abre se lee 30 s en vivo con ffmpeg
@@ -125,6 +127,14 @@
 - **1080i** vale 88 puntos de alto (1080p 100, 720p 80). En Deportes y ESPN, ≥ 50 fps suman 10 puntos de alto y
   < 30 fps restan 10.
 - **Audio** (`audio_langs`): si las pistas traen idioma y ninguna es español, −15 puntos.
+- **Sin audio confirmado (2026-12-28)**: una medición buena con `audio` vacío vale 0 puntos totales,
+  aunque tenga AC3, 5.1, 60 fps o estabilidad alta. Las mediciones anteriores sin el campo `audio` no
+  se castigan. Como su estabilidad también queda en máx. 40, no cuenta como estable para «estable
+  primero». `audio` vacío es ausencia de pista; una pista presente pero muda o con un códec que la TV
+  no reproduce (p. ej. MP2) no cuenta como «sin audio».
+- **Audio en representación aparte (2026-12-28)**: si la variante de video no trae pista de audio
+  (HLS con `EXT-X-MEDIA`, p. ej. Mega), `tools/probe_bitrate.py` lee las pistas de la lista maestra
+  antes de dejar `audio` vacío. Sin esa comprobación, un AAC separado se guardaba como «sin audio».
 
 ## Estable primero (2026-12-24, «Los canales que está eligiendo la lista por calidades se están pegando»; tarjeta «Sí, estable primero»)
 

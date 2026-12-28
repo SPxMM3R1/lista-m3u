@@ -14,13 +14,12 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   `contracts/respaldos-protegidos.json` (889).
 - **Lista 2**: 4 canales: tres Stingray (Movie Music, Pluto TV Shows y ZenLIFE) y Claro Sports 1
   HD (bloque de nuevas). Los tres Stingray tienen guía corta (bajo 18 h). Los clones internos
-  anteriores quedan en `backups.json`.
+  anteriores quedan en `backups.json`. Las 4 se miden.
 - Bajo 720p a papelera (contrato 20261226).
 - **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).
-- Respaldos que no son canales: CHV HD (91.206 y 83.69) y Adult Swim IXP. Sin audio por
-  pedido: TVN, Telehit, Mega (3 IP, Movistar), Warner.
+- Respaldos que no son canales: CHV HD (91.206 y 83.69) y Adult Swim IXP.
 - **Mejor versión**: estable (≥90) primero, luego 50/50 (estabilidad sin medir: 65), AC3, 5.1 (+5), motion blur (−15 visual), apertura, 1080i, fps, audio
-  español; 3 mediciones/día; servidores alternados; TV cifrada (`tv`, cortes por hora si la app
+  español (sin pista confirmada: 0; MP2 cuenta como audio); 3 mediciones/día; servidores alternados; TV cifrada (`tv`, cortes por hora si la app
   manda `visto`); cortes simultáneos de GitHub no cuentan; 90 s a las 3 que compiten. Gana (+10) 2 fechas, salvo a
   mano. Papelera: 7 días sin abrir (si abrió en GitHub) o ESPN no 720p60 (`docs/respaldos.md`); «quitado en la app» (pedido `trash-backup`) y «feed no Chile» no vuelven solos.
 - **Por feed** (REGLAS, `docs/respaldos.md`): ESPN, ESPN 2–5, AXN, Sony, HBO, TNT, Space, Warner,

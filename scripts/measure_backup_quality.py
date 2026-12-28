@@ -2,8 +2,8 @@
 
 Pedido del usuario: el selector de respaldos de la app (VibeM3U 0.6.48, mockup «V2 · Pulso»)
 dibuja una barra por señal cuyo alto es su bitrate. Este script mide el principal (su URL en
-``m3u.m3u``, si no depende de un resolutor) y cada copia con ``tools/probe_bitrate.probe``
-(variante HLS mayor) y guarda en backups.json:
+``m3u.m3u`` o ``m3u-externa.m3u``, si no depende de un resolutor) y cada copia con
+``tools/probe_bitrate.probe`` (variante HLS mayor) y guarda en backups.json:
 
 - ``principal_quality`` en cada canal y ``quality`` en cada copia:
   ``{"height", "width", "fps", "kbps", "ok"}`` (``ok`` = abrió y se pudo medir);
@@ -15,6 +15,9 @@ pista AC3/E-AC3, que solo muestra la app); desde 2026-12-08 lee cada versión qu
 (``tools/probe_stability.py``) y guarda su estabilidad; después de medir, ordena las versiones de cada canal por calidad y cambia la
 principal cuando corresponde (``scripts/backup_ranking.py``; la URL nueva va a
 ``stream-overrides.json`` y los tvg-id cambiados a ``--changed``).
+
+Desde 2026-12-28 los canales activos directos de Lista 2 también tienen entrada en
+``backups.json`` aunque no tengan copias (las tres Stingray), para que se mida su principal.
 
 Uso: ``python scripts/measure_backup_quality.py`` (mide y escribe) o
 ``--save resultados.json`` / ``--apply resultados.json`` para volver a escribir una medición
@@ -243,7 +246,8 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
     fields = backups.setdefault("fields", {})
     fields["principal_quality / backups[].quality"] = (
         "Medición de la señal (variante HLS mayor): height, width, fps, kbps, ok (abrió y se "
-        "midió), audio (códec de la primera pista), ac3 (alguna pista AC3/E-AC3; solo la muestra la "
+        "midió), audio (códec de la primera pista; vacío = sin pista tras revisar la variante y la "
+        "maestra), ac3 (alguna pista AC3/E-AC3; solo la muestra la "
         "app), estabilidad (dias: puntaje de 30 s en vivo de los últimos 7 días; puntaje: su "
         "promedio; cortes y errores de hoy); calidad (dias: puntaje de calidad de las últimas "
         "mediciones buenas, una por fecha; puntaje: su promedio); si no abrió, fails (fallas seguidas), sin_senal_desde "
@@ -253,7 +257,7 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
         "La medición diaria ordena las copias (scripts/backup_ranking.py) por puntaje = (estabilidad + "
         "calidad) / 2; calidad = 25% alto + 25% Mbps + 50% visual (bpp/bloqueo/desenfoque) cuando hay "
         "probe visual; si no, 40% alto + 60% Mbps; con historial manda el promedio de calidad "
-        "de las últimas 4 mediciones buenas. Sin audio = estabilidad máx. 40; si no abre, al "
+        "de las últimas 4 mediciones buenas. Sin audio confirmado = 0 puntos totales (estabilidad máx. 40); si no abre, al "
         "final; +5 con AC3 y +10 en un servidor donde casi todo trae AC3. ESPN: solo ≤1280×720 "
         "progresivo ≥59 fps."
     )

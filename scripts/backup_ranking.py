@@ -6,7 +6,8 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
 - el orden sea un puntaje donde estabilidad y calidad pesan igual (2026-12-08, «necesito que la
   estabilidad y la calidad (resolución y bitrate) tengan la misma jerarquía, no me sirve buena
   estabilidad si se ve horrendo»): puntaje = (estabilidad + calidad) / 2, con estabilidad = promedio
-  de 7 días de 30 s en vivo (`tools/probe_stability.py`; sin medir = 75; sin audio = máx. 40) y
+  de 7 días de 30 s en vivo (`tools/probe_stability.py`; sin medir = 65; sin audio confirmado =
+  0 puntos totales, con estabilidad máx. 40) y
   calidad = 25% alto + 25% Mbps + 50% probe visual (bpp/bloqueo/desenfoque) cuando existe;
   sin probe visual, 40% alto + 60% Mbps; lo que no abre va al final. La calidad se promedia en
   las últimas 4 mediciones buenas por fecha (`calidad` en cada medición): una sola ventana de
@@ -58,6 +59,10 @@ Mejoras del 2026-12-13 (pedido del usuario «Sí, aplica las propuestas»):
   (con menos de 3 muestras se promedia con 2 muestras ficticias de 65), así una copia nueva
   no salta sobre una medida;
 - audio: si las pistas traen idioma y ninguna es español, −15 puntos (`audio_langs`).
+- sin audio confirmado (2026-12-28, «si algo no tiene audio (confirmado) obtenga 0 puntos
+  totales»): una medición buena con `audio` vacío (el probe revisa también la maestra si el audio
+  va aparte; mide pista presente, no volumen ni códecs) puntúa 0 total, aunque tenga AC3, 5.1, fps
+  o estabilidad altos; las mediciones anteriores sin el campo `audio` no se castigan.
 
 Informe de la TV (VibeM3U 0.7.04, 2026-12-13, «Haz solo la primera»): `tv` en cada copia y
 `principal_tv` en el canal (cargados al vuelo desde el resumen cifrado, `scripts/apply_tv_reports.py`) cuentan por día cuántas veces abrió y
@@ -312,6 +317,9 @@ def score(quality: dict | None, url: str | None = None, hosts: frozenset[str] = 
     value = effective(quality)
     if not value:
         return None
+    if "audio" in value and not value.get("audio"):
+        # 2026-12-28: sin audio confirmado no puntúa nada, aunque el resto sea bueno.
+        return 0.0
     quality_part = quality_points(quality)
     if sports:
         # El alto pesa 25 % de la calidad con probe visual y 40 % sin él.

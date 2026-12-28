@@ -6,6 +6,8 @@ name: Medir calidad de respaldos
 # principal dos mediciones seguidas, la fija en stream-overrides.json y la publica
 # (scripts/backup_ranking.py). 2026-12-08: el orden es estabilidad (30 s en vivo por versión,
 # tools/probe_stability.py, promedio de 7 días), alto y Mbps; medir pasa a ~35 min.
+# 2026-12-28: entra Lista 2; sus canales activos directos tienen entrada en backups.json aunque
+# no tengan copias (las tres Stingray), así que el medidor también mide su principal.
 on:
   schedule:
     - cron: "15 9 * * *"
