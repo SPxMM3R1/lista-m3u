@@ -22,6 +22,9 @@ Ejemplos::
     # Solo un host, para una comprobación rápida
     python tools/probe_ip_51.py --execute --host 181.78.8.199:8000 --limit 10 --out outputs/ip51-prueba.json
 
+    # Completar solo lo que quedó sin sondear en un contrato o resultado previo
+    python tools/probe_ip_51.py --execute --missing-from <contrato>.json --out outputs/completion.json
+
 El script espacia las peticiones (150 ms entre inicios, 4 workers como máximo),
 reintenta una vez los errores y repite la lectura de toda señal con 5.1 para
 confirmarla. No escanea puertos ni prueba rutas de administración, contraseñas
@@ -517,6 +520,12 @@ def build_entries(
     return entries, skipped, host_counts
 
 
+def missing_entries(entries: list[dict], previous: dict) -> list[dict]:
+    """Entradas del plan actual que no se sondearon en un resultado previo (excluye adultos)."""
+    done = {item.get("url") for item in previous.get("entries", []) if item.get("probed")}
+    return [entry for entry in entries if entry["url"] not in done and not entry.get("adult")]
+
+
 def _match_prior(entry: dict, prior_by_url: dict[str, dict]) -> dict | None:
     prior = prior_by_url.get(entry["url"])
     if not prior:
@@ -632,11 +641,15 @@ def run(args: argparse.Namespace) -> int:
     entries, skipped, host_counts = build_entries(
         loaded, known, include_named_adult=args.include_named_adult,
     )
+    planned = entries
+    if args.missing_from:
+        previous = json.loads(Path(args.missing_from).read_text(encoding="utf-8"))
+        planned = missing_entries(planned, previous)
     if args.only_url:
         only = set(args.only_url)
-        planned = [entry for entry in entries if entry["url"] in only]
-    else:
-        planned = entries[: args.limit] if args.limit else entries
+        planned = [entry for entry in planned if entry["url"] in only]
+    if not args.missing_from and not args.only_url and args.limit:
+        planned = planned[: args.limit]
     host_counts_text = ", ".join(f"{host}={host_counts[host]['uniqueUrls']}" for host in hosts)
     print(
         f"Entradas únicas a evaluar: {len(entries)}; omitidas por adultos: {len(skipped)}; "
@@ -841,6 +854,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--ffprobe", default="ffprobe")
     parser.add_argument("--limit", type=int, default=0, help="Sondear solo las primeras N URLs del plan")
     parser.add_argument("--only-url", action="append", help="Sondear solo esta URL (repetible; para comprobaciones dirigidas)")
+    parser.add_argument("--missing-from",
+                        help="JSON previo (contrato o resultado): sondear solo sus URLs con probed=false, sin adultos")
     parser.add_argument("--no-retry-errors", action="store_true", help="No reintentar errores")
     parser.add_argument("--no-confirm", action="store_true", help="No repetir las señales con 5.1")
     parser.add_argument("--include-named-adult", action="store_true",

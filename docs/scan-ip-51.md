@@ -8,24 +8,24 @@ Para repetir o ampliar: [`tools/probe_ip_51.py`](../tools/probe_ip_51.py).
 
 ## Resultado
 
-- **27 URLs con 5.1** detectado (cualquier pista de audio con 6 o más canales; todas
+- **41 URLs con 5.1** detectado (cualquier pista de audio con 6 o más canales; todas
   leídas dos veces y confirmadas):
   - **10 ya conocidas**: las 4 principales de Lista 1 en `177.234.218.66:8084`
     (Golden, Golden Edge, Telehit y Telehit Música), Star Channel en
     `181.78.8.199:8000` y las 5 copias de `backups.json` con `audio_channels=6`
     (Cinecanal; Golden Edge en 181.78.8.199 y 181.78.106.127; Telehit en
     181.78.106.127 y 138.59.177.78).
-  - **17 nuevas** (no estaban como 5.1 en el scan de Lista 1 ni en `backups.json`):
-    8 en `177.234.218.66:8084` (entradas `ALCATEL …`), 8 en `181.78.14.26:4000`
-    y 1 en `138.59.177.78:9999`.
-- **Cobertura**: 400 de 1020 URLs únicas sondeadas (39,2 %): 379 abrieron, 21 con
-  error y 620 sin sondear. Quedaron **completas** `177.234.218.66:8084` (77/77) y
-  `181.78.14.26:4000` (137/137); **parciales** `181.78.8.199:8000` (97/195),
-  `181.78.106.127:5000` (71/226) y `138.59.177.78:9999` (18/385).
-- La 5.1 está en **pista secundaria** (2.ª a 4.ª, detrás de estéreo) en casi todas las
-  señales nuevas y en Golden/Golden Edge/Telehit/Telehit Música; solo Star Channel
-  (pista 1), las 5 copias de respaldo con `audio_channels=6` y la nueva
-  `GOLDEN EDGE-IXP` la traen como única o primera pista.
+  - **31 nuevas** (no estaban como 5.1 en el scan de Lista 1 ni en `backups.json`):
+    8 en `177.234.218.66:8084`, 3 en `181.78.8.199:8000`, 5 en
+    `181.78.106.127:5000`, 7 en `138.59.177.78:9999` y 8 en `181.78.14.26:4000`.
+- **Cobertura completa**: las **1020 URLs únicas** de las 5 playlists fueron
+  sondeadas (100 %): 896 con lectura válida y **124 con error** de apertura
+  (113 con 404, 6 por timeout y 5 por error de red `-138`). No quedó ninguna URL
+  sin intentar.
+- **Dónde está la 5.1**: 14 señales la traen como **única o primera pista**
+  (8 nuevas + Star Channel y las 5 copias de respaldo); las otras **27** la traen
+  en pista **secundaria** (3.ª/4.ª detrás de estéreo; 2.ª en `@DIG - CARACOL TV HD`).
+  Si la app reproduce la primera pista, esas 27 no entregan 5.1 por defecto.
 - **No se modificó** `backups.json`, `stream-overrides.json`, listas, layout ni
   ranking. Tampoco se agregó ningún canal.
 
@@ -34,11 +34,11 @@ Para repetir o ampliar: [`tools/probe_ip_51.py`](../tools/probe_ip_51.py).
 | Host | Entradas | `ADULTOS` omitidas | URLs únicas | Sondeadas | OK | Error | Con 5.1 | Nuevas | Sin sondear |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 177.234.218.66:8084 | 87 | 10 | 77 | 77 | 74 | 3 | 12 | 8 | 0 |
-| 181.78.8.199:8000 | 195 | 0 | 195 | 97 | 93 | 4 | 3 | 0 | 98 |
-| 181.78.106.127:5000 | 226 | 0 | 226 | 71 | 71 | 0 | 2 | 0 | 155 |
-| 138.59.177.78:9999 | 385 | 0 | 385 | 18 | 13 | 5 | 2 | 1 | 367 |
+| 181.78.8.199:8000 | 195 | 0 | 195 | 195 | 183 | 12 | 6 | 3 | 0 |
+| 181.78.106.127:5000 | 226 | 0 | 226 | 226 | 222 | 4 | 7 | 5 | 0 |
+| 138.59.177.78:9999 | 385 | 0 | 385 | 385 | 289 | 96 | 8 | 7 | 0 |
 | 181.78.14.26:4000 | 137 | 0 | 137 | 137 | 128 | 9 | 8 | 8 | 0 |
-| **Total** | **1030** | **10** | **1020** | **400** | **379** | **21** | **27** | **17** | **620** |
+| **Total** | **1030** | **10** | **1020** | **1020** | **896** | **124** | **41** | **31** | **0** |
 
 Las 16 entradas de adultos se trataron así: las 10 `ADULTOS 1..10` de
 `177.234.218.66:8084` **se omitieron** (no se sondearon); las 6 nombradas
@@ -51,105 +51,116 @@ dirigida **por decisión del escaneo** y ninguna dio 5.1 (Playboy y VENUS de
 
 Todas las lecturas de 5.1 son de este escaneo y están confirmadas por dos lecturas
 válidas. «Conocida» = ya estaba como 5.1 en el scan de Lista 1 o en `backups.json`.
+Las pistas se listan en orden; el códec es `ac3` salvo que se indique otro.
 
 ### 177.234.218.66:8084 — 77/77 sondeadas, 12 con 5.1 (4 conocidas + 8 nuevas)
 
 | Señal | URL | Pistas de audio | 5.1 | Corresponde a | Estado |
 | --- | --- | --- | --- | --- | --- |
-| ALCATEL GOLDEN | <http://177.234.218.66:8084/play/a06x/index.m3u8> | ac3 2 spa, 2 eng, 6 spa, 6 eng | 3.ª spa y 4.ª eng | Golden (Lista 1) | conocida |
-| ALCATEL GOLDEN EDGE MD2 | <http://177.234.218.66:8084/play/a07x/index.m3u8> | ac3 2 spa, 2 eng, 6 spa, 6 eng | 3.ª spa y 4.ª eng | Golden Edge (Lista 1) | conocida |
-| ALCATEL TELEHIT URBANO MD 2 | <http://177.234.218.66:8084/play/a07s/index.m3u8> | ac3 2 spa, 2 spa, 6 spa | 3.ª spa | Telehit (Lista 1) | conocida |
-| ALCATEL TELEHIT MUSICA | <http://177.234.218.66:8084/play/a071/index.m3u8> | ac3 2 spa, 2 spa, 6 spa | 3.ª spa | Telehit Música (Lista 1) | conocida |
-| ALCATEL ADRENALINA | <http://177.234.218.66:8084/play/a0a0/index.m3u8> | ac3 2 spa, 2 eng, 6 spa | 3.ª spa | **sin ficha en el catálogo** | **nueva** |
-| ALCATEL BANDAMAX | <http://177.234.218.66:8084/play/a07y/index.m3u8> | ac3 2 spa, 2 spa, 6 spa | 3.ª spa | ALCATEL BANDAMAX | **nueva** |
-| ALCATEL BITME MD1 | <http://177.234.218.66:8084/play/a07f/index.m3u8> | ac3 2 spa, 2 eng, 6 spa | 3.ª spa | Bitme (ficha `ALCATEL BITME MD1`, Lista 2 n.º 88) | **nueva** |
-| ALCATEL DE PELICULA | <http://177.234.218.66:8084/play/a07p/index.m3u8> | ac3 2 spa, 2 spa, 6 spa | 3.ª spa | ALCATEL DE PELICULA | **nueva** |
-| ALCATEL DISTRITO COMEDIA MD2 | <http://177.234.218.66:8084/play/a07q/index.m3u8> | ac3 2 spa, 2 spa, 6 spa | 3.ª spa | ALCATEL DISTRITO COMEDIA MD2 | **nueva** |
-| ALCATEL LAS ESTRELLAS MD2 | <http://177.234.218.66:8084/play/a07h/index.m3u8> | ac3 2 spa, 2 spa, 6 spa | 3.ª spa | ALCATEL LAS ESTRELLAS MD2 | **nueva** |
-| ALCATEL TELENOVELAS MD 2 | <http://177.234.218.66:8084/play/a07r/index.m3u8> | ac3 2 spa, 2 spa, 6 spa | 3.ª spa | ALCATEL TELENOVELAS MD 2 | **nueva** |
-| ALCATEL UNIVISION MD1 | <http://177.234.218.66:8084/play/a07g/index.m3u8> | ac3 2 spa, 2 eng, 6 spa | 3.ª spa | ALCATEL UNIVISION MD1 | **nueva** |
+| ALCATEL GOLDEN | <http://177.234.218.66:8084/play/a06x/index.m3u8> | 2spa, 2eng, 6spa, 6eng | 3.ª spa y 4.ª eng | Golden (Lista 1) | conocida |
+| ALCATEL GOLDEN EDGE MD2 | <http://177.234.218.66:8084/play/a07x/index.m3u8> | 2spa, 2eng, 6spa, 6eng | 3.ª spa y 4.ª eng | Golden Edge (Lista 1) | conocida |
+| ALCATEL TELEHIT URBANO MD 2 | <http://177.234.218.66:8084/play/a07s/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | Telehit (Lista 1) | conocida |
+| ALCATEL TELEHIT MUSICA | <http://177.234.218.66:8084/play/a071/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | Telehit Música (Lista 1) | conocida |
+| ALCATEL ADRENALINA | <http://177.234.218.66:8084/play/a0a0/index.m3u8> | 2spa, 2eng, 6spa | 3.ª spa | **sin ficha por URL** | **nueva** |
+| ALCATEL BANDAMAX | <http://177.234.218.66:8084/play/a07y/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | ALCATEL BANDAMAX | **nueva** |
+| ALCATEL BITME MD1 | <http://177.234.218.66:8084/play/a07f/index.m3u8> | 2spa, 2eng, 6spa | 3.ª spa | Bitme (ficha `ALCATEL BITME MD1`, Lista 2 n.º 88) | **nueva** |
+| ALCATEL DE PELICULA | <http://177.234.218.66:8084/play/a07p/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | ALCATEL DE PELICULA | **nueva** |
+| ALCATEL DISTRITO COMEDIA MD2 | <http://177.234.218.66:8084/play/a07q/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | ALCATEL DISTRITO COMEDIA MD2 | **nueva** |
+| ALCATEL LAS ESTRELLAS MD2 | <http://177.234.218.66:8084/play/a07h/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | ALCATEL LAS ESTRELLAS MD2 | **nueva** |
+| ALCATEL TELENOVELAS MD 2 | <http://177.234.218.66:8084/play/a07r/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | ALCATEL TELENOVELAS MD 2 | **nueva** |
+| ALCATEL UNIVISION MD1 | <http://177.234.218.66:8084/play/a07g/index.m3u8> | 2spa, 2eng, 6spa | 3.ª spa | ALCATEL UNIVISION MD1 | **nueva** |
 
-En esta IP se cubrió **toda** la playlist no adulta. Además de estas 12, los otros
-**62** URLs que abrieron (MPTS, `X …`, `Z …`, el resto de `ALCATEL …`, etc.) no tienen
-ninguna pista de 5.1. Quedaron 3 errores, todos `MPTS` con 404 (`MPTS 1 AMC`,
-`MPTS 2 AMC SERIES`, `MPTS 2 GURMET`), así que no se pudo leer su audio.
+Los otros **62** URLs que abrieron (MPTS, `X …`, `Z …`, el resto de `ALCATEL …`,
+etc.) no tienen ninguna pista de 5.1. Quedaron **3 errores**, todos `MPTS` con 404
+(`MPTS 1 AMC`, `MPTS 2 AMC SERIES`, `MPTS 2 GURMET`).
 
-### 181.78.8.199:8000 — 97/195 sondeadas, 3 con 5.1 (3 conocidas, ninguna nueva)
-
-| Señal | URL | Pistas de audio | 5.1 | Corresponde a | Estado |
-| --- | --- | --- | --- | --- | --- |
-| STARCHANNEL | <http://181.78.8.199:8000/play/a0i9/index.m3u8> | ac3 6 spa, 2 eng | **1.ª spa** | Star Channel (Lista 1) | conocida |
-| Cinecanal HD | <http://181.78.8.199:8000/play/a094/index.m3u8> | ac3 6 spa | única | Cinecanal (respaldo) | conocida |
-| GOLDEN EDGE | <http://181.78.8.199:8000/play/a0ab/index.m3u8> | ac3 6 spa | única | Golden Edge (respaldo) | conocida |
-
-Se probaron todos los principales de Lista 1 de este host, todas las copias de
-`backups.json` y 23 canales extra. Las otras copias de Golden y Golden Edge
-(`Golden`, `Golden (PRINCIPAL)`, `Golden Edge`, `EDGE (PRINCIPAL)`, `Golden Edge` a0ck),
-Telehit Música (`a0g7`) y Cinecanal (`a0bz`) abrieron **sin 5.1** (estéreo). Los 4
-errores fueron copias de History/Discovery H&H con 404 (`Discoveryhh`, `HISTORY 1
-(PRINCIPAL)`, `HISTORY1`, `history`). Quedan **98 extras sin sondear** (Discovery
-Kids, Disney, MTV, Nick, `DEPELICULA`, `DISTRITO COMEDIA`, etc.).
-
-### 181.78.106.127:5000 — 71/226 sondeadas, 2 con 5.1 (2 conocidas, ninguna nueva)
+### 181.78.8.199:8000 — 195/195 sondeadas, 6 con 5.1 (3 conocidas + 3 nuevas)
 
 | Señal | URL | Pistas de audio | 5.1 | Corresponde a | Estado |
 | --- | --- | --- | --- | --- | --- |
-| GOLDEN PLUS | <http://181.78.106.127:5000/play/ca078/index.m3u8> | ac3 6 spa | única | Golden Plus (respaldo de Golden Edge) | conocida |
-| TELEHIT | <http://181.78.106.127:5000/play/ca065/index.m3u8> | ac3 6 spa | única | Telehit (respaldo) | conocida |
+| STARCHANNEL | <http://181.78.8.199:8000/play/a0i9/index.m3u8> | 6spa, 2eng | **1.ª spa** | Star Channel (Lista 1) | conocida |
+| Cinecanal HD | <http://181.78.8.199:8000/play/a094/index.m3u8> | 6spa | única | Cinecanal (respaldo) | conocida |
+| GOLDEN EDGE | <http://181.78.8.199:8000/play/a0ab/index.m3u8> | 6spa | única | Golden Edge (respaldo) | conocida |
+| TELEVISA CON ENTRETEIMENT | <http://181.78.8.199:8000/play/a0av/index.m3u8> | 2spa, 2eng, 6spa | 3.ª spa | **sin ficha por URL** (feed Televisa) | **nueva** |
+| TELEVISA DE 3 CANALES | <http://181.78.8.199:8000/play/a0at/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | **sin ficha por URL** (feed Televisa) | **nueva** |
+| UNIVISION | <http://181.78.8.199:8000/play/a0er/index.m3u8> | 6spa | única | sin ficha por URL (UNIVISION existe por otras URLs) | **nueva** |
 
-Se probaron todos los principales de Lista 1 y todas las copias de `backups.json` de
-este host, más 35 extras con nombre de catálogo y las 2 entradas adultas nombradas;
-0 errores. `Golden` (`ca076`), `STAR CHANNEL` (`a0r9`) y `STAR CHANNEL HD` (`a0qj`),
-`CineCanal`, `Cinecanal HD`, `DHE`, `TNT`, `TNT Series`, etc. abrieron **sin 5.1**.
-Quedan **155 extras sin sondear**.
+Las demás copias de Golden, Golden Edge, Cinecanal y Telehit Música abrieron
+**sin 5.1** (estéreo). Los **12 errores**: 8 con 404 (`Discoveryhh`, `HISTORY 1
+(PRINCIPAL)`, `HISTORY1`, `history`, `IVC`, `OLE 1`, `TELEVISA 1`, `TLC`), 3 por
+timeout (`CITY ENVIADO`, `CITY ENVIADO ENVIAR`, `CRISTOVISION`) y 1 por `-138`
+(`DEPELICULA`). Los otros 177 URLs que abrieron no tienen 5.1.
 
-### 138.59.177.78:9999 — 18/385 sondeadas, 2 con 5.1 (1 conocida + 1 nueva)
+### 181.78.106.127:5000 — 226/226 sondeadas, 7 con 5.1 (2 conocidas + 5 nuevas)
 
 | Señal | URL | Pistas de audio | 5.1 | Corresponde a | Estado |
 | --- | --- | --- | --- | --- | --- |
-| GOLDEN EDGE-IXP | <http://138.59.177.78:9999/play/a07p/index.m3u8> | ac3 6 spa | **única** | Golden Edge (ficha de catálogo `PublicDirect.433b…`) | **nueva** |
-| TELEHIT | <http://138.59.177.78:9999/play/a009/index.m3u8> | ac3 6 spa | única | Telehit (respaldo) | conocida |
+| GOLDEN PLUS | <http://181.78.106.127:5000/play/ca078/index.m3u8> | 6spa | única | Golden Plus (respaldo de Golden Edge) | conocida |
+| TELEHIT | <http://181.78.106.127:5000/play/ca065/index.m3u8> | 6spa | única | Telehit (respaldo) | conocida |
+| BANDAMAX | <http://181.78.106.127:5000/play/ca064/index.m3u8> | 6spa | **única** | Bandamax | **nueva** |
+| DISTRITO COMEDIA | <http://181.78.106.127:5000/play/ca055/index.m3u8> | 6spa | **única** | Distrito Comedia | **nueva** |
+| ESTRELLAS | <http://181.78.106.127:5000/play/a006/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | ESTRELLAS | **nueva** |
+| TLNOVELAS | <http://181.78.106.127:5000/play/ca013/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | TLNOVELAS | **nueva** |
+| TUDN (MX) | <http://181.78.106.127:5000/play/ca025/index.m3u8> | 6spa | **única** | TUDN (MX) | **nueva** |
 
-Solo se sondearon 18 URLs: 14 dirigidas (Telehit, Golden, Golden Edge, Golden
-Premiere, Star Channel, Cinecanal y Caracol, con sus variantes) y las 4 entradas
-adultas nombradas. `GOLDEN-IXP` (`a07u`), `STAR CHANNEL-IXP` (`a071`), `GOLDEN
-PREMIER-IXP`, `GOLDEN PREMIER 2-IXP`, `CINECANAL-IXP`, `3 CINECANAL HD`, `3 STAR
-CHANNEL HD`, `1 STAR CHANNEL`, `4 Golden`, `TELEHIT MUSICA` y `CARACOL-IXP`
-abrieron sin 5.1. `STAR CHANNEL HD` (`a0ea`) y las 4 adultas nombradas dieron 404.
-**Quedan 367 URLs sin sondear**; los 9 principales de Lista 1 de este host ya estaban
-en el scan previo (ninguno con 5.1 en la 1.ª pista) y no se repitieron aquí.
+`Golden` (`ca076`), `STAR CHANNEL`, `CineCanal`, `Cinecanal HD`, `DHE`, `TNT`,
+`TNT Series`, etc. abrieron **sin 5.1**. Las 2 adultas nombradas (`Playboy`,
+`VENUS`) tampoco tienen 5.1. Los **4 errores** son 404: `CNBC`, `DSPORT
+ARGENTINA`, `Teen Nick HD` y `comedi central`.
+
+### 138.59.177.78:9999 — 385/385 sondeadas, 8 con 5.1 (1 conocida + 7 nuevas)
+
+| Señal | URL | Pistas de audio | 5.1 | Corresponde a | Estado |
+| --- | --- | --- | --- | --- | --- |
+| TELEHIT | <http://138.59.177.78:9999/play/a009/index.m3u8> | 6spa | única | Telehit (respaldo) | conocida |
+| BANDA MAX-IXP | <http://138.59.177.78:9999/play/a090/index.m3u8> | 6spa | **única** | BANDA MAX | **nueva** |
+| CANAL DE LAS ESTRELLAS-IXP | <http://138.59.177.78:9999/play/a03r/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | CANAL DE LAS ESTRELLAS | **nueva** |
+| DISTRITO COMEDIA | <http://138.59.177.78:9999/play/a005/index.m3u8> | 6spa | **única** | Distrito Comedia | **nueva** |
+| GOLDEN EDGE-IXP | <http://138.59.177.78:9999/play/a07p/index.m3u8> | 6spa | **única** | Golden Edge | **nueva** |
+| TLNOVELAS-IXP | <http://138.59.177.78:9999/play/a09x/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | TLNOVELAS | **nueva** |
+| TUDN-IXP | <http://138.59.177.78:9999/play/a07z/index.m3u8> | 6spa | **única** | TUDN | **nueva** |
+| UNIVISION-IXP | <http://138.59.177.78:9999/play/a03c/index.m3u8> | 2spa, 2eng, 6spa | 3.ª spa | UNIVISION | **nueva** |
+
+En este host se sondearon las 385 URLs; **96 errores** (95 con 404 y 1 timeout),
+la mayoría en extras y copias: solo 289 abrieron. Entre los 404 están `STAR
+CHANNEL HD` (`a0ea`) y las 4 adultas nombradas. `TELEHIT MUSICA`, `GOLDEN-IXP`,
+`STAR CHANNEL-IXP`, `GOLDEN PREMIER-IXP`, `GOLDEN PREMIER 2-IXP`, `CINECANAL-IXP`,
+`3 CINECANAL HD`, `3 STAR CHANNEL HD`, `1 STAR CHANNEL`, `4 Golden` y
+`CARACOL-IXP` abrieron sin 5.1.
 
 ### 181.78.14.26:4000 — 137/137 sondeadas, 8 con 5.1 (8 nuevas)
 
 | Señal | URL | Pistas de audio | 5.1 | Corresponde a | Estado |
 | --- | --- | --- | --- | --- | --- |
-| ZXGOLDEN | <http://181.78.14.26:4000/play/a0a4/index.m3u8> | ac3 2 spa, 2 eng, 6 spa, 6 eng | 3.ª spa y 4.ª eng | Golden ZX (respaldo de Golden) | **nueva** |
-| ZXGOLDEN EDGE | <http://181.78.14.26:4000/play/a0a5/index.m3u8> | ac3 2 spa, 2 eng, 6 spa, 6 eng | 3.ª spa y 4.ª eng | Golden Edge ZX (respaldo de Golden Edge) | **nueva** |
-| ZXTELEHIT | <http://181.78.14.26:4000/play/a0a7/index.m3u8> | ac3 2 spa, 2 spa, 6 spa | 3.ª spa | Telehit ZX (respaldo de Telehit) | **nueva** |
-| ZXDEPELICULA | <http://181.78.14.26:4000/play/a0a6/index.m3u8> | ac3 2 spa, 2 spa, 6 spa | 3.ª spa | DEPELICULA | **nueva** |
-| ZXESTRELLAS | <http://181.78.14.26:4000/play/a0a2/index.m3u8> | ac3 2 spa, 2 spa, 6 spa | 3.ª spa | ESTRELLAS | **nueva** |
-| ZXTLNOVELAS | <http://181.78.14.26:4000/play/a0ba/index.m3u8> | ac3 2 spa, 2 spa, 6 spa | 3.ª spa | TLNOVELAS | **nueva** |
-| ZXUNIVISION | <http://181.78.14.26:4000/play/a0a8/index.m3u8> | ac3 2 spa, 2 eng, 6 spa | 3.ª spa | UNIVISION | **nueva** |
-| @DIG - CARACOL TV HD | <http://181.78.14.26:4000/play/a02r/index.m3u8> | mp2 2 spa, ac3 6 eng | 2.ª eng | CARACOL TV | **nueva** |
+| ZXGOLDEN | <http://181.78.14.26:4000/play/a0a4/index.m3u8> | 2spa, 2eng, 6spa, 6eng | 3.ª spa y 4.ª eng | Golden ZX (respaldo de Golden) | **nueva** |
+| ZXGOLDEN EDGE | <http://181.78.14.26:4000/play/a0a5/index.m3u8> | 2spa, 2eng, 6spa, 6eng | 3.ª spa y 4.ª eng | Golden Edge ZX (respaldo de Golden Edge) | **nueva** |
+| ZXTELEHIT | <http://181.78.14.26:4000/play/a0a7/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | Telehit ZX (respaldo de Telehit) | **nueva** |
+| ZXDEPELICULA | <http://181.78.14.26:4000/play/a0a6/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | DEPELICULA | **nueva** |
+| ZXESTRELLAS | <http://181.78.14.26:4000/play/a0a2/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | ESTRELLAS | **nueva** |
+| ZXTLNOVELAS | <http://181.78.14.26:4000/play/a0ba/index.m3u8> | 2spa, 2spa, 6spa | 3.ª spa | TLNOVELAS | **nueva** |
+| ZXUNIVISION | <http://181.78.14.26:4000/play/a0a8/index.m3u8> | 2spa, 2eng, 6spa | 3.ª spa | UNIVISION | **nueva** |
+| @DIG - CARACOL TV HD | <http://181.78.14.26:4000/play/a02r/index.m3u8> | mp2 2spa, ac3 6eng | 2.ª eng | CARACOL TV | **nueva** |
 
 Las copias `@DIG - GOLDEN HD`, `@DIG - GOLDEN EDGE HD` y `@DIG - TELEHIT` tienen 4/3
 pistas pero **todas estéreo** (mp2 2 canales): no son 5.1. Lo mismo `ZXHISTORY`,
 `@DIG - HISTORY HD` y el resto de copias de History (pistas estéreo, incluidas
-`aac`/`ac3` de 2 canales). Los 9 errores (5 con 404 y 4 por timeout/`-138`) están en
-el contrato: 3 con 404, 2 por timeout y 4 por `-138`; entre ellos `@DIG - TNT SERIES
-SD`, `@DIG - CANAL UNO SD`, `@DIG - RCN SD` y `@DIG - STUDIO UNIVERSAL HD IN`.
+`aac`/`ac3` de 2 canales). Los **9 errores**: 3 con 404, 2 por timeout y 4 por
+`-138` (ver contrato).
 
-## Señales 5.1 nuevas (17)
+## Señales 5.1 nuevas (31)
 
 Todas se leyeron dos veces. «Ficha» es la coincidencia por URL en
 `channel-catalog.m3u` (catálogo publicado, leído del checkout principal; no está
 versionado en git). Ninguna está en Lista 1 ni en `2.m3u`; 3 ya eran copias de
-`backups.json` (marcadas con `audio_channels=2` porque la medición solo mira la 1.ª
-pista).
+`backups.json` (Golden ZX, Golden Edge ZX y Telehit ZX, marcadas con
+`audio_channels=2` porque la medición de respaldos solo mira la 1.ª pista).
+**27 de las 31 tienen ficha por URL**; las 4 sin coincidencia exacta por URL son
+`ALCATEL ADRENALINA`, `TELEVISA CON ENTRETEIMENT`, `TELEVISA DE 3 CANALES` y
+`UNIVISION` (`a0er`).
 
 | # | Host | Señal | URL | 5.1 | Ficha/catálogo |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | 177.234.218.66:8084 | ALCATEL ADRENALINA | <http://177.234.218.66:8084/play/a0a0/index.m3u8> | 3.ª spa | sin ficha |
+| 1 | 177.234.218.66:8084 | ALCATEL ADRENALINA | <http://177.234.218.66:8084/play/a0a0/index.m3u8> | 3.ª spa | sin ficha por URL |
 | 2 | 177.234.218.66:8084 | ALCATEL BANDAMAX | <http://177.234.218.66:8084/play/a07y/index.m3u8> | 3.ª spa | ALCATEL BANDAMAX |
 | 3 | 177.234.218.66:8084 | ALCATEL BITME MD1 | <http://177.234.218.66:8084/play/a07f/index.m3u8> | 3.ª spa | Bitme |
 | 4 | 177.234.218.66:8084 | ALCATEL DE PELICULA | <http://177.234.218.66:8084/play/a07p/index.m3u8> | 3.ª spa | ALCATEL DE PELICULA |
@@ -157,81 +168,98 @@ pista).
 | 6 | 177.234.218.66:8084 | ALCATEL LAS ESTRELLAS MD2 | <http://177.234.218.66:8084/play/a07h/index.m3u8> | 3.ª spa | ALCATEL LAS ESTRELLAS MD2 |
 | 7 | 177.234.218.66:8084 | ALCATEL TELENOVELAS MD 2 | <http://177.234.218.66:8084/play/a07r/index.m3u8> | 3.ª spa | ALCATEL TELENOVELAS MD 2 |
 | 8 | 177.234.218.66:8084 | ALCATEL UNIVISION MD1 | <http://177.234.218.66:8084/play/a07g/index.m3u8> | 3.ª spa | ALCATEL UNIVISION MD1 |
-| 9 | 181.78.14.26:4000 | ZXGOLDEN | <http://181.78.14.26:4000/play/a0a4/index.m3u8> | 3.ª spa, 4.ª eng | Golden ZX (respaldo de Golden) |
-| 10 | 181.78.14.26:4000 | ZXGOLDEN EDGE | <http://181.78.14.26:4000/play/a0a5/index.m3u8> | 3.ª spa, 4.ª eng | Golden Edge ZX (respaldo de Golden Edge) |
-| 11 | 181.78.14.26:4000 | ZXTELEHIT | <http://181.78.14.26:4000/play/a0a7/index.m3u8> | 3.ª spa | Telehit ZX (respaldo de Telehit) |
-| 12 | 181.78.14.26:4000 | ZXDEPELICULA | <http://181.78.14.26:4000/play/a0a6/index.m3u8> | 3.ª spa | DEPELICULA |
-| 13 | 181.78.14.26:4000 | ZXESTRELLAS | <http://181.78.14.26:4000/play/a0a2/index.m3u8> | 3.ª spa | ESTRELLAS |
-| 14 | 181.78.14.26:4000 | ZXTLNOVELAS | <http://181.78.14.26:4000/play/a0ba/index.m3u8> | 3.ª spa | TLNOVELAS |
-| 15 | 181.78.14.26:4000 | ZXUNIVISION | <http://181.78.14.26:4000/play/a0a8/index.m3u8> | 3.ª spa | UNIVISION |
-| 16 | 181.78.14.26:4000 | @DIG - CARACOL TV HD | <http://181.78.14.26:4000/play/a02r/index.m3u8> | 2.ª eng | CARACOL TV |
-| 17 | 138.59.177.78:9999 | GOLDEN EDGE-IXP | <http://138.59.177.78:9999/play/a07p/index.m3u8> | única spa | Golden Edge |
+| 9 | 181.78.8.199:8000 | TELEVISA CON ENTRETEIMENT | <http://181.78.8.199:8000/play/a0av/index.m3u8> | 3.ª spa | sin ficha por URL |
+| 10 | 181.78.8.199:8000 | TELEVISA DE 3 CANALES | <http://181.78.8.199:8000/play/a0at/index.m3u8> | 3.ª spa | sin ficha por URL |
+| 11 | 181.78.8.199:8000 | UNIVISION | <http://181.78.8.199:8000/play/a0er/index.m3u8> | **única** | sin ficha por URL |
+| 12 | 181.78.106.127:5000 | BANDAMAX | <http://181.78.106.127:5000/play/ca064/index.m3u8> | **única** | Bandamax |
+| 13 | 181.78.106.127:5000 | DISTRITO COMEDIA | <http://181.78.106.127:5000/play/ca055/index.m3u8> | **única** | Distrito Comedia |
+| 14 | 181.78.106.127:5000 | ESTRELLAS | <http://181.78.106.127:5000/play/a006/index.m3u8> | 3.ª spa | ESTRELLAS |
+| 15 | 181.78.106.127:5000 | TLNOVELAS | <http://181.78.106.127:5000/play/ca013/index.m3u8> | 3.ª spa | TLNOVELAS |
+| 16 | 181.78.106.127:5000 | TUDN (MX) | <http://181.78.106.127:5000/play/ca025/index.m3u8> | **única** | TUDN (MX) |
+| 17 | 138.59.177.78:9999 | BANDA MAX-IXP | <http://138.59.177.78:9999/play/a090/index.m3u8> | **única** | BANDA MAX |
+| 18 | 138.59.177.78:9999 | CANAL DE LAS ESTRELLAS-IXP | <http://138.59.177.78:9999/play/a03r/index.m3u8> | 3.ª spa | CANAL DE LAS ESTRELLAS |
+| 19 | 138.59.177.78:9999 | DISTRITO COMEDIA | <http://138.59.177.78:9999/play/a005/index.m3u8> | **única** | Distrito Comedia |
+| 20 | 138.59.177.78:9999 | GOLDEN EDGE-IXP | <http://138.59.177.78:9999/play/a07p/index.m3u8> | **única** | Golden Edge |
+| 21 | 138.59.177.78:9999 | TLNOVELAS-IXP | <http://138.59.177.78:9999/play/a09x/index.m3u8> | 3.ª spa | TLNOVELAS |
+| 22 | 138.59.177.78:9999 | TUDN-IXP | <http://138.59.177.78:9999/play/a07z/index.m3u8> | **única** | TUDN |
+| 23 | 138.59.177.78:9999 | UNIVISION-IXP | <http://138.59.177.78:9999/play/a03c/index.m3u8> | 3.ª spa | UNIVISION |
+| 24 | 181.78.14.26:4000 | ZXGOLDEN | <http://181.78.14.26:4000/play/a0a4/index.m3u8> | 3.ª spa, 4.ª eng | Golden ZX (respaldo de Golden) |
+| 25 | 181.78.14.26:4000 | ZXGOLDEN EDGE | <http://181.78.14.26:4000/play/a0a5/index.m3u8> | 3.ª spa, 4.ª eng | Golden Edge ZX (respaldo de Golden Edge) |
+| 26 | 181.78.14.26:4000 | ZXTELEHIT | <http://181.78.14.26:4000/play/a0a7/index.m3u8> | 3.ª spa | Telehit ZX (respaldo de Telehit) |
+| 27 | 181.78.14.26:4000 | ZXDEPELICULA | <http://181.78.14.26:4000/play/a0a6/index.m3u8> | 3.ª spa | DEPELICULA |
+| 28 | 181.78.14.26:4000 | ZXESTRELLAS | <http://181.78.14.26:4000/play/a0a2/index.m3u8> | 3.ª spa | ESTRELLAS |
+| 29 | 181.78.14.26:4000 | ZXTLNOVELAS | <http://181.78.14.26:4000/play/a0ba/index.m3u8> | 3.ª spa | TLNOVELAS |
+| 30 | 181.78.14.26:4000 | ZXUNIVISION | <http://181.78.14.26:4000/play/a0a8/index.m3u8> | 3.ª spa | UNIVISION |
+| 31 | 181.78.14.26:4000 | @DIG - CARACOL TV HD | <http://181.78.14.26:4000/play/a02r/index.m3u8> | 2.ª eng | CARACOL TV |
 
 ## Propuesta (sin ejecutar cambios)
 
-1. **Copias con 5.1 como única/primera pista**: Cinecanal (`a094`), Golden Edge
-   (`a0ab` y `GOLDEN PLUS` `ca078`), Telehit (`ca065` y `a009`) ya están en
-   `backups.json` con `audio_channels=6`; si la app reproduce la 1.ª pista, esas
-   copias dan 5.1 directo, mientras que Golden, Golden Edge y Telehit en Lista 1 lo
-   traen en la 3.ª/4.ª (la app reproduciría estéreo por defecto). Merece la pena
-   confirmar clonado/audio y valorar priorizarlas para 5.1.
-2. **Golden Edge 138.59 (`a07p`, `GOLDEN EDGE-IXP`)**: única pista AC3 6ch y ficha
-   de catálogo `Golden Edge` (`PublicDirect.433bb3…`), pero **no** está en
-   `backups.json`. Candidata a respaldo 5.1 directo de Golden Edge; revisar si es
-   clon y si conviene incorporarla a respaldos.
-3. **Copias con 5.1 en pista 3.ª/4.ª**: Golden ZX, Golden Edge ZX y Telehit ZX ya
-   son copias en `backups.json` (con `audio_channels=2`, porque la medición mira
-   solo la 1.ª pista). Sirven como respaldo 5.1 solo si la app permite/deja elegir
-   la pista; si no, no aportan sobre las actuales. Lo mismo aplica a las 8
-   `ALCATEL …` de 177.234.218.66 (fichas de catálogo fuera de Lista 1 salvo Bitme,
-   que es ficha Lista 2 n.º 88).
-4. **Canales de catálogo fuera de Lista 1 con 5.1 secundario**: `DEPELICULA`,
-   `ESTRELLAS`, `TLNOVELAS`, `UNIVISION`, `CARACOL TV` (en 181.78.14.26) y
+1. **5.1 directo (única o primera pista)**: además de Star Channel en Lista 1 y de
+   las 5 copias de `backups.json` que ya están marcadas con `audio_channels=6`
+   (Cinecanal `a094`, Golden Edge `a0ab` y `GOLDEN PLUS` `ca078`, Telehit `ca065`
+   y `a009`), aparecen **8 URLs nuevas con 5.1 directo**: `GOLDEN EDGE-IXP`
+   (Golden Edge), `BANDA MAX-IXP` (BANDA MAX), `DISTRITO COMEDIA` en 106.127 y
+   138.59, `TUDN-IXP` y `TUDN (MX)`, `BANDAMAX` (106.127) y `UNIVISION` (8.199).
+   Son las candidatas más interesantes como respaldo 5.1 directo o para revisar
+   en la app; antes habría que confirmar clonado y audio, que no se probó aquí.
+2. **5.1 en pista secundaria**: las 23 señales nuevas restantes y las 4 conocidas
+   de Lista 1 (Golden, Golden Edge, Telehit y Telehit Música) lo traen en la
+   3.ª/4.ª pista. Solo sirven si la app permite/deja elegir la pista; si reproduce
+   la primera, no aportan 5.1 por defecto. Entre ellas están las 3 copias ZX de
+   Golden/Golden Edge/Telehit en 14.26, las 8 `ALCATEL …` de 177.234.218.66 y los
+   feeds Televisa/Estrellas/TLNovelas/Univisión/Canal de las Estrellas.
+3. **Copias ZX en `backups.json`**: Golden ZX, Golden Edge ZX y Telehit ZX son
+   respaldos de Golden, Golden Edge y Telehit con 5.1 en la 3.ª/4.ª pista, pero
+   `backups.json` las mide como `audio_channels=2` porque
+   `measure_backup_quality.py` solo lee la 1.ª pista. Si se quiere que el ranking
+   valore el 5.1 secundario, habría que ampliar la medición a todas las pistas
+   (fuera del alcance de esta revisión).
+4. **Canales de catálogo fuera de Lista 1**: las nuevas fichas (`BANDA MAX`,
+   `DISTRITO COMEDIA`, `TUDN`, `ESTRELLAS`, `TLNOVELAS`, `UNIVISION`,
    `ALCATEL BANDAMAX`, `ALCATEL DE PELICULA`, `ALCATEL DISTRITO COMEDIA MD2`,
-   `ALCATEL LAS ESTRELLAS MD2`, `ALCATEL TELENOVELAS MD 2`, `ALCATEL UNIVISION MD1`
-   (en 177.234.218.66). Son fichas existentes que no están en Lista 1; si el usuario
-   quiere ampliar la lista de canales 5.1, son las candidatas a revisar en la app,
-   sabiendo que el 5.1 está detrás de estéreo.
-5. **`ALCATEL ADRENALINA`** (`a0a0`) es la única señal 5.1 sin ficha en
-   `channel-catalog.m3u`; si interesa habría que crear ficha (logo/EPG) y decidir
-   si se agrega. No se agregó.
-6. **Medición de calidad de respaldos**: `measure_backup_quality.py` guarda
-   `audio_channels` de la 1.ª pista; por eso Golden ZX/Edge ZX/Telehit ZX figuran
-   con 2. Si se quiere que el ranking valore el 5.1 secundario, habría que ampliar
-   la medición a todas las pistas (fuera del alcance de esta revisión).
-7. **Sin cambios** en `backups.json`, `stream-overrides.json`, listas, layout ni
-   ranking; ningún canal nuevo. Las 10 que ya eran 5.1 siguen igual; lo nuevo es
-   evidencia para decidir.
+   `ALCATEL LAS ESTRELLAS MD2`, `ALCATEL TELENOVELAS MD 2`, `ALCATEL UNIVISION MD1`,
+   `DEPELICULA`, `CARACOL TV`, `Golden ZX`, `Golden Edge ZX`, `Telehit ZX`) son
+   fichas existentes que no están en Lista 1; si el usuario quiere ampliar la
+   lista de canales 5.1, son las candidatas a revisar en la app. Las señales sin
+   ficha por URL (`ALCATEL ADRENALINA`, los feeds `TELEVISA …` y `UNIVISION`
+   `a0er`) necesitarían ficha o mapeo a un canal existente antes de plantearlas.
+5. **Sin cambios** en `backups.json`, `stream-overrides.json`, listas, layout ni
+   ranking; ningún canal nuevo. Las 10 que ya eran 5.1 siguen igual; las 31 nuevas
+   son evidencia para decidir.
 
 ## Qué se probó y qué no
 
 - **Playlists**: se descargaron las 5 públicas (hashes SHA-256 y nº de entradas en
-  el contrato); las copias del barrido coinciden byte a byte con las de la base.
-  1030 entradas, 16 de adultos: 10 `ADULTOS 1..10` omitidas y 6 nombradas
-  sondeadas en la tanda dirigida por decisión del escaneo (ninguna con 5.1).
+  el contrato) y se sondearon **las 1020 URLs únicas**: 1030 entradas, 16 de
+  adultos (10 `ADULTOS 1..10` omitidas; 6 nombradas sondadas en la tanda dirigida
+  por decisión del escaneo, ninguna con 5.1).
 - **Método**: `ffprobe -select_streams a` sobre cada URL, leyendo **todas** las
   pistas; 5.1 = alguna pista con `channels >= 6`. Concurrencia 4, 150 ms entre
-  inicios, timeout 18 s. Las señales con 5.1 se leyeron dos veces; en el barrido
-  priorizado los errores no se reintentaron; en el piloto de 181.78.14.26 y en la
-  tanda dirigida sí (una vez). Se deduplicó por URL y se omitieron las 10 `ADULTOS`.
-- **Cobertura completa**: 177.234.218.66:8084 (77/77 no adultas) y
-  181.78.14.26:4000 (137/137).
-- **Cobertura parcial**:
-  - 181.78.8.199:8000: 97/195 (todos los principales/copias + 23 extras);
-    **98 extras sin probar** (p. ej. `DEPELICULA`, `DISTRITO COMEDIA`, Disney,
-    MTV, Nick, Discovery Kids).
-  - 181.78.106.127:5000: 71/226 (todos los principales/copias + 35 extras + 2
-    adultas); **155 extras sin probar**.
-  - 138.59.177.78:9999: 18/385 (14 dirigidas + 4 adultas); **367 sin probar**
-    (extras y la mayoría de copias; los 9 principales de Lista 1 ya estaban en el
-    scan previo).
-- **No se probó**: las 10 `ADULTOS 1..10`; las URLs sin sondear listadas arriba;
-  audio real/clonado (solo pistas de ffprobe), video, EPG, calidad, ni si la app
-  reproduce la pista 5.1. Tampoco se escanearon puertos ni rutas de administración,
-  ni se usaron credenciales.
-- **Límite de la evidencia**: una lectura de ffprobe con `channels >= 6` no prueba
-  que el contenido sea 5.1 real ni que suene en 5.1; y que una copia tenga 5.1 en
-  la 3.ª pista no implica que la app la use por defecto.
+  inicios, timeout 18 s. Las señales con 5.1 se leyeron dos veces; las que no,
+  una vez. El barrido inicial priorizó 240 URLs y no reintentó errores; la
+  finalización (`--missing-from`, 620 URLs: 98 de 181.78.8.199, 155 de
+  181.78.106.127 y 367 de 138.59.177.78) reintentó cada error una vez, igual que
+  el piloto de 181.78.14.26 y la tanda dirigida. Se deduplicó por URL.
+- **Errores finales**: 124 URLs no abrieron (113 con 404, 6 por timeout y 5 por
+  error de red `-138`). Por host: 177.234.218.66 3; 181.78.8.199 12; 181.78.106.127
+  4; 138.59.177.78 96; 181.78.14.26 9. El detalle por URL está en `entries` del
+  contrato. Un error es «no abrió en la lectura final», no una prueba de que la
+  señal esté caída.
+- **Cobertura completa**: 177.234.218.66:8084 77/77, 181.78.8.199:8000 195/195,
+  181.78.106.127:5000 226/226, 138.59.177.78:9999 385/385 y 181.78.14.26:4000
+  137/137. **No quedó ninguna URL sin sondear**; las únicas entradas no probadas
+  son las 10 `ADULTOS 1..10`.
+- **Cruce con el catálogo**: se usó `channel-catalog.m3u` del checkout principal
+  (17.539 fichas; sha256 en `catalogCrossCheck` del contrato). 27 de las 31
+  señales nuevas tienen ficha por URL; las otras 4 no tienen coincidencia exacta
+  por URL.
+- **No se probó**: audio real (solo se leen pistas con ffprobe), clonado, video,
+  EPG, calidad de imagen ni si la app reproduce la pista 5.1. Tampoco se
+  escanearon puertos ni rutas de administración, ni se usaron credenciales.
+- **Límites de la evidencia**: una lectura de ffprobe con `channels >= 6` no
+  prueba que el contenido sea 5.1 real; y que una señal tenga 5.1 en la 3.ª pista
+  no implica que la app lo use por defecto. Las lecturas corresponden al instante
+  del sondeo.
 
 ## Reproducir
 
@@ -253,7 +281,13 @@ python tools/probe_ip_51.py --execute --host 177.234.218.66:8084 \
 python tools/probe_ip_51.py --execute --playlists-dir outputs/ip51-fresh \
   --include-named-adult --only-url <url> --only-url <url> ... \
   --prior-scan <ruta>/lista1-audio-scan.json --out outputs/scan-ip-51-targeted.json
+
+# Finalización: las 620 URLs que quedaron con probed=false en el contrato previo
+# (sin adultos; 8.199 + 106.127 + 138.59, con reintento de errores)
+python tools/probe_ip_51.py --execute --playlists-dir outputs/ip51-fresh \
+  --missing-from <contrato previo>.json \
+  --prior-scan <ruta>/lista1-audio-scan.json --out outputs/scan-ip-51-completion.json
 ```
 
 El detalle por URL (nombre, URL, pistas, 5.1 sí/no, error, intentos y si estaba en
-Lista 1/backups) está en `entries` del contrato; las 27 con 5.1, en `findings51`.
+Lista 1/backups) está en `entries` del contrato; las 41 con 5.1, en `findings51`.

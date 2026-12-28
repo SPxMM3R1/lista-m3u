@@ -285,6 +285,55 @@ class KnownLoadingTest(unittest.TestCase):
         self.assertIn("golden edge", known["names"])
 
 
+class MissingEntriesTest(unittest.TestCase):
+    def test_selects_only_unprobed_non_adult_urls(self):
+        entries = [
+            {"url": "http://h:1/play/a/index.m3u8", "adult": False},
+            {"url": "http://h:1/play/b/index.m3u8", "adult": False},
+            {"url": "http://h:1/play/c/index.m3u8", "adult": False},
+            {"url": "http://h:1/play/d/index.m3u8", "adult": True},
+        ]
+        previous = {"entries": [
+            {"url": "http://h:1/play/a/index.m3u8", "probed": True},
+            {"url": "http://h:1/play/b/index.m3u8", "probed": False},
+            {"url": "http://h:1/play/c/index.m3u8", "probed": False},
+        ]}
+        planned = probe_ip_51.missing_entries(entries, previous)
+        self.assertEqual([
+            "http://h:1/play/b/index.m3u8",
+            "http://h:1/play/c/index.m3u8",
+        ], [entry["url"] for entry in planned])
+
+    def test_unknown_previous_urls_are_missing_and_output_contains_all(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            (tmp_path / "h_1.m3u8").write_text(PLAYLIST, encoding="utf-8")
+            previous = tmp_path / "prev.json"
+            previous.write_text(json.dumps({"entries": [
+                {"url": "http://h:1/play/a002/index.m3u8", "probed": True},
+            ]}), encoding="utf-8")
+            out = tmp_path / "run.json"
+            with mock.patch.object(probe_ip_51, "download_playlists", side_effect=AssertionError("no red")), \
+                    mock.patch.object(probe_ip_51, "probe_once", return_value=_check(STEREO)), \
+                    mock.patch.object(probe_ip_51, "urlopen", side_effect=AssertionError("no red")):
+                code = probe_ip_51.main([
+                    "--execute",
+                    "--playlists-dir", str(tmp_path),
+                    "--host", "h:1",
+                    "--missing-from", str(previous),
+                    "--lista", f"Lista 1={tmp_path / 'no-existe.m3u'}",
+                    "--backups", str(tmp_path / "no-existe.json"),
+                    "--out", str(out),
+                ])
+            payload = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual(0, code)
+        # a002 ya estaba sondeada, a001 es adulta: solo a003 (Adult Swim) queda pendiente.
+        self.assertEqual(1, payload["summary"]["probed"])
+        self.assertEqual(1, payload["summary"]["notProbed"])
+        self.assertEqual(["http://h:1/play/a003/index.m3u8"],
+                         [entry["url"] for entry in payload["entries"] if entry["probed"]])
+
+
 class NoNetworkByDefaultTest(unittest.TestCase):
     def test_simulation_with_local_playlists_does_not_call_ffprobe(self):
         with tempfile.TemporaryDirectory() as tmp:
