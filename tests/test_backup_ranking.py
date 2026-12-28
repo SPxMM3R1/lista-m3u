@@ -49,9 +49,9 @@ class RankKeyTest(unittest.TestCase):
         self.assertEqual(ranking.score(q()) + 10, ranking.score(q(), "http://177.234.218.66:8084/z.m3u8", hosts))
         entry = {"display_name": "Cartoon Network", "principal_quality": q(),
                  "backups": [copy("a", q(ac3=True), "http://177.234.218.66:8084/a.m3u8")]}
-        ranking.order_channel(entry, "http://1.1.1.1/p.m3u8", "d1", hosts)
-        self.assertEqual("http://177.234.218.66:8084/a.m3u8",
-                         ranking.order_channel(entry, "http://1.1.1.1/p.m3u8", "d2", hosts)["url"])
+        swap = ranking.order_channel(entry, "http://1.1.1.1/p.m3u8", "d1", hosts)
+        self.assertEqual("http://177.234.218.66:8084/a.m3u8", swap["url"])
+        self.assertIsNone(ranking.order_channel(entry, "http://1.1.1.1/p.m3u8", "d2", hosts))
 
     def test_espn_rule_beats_ac3(self):
         hosts = frozenset({"177.234.218.66"})
@@ -86,8 +86,7 @@ class RankKeyTest(unittest.TestCase):
         self.assertGreater(ranking.score(challenger), ranking.score(principal) + ranking.SWAP_MARGIN)
         entry = {"display_name": "Star Channel", "principal_quality": principal,
                  "backups": [copy("a", challenger)]}
-        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d1"))
-        swap = ranking.order_channel(entry, "http://x/p.m3u8", "d2")
+        swap = ranking.order_channel(entry, "http://x/p.m3u8", "d1")
         self.assertEqual("http://x/a.m3u8", swap["url"])
         self.assertEqual(720, entry["principal_quality"]["height"])
         self.assertEqual(3807, entry["principal_quality"]["kbps"])
@@ -104,6 +103,21 @@ class RankKeyTest(unittest.TestCase):
         one = q(1080, stable=None)
         one["estabilidad"] = {"dias": [95], "puntaje": 95}
         self.assertEqual(75.0, ranking.stability_points(one))
+
+    def test_recent_stability_weighs_the_last_five_samples(self):
+        # 2026-12-28: 50 % de las últimas 5 muestras + 50 % de la ventana completa.
+        quality = q(1080, stable=None)
+        quality["estabilidad"] = {"dias": [100] * 16 + [50] * 5, "puntaje": 88}
+        self.assertAlmostEqual(69.0476, ranking.stability_points(quality), places=3)
+        self.assertEqual(1, ranking.stability_band(quality))
+        # Con menos de 3 muestras se conserva el prior de 65 (2 muestras ficticias).
+        short = q(1080, stable=None)
+        short["estabilidad"] = {"dias": [100, 50], "puntaje": 75}
+        self.assertEqual(70.0, ranking.stability_points(short))
+        # El tope por audio confirmado ausente sigue mandando aunque lo reciente sea 100.
+        silent = q(1080, audio="", stable=None)
+        silent["estabilidad"] = {"dias": [100] * 21, "puntaje": 100}
+        self.assertEqual(40, ranking.stability_points(silent))
 
     def test_one_failure_keeps_place_two_drop(self):
         good = q(1080)
@@ -168,11 +182,12 @@ class OrderChannelTest(unittest.TestCase):
 
     def test_clear_win_needed_to_change_principal(self):
         entry = self.entry(q(720, stable=90), copy("a", q(1080, kbps=6000, stable=100)))
-        ranking.order_channel(entry, "http://x/p.m3u8", "d1")
-        self.assertIsNotNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
+        # 2026-12-28: una sola medición basta para cambiar si la copia gana por 10 o más.
+        change = ranking.order_channel(entry, "http://x/p.m3u8", "d1")
+        self.assertEqual(("a", "mejor versión medida"), (change["slot"], change["why"]))
         entry = self.entry(q(1080, kbps=6000, stable=92), copy("a", q(1080, kbps=6000, stable=100)))
-        ranking.order_channel(entry, "http://x/p.m3u8", "d1")
-        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d1"))
+        self.assertNotIn("candidata", entry)
 
     def test_confirmed_silent_copy_cannot_replace_audio_principal(self):
         # Antes del 2026-12-28 esta copia habría ganado por 13 puntos; sin audio confirmado vale 0.
@@ -196,16 +211,29 @@ class OrderChannelTest(unittest.TestCase):
         self.assertEqual(("a", "estable primero"), (change["slot"], change["why"]))
         # Sin ninguna estable, manda el puntaje como siempre.
         entry = self.entry(q(480, kbps=900, stable=70), copy("a", q(1080, kbps=6000, stable=75)))
-        ranking.order_channel(entry, "http://x/p.m3u8", "d1")
-        self.assertIsNotNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
+        change = ranking.order_channel(entry, "http://x/p.m3u8", "d1")
+        self.assertEqual(("a", "mejor versión medida"), (change["slot"], change["why"]))
 
-    def test_principal_changes_after_two_measurements(self):
+    def test_recent_instability_swaps_discovery_chile_by_stable_first(self):
+        # 2026-12-28, caso del usuario: el promedio de 7 días de la principal sigue sobre 90,
+        # pero la caída reciente la deja inestable y la copia estable entra por «estable primero».
+        principal = q(1080, fps=29.97, kbps=2810, interlaced=True)
+        principal["estabilidad"] = {"v": 2, "dias": [100, 100, 83, 100, 92, 83, 83, 100, 83],
+                                    "puntaje": 92}
+        backup = q(1080, fps=29.97, kbps=2954, interlaced=True)
+        backup["estabilidad"] = {"v": 2, "dias": [100, 100, 100, 0, 100, 100, 100, 100, 100],
+                                 "puntaje": 89}
+        self.assertLess(ranking.stability_points(principal), ranking.STABLE)
+        self.assertGreaterEqual(ranking.stability_points(backup), ranking.STABLE)
+        self.assertEqual((1, 2), (ranking.stability_band(principal), ranking.stability_band(backup)))
+        entry = {"display_name": "Discovery Chile", "group": "Documentales",
+                 "principal_quality": principal, "backups": [copy("3fa8", backup)]}
+        change = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-28 23:30 UTC")
+        self.assertEqual(("3fa8", "estable primero"), (change["slot"], change["why"]))
+
+    def test_principal_changes_after_one_measurement(self):
         entry = self.entry(q(720, kbps=800), copy("a", q(1080, kbps=5000)), copy("b", q(1080)))
-        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d1"))
-        self.assertEqual(1, entry["candidata"]["mediciones"])
-        # La misma medición aplicada otra vez (reintento del push) no cuenta doble.
-        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d1"))
-        swap = ranking.order_channel(entry, "http://x/p.m3u8", "d2")
+        swap = ranking.order_channel(entry, "http://x/p.m3u8", "d1")
         self.assertEqual({"url": "http://x/a.m3u8", "slot": "a", "old_url": "http://x/p.m3u8",
                           "why": "mejor versión medida"}, swap)
         self.assertNotIn("candidata", entry)
@@ -214,18 +242,18 @@ class OrderChannelTest(unittest.TestCase):
         self.assertEqual(["b", "a"], [item["tvg_id"] for item in entry["backups"]])
         self.assertEqual("http://x/p.m3u8", entry["backups"][1]["url"])
 
-    def test_candidate_needs_two_distinct_days(self):
-        # Dos corridas el mismo día son la misma evidencia (contenido de esa noche).
+    def test_legacy_candidate_is_cleared_with_one_measurement(self):
+        # Desde 2026-12-28 no se guarda candidata: la copia que gana por 10 cambia en el acto.
         entry = self.entry(q(720, kbps=800), copy("a", q(1080, kbps=5000)))
-        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-08 05:09 UTC"))
-        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-08 07:31 UTC"))
-        self.assertEqual(1, entry["candidata"]["mediciones"])
-        swap = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-09 05:09 UTC")
+        entry["candidata"] = {"url": "http://x/a.m3u8", "tvg_id": "a", "mediciones": 1,
+                              "ultima": "2026-12-08 05:09 UTC"}
+        swap = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-08 05:09 UTC")
         self.assertEqual("http://x/a.m3u8", swap["url"])
+        self.assertNotIn("candidata", entry)
 
     def test_principal_with_two_failures_can_be_replaced(self):
         # Con una falla se la respeta (bloqueo de país); con dos seguidas, la copia que le
-        # gana claro a su última medición buena le quita el puesto en dos fechas distintas.
+        # gana claro a su última medición buena le quita el puesto en la misma medición.
         principal = q(720, kbps=800)
         principal["ok"] = False
         principal["fails"] = 2
@@ -233,14 +261,12 @@ class OrderChannelTest(unittest.TestCase):
         principal["estabilidad"] = {"dias": [95, 95, 95], "puntaje": 95, "cortes": 0, "errores": 0}
         entry = {"display_name": "AXN", "source_name": "p", "principal_quality": principal,
                  "backups": [copy("a", q(1080, kbps=6000))]}
-        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-08 09:15 UTC"))
-        self.assertEqual(1, entry["candidata"]["mediciones"])
-        swap = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-09 09:15 UTC")
+        swap = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-08 09:15 UTC")
         self.assertEqual("http://x/a.m3u8", swap["url"])
+        self.assertNotIn("candidata", entry)
 
-    def test_challenger_resets_when_another_wins(self):
+    def test_failing_copy_cannot_become_principal(self):
         entry = self.entry(q(720, kbps=800), copy("a", q(1080)))
-        ranking.order_channel(entry, "http://x/p.m3u8", "d1")
         entry["backups"][0]["quality"] = q(ok=False)
         entry["backups"][0]["quality"]["fails"] = 2
         self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
@@ -273,9 +299,9 @@ class OrderChannelTest(unittest.TestCase):
         self.assertNotIn("principal_manual", entry)
         moved = {**self.entry(q(480, kbps=800), copy("a", q(1080, kbps=6000))),
                  "principal_manual": {"url": "http://x/otra.m3u8"}}
-        ranking.order_channel(moved, "http://x/p.m3u8", "d1")
+        swap = ranking.order_channel(moved, "http://x/p.m3u8", "d1")
         self.assertNotIn("principal_manual", moved)
-        self.assertIsNotNone(ranking.order_channel(moved, "http://x/p.m3u8", "d2"))
+        self.assertEqual("http://x/a.m3u8", swap["url"])
 
     def test_espn_rule_beats_manual_principal(self):
         entry = {"display_name": "ESPN 2", "principal_quality": q(1080, 29.97),
@@ -288,10 +314,10 @@ class OrderChannelTest(unittest.TestCase):
         backups = {"channels": {"b": self.entry(q(720, kbps=800), copy("a", q(1080)))}}
         streams = {"schema": 1, "channels": {}}
         urls = {"b": "http://x/p.m3u8"}
-        self.assertEqual([], ranking.order_all(backups, urls, streams, "2026-12-07 09:15 UTC"))
-        self.assertEqual(["b"], ranking.order_all(backups, urls, streams, "2026-12-08 09:15 UTC"))
+        self.assertEqual(["b"], ranking.order_all(backups, urls, streams, "2026-12-07 09:15 UTC"))
+        self.assertEqual([], ranking.order_all(backups, urls, streams, "2026-12-08 09:15 UTC"))
         self.assertEqual("http://x/a.m3u8", streams["channels"]["b"]["url"])
-        self.assertIn("2026-12-08", streams["channels"]["b"]["reason"])
+        self.assertIn("2026-12-07", streams["channels"]["b"]["reason"])
 
 
 class TrashTest(unittest.TestCase):
@@ -413,7 +439,7 @@ class ImprovementsTest(unittest.TestCase):
     """Mejoras del 2026-12-13 (pedido del usuario «Sí, aplica las propuestas»)."""
 
     def test_backups_alternate_servers_starting_away_from_the_principal(self):
-        entry = {"display_name": "AXN", "group": "Cine", "principal_quality": q(1080),
+        entry = {"display_name": "AXN", "group": "Cine", "principal_quality": q(1080, kbps=6000),
                  "backups": [copy("a1", q(1080, kbps=6000), "http://a/1.m3u8"),
                              copy("a2", q(1080, kbps=5900), "http://a/2.m3u8"),
                              copy("b1", q(720, kbps=4000), "http://b/1.m3u8"),
@@ -426,8 +452,9 @@ class ImprovementsTest(unittest.TestCase):
         entry = {"display_name": "AXN", "group": "Cine", "principal_quality": q(480, kbps=900, stable=95),
                  "backups": [copy("b1", q(720, kbps=4000), "http://b/1.m3u8"),
                              copy("a1", q(1080, kbps=6000), "http://a/1.m3u8")]}
-        ranking.order_channel(entry, "http://a/p.m3u8", "d1")
-        self.assertEqual("a1", entry["candidata"]["tvg_id"])
+        change = ranking.order_channel(entry, "http://a/p.m3u8", "d1")
+        self.assertEqual("a1", change["slot"])
+        self.assertNotIn("candidata", entry)
 
     def test_interlaced_1080_sits_between_720_and_1080(self):
         progressive = ranking.quality_points(q(1080, kbps=6000))

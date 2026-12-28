@@ -58,8 +58,14 @@
   bajado queda > 3 s atrás de lo que mostraría un reproductor) − 5 por error de red o de
   transporte (segmento o lista que no baja, HTTP, conexión, paquetes TS perdidos; máx. 10; los
   avisos del decodificador al entrar a mitad de GOP no cuentan);
-  0 si no abre o no llega a 30 s. `quality.estabilidad.puntaje` es el promedio de los últimos 7
-  días (`dias`, `v` = 2; las muestras sin `v` de la 1.ª corrida se descartan); estable ≥ 90,
+  0 si no abre o no llega a 30 s. `quality.estabilidad.dias` guarda hasta 21 muestras de 30 s
+  (`v` = 2; las muestras sin `v` de la 1.ª corrida se descartan) y `puntaje` es su promedio simple.
+  Para ordenar, la estabilidad pondera **50 % el promedio de las últimas 5 muestras + 50 % el
+  promedio de la ventana de 21** (≈7 días; 2026-12-28, «más peso a lo reciente»): una caída
+  reciente pesa aunque el promedio de 7 días siga alto. Con menos de 3 muestras se conserva el
+  prior de 65 (2 muestras ficticias), y después se mezcla con el informe de TV y se aplica el
+  tope de 40 sin audio. `stability_band` usa la misma ponderación reciente que el ranking (sin
+  prior, TV ni tope) para informar la banda. Estable ≥ 90,
   regular ≥ 60 (también sin medir), inestable < 60. `gh workflow run backup-quality.yml -f
   rondas=N` encadena N corridas seguidas (candado propio `backup-quality`, no el de los números) (se usó el 2026-12-08 para llenar 10 muestras en la noche).
 - Una copia que no abre una vez conserva su lugar con `last_ok`; desde la segunda falla seguida
@@ -81,7 +87,10 @@
   demás a papelera»): solo valen copias ≤ 1280×720, progresivas y ≥ 59 fps. El resto va a `papelera`
   con `papelera_motivo: "regla ESPN"` (vuelve si un día mide dentro de la regla). Una principal fuera
   de regla se cambia en el acto por la mejor copia que cumple; si ninguna cumple, se queda.
-- Cambio de principal: la mejor copia le gana claro (10 puntos o más) en dos fechas distintas (`candidata`; dos corridas el mismo día cuentan una). El canal conserva su tvg-id: la URL nueva va a
+- Cambio de principal: la mejor copia le gana claro (10 puntos o más) en **una sola medición**
+  (2026-12-28, «Hazlo»; antes hacían falta dos fechas distintas). Ya no se guarda `candidata`: es
+  un campo legado que `order_channel` limpia; el cambio aplica en la misma corrida con el margen de
+  10 (o por «estable primero», ver abajo). El canal conserva su tvg-id: la URL nueva va a
   `stream-overrides.json`, se publica con `targeted_update.py --mode stream` y la URL anterior
   ocupa el lugar de la copia que ganó. Unos pocos Mbps más solo ordenan respaldos.
 - No cambian la principal: si no abrió una vez (puede ser bloqueo por país; con dos fallas
@@ -122,8 +131,9 @@
 - **Respaldos repartidos por servidor** (`diversify`): tras ordenar por puntaje, el primer respaldo es el mejor de
   otro servidor que la principal y cada copia siguiente evita el servidor de la anterior. Si se cae un servidor, la
   app no prueba seguidas varias copias del mismo. El ganador para cambiar la principal se elige por puntaje.
-- **Tres mediciones al día**: 09:15, 23:30 y 01:30 UTC (20:30 y 22:30 en Chile en verano). La estabilidad promedia
-  las últimas 21 muestras (`STABILITY_SAMPLES`).
+- **Tres mediciones al día**: 09:15, 23:30 y 01:30 UTC (20:30 y 22:30 en Chile en verano). La estabilidad usa
+  las últimas 21 muestras (`STABILITY_SAMPLES`) con 50 % de peso para las últimas 5
+  (`STABILITY_RECENT_SAMPLES`); ver «Estabilidad reciente y una fecha».
 - **Confianza**: sin medir vale 65; con menos de 3 muestras se promedia con 2 muestras ficticias de 65.
 - **Apertura** (`abre_ms`, lista maestra + primera lectura): −3 / −6 / −10 puntos sobre 3 / 6 / 10 s.
 - **1080i** vale 88 puntos de alto (1080p 100, 720p 80). En Deportes y ESPN, ≥ 50 fps suman 10 puntos de alto y
@@ -168,9 +178,23 @@ fps interlaceado puede pensar que es mejor que 29 progresivo».
 
 - Para la principal, estable (≥ 90, `STABLE`, contando la TV si hay) va antes que nítida: si alguna copia es
   estable solo compiten las estables; una principal inestable cede en el acto ante la mejor estable (sin margen
-  ni segunda fecha: la estabilidad ya promedia 7 días; motivo «estable primero»); una principal estable solo la
+  ni espera: la estabilidad ya es un promedio ponderado de 7 días con más peso a lo reciente; motivo «estable
+  primero»); una principal estable solo la
   reemplaza otra estable que le gane por 10. Sin ninguna estable, manda el puntaje 50/50 como antes. Caso: Star en
-  181.78.14.26 (720p 3,9 Mbps, estabilidad 56) seguía de principal frente a copias 1080i con 100.
+  181.78.14.26 (720p 3,9 Mbps, estabilidad 56) seguía de principal frente a copias 1080i con 100. Caso
+  2026-12-28: Discovery Channel Chile, con una caída reciente que deja su principal en 89,9 y su copia
+  `PublicDirect.3fa8b488d1dd602dca6c5b4f` en 94,4, entra por «estable primero».
+
+## Estabilidad reciente y una fecha (2026-12-28)
+
+- **Más peso a lo reciente**: el puntaje de estabilidad que ordena es 50 % promedio de las últimas 5 muestras
+  (`STABILITY_RECENT_SAMPLES`) + 50 % promedio de la ventana de 21 (`STABILITY_SAMPLES`, ≈7 días). Se conservan
+  el prior de 65 con menos de 3 muestras, la mezcla con el informe de TV y el tope de 40 por audio confirmado
+  ausente. `estabilidad.puntaje` guardado sigue siendo el promedio simple de `dias`; `stability_band` refleja
+  la ponderación reciente.
+- **Una fecha**: la principal cambia en la misma medición cuando una copia le gana por 10 puntos o más
+  (`RUNS_TO_SWAP = 1`), o por «estable primero». No se guarda `candidata`; el campo viejo se limpia al ordenar.
+  Se mantienen el margen de 10, «estable primero», ESPN, pines manuales, `orden_fijo` y las reglas de fallas.
 
 ## Estabilidad mejorada (2026-12-23, «Aplica las 3»)
 

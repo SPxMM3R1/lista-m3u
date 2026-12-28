@@ -5,15 +5,15 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
 
 - el orden sea un puntaje donde estabilidad y calidad pesan igual (2026-12-08, «necesito que la
   estabilidad y la calidad (resolución y bitrate) tengan la misma jerarquía, no me sirve buena
-  estabilidad si se ve horrendo»): puntaje = (estabilidad + calidad) / 2, con estabilidad = promedio
-  de 7 días de 30 s en vivo (`tools/probe_stability.py`; sin medir = 65; sin audio confirmado =
-  0 puntos totales, con estabilidad máx. 40) y
+  estabilidad si se ve horrendo»): puntaje = (estabilidad + calidad) / 2, con estabilidad = 50 %
+  promedio de las últimas 5 muestras + 50 % promedio de la ventana de 21 (≈7 días) de 30 s en
+  vivo (`tools/probe_stability.py`; sin medir = 65; sin audio confirmado = 0 puntos totales, con
+  estabilidad máx. 40; 2026-12-28, más peso a lo reciente) y
   calidad = 25% alto + 25% Mbps + 50% probe visual (bpp/bloqueo/desenfoque) cuando existe;
   sin probe visual, 40% alto + 60% Mbps; lo que no abre va al final. La calidad se promedia en
   las últimas 4 mediciones buenas por fecha (`calidad` en cada medición): una sola ventana de
   8 s y un probe de 5 s saltan mucho entre días (2026-12-11: 5 de 42 principales se movieron
-  20+ puntos de calidad en un día, contra mediana 4,4; la estabilidad, al promediar 7 días,
-  casi no se mueve),
+  20+ puntos de calidad en un día, contra mediana 4,4; la estabilidad se pondera reciente),
 - se prefieran las versiones con AC3 y sus servidores (2026-12-08, «las señales que vengan de la
   misma IP que viene Cartoon Network ahora con AC3, dales preferencia, y en general a las IP con
   AC3»): +5 puntos a una versión con AC3 y +10 a toda versión de un servidor «AC3» (≥80 % de sus
@@ -25,8 +25,8 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
   mejor copia que sí cumple;
 - una versión que no abre una vez conserve su lugar con su última medición buena; desde la segunda
   falla seguida baja al final (GitHub mide desde EE. UU. y a veces no abre lo que en Chile sí);
-- la principal cambie solo cuando la misma versión le gana claro (10 puntos o más) en dos
-  fechas distintas (dos corridas el mismo día cuentan una); si la principal no abre una vez
+- la principal cambie solo cuando la misma versión le gana claro (10 puntos o más) en una
+  medición (2026-12-28; antes hacían falta dos fechas distintas); si la principal no abre una vez
   se la respeta (puede ser bloqueo desde EE. UU.), pero con dos fallas seguidas sí se la puede
   reemplazar por quien le gane a su última medición buena;
 - el canal conserve su tvg-id (guía, logo, número): la URL ganadora se fija en
@@ -50,8 +50,8 @@ Mejoras del 2026-12-13 (pedido del usuario «Sí, aplica las propuestas»):
 - respaldos repartidos por servidor: el primer respaldo es el mejor de otro servidor que la
   principal, y cada copia siguiente evita el servidor de la anterior; si se cae un servidor la
   app no prueba seguidas varias copias del mismo (`diversify`);
-- tres mediciones al día, dos en la noche de Chile, y la estabilidad promedia las últimas 21
-  (`STABILITY_SAMPLES`);
+- tres mediciones al día, dos en la noche de Chile, y la estabilidad usa las últimas 21
+  (`STABILITY_SAMPLES`) con 50 % de peso para las últimas 5 (`STABILITY_RECENT_SAMPLES`);
 - lo que tarda en abrir cuenta: −3 / −6 / −10 puntos sobre 3 / 6 / 10 s (`abre_ms`);
 - un 1080i vale 88 puntos de alto (entre 720p y 1080p) y en Deportes los 50/60 fps suman 10
   puntos de alto y menos de 30 fps restan 10;
@@ -73,6 +73,12 @@ recibe el bono, así que un 1080i a 59,94 no gana por fps a un 1080p a 29,97. El
 calidad anterior a esta regla se ajusta al leerlo (marca `v` al recalcularlo) y
 `measure_backup_quality.summary` normaliza la tasa declarada de campos si falta `fps_measured`.
 
+Estabilidad reciente y una fecha (2026-12-28, «Hazlo»): el puntaje de estabilidad pondera 50 %
+las últimas 5 muestras y 50 % la ventana de 21, conservando el prior de 65 con menos de 3
+muestras, la mezcla con la TV y el tope de 40 sin audio; la principal cambia con una sola
+medición si una copia le gana por 10 puntos o más (o por «estable primero»), y `candidata` queda
+como campo legado que se limpia al ordenar.
+
 Informe de la TV (VibeM3U 0.7.04, 2026-12-13, «Haz solo la primera»): `tv` en cada copia y
 `principal_tv` en el canal (cargados al vuelo desde el resumen cifrado, `scripts/apply_tv_reports.py`) cuentan por día cuántas veces abrió y
 falló cada versión en la casa. Lo que abrió en la TV en esos días no va a la papelera ni al final
@@ -86,7 +92,9 @@ from datetime import date
 from urllib.parse import urlparse
 
 AC3_CODECS = {"ac3", "eac3"}
-RUNS_TO_SWAP = 2
+# Mínimo de mediciones para cambiar por puntaje: desde 2026-12-28 basta una (la calidad y la
+# estabilidad ya promedian varios días). `candidata` quedó como campo legado.
+RUNS_TO_SWAP = 1
 FAILS_TO_DROP = 2
 MANUAL_FAILS_TO_RELEASE = 2
 # Días seguidos sin abrir para pasar a la papelera: del 1.º al 7.º día de falla hay 6 días.
@@ -119,9 +127,13 @@ def effective(quality: dict | None) -> dict | None:
 
 
 SWAP_MARGIN = 10
-# Muestras de estabilidad que se promedian: 3 mediciones al día ≈ 7 días (2026-12-13).
+# Muestras de estabilidad de la ventana: 3 mediciones al día ≈ 7 días (2026-12-13).
 STABILITY_SAMPLES = 21
 STABILITY_DAYS = STABILITY_SAMPLES
+# Más peso a lo reciente (2026-12-28): 50 % de las últimas 5 muestras + 50 % de la ventana
+# completa. Con ≤5 muestras coincide con el promedio simple.
+STABILITY_RECENT_SAMPLES = 5
+STABILITY_RECENT_WEIGHT = 0.5
 QUALITY_DAYS = 4
 STABLE, REGULAR = 90, 60
 STABILITY_VERSION = 2
@@ -175,12 +187,38 @@ TRASH_SD = "bajo 720p"
 TRASH_STAYS = {TRASH_MANUAL, TRASH_FEED, TRASH_SD}
 
 
+def _stability_samples(quality: dict | None) -> list[float]:
+    measured = (quality or {}).get("estabilidad") or {}
+    samples = [float(p) for p in measured.get("dias") or [] if isinstance(p, (int, float))]
+    if not samples and "puntaje" in measured:
+        samples = [float(measured["puntaje"])]
+    return samples
+
+
+def _recent_stability(samples: list[float]) -> float:
+    """Promedio con más peso a lo reciente: 50 % últimas 5 muestras + 50 % ventana completa.
+    Sin muestras devuelve el prior; con menos de STABILITY_TRUSTED, promedio simple (el prior se
+    aplica en `stability_points`)."""
+    if not samples:
+        return float(STABILITY_PRIOR)
+    full = sum(samples) / len(samples)
+    if len(samples) < STABILITY_TRUSTED:
+        return full
+    recent = samples[-STABILITY_RECENT_SAMPLES:]
+    recent_average = sum(recent) / len(recent)
+    return STABILITY_RECENT_WEIGHT * recent_average + (1 - STABILITY_RECENT_WEIGHT) * full
+
+
 def stability_band(quality: dict | None) -> int:
-    """2 estable, 1 regular (o sin medir todavía), 0 inestable. Solo informativo."""
+    """2 estable, 1 regular (o sin medir todavía), 0 inestable. Solo informativo; usa la misma
+    ponderación reciente que `stability_points` (sin prior, TV ni tope de audio)."""
     value = (quality or {}).get("estabilidad") or {}
-    if "puntaje" not in value:
+    if "puntaje" not in value and not value.get("dias"):
         return 1
-    points = float(value["puntaje"])
+    samples = _stability_samples(quality)
+    if not samples:
+        return 1
+    points = _recent_stability(samples)
     return 2 if points >= STABLE else 1 if points >= REGULAR else 0
 
 
@@ -222,13 +260,14 @@ def tv_stability(tv: dict | None) -> tuple[float, float] | None:
 
 def stability_points(quality: dict | None, tv: dict | None = None) -> float:
     value = effective(quality) or {}
-    measured = (quality or {}).get("estabilidad") or {}
-    samples = [float(p) for p in measured.get("dias") or [] if isinstance(p, (int, float))]
-    if not samples and "puntaje" in measured:
-        samples = [float(measured["puntaje"])]
-    # Con pocas muestras se acerca de a poco; desde STABILITY_TRUSTED manda lo medido.
-    prior = STABILITY_PRIOR_WEIGHT if len(samples) < STABILITY_TRUSTED else 0
-    points = (sum(samples) + STABILITY_PRIOR * prior) / (len(samples) + prior)
+    samples = _stability_samples(quality)
+    # Con pocas muestras se acerca de a poco; desde STABILITY_TRUSTED manda lo medido, con más
+    # peso a las últimas STABILITY_RECENT_SAMPLES (2026-12-28).
+    if len(samples) < STABILITY_TRUSTED:
+        prior = STABILITY_PRIOR_WEIGHT
+        points = (sum(samples) + STABILITY_PRIOR * prior) / (len(samples) + prior)
+    else:
+        points = _recent_stability(samples)
     # Lo visto en la casa pesa según el tiempo visto (desde 1 h manda solo).
     home = tv_stability(tv)
     if home:
@@ -540,24 +579,22 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str,
     """
     # Orden estable: a igual medición se respeta el orden actual; luego, repartido por servidor.
     sort_copies(entry, principal_url, hosts)
+    # 2026-12-28: una sola medición basta; `candidata` es campo legado y se limpia siempre.
+    entry.pop("candidata", None)
     copies = entry.get("backups", [])
     if entry.get("orden_fijo") or not principal_url or not is_persistable_url(principal_url):
-        entry.pop("candidata", None)
         return None
     if not allowed(entry, entry.get("principal_quality")):
-        # Regla ESPN: sin esperar dos mediciones; si ninguna copia cumple, la principal se queda.
+        # Regla ESPN: en la misma medición; si ninguna copia cumple, la principal se queda.
         best = max((copy for copy in copies if (copy.get("quality") or {}).get("ok")
                     and meets_espn_rule(copy["quality"]) and is_persistable_url(copy.get("url"))),
                    key=copy_key(hosts, is_sports(entry)), default=None)
-        entry.pop("candidata", None)
         return _swap(entry, best, principal_url, TRASH_ESPN, hosts) if best else None
     principal_quality = entry.get("principal_quality") or {}
     if manual_pin(entry, principal_url):
-        entry.pop("candidata", None)
         return None
     if not principal_quality.get("ok") and int(principal_quality.get("fails") or 0) < FAILS_TO_DROP:
         # Una sola falla: puede ser bloqueo de país desde EE. UU.; se respeta su lugar.
-        entry.pop("candidata", None)
         return None
     # Referencia para ganarle el puesto: la principal de hoy, o su última medición buena si
     # ya falló dos veces seguidas (con la estabilidad que trae hoy puesta encima).
@@ -566,7 +603,6 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str,
         reference = {**(principal_quality.get("last_ok") or {}),
                      "estabilidad": principal_quality.get("estabilidad")}
         if not reference.get("height"):
-            entry.pop("candidata", None)
             return None
 
     sports = is_sports(entry)
@@ -584,32 +620,17 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str,
     if not best or not (unstable_out or beats(score(best["quality"], best["url"], hosts, sports, best.get("tv")),
                                               score(reference, principal_url, hosts, sports,
                                                     entry.get("principal_tv")))):
-        entry.pop("candidata", None)
         return None
     if unstable_out:
-        # La estabilidad ya es el promedio de 7 días: no hace falta esperar otra fecha.
-        entry.pop("candidata", None)
+        # Estable primero manda sin margen ni espera: la estabilidad ya promedia varios días.
         return _swap(entry, best, principal_url, "estable primero", hosts)
 
-    state = entry.get("candidata") or {}
-    if state.get("url") == best["url"]:
-        runs = int(state.get("mediciones") or 1)
-        # Dos corridas el mismo día son la misma evidencia: cuentan una sola fecha.
-        if (state.get("ultima") or "")[:10] != measured_at[:10]:
-            runs += 1
-    else:
-        runs = 1
-    if runs < RUNS_TO_SWAP:
-        entry["candidata"] = {"url": best["url"], "tvg_id": best["tvg_id"], "mediciones": runs,
-                              "ultima": measured_at}
-        return None
-
-    entry.pop("candidata", None)
     return _swap(entry, best, principal_url, "mejor versión medida", hosts)
 
 
 def _swap(entry: dict, best: dict, principal_url: str, why: str, hosts: frozenset[str]) -> dict:
     copies = entry["backups"]
+    entry.pop("candidata", None)
     new_url = best["url"]
     best["url"] = principal_url
     best["quality"], entry["principal_quality"] = entry["principal_quality"], best["quality"]

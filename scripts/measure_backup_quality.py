@@ -254,8 +254,9 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
         "los campos declarados se dividen por 2), kbps, ok (abrió y se "
         "midió), audio (códec de la primera pista; vacío = sin pista tras revisar la variante y la "
         "maestra), ac3 (alguna pista AC3/E-AC3; solo la muestra la "
-        "app), estabilidad (dias: puntaje de 30 s en vivo de los últimos 7 días; puntaje: su "
-        "promedio; cortes y errores de hoy); calidad (dias: puntaje de calidad de las últimas "
+        "app), estabilidad (dias: hasta 21 muestras de 30 s en vivo ≈7 días; puntaje: su promedio "
+        "simple; el ranking pondera 50 % las últimas 5 muestras y 50 % la ventana, con prior/TV/"
+        "tope sin audio; cortes y errores de hoy); calidad (dias: puntaje de calidad de las últimas "
         "mediciones buenas, una por fecha; puntaje: su promedio); si no abrió, fails (fallas seguidas), sin_senal_desde "
         "(fecha) y last_ok (última medición buena). La app VibeM3U dibuja con esto las barras del selector de respaldos."
     )
@@ -273,8 +274,9 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
         "que abren (y, en un ESPN, cumplen la regla)."
     )
     fields["candidata"] = (
-        "Copia que le ganó a la principal en la última medición; a la segunda seguida pasa a ser "
-        "la principal (URL en stream-overrides.json). orden_fijo: true lo impide."
+        "Campo legado: copia que había ganado en la medición anterior. Desde 2026-12-28 la "
+        "principal cambia en la misma medición si la copia le gana por 10 puntos o más (o por "
+        "«estable primero»), y scripts/backup_ranking.py limpia este campo."
     )
     fields["quality_measured"] = "Fecha y hora UTC de la última medición (scripts/measure_backup_quality.py)."
     return written

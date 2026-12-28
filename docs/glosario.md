@@ -29,8 +29,9 @@ lugar. Si un término no está acá, se busca en el doc del tema antes de asumir
   layout o `stream-overrides.json`, conservando siempre el mismo `tvg-id`); los respaldos se
   prueban en orden si falla. Quién es quién lo decide la medición diaria por puntaje (ver
   `docs/respaldos.md`), salvo canal con `orden_fijo: true` o principal elegida a mano en la app.
-- **Candidata**: copia que ya le ganó claro (+10) a la principal en una medición; si repite en
-  otra fecha distinta, pasa a principal. Dos corridas el mismo día cuentan una sola fecha.
+- **Candidata** (campo legado): copia que había ganado claro (+10) a la principal en una medición;
+  desde 2026-12-28 la principal cambia en la misma medición (ver `docs/respaldos.md`) y el campo
+  viejo se limpia al ordenar. Ya no se guarda.
 - **Trial**: fila publicada pero fuera del mantenimiento, de la EPG y de la compuerta EPG
   (salvo override explícito). Es un estado editorial, no garantía de guía ni de logo.
 - **Release `datos`**: release fijo de GitHub donde viven la guía y el catálogo publicados
