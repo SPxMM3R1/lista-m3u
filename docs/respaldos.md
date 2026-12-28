@@ -45,7 +45,7 @@
   el 5 % de cortes; 2026-12-27); es una estimación sin referencia, no VMAF
   absoluto. La calidad que ordena es el promedio de las últimas 4 mediciones buenas (una por
   fecha; auditoría 2026-12-11), porque una ventana de 8 s y un probe de 5 s saltan mucho
-  entre días. Así un 720p de 3.807 kbps puede superar a un 1080p de 2.487 kbps. Estabilidad sin medir = 75; sin
+  entre días. Así un 720p de 3.807 kbps puede superar a un 1080p de 2.487 kbps. Estabilidad sin medir = 65; sin
   audio = máx. 40; una que no abre dos veces seguidas va al final. AC3 suma +5 (ver abajo) y
   audio 5.1 o más (`audio_channels` ≥ 6) suma +5 aparte (2026-12-27); en la
   mañana del 2026-12-08 no contaba («el parámetro ac3 sácalo»); `ac3` también da la etiqueta de la app.
