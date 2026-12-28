@@ -28,6 +28,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública
   retirada); Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL`. El runner
   ya no consulta la señal Highfly: la app la consulta al abrir el canal (Premium se pega en cada TV). Nauta y M6Foot no existen.
+- Nombres de feed: 34 confirmados en LyngSat; ESPN 2/4/5 Norte y Love Nature sin ficha de feed.
 - La app lee `data/app-layout.json` (activas y ocultas); el layout completo tiene ~16.000
   filas casi todas borradas, `order` 1..N sin repetir.
 
@@ -37,8 +38,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   guía pública coincide aún (`epg_single_source_channels`; el detalle sale en la issue
   `epg-fuentes-caidas`).
 - Red Bull TV Español y World: fuente de 16–24 h, exigencia 12 h
-  (`EPG_SOURCE_LIMITED_COVERAGE`); World usa el feed internacional 1723 (el Akamai viejo
-  quedó sin variantes); ninguna otra coincide (Roku, Pluto, EPGShare).
+  (`EPG_SOURCE_LIMITED_COVERAGE`); World usa el feed internacional 1723; ninguna otra coincide.
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
 - Atrescine: mi.tv `ar/a3cine` (fuente `mitv`, pedido 2026-12-20) con respaldo GatoTV `a3cine`.
 - RT en Español: Claro Colombia `claro:colombia:1393998` (principal); la oficial de RT, de respaldo.
