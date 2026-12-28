@@ -38,6 +38,16 @@ class RuntimePolicyTests(unittest.TestCase):
             frozenset({"tvvoo", "highfly"}),
         )
 
+    def test_meganoticias_resolver_uses_current_token_endpoint(self) -> None:
+        catalog = update_m3u.validate_resolver_catalog()
+        provider = next(
+            item for item in catalog["providers"] if item["id"] == "meganoticias"
+        )
+        self.assertEqual(
+            provider["config"]["apiUrl"],
+            "https://api-sitios.megamedia.cl/api/v1/mdstrm",
+        )
+
     def test_expired_certificate_scope_is_only_known_tvvoo_hls(self) -> None:
         self.assertTrue(
             update_m3u.is_tvvoo_hls_candidate_url(

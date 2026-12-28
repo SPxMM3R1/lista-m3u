@@ -154,7 +154,7 @@ LOCAL_LOGOS_PUBLIC_BASE = f"{PUBLIC_RAW_BASE}/logos"
 RESOLVER_SCHEMA_VERSION = 1
 # This is the base version of the checked-in resolver rules. The writer keeps
 # the patch component monotonic when the checked-in alias map changes.
-RESOLVER_CATALOG_VERSION = "2026.10.05.1"
+RESOLVER_CATALOG_VERSION = "2026.12.28.1"
 ALLOWED_RESOLVER_ENGINES = {"tvn", "meganoticias", "tvvoo", "highfly"}
 TVVOO_RECIPE_ID = "bounded-payload-v1"
 TVVOO_VALIDATION_MODE = "media-signature-v1"
@@ -1472,6 +1472,7 @@ MEGA_SOURCE_MASTER_URL = (
     "vxfmt=dp/playlist.m3u8?device_profile=STB_HLS_VCAS_LIVE_HD"
 )
 MEGANOTICIAS_LIVE_PAGE = "https://www.meganoticias.cl/senal-en-vivo/meganoticias/"
+MEGANOTICIAS_API_URL = "https://api-sitios.megamedia.cl/api/v1/mdstrm"
 MEGANOTICIAS_DEFAULT_STREAM_ID = "561430ae330428c223687e1e"
 MEGANOTICIAS_OFFICIAL_MASTER_URL = (
     "https://mdstrm.com/live-stream-playlist/"
@@ -2068,7 +2069,7 @@ def build_resolver_catalog(*, catalog_version: str | None = None) -> dict:
                 },
                 "config": {
                     "pageUrl": MEGANOTICIAS_LIVE_PAGE,
-                    "apiUrl": "https://api.mega.cl/api/v1/mdstrm",
+                    "apiUrl": MEGANOTICIAS_API_URL,
                     "playlistTemplate": (
                         "https://mdstrm.com/live-stream-playlist/"
                         "{streamId}.m3u8"
@@ -5029,7 +5030,7 @@ def validate_resolver_catalog(path: Path = RESOLVER_CATALOG_PATH) -> dict:
         "tvn-live-test-506364290967.southamerica-west1.run.app",
         "mdstrm.com",
         "www.meganoticias.cl",
-        "api.mega.cl",
+        "api-sitios.megamedia.cl",
         "www.24horas.cl",
         "tvvoo.hayd.uk",
         "papacito.cfd",
