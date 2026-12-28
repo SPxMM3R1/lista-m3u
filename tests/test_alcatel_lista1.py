@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 ALCATEL_LISTA1 = {
     "PublicDirect.a247897d9a490d19fa633661": {
-        # 2026-12-24: un canal por feed («con nombre del feed»): «AXN Chile» y «AXN Centroamérica».
-        "name": "AXN Chile",
+        # 2026-12-24: un canal por feed («con nombre del feed»): «AXN Chile» y «AXN Centroamérica»; 2026-12-28, nombres FTA reales «AXN Andina» y «AXN Centro».
+        "name": "AXN Andina",
         "logo": "logos/catalogue/axnlatinamerica-us.png",
         "trial": False,
     },
@@ -20,13 +20,13 @@ ALCATEL_LISTA1 = {
         "trial": False,
     },
     "PublicDirect.8da65ba545fa9fd2512f9901": {
-        "name": "History Centroamérica",
+        "name": "History Latinoamérica",
         "logo": "logos/catalogue/history-channel-lam.png",
         "trial": False,
     },
     "PublicDirect.9c28a0d10a09856e98930cdc": {
-        # 2026-12-26: un canal por feed: «Sony Channel Chile» y «Sony Channel Centroamérica».
-        "name": "Sony Channel Chile",
+        # 2026-12-26: un canal por feed: «Sony Channel Chile» y «Sony Channel Centroamérica»; 2026-12-28, nombres FTA «Sony Channel Andes» y «Sony Channel Centro».
+        "name": "Sony Channel Andes",
         "logo": "logos/catalogue/sonychannelandes-us.png",
         "trial": False,
     },
@@ -47,8 +47,8 @@ ALCATEL_LISTA1 = {
         "trial": False,
     },
     "PublicDirect.bf407e29eec656d628dfa2d7": {
-        # 2026-12-26: un canal por feed: «Universal TV Centroamérica» y «Universal TV Colombia».
-        "name": "Universal TV Centroamérica",
+        # 2026-12-26: un canal por feed: «Universal TV Centroamérica» y «Universal TV Colombia»; 2026-12-28, nombres FTA «Universal TV América Latina» y «Universal TV América Latina Este».
+        "name": "Universal TV América Latina",
         "logo": "logos/catalogue/universaltvlatinamerica-us.png",
         "trial": False,
     },

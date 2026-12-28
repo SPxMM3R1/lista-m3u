@@ -120,7 +120,7 @@ class EspnChilePlacementTest(unittest.TestCase):
         # ESPN 2 Colombia, ESPN 2 Norte y ESPN 5 Norte: TNT Sports 4 en 46.
         # 2026-12-25: entran ESPN 3 Norte y ESPN 4 Norte (canal por feed): TNT Sports 4 en 48.
         # 2026-12-26: ESPN Norte (480i) a la papelera («Todo lo confirmado sub mándalo a papelera»): TNT Sports 4 en 47.
-        # 2026-12-26: entra ESPN 5 Sudamérica (canal por feed): TNT Sports 4 en 48.
+        # 2026-12-26: entra ESPN 5 Sudamérica (canal por feed; hoy «ESPN 5 América Latina»): TNT Sports 4 en 48.
         self.assertEqual(51, tnt4["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed; desde 2026-12-24 los ESPN con más de un feed lo llevan.
         self.assertEqual("ESPN Chile", target["displayName"])
@@ -264,7 +264,7 @@ class Espn4PlacementTest(unittest.TestCase):
         # 2026-12-26: ESPN Norte (480i) a la papelera («Todo lo confirmado sub mándalo a papelera»): ESPN 3 en 28 y ESPN 4 en 30.
         self.assertEqual(33, target["number"])
         self.assertEqual(31, espn3["number"])
-        self.assertEqual("ESPN 4 Chile", target["displayName"])
+        self.assertEqual("ESPN 4 América Latina", target["displayName"])
         self.assertEqual("ESPN 3 Norte", ordered[ordered.index(espn3) + 1]["displayName"])
         self.assertEqual(target, ordered[ordered.index(espn3) + 2])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
@@ -275,7 +275,7 @@ class Espn4PlacementTest(unittest.TestCase):
             target_index = order.index(self.TARGET_ID)
             self.assertEqual(self.ESPN3_ID, order[target_index - 2])
             channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
-            self.assertEqual("ESPN 4 Chile", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
+            self.assertEqual("ESPN 4 América Latina", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
 if __name__ == "__main__":

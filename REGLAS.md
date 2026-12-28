@@ -74,12 +74,13 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
   layout (VibeM3U 0.6.23+).
 - **Un canal por feed** (pedido del usuario, 2026-12-24: «Agrega ambos, con nombre del feed, los 480p
   igual. Haz lo mismo con todos los canales que encuentres otros feed»): si un canal tiene copias
-  de feeds con programación distinta (Chile, Colombia, Norte…), cada feed es un canal aparte con el
-  feed en el nombre, sus respaldos solo de ese feed y su propia guía; Chile va primero. Nunca se
-  mezclan feeds en los respaldos. Feed = otra programación medida (fotograma + audio en dos
-  momentos), no cada copia. Esos canales llevan `"regla_espn": false` en `backups.json`. Lo
-  bajo 720p que el usuario mandó a la papelera (`contracts/bajo-720p-papelera-20261226.json`) no se
-  repone sin pedido nuevo. Una copia de otro feed sacada a mano queda en papelera como «feed no Chile».
+  de feeds con programación distinta (Chile, Colombia, Norte…), cada feed es un canal aparte con su
+  nombre real de FTA, respaldos solo de ese feed y su propia guía; Chile va primero. Nunca se mezclan
+  feeds en los respaldos. Feed = otra programación medida
+  (fotograma + audio en dos momentos), no cada copia. Esos canales llevan `"regla_espn": false`
+  en `backups.json`. Lo bajo 720p que el usuario mandó a la papelera
+  (`contracts/bajo-720p-papelera-20261226.json`) no se repone sin pedido nuevo. Una copia de otro
+  feed sacada a mano queda en papelera como «feed no Chile».
 - **Papelera por entidad**: canales clones entre sí (respaldos, contratos verificados, nombre/URL) son
   una entidad; pedir devolver uno restaura todos sus clones con `scripts/papelera_entidades.py restore`;
   los feeds activos distintos nunca se unen.
