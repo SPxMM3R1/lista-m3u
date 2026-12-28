@@ -51,6 +51,7 @@
   queda en máx. 40; una que no abre dos veces seguidas va al final. AC3 suma +5 (ver abajo) y
   audio 5.1 o más (`audio_channels` ≥ 6) suma +5 aparte (2026-12-27); en la
   mañana del 2026-12-08 no contaba («el parámetro ac3 sácalo»); `ac3` también da la etiqueta de la app.
+  `audio_channels` es el de la **primera pista** de audio; un 5.1 en una pista posterior no suma.
 - Estabilidad (`tools/probe_stability.py`): cada versión que abre se lee 30 s en vivo con ffmpeg
   (copia a null, máx. 3 a la vez por servidor). Puntaje del día: 100 − 25 por corte (el video
   bajado queda > 3 s atrás de lo que mostraría un reproductor) − 5 por error de red o de
