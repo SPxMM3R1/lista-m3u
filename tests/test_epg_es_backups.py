@@ -4,28 +4,17 @@ import unittest
 import update_m3u
 
 
-class EsMovistarBackupTest(unittest.TestCase):
-    """Las cuatro guías españolas que EPGShare ES1 dejó sin futuro."""
+class DeadEs2RemovedTest(unittest.TestCase):
+    """es2 (oscarbc96.github.io/epg-spain) murió el 2026-11-06 y se retiró."""
 
-    BACKUPS = {
-        "DAZNF1.es@TvVoo": ("es2", "DAZNF1.uk"),
-        "Vavoo.es.EUROSPORT1@TvVoo": ("es2", "Eurosport1.fr"),
-        "Eurosport2.es@TvVoo": ("es2", "Eurosport2.fr"),
-    }
-
-    def test_source_is_configured(self):
-        self.assertEqual(
-            "https://oscarbc96.github.io/epg-spain/guide.xml.gz",
-            update_m3u.EPG_SOURCES["es2"],
-        )
-
-    def test_each_channel_falls_back_to_es2(self):
-        for channel_id, expected in self.BACKUPS.items():
+    def test_dead_source_is_not_configured(self):
+        self.assertNotIn("es2", update_m3u.EPG_SOURCES)
+        for channel_id in ("DAZNF1.es@TvVoo", "Vavoo.es.EUROSPORT1@TvVoo",
+                           "IPTVOrg.Eurosport1.fr-Spain", "Eurosport2.es@TvVoo"):
             with self.subTest(channel=channel_id):
-                self.assertEqual(expected, update_m3u.EPGSHARE_BACKUP_CHANNELS[channel_id])
                 chain = update_m3u.epg_source_chain(channel_id)
-                self.assertIn(expected, chain)
-                self.assertGreater(chain.index(expected), 0)
+                self.assertNotIn("es2", {name for name, _ in chain})
+                self.assertNotIn("es2", {source for source, _ in update_m3u.EPGSHARE_BACKUP_CHANNELS.get(channel_id, ())})
 
 
 class AlJazeeraBackupTest(unittest.TestCase):

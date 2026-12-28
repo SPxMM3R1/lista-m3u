@@ -58,7 +58,6 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 ## Pendientes y decisiones abiertas
 
 - **EPG según fuente**: La Red de madrugada puede figurar con «hueco» sin faltar guía.
-- es2 muerto desde 2026-11-06; sigue configurado para DAZN F1 y Eurosport sin aportar.
 - **RWND**: `/senal/m3u/playlist.m3u8` (ver docs); falta confirmarla en la TV.
 - **Logos**: manda `logoPath` (app ≥0.6.84). Lista 1: 95 SVG para 101 filas, 31/37 revisados;
   faltan Sky ×4, Real Wild y RedBull; H2 aproximado; rutas en PNG, sin re-sello ni release

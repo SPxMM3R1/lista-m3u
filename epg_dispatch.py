@@ -253,6 +253,32 @@ def unused_official_parts(update_m3u, scope_ids: list[str]) -> set[str]:
     return {source.name for source in update_m3u.OFFICIAL_EPG_SOURCES} - used
 
 
+def unused_parts(update_m3u, scope_ids: list[str]) -> set[str]:
+    """Cualquier parte del runner sin canal en el alcance (oficial o no).
+
+    Extiende lo anterior a partes como ``ukrainian-official`` cuando sus canales
+    (M1/M2) salieron de las listas: no se piden y no cuentan como fallos.
+    """
+    used: set[str] = set()
+    for channel_id in scope_ids:
+        used |= update_m3u.epg_channel_parts(channel_id)
+    names = {source.name for source in getattr(update_m3u, "OFFICIAL_EPG_SOURCES", ())}
+    getter = getattr(update_m3u, "epg_part_names", None)
+    if callable(getter):
+        names |= set(getter())
+    return names - used
+
+
+def prune_removed_feeds(state: dict, valid_names: set[str]) -> dict:
+    """Quita del estado los feeds que ya no existen en la configuración."""
+    feeds = state.get("feeds")
+    if isinstance(feeds, dict):
+        for name in list(feeds):
+            if name not in valid_names:
+                feeds.pop(name, None)
+    return state
+
+
 def command_plan(args: argparse.Namespace) -> int:
     import update_m3u  # noqa: PLC0415 (carga pesada: solo al planificar)
 
@@ -270,7 +296,7 @@ def command_plan(args: argparse.Namespace) -> int:
     unused: set[str] = set()
     try:
         scope_ids, main_ids = update_m3u.epg_scope_order()
-        unused = unused_official_parts(update_m3u, scope_ids)
+        unused = unused_parts(update_m3u, scope_ids)
         existing = set(update_m3u.epg_fragments.read_dir(update_m3u.EPG_FRAGMENTS_DIR))
         for channel_id in scope_ids:
             if channel_id not in existing:
@@ -310,7 +336,7 @@ def command_plan(args: argparse.Namespace) -> int:
     except Exception as error:  # noqa: BLE001 (sin alcance, se planifica por ritmo)
         print(f"AVISO: no se pudo revisar canales sin fragmento: {error}", file=sys.stderr)
     if unused:
-        print("Fuentes oficiales sin canales (no se piden): " + ", ".join(sorted(unused)))
+        print("Partes sin canales (no se piden): " + ", ".join(sorted(unused)))
     candidates = [part for part in all_parts if part not in unused or part in forced]
     if covered:
         print("Partes con cobertura completa (se omiten): " + ", ".join(sorted(covered)))
@@ -340,16 +366,17 @@ def command_record(args: argparse.Namespace) -> int:
     now = now_utc()
     state = record(load_state(), planned, results, now)
     state = record_feeds(state, feeds_ok, feeds_failed, now)
+    prune_removed_feeds(state, set(update_m3u.EPG_SOURCES) | set(update_m3u.FAST_EPG_SOURCES))
     # Avisos sobre la guía recién unida: quedan en el estado y en el log de la corrida.
     skip = set(update_m3u.EPG_ALLOWED_EMPTY_IDS) | {update_m3u.EPG_MAIN_LIVE_CHANNEL_ID}
     notices = build_notices(channel_horizons(load_index(), now, skip))
     state["avisos"] = {"updatedAt": stamp(now), "channels": notices}
     try:
         scope_ids, _ = update_m3u.epg_scope_order()
-        for part in unused_official_parts(update_m3u, scope_ids):
+        for part in unused_parts(update_m3u, scope_ids):
             state["parts"].pop(part, None)
     except Exception as error:  # noqa: BLE001 (sin alcance, el estado queda como estaba)
-        print(f"AVISO: no se pudieron quitar fuentes sin canales: {error}", file=sys.stderr)
+        print(f"AVISO: no se pudieron quitar partes sin canales: {error}", file=sys.stderr)
     print_notices(notices)
     save_state(state)
     failed = sorted(part for part in planned if not results[part])

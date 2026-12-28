@@ -162,6 +162,21 @@ class DispatcherTest(unittest.TestCase):
         fake.OFFICIAL_EPG_SOURCES = [type("S", (), {"name": n})() for n in ("tvn-oficial", "canal13-13c-oficial")]
         fake.epg_channel_parts = lambda channel_id: {"0104": {"tvn-oficial", "epgshare"}}.get(channel_id, set())
         self.assertEqual({"canal13-13c-oficial"}, epg_dispatch.unused_official_parts(fake, ["0104", "otro"]))
+        self.assertEqual({"canal13-13c-oficial"}, epg_dispatch.unused_parts(fake, ["0104", "otro"]))
+
+    def test_non_official_unused_parts_are_skipped_and_removed_feeds_pruned(self):
+        fake = type("M", (), {})()
+        fake.OFFICIAL_EPG_SOURCES = []
+        fake.epg_part_names = lambda: ["epgshare", "ukrainian-official"]
+        fake.epg_channel_parts = lambda channel_id: {"epgshare"} if channel_id == "0104" else set()
+        self.assertEqual({"ukrainian-official"}, epg_dispatch.unused_parts(fake, ["0104"]))
+        state = {"parts": {"ukrainian-official": {"failures": 37}},
+                 "feeds": {"es2": {"failures": 69}, "es": {"failures": 0}}}
+        epg_dispatch.prune_removed_feeds(state, {"es"})
+        self.assertEqual({"es"}, set(state["feeds"]))
+        for part in epg_dispatch.unused_parts(fake, ["0104"]):
+            state["parts"].pop(part, None)
+        self.assertEqual({}, state["parts"])
 
     def test_short_guides_leave_a_notice_and_renew_before_running_out(self):
         index = {"channels": [

@@ -804,10 +804,6 @@ FRANCE24_ES_1080_URL = (
 EPG_SOURCES = {
     "cl": "https://epgshare01.online/epgshare01/epg_ripper_CL1.xml.gz",
     "es": "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz",
-    # Guía diaria de Movistar/Orange (2026-10-20). EPGShare ES1 dejó de publicar
-    # futuro para Al Jazeera, DAZN F1 y Eurosport España; esta fuente rellena
-    # solo después de la última emisión de ES1 y nunca la reemplaza.
-    "es2": "https://oscarbc96.github.io/epg-spain/guide.xml.gz",
     "mx1": "https://epgshare01.online/epgshare01/epg_ripper_MX1.xml.gz",
     "fr": "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz",
     "de": "https://epgshare01.online/epgshare01/epg_ripper_DE1.xml.gz",
@@ -1343,18 +1339,9 @@ PLUTO_BACKUP_CHANNELS: dict[str, str] = {}
 # Feeds EPGShare que continúan una guía oficial corta: la oficial manda y el
 # respaldo solo aporta lo que viene después de su último programa.
 EPGSHARE_BACKUP_CHANNELS: dict[str, tuple[str, str]] = {
-    # EPGShare ES1 quedó sin futuro para estas cuatro señales el 2026-10-20.
-    # La guía de Movistar/Orange (es2) rellena el tramo posterior con la
-    # parrilla española real.
-    # Al Jazeera (2026-11-29): es2 dejó de publicar este canal el 2026-11-06 y ES1 tuvo
-    # un hueco: el canal quedó sin guía. DE1 coincide con ES1 en 74/74 inicios y 72/74
-    # títulos de las 48 h comparadas.
+    # Al Jazeera (2026-11-29): ES1 tuvo un hueco y el canal quedó sin guía.
+    # DE1 coincide con ES1 en 74/74 inicios y 72/74 títulos de las 48 h comparadas.
     "AlJazeera.qa": ("de", "Al.Jazeera.de"),
-    "DAZNF1.es@TvVoo": ("es2", "DAZNF1.uk"),
-    "Vavoo.es.EUROSPORT1@TvVoo": ("es2", "Eurosport1.fr"),
-    # Eurosport 1 de Lista 1 es la directa desde 2026-11-08; hereda el relleno del TvVoo.
-    "IPTVOrg.Eurosport1.fr-Spain": ("es2", "Eurosport1.fr"),
-    "Eurosport2.es@TvVoo": ("es2", "Eurosport2.fr"),
     "DW.de": ("mx1", "Canal.DW.(Latinoamérica).mx"),
     "DWEnglish.de": ("fr", "DW-TV.fr"),
     # ESPN 2 TvVoo usa solo [ESP2LS] y la última guía publicada: no hay
