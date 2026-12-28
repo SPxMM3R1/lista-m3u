@@ -12,7 +12,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música, Adultos; español. Protegidos por
   `contracts/respaldos-protegidos.json` (717).
-- **Lista 2**: 26 (EPG 25/26; falta Claro Sports 3); fuera religiosos, infantiles, latinos, NTN 24, Internacional y TV Agro.
+- **Lista 2**: 26 (EPG 26/26); fuera religiosos, infantiles, latinos, NTN 24, Internacional y TV Agro.
 - Bajo 720p a papelera (contrato 20261226).
 - **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).
 - Respaldos que no son canales: CHV HD (91.206 y 83.69) y Adult Swim IXP. Sin audio por
