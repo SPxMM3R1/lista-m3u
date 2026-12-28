@@ -38,7 +38,8 @@
 - La medición diaria (`backup-quality.yml`, `scripts/backup_ranking.py`) ordena las copias de cada
   canal de `backups.json` por un puntaje donde estabilidad y calidad pesan igual (2026-12-08, «no me
   sirve buena estabilidad si se ve horrendo»): (estabilidad + calidad) / 2. Calidad = 25% puntos del
-  alto (1080 → 100, 720 → 80, 576 → 60, 480 → 50, 360 → 35, menos → 20) + 25% puntos de Mbps contra
+  alto (1080 → 100, 720 → 80, 576 → 60, 480 → 50, 360 → 35, menos → 20; todo entrelazado vale
+  88 % de esos puntos: 1080i = 88, 720i = 70,4, 480i = 44) + 25% puntos de Mbps contra
   lo que ese alto necesita (6 Mbps en 1080, 4 en 720, 2,5 abajo, tope 100) + 50% probe visual; sin
   probe visual, 40% alto + 60% Mbps. El probe visual (5 s decodificados) combina 50% bpp, 25%
   bloqueo (`blockdetect`) y 25% desenfoque (`blurdetect`), menos hasta 15 puntos por **motion
@@ -126,7 +127,8 @@
 - **Confianza**: sin medir vale 65; con menos de 3 muestras se promedia con 2 muestras ficticias de 65.
 - **Apertura** (`abre_ms`, lista maestra + primera lectura): −3 / −6 / −10 puntos sobre 3 / 6 / 10 s.
 - **1080i** vale 88 puntos de alto (1080p 100, 720p 80). En Deportes y ESPN, ≥ 50 fps suman 10 puntos de alto y
-  < 30 fps restan 10.
+  < 30 fps restan 10; desde 2026-12-28 el 88 % rige para todo entrelazado y el bono de fps es
+  solo de progresivo (ver «Progresivo antes que entrelazado»).
 - **Audio** (`audio_langs`): si las pistas traen idioma y ninguna es español, −15 puntos.
 - **Sin audio confirmado (2026-12-28)**: una medición buena con `audio` vacío vale 0 puntos totales,
   aunque tenga AC3, 5.1, 60 fps o estabilidad alta. Las mediciones anteriores sin el campo `audio` no
@@ -141,6 +143,26 @@
   probe sí vea la pista; no es «sin audio confirmado». La app sí reproduce MP2 cuando el HLS lo
   declara (ESPN 4) y AAC (CNN en Español), comprobado en `VibeTV`. La variante directa
   `tracks-v1a1/mono.ts.m3u8` evita ese master y deja el MP2 con audio en la app.
+
+## Progresivo antes que entrelazado (2026-12-28)
+
+Pedido del usuario: «a igual bitrate y resolución dé más puntaje a un progresivo, porque si ve 59
+fps interlaceado puede pensar que es mejor que 29 progresivo».
+
+- **Alto**: todo entrelazado vale 88 % de los puntos de su alto: 1080i = 88 (entre 720p y 1080p),
+  720i = 70,4, 576i = 52,8, 480i = 44, 360i = 30,8. A igual resolución, bitrate, visual y
+  estabilidad, un progresivo queda estrictamente arriba; antes, en resoluciones menores a 1080 no
+  había castigo y un 720i podía empatar a un 720p.
+- **Deportes/ESPN**: el bono de ≥ 50 fps y el castigo de < 30 fps se cuentan en cuadros y el bono
+  es solo para progresivo. Un entrelazado que declara 50/59,94/60 suele declarar campos
+  (25/29,97/30 cuadros): se divide por 2, así un 1080i a 59,94 no gana por fps a un 1080p a 29,97
+  ni un 720i a 59,94 a un 720p a 29,97.
+- **Historial y medición**: `tools/probe_bitrate.py` guarda `fps_measured` (cuadros decodificados:
+  29,97 en 1080i) y `measure_backup_quality.summary` lo prefiere; si falta, normaliza la tasa
+  declarada de un entrelazado a cuadros. El ranking normaliza igual al leer datos viejos y ajusta
+  una vez los promedios de calidad anteriores a esta regla (sin reescribir `backups.json`; al
+  recalcularlos quedan con `v: 2`). Pruebas: `tests/test_backup_ranking.py`
+  (`ProgressivePreferenceTest`) y `tests/test_measure_backup_quality.py`.
 
 ## Estable primero (2026-12-24, «Los canales que está eligiendo la lista por calidades se están pegando»; tarjeta «Sí, estable primero»)
 

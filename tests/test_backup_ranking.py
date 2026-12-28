@@ -451,5 +451,101 @@ class ImprovementsTest(unittest.TestCase):
         self.assertEqual(ranking.score(q()), ranking.score(q(audio_langs=["und"])))
 
 
+class ProgressivePreferenceTest(unittest.TestCase):
+    """2026-12-28: «a igual bitrate y resolución dé más puntaje a un progresivo»."""
+
+    def test_progressive_beats_interlaced_at_equal_resolution_and_bitrate(self):
+        for height in (1080, 720, 576, 480):
+            for visual in (None, {"score": 70}):
+                for sports in (False, True):
+                    with self.subTest(height=height, visual=bool(visual), sports=sports):
+                        extra = {"visual": visual} if visual else {}
+                        progressive = q(height, fps=29.97, kbps=4000, **extra)
+                        interlaced = q(height, fps=59.94, kbps=4000, interlaced=True, **extra)
+                        self.assertGreater(ranking.score(progressive, sports=sports),
+                                           ranking.score(interlaced, sports=sports))
+
+    def test_progressive_beats_interlaced_with_real_stored_fps(self):
+        # En backups.json los entrelazados guardan fps medido 29,97; la preferencia no depende
+        # del bono de fps ni de que el entrelazado declare 59,94 campos.
+        for height in (1080, 720):
+            for visual in (None, {"score": 70}):
+                with self.subTest(height=height, visual=bool(visual)):
+                    extra = {"visual": visual} if visual else {}
+                    progressive = q(height, fps=29.97, kbps=4000, **extra)
+                    interlaced = q(height, fps=29.97, kbps=4000, interlaced=True, **extra)
+                    for sports in (False, True):
+                        self.assertGreater(ranking.score(progressive, sports=sports),
+                                           ranking.score(interlaced, sports=sports))
+
+    def test_1080i_keeps_88_and_does_not_get_sports_bonus(self):
+        progressive = q(1080, fps=29.97, kbps=6000, visual={"score": 80})
+        interlaced = q(1080, fps=59.94, kbps=6000, visual={"score": 80}, interlaced=True)
+        # 59,94 fps en 1080i son campos = 29,97 cuadros; el bono es para 50/60 fps progresivos.
+        self.assertAlmostEqual(29.97, ranking.frame_fps(59.94, interlaced=True))
+        self.assertAlmostEqual(25.0, ranking.frame_fps(50, interlaced=True))
+        self.assertAlmostEqual(59.94, ranking.frame_fps(59.94))
+        self.assertEqual(0.0, ranking.sports_points(interlaced))
+        self.assertEqual(0.0, ranking.sports_points(progressive))
+        self.assertEqual(ranking.SPORTS_FPS_BONUS, ranking.sports_points(q(1080, fps=59.94)))
+        # 1080p vs 1080i iguales: 12 puntos de alto = 3 de calidad = 1,5 de puntaje con visual.
+        self.assertEqual(88, ranking.INTERLACED_1080_POINTS)
+        self.assertAlmostEqual(1.5, ranking.score(progressive, sports=True)
+                               - ranking.score(interlaced, sports=True), places=1)
+
+    def test_interlaced_does_not_replace_equal_progressive_principal(self):
+        for height in (1080, 720):
+            for group in ("Cine", "Deportes"):
+                for visual in (None, {"score": 75}):
+                    with self.subTest(height=height, group=group, visual=bool(visual)):
+                        extra = {"visual": visual} if visual else {}
+                        entry = {
+                            "display_name": "AXN" if group == "Cine" else "TNT Sports",
+                            "group": group,
+                            "principal_quality": q(height, fps=29.97, kbps=4000, **extra),
+                            "backups": [copy("a", q(height, fps=59.94, kbps=4000,
+                                                    interlaced=True, **extra))],
+                        }
+                        for day in ("2026-12-28 09:15 UTC", "2026-12-29 09:15 UTC",
+                                    "2026-12-30 09:15 UTC"):
+                            self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", day))
+                        self.assertNotIn("candidata", entry)
+
+    def test_espn_feed_without_espn_rule_also_prefers_progressive(self):
+        # ESPN 2 Colombia (`regla_espn: false`) sigue la regla de Deportes.
+        extra = {"visual": {"score": 75}}
+        entry = {
+            "display_name": "ESPN 2 Colombia", "group": "Deportes", "regla_espn": False,
+            "principal_quality": q(720, fps=29.97, kbps=4000, **extra),
+            "backups": [copy("a", q(720, fps=59.94, kbps=4000, interlaced=True, **extra))],
+        }
+        self.assertTrue(ranking.is_sports(entry))
+        self.assertFalse(ranking.is_espn(entry))
+        for day in ("d1", "d2", "d3"):
+            self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", day))
+        self.assertNotIn("candidata", entry)
+
+    def test_legacy_quality_history_is_adjusted_once(self):
+        # Los promedios de calidad viejos de un 720i no traen el castigo nuevo; se descuenta al
+        # leerlos y la primera medición los migra con `v` para no aplicar el castigo dos veces.
+        visual, history = {"score": 70}, {"dias": [80.0], "puntaje": 80.0, "hasta": "2026-12-27"}
+        progressive = q(720, kbps=4000, visual=visual)
+        interlaced = q(720, kbps=4000, visual=visual, interlaced=True)
+        progressive["calidad"] = dict(history)
+        interlaced["calidad"] = dict(history)
+        self.assertAlmostEqual(80.0, ranking.quality_points(progressive))
+        self.assertAlmostEqual(77.6, ranking.quality_points(interlaced))   # 80 − 9,6 × 0,25
+        self.assertGreater(ranking.score(progressive), ranking.score(interlaced))
+        migrated = ranking.carry_quality(
+            {"calidad": history, "visual": visual},
+            q(720, kbps=4000, visual=visual, interlaced=True), "2026-12-28 09:15 UTC")
+        self.assertEqual(2, migrated["calidad"]["v"])
+        self.assertAlmostEqual(77.6, migrated["calidad"]["puntaje"])
+        self.assertAlmostEqual(77.6, ranking.quality_points(migrated))
+        again = ranking.carry_quality(
+            migrated, q(720, kbps=4000, visual=visual, interlaced=True), "2026-12-28 23:30 UTC")
+        self.assertAlmostEqual(77.6, ranking.quality_points(again))
+
+
 if __name__ == "__main__":
     unittest.main()

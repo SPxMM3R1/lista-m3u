@@ -64,6 +64,15 @@ Mejoras del 2026-12-13 (pedido del usuario «Sí, aplica las propuestas»):
   va aparte; mide pista presente, no volumen ni códecs) puntúa 0 total, aunque tenga AC3, 5.1, fps
   o estabilidad altos; las mediciones anteriores sin el campo `audio` no se castigan.
 
+Progresivo antes que entrelazado (2026-12-28, «a igual bitrate y resolución dé más puntaje a un
+progresivo»): todo entrelazado vale 88 % de los puntos de su alto (el 1080i sigue en 88), así que a
+igual resolución, bitrate, visual y estabilidad un progresivo queda estrictamente arriba. En
+Deportes/ESPN el bono de 50/60 fps y el castigo de <30 fps se cuentan en cuadros y el bono es de
+progresivo: un entrelazado que declara 50/59,94/60 campos se normaliza a 25/29,97/30 cuadros y no
+recibe el bono, así que un 1080i a 59,94 no gana por fps a un 1080p a 29,97. El historial de
+calidad anterior a esta regla se ajusta al leerlo (marca `v` al recalcularlo) y
+`measure_backup_quality.summary` normaliza la tasa declarada de campos si falta `fps_measured`.
+
 Informe de la TV (VibeM3U 0.7.04, 2026-12-13, «Haz solo la primera»): `tv` en cada copia y
 `principal_tv` en el canal (cargados al vuelo desde el resumen cifrado, `scripts/apply_tv_reports.py`) cuentan por día cuántas veces abrió y
 falló cada versión en la casa. Lo que abrió en la TV en esos días no va a la papelera ni al final
@@ -126,10 +135,18 @@ UNMEASURED_STABILITY = STABILITY_PRIOR
 NO_AUDIO_STABILITY = 40
 # Puntos por alto y Mbps con los que ese alto se ve bien (100 puntos de bitrate).
 HEIGHT_POINTS = ((1080, 100), (720, 80), (576, 60), (480, 50), (360, 35), (1, 20))
-# 1080i: en movimiento se ve más cerca de un 720p que de un 1080p (2026-12-13).
+# 1080i: en movimiento se ve más cerca de un 720p que de un 1080p (2026-12-13). Desde 2026-12-28
+# todo entrelazado vale 88 % de su alto: 1080i = 88, 720i = 70,4, 480i = 44.
 INTERLACED_1080_POINTS = 88
+INTERLACED_HEIGHT_FACTOR = INTERLACED_1080_POINTS / 100
 # Deportes: los 50/60 fps suman y menos de 30 resta, en puntos de alto (2026-12-13).
+# Un entrelazado que declara campos (50/59,94/60) se normaliza a cuadros y no recibe el bono
+# (2026-12-28).
 SPORTS_FPS_BONUS, SPORTS_LOW_FPS_PENALTY = 10, 10
+INTERLACED_FIELD_FPS_MIN = 40
+# Historial de calidad anterior al castigo de entrelazado bajo 1080 (2026-12-28): se ajusta una
+# vez al leerlo y se marca con `v` al recalcularlo, sin reescribir backups.json.
+QUALITY_VERSION = 2
 # Lo que tarda en abrir (ms, desde GitHub) resta puntos: cambiar de canal se siente.
 OPEN_PENALTIES = ((10_000, 10), (6_000, 6), (3_000, 3))
 # Pistas con idioma y ninguna en español (2026-12-13).
@@ -169,6 +186,22 @@ def stability_band(quality: dict | None) -> int:
 
 def _table(height: int, table: tuple) -> int:
     return next((points for floor, points in table if height >= floor), 0)
+
+
+def _height_weight(value: dict) -> float:
+    """Peso del alto en la calidad: 25 % con probe visual y 40 % sin él."""
+    visual = (value.get("visual") or {}).get("score")
+    return 0.25 if isinstance(visual, (int, float)) and 0 <= visual <= 100 else 0.4
+
+
+def _legacy_interlaced_gap(value: dict) -> float:
+    """Puntos de calidad que falta descontar a un historial anterior al 2026-12-28: el 1080i ya
+    tenía 88, pero bajo 1080 no había castigo por entrelazado."""
+    height = int(value.get("height") or 0)
+    if not value.get("interlaced") or height >= 1080:
+        return 0.0
+    raw = _table(height, HEIGHT_POINTS)
+    return (raw - round(raw * INTERLACED_HEIGHT_FACTOR, 1)) * _height_weight(value)
 
 
 def tv_stability(tv: dict | None) -> tuple[float, float] | None:
@@ -212,8 +245,8 @@ def _quality_points_base(value: dict) -> float:
     kbps = int(value.get("kbps") or 0)
     bitrate = min(100.0, 100.0 * kbps / _table(height, GOOD_KBPS)) if height else 0.0
     height_points = _table(height, HEIGHT_POINTS)
-    if value.get("interlaced") and height >= 1080:
-        height_points = INTERLACED_1080_POINTS
+    if value.get("interlaced"):
+        height_points = round(height_points * INTERLACED_HEIGHT_FACTOR, 1)
     visual = (value.get("visual") or {}).get("score")
     if isinstance(visual, (int, float)) and 0 <= visual <= 100:
         # El probe visual ya incluye bpp, bloqueo y desenfoque.
@@ -233,7 +266,11 @@ def quality_points(quality: dict | None) -> float:
         return 0.0
     averaged = (value.get("calidad") or {}).get("puntaje")
     if isinstance(averaged, (int, float)):
-        return float(averaged)
+        points = float(averaged)
+        if (value.get("calidad") or {}).get("v") != QUALITY_VERSION:
+            # 2026-12-28: un historial viejo de un entrelazado bajo 1080 no trae el castigo.
+            points = max(0.0, points - _legacy_interlaced_gap(value))
+        return points
     return _quality_points_base(value)
 
 
@@ -257,9 +294,18 @@ def ac3_hosts(versions) -> frozenset[str]:
                      if total >= AC3_HOST_MIN and ac3 >= AC3_HOST_SHARE * total)
 
 
+def frame_fps(fps, interlaced: bool = False) -> float:
+    """FPS en cuadros: si un entrelazado declara campos (≥ 40: 50/59,94/60), se divide por 2."""
+    value = float(fps or 0)
+    if interlaced and value >= INTERLACED_FIELD_FPS_MIN:
+        return value / 2
+    return value
+
+
 def sports_points(value: dict) -> float:
-    """Ajuste de Deportes en puntos de alto (pesa como el alto dentro de la calidad)."""
-    fps = float(value.get("fps") or 0)
+    """Ajuste de Deportes en puntos de alto (pesa como el alto dentro de la calidad). El bono de
+    50/60 fps es para progresivo: un entrelazado a 59,94 cuenta 29,97 cuadros (2026-12-28)."""
+    fps = frame_fps(value.get("fps"), bool(value.get("interlaced")))
     if fps >= 49:
         return SPORTS_FPS_BONUS
     if 0 < fps < 29:
@@ -323,7 +369,7 @@ def score(quality: dict | None, url: str | None = None, hosts: frozenset[str] = 
     quality_part = quality_points(quality)
     if sports:
         # El alto pesa 25 % de la calidad con probe visual y 40 % sin él.
-        weight = 0.25 if isinstance((value.get("visual") or {}).get("score"), (int, float)) else 0.4
+        weight = _height_weight(value)
         quality_part = max(0.0, min(100.0, quality_part + weight * sports_points(value)))
     points = (stability_points(quality, tv) + quality_part) / 2
     points -= open_penalty(value, tv)
@@ -426,6 +472,10 @@ def carry_quality(previous: dict | None, current: dict, measured_at: str = "") -
         # Tras una falla el historial vive en last_ok, no en el dict del día.
         history = (previous or {}).get("calidad") or ((previous or {}).get("last_ok") or {}).get("calidad") or {}
         days = list(history.get("dias") or [])
+        if history.get("v") != QUALITY_VERSION:
+            gap = _legacy_interlaced_gap(current)
+            if gap:
+                days = [max(0.0, float(day) - gap) for day in days]
         day = measured_at[:10]
         if day and history.get("hasta") == day and days:
             days[-1] = points
@@ -435,6 +485,9 @@ def carry_quality(previous: dict | None, current: dict, measured_at: str = "") -
         result["calidad"] = {"dias": [round(p, 1) for p in days],
                               "puntaje": round(sum(days) / len(days), 1),
                               "hasta": day or history.get("hasta", "")}
+        if (history.get("v") == QUALITY_VERSION
+                or (current.get("interlaced") and int(current.get("height") or 0) < 1080)):
+            result["calidad"]["v"] = QUALITY_VERSION
     earlier = (previous or {}).get("estabilidad") or {}
     # La 1.ª medición (2026-12-08 05:09 UTC) contó avisos del decodificador como errores: sus
     # muestras no llevan "v" y no se usan.

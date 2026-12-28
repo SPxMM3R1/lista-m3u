@@ -66,5 +66,29 @@ class SeparateAudioTest(unittest.TestCase):
         self.assertEqual(["es"], result["audio_langs"])
 
 
+class InterlacedFpsTest(unittest.TestCase):
+    def test_1080i_declared_59_94_counts_decoded_frames(self):
+        # 2026-12-28: ffprobe declara 60000/1001 (campos) pero se decodifican 29,97 cuadros.
+        video = {"codec_type": "video", "codec_name": "h264", "width": 1920, "height": 1080,
+                 "avg_frame_rate": "60000/1001"}
+
+        def fake_run(args, deadline=None):
+            if "packet=size,pts_time" in args:
+                return json.dumps({"packets": [{"pts_time": str(i / 5), "size": 1000}
+                                               for i in range(12)]})
+            return json.dumps({"frames": [{"pts_time": str(i / 29.97), "interlaced_frame": 1}
+                                          for i in range(36)]})
+
+        with mock.patch.object(probe_bitrate, "best_variant",
+                               return_value=("http://x/video.m3u8", 1)), \
+                mock.patch.object(probe_bitrate, "read_streams", return_value={"streams": [video]}), \
+                mock.patch.object(probe_bitrate, "run", side_effect=fake_run):
+            result = probe_bitrate.probe(("0106", "1080i", "http://x/video.m3u8"))
+
+        self.assertTrue(result["interlaced"])
+        self.assertEqual("60000/1001", result["fps"])
+        self.assertAlmostEqual(29.97, result["fps_measured"], places=2)
+
+
 if __name__ == "__main__":
     unittest.main()

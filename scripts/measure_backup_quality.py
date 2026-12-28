@@ -19,6 +19,9 @@ principal cuando corresponde (``scripts/backup_ranking.py``; la URL nueva va a
 Desde 2026-12-28 los canales activos directos de Lista 2 también tienen entrada en
 ``backups.json`` aunque no tengan copias (las tres Stingray), para que se mida su principal.
 
+El ``fps`` guardado cuenta cuadros: se prefiere ``fps_measured`` y, si falta en un entrelazado,
+la tasa declarada de campos (50/59,94/60) se divide por 2 (2026-12-28).
+
 Uso: ``python scripts/measure_backup_quality.py`` (mide y escribe) o
 ``--save resultados.json`` / ``--apply resultados.json`` para volver a escribir una medición
 ya hecha (el workflow lo usa si otro commit cambió backups.json mientras medía).
@@ -131,6 +134,8 @@ def summary(result: dict) -> dict:
             fps = round(float(Fraction(text)), 2)
         except (ValueError, ZeroDivisionError):
             fps = 0.0
+    # 2026-12-28: sin fps_measured, un 1080i declara 59,94 (campos) y no 29,97 cuadros.
+    fps = round(backup_ranking.frame_fps(fps, bool(result.get("interlaced"))), 2)
     ok = bool(result.get("ok") and result.get("height"))
     return {
         "height": int(result.get("height") or 0),
@@ -245,7 +250,8 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
     backups["quality_measured"] = measured_at
     fields = backups.setdefault("fields", {})
     fields["principal_quality / backups[].quality"] = (
-        "Medición de la señal (variante HLS mayor): height, width, fps, kbps, ok (abrió y se "
+        "Medición de la señal (variante HLS mayor): height, width, fps (cuadros; en entrelazado, "
+        "los campos declarados se dividen por 2), kbps, ok (abrió y se "
         "midió), audio (códec de la primera pista; vacío = sin pista tras revisar la variante y la "
         "maestra), ac3 (alguna pista AC3/E-AC3; solo la muestra la "
         "app), estabilidad (dias: puntaje de 30 s en vivo de los últimos 7 días; puntaje: su "

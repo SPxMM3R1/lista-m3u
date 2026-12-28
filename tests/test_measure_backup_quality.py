@@ -32,6 +32,17 @@ class MeasureBackupQualityTest(unittest.TestCase):
             {"ok": True, "height": 1080, "width": 1920, "fps": "60000/1001", "fps_measured": 29.97, "kbps": 3000}
         )["fps"])
 
+    def test_summary_normalizes_declared_fields_for_interlaced(self):
+        # 2026-12-28: sin fps_measured, un entrelazado declara campos; se guarda en cuadros.
+        def fps(**values):
+            return measure.summary({"ok": True, "height": 1080, "width": 1920, "kbps": 3000, **values})["fps"]
+
+        self.assertEqual(29.97, fps(fps="60000/1001", interlaced=True))
+        self.assertEqual(25.0, fps(fps="50/1", interlaced=True))
+        self.assertEqual(29.97, fps(fps="30000/1001", interlaced=True))
+        self.assertEqual(59.94, fps(fps="60000/1001", interlaced=False))
+        self.assertEqual(29.97, fps(fps="60000/1001", fps_measured=29.97, interlaced=True))
+
     def test_summary_stores_audio_channels_for_51_bonus(self):
         summary = measure.summary(
             {"ok": True, "height": 1080, "width": 1920, "fps": "30000/1001", "kbps": 3000,
