@@ -130,11 +130,15 @@
 - **Sin audio confirmado (2026-12-28)**: una medición buena con `audio` vacío vale 0 puntos totales,
   aunque tenga AC3, 5.1, 60 fps o estabilidad alta. Las mediciones anteriores sin el campo `audio` no
   se castigan. Como su estabilidad también queda en máx. 40, no cuenta como estable para «estable
-  primero». `audio` vacío es ausencia de pista; una pista presente pero muda o con un códec que la TV
-  no reproduce (p. ej. MP2) no cuenta como «sin audio».
+  primero». `audio` vacío es ausencia de pista; una pista presente que no se oye (muda, o que el
+  manifiesto/reproductor no activa) no cuenta como «sin audio».
 - **Audio en representación aparte (2026-12-28)**: si la variante de video no trae pista de audio
   (HLS con `EXT-X-MEDIA`, p. ej. Mega), `tools/probe_bitrate.py` lee las pistas de la lista maestra
   antes de dejar `audio` vacío. Sin esa comprobación, un AAC separado se guardaba como «sin audio».
+- **HLS que no declara el audio (2026-12-28)**: si el master declara solo video en `CODECS` (caso
+  Europa Europa con `iptv.bitred.cl`), la app muestra video sin audio aunque el TS traiga MP2 y el
+  probe sí vea la pista; no es «sin audio confirmado». La app sí reproduce MP2 cuando el HLS lo
+  declara (ESPN 4) y AAC (CNN en Español), comprobado en `VibeTV`.
 
 ## Estable primero (2026-12-24, «Los canales que está eligiendo la lista por calidades se están pegando»; tarjeta «Sí, estable primero»)
 

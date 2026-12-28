@@ -205,6 +205,13 @@
   La guía oficial, Zapping, Claro y el logo de Mega están amarrados a `0105`: no cambiar su tvg-id.
   Su HLS publica el audio AAC español en una representación aparte (`EXT-X-MEDIA`); el probe lo lee
   de la lista maestra y no debe marcarlo sin audio (2026-12-28).
+- **Europa Europa: vuelve el respaldo AAC (2026-12-28)**: la app había promovido
+  `IPTVOrg.EuropaEuropa.ar-SD` (181.78.106.127) en lugar de
+  `https://iptv.bitred.cl/EUROPAEUROPA_HD/index.m3u8`. A pedido se probó la señal antigua en `VibeTV`:
+  da video pero la app no activa audio, porque su master HLS declara solo `CODECS="avc1.640029"`; el
+  TS sí trae MP2 y el probe lo ve. CNN (AAC) y ESPN 4 (MP2) sí dejaron `AudioTrack` activo, así que
+  no es falta del decodificador. Se revirtió la prueba y quedó de nuevo el respaldo AAC como
+  principal; la URL antigua no está en `backups.papelera` (el `promote-backup` la descarta).
 - National Geographic: principal `PublicDirect.5fa93eee31589e2105958c0e` (1080p 59,94); los otros
   tres (`f753ad9e`, `8a5d0371`, `956ee9e1`) son respaldos en `backups.json`.
 - ESPN y ESPN 2 tienen que ser la señal de Chile (pedido del usuario). ESPN `ESPN.co@Direct181`
