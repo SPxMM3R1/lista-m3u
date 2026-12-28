@@ -48,7 +48,7 @@ def sumar() -> int:
     channels = json.loads((ROOT / "backups.json").read_text(encoding="utf-8"))["channels"]
     before = len(contract["respaldos"])
     contract["respaldos"] = dict(sorted({**current_copies(channels), **contract["respaldos"]}.items()))
-    CONTRACT.write_text(json.dumps(contract, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    CONTRACT.write_text(json.dumps(contract, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return len(contract["respaldos"]) - before
 
 

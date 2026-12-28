@@ -11,8 +11,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - **Lista 1**: 126 canales sin huecos (5 TvVoo, clave en `orders`). Grupos en orden:
   Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música, Adultos; español. Protegidos por
-  `contracts/respaldos-protegidos.json` (717).
-- **Lista 2**: 26 (EPG 26/26); fuera religiosos, infantiles, latinos, NTN 24, Internacional y TV Agro.
+  `contracts/respaldos-protegidos.json` (889).
+- **Lista 2**: 17 (EPG 17/17); fuera religiosos, infantiles, latinos, NTN 24, Internacional y TV Agro. Los clones internos quedan como respaldos en `backups.json` (5 principales: Claro Sports 1, A&E, Universal Comedy, Universal Crime y Discovery H&H; 9 copias), con fila activa en el layout para que la app los lea.
 - Bajo 720p a papelera (contrato 20261226).
 - **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).
 - Respaldos que no son canales: CHV HD (91.206 y 83.69) y Adult Swim IXP. Sin audio por

@@ -98,7 +98,7 @@ jobs:
         run: |
           git config user.name "Actualizador de respaldos"
           git config user.email "m3u-bot@users.noreply.github.com"
-          files=(backups.json stream-overrides.json m3u.m3u m3u-externa.m3u 1.m3u 2.m3u resolver-catalog.json)
+          files=(backups.json stream-overrides.json m3u.m3u m3u-externa.m3u 1.m3u 2.m3u data/lista2-nuevas.m3u resolver-catalog.json)
           pulled=""
           for attempt in 1 2 3; do
             python scripts/measure_backup_quality.py --apply "$RUNNER_TEMP/calidad.json" --changed "$RUNNER_TEMP/cambiados.txt"

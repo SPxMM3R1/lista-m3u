@@ -72,6 +72,25 @@ class MeasureBackupQualityTest(unittest.TestCase):
             streams = {"channels": {"b": {"url": "http://y/axn.m3u8"}, "z": {"url": "http://y/z.m3u8"}}}
             self.assertEqual({"b": "http://y/axn.m3u8"}, measure.published_principal_urls(playlist, streams))
 
+    def test_published_principal_urls_reads_list_one_and_list_two(self):
+        # 2026-12-28: los respaldos de Lista 2 (incluido el bloque de nuevas) se miden y ordenan igual.
+        with tempfile.TemporaryDirectory() as folder:
+            main = Path(folder) / "m3u.m3u"
+            external = Path(folder) / "m3u-externa.m3u"
+            main.write_text('#EXTM3U\n#EXTINF:-1 tvg-id="A",A\nhttp://a/1.m3u8\n', encoding="utf-8")
+            external.write_text(
+                '#EXTM3U\n#EXTINF:-1 tvg-id="Nuevo.B",B\nhttp://b/vieja.m3u8\n'
+                '#EXTINF:-1 tvg-id="C" x-resolver="tvn",C\nhttp://c/1.m3u8\n',
+                encoding="utf-8",
+            )
+            streams = {"channels": {"Nuevo.B": {"url": "http://b/nueva.m3u8"}}}
+            self.assertEqual(
+                {"A": "http://a/1.m3u8", "Nuevo.B": "http://b/nueva.m3u8"},
+                measure.published_principal_urls((main, external), streams),
+            )
+            self.assertEqual(("m3u.m3u", "m3u-externa.m3u"),
+                             tuple(path.name for path in measure.PLAYLIST_PATHS))
+
     def test_apply_keeps_last_good_measurement_after_one_failure(self):
         good = {"height": 1080, "width": 1920, "fps": 30.0, "kbps": 1900, "ok": True}
         bad = {"height": 0, "width": 0, "fps": 0.0, "kbps": 0, "ok": False}

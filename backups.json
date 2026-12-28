@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "description": "Copias (casi todas de Lista 2) que respaldan a un canal de Lista 1: misma señal, confirmada con captura. Esas copias ya no se publican en Lista 2; la app las prueba en orden si la señal principal falla.",
   "fields": {
     "channels.<clave>": "tvg-id del canal principal en Lista 1 (la identidad estable; el número puede cambiar).",
@@ -61470,6 +61470,34 @@
         }
       ]
     },
+    "Nuevo.e9239a68699eb69f": {
+      "display_name": "Claro Sports 1 HD",
+      "list": "Lista 2",
+      "number": 130,
+      "group": "Deportes",
+      "source_name": "Claro Sports 1 HD",
+      "guide": {
+        "source": "claro-guia",
+        "source_id": "claro:colombia:1160519"
+      },
+      "verified": "2026-12-28 (pedido del usuario «Ajusta para que soporte Lista 2, aplica la lógica de clones a lo que haya en Lista 2»): Claro Sports 3 HD [IP 187.245.231.226] misma señal que Claro Sports 1 HD en 2 pasadas desde GitHub (audio 0.664/0.990, desfase 1.18 s estable; misma guía claro:colombia:1160519 y fotograma TGL Boston vs Detroit del 2026-12-28). Claro Sports 2 HD queda aparte: audio 0.300/0.243 con la 1 y 0.357/0.241 con la 3, y su guía es la UEFA.",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.c489b0f538250729",
+          "display_name": "Claro Sports 1 HD",
+          "source_name": "Claro Sports 3 HD [IP 187.245.231.226]",
+          "from_list": "Lista 2",
+          "from_number": 4,
+          "group": "Deportes",
+          "logo": "logos/lista2/8efd4711e741.png",
+          "url": "http://187.245.231.226:8000/play/a0us/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:1160519"
+          }
+        }
+      ]
+    },
     "PublicDirect.7c8d4b8df3edac7b0635d166": {
       "display_name": "Universal Premiere O",
       "list": "Lista 2",
@@ -61942,6 +61970,62 @@
               "cortes": 0,
               "errores": 0
             }
+          }
+        }
+      ]
+    },
+    "Nuevo.8c06011355008267": {
+      "display_name": "A&E (PRINCIPAL)",
+      "list": "Lista 2",
+      "number": 131,
+      "group": "Series",
+      "source_name": "A&E (PRINCIPAL)",
+      "guide": {
+        "source": "claro-guia",
+        "source_id": "claro:argentina:762204"
+      },
+      "verified": "2026-12-28 (pedido del usuario «Ajusta para que soporte Lista 2, aplica la lógica de clones a lo que haya en Lista 2»): A&E HD [IP 187.245.231.226], AE [IP 181.78.8.199 a0ct] y AE [IP 181.78.8.199 a0al] son la misma señal que A&E (PRINCIPAL) [IP 181.78.8.199 a0k0]: audio 0.932/0.911 (29.6/29.2 s), 0.997/0.993 (-2.9/-3.0 s) y 0.997/0.977 (17.0/18.0 s); los cuatro fotogramas muestran el mismo programa «EL ACOSADOR NOCTURNO» con logo A&E.",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.f0baf1e175d5dea2",
+          "display_name": "A&E (PRINCIPAL)",
+          "source_name": "A&E HD [IP 187.245.231.226]",
+          "from_list": "Lista 2",
+          "from_number": 9,
+          "group": "Series",
+          "logo": "logos/lista2/07340b26a7f7.png",
+          "url": "http://187.245.231.226:8000/play/a0mb/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:argentina:762204"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.26b5ae4371a7c2a9",
+          "display_name": "A&E (PRINCIPAL)",
+          "source_name": "AE [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 10,
+          "group": "Series",
+          "logo": "logos/lista2/07340b26a7f7.png",
+          "url": "http://181.78.8.199:8000/play/a0ct/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:argentina:762204"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.f48ce68925247769",
+          "display_name": "A&E (PRINCIPAL)",
+          "source_name": "AE [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 11,
+          "group": "Series",
+          "logo": "logos/lista2/07340b26a7f7.png",
+          "url": "http://181.78.8.199:8000/play/a0al/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:argentina:762204"
           }
         }
       ]
@@ -62420,6 +62504,118 @@
               "cortes": 0,
               "errores": 0
             }
+          }
+        }
+      ]
+    },
+    "Nuevo.94aee328faeed30e": {
+      "display_name": "UNIVERSAL COMEDY",
+      "list": "Lista 2",
+      "number": 132,
+      "group": "Series",
+      "source_name": "UNIVERSAL COMEDY",
+      "guide": {
+        "source": "claro-guia",
+        "source_id": "claro:colombia:1192229"
+      },
+      "verified": "2026-12-28 (pedido del usuario «Ajusta para que soporte Lista 2, aplica la lógica de clones a lo que haya en Lista 2»): Universal Comedy HD [IP 190.108.83.69] y UNIVERSAL COMEDY HD [IP 187.245.231.226] son la misma señal que UNIVERSAL COMEDY [IP 200.115.120.1]: audio 0.509/0.954 (desfase 31.4/28.3 s) y 0.999/1.000 (23.7/23.0 s); los tres fotogramas muestran la misma escena con logo Universal Comedy.",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.2dfaf70d8b0745a5",
+          "display_name": "UNIVERSAL COMEDY",
+          "source_name": "Universal Comedy HD [IP 190.108.83.69]",
+          "from_list": "Lista 2",
+          "from_number": 14,
+          "group": "Series",
+          "logo": "logos/lista2/a950d02694dd.png",
+          "url": "http://190.108.83.69:8000/play/a0fo/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:1192229"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.594df80d28ae03d9",
+          "display_name": "UNIVERSAL COMEDY",
+          "source_name": "UNIVERSAL COMEDY HD [IP 187.245.231.226]",
+          "from_list": "Lista 2",
+          "from_number": 15,
+          "group": "Series",
+          "logo": "logos/lista2/a950d02694dd.png",
+          "url": "http://187.245.231.226:8000/play/a0ou/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:1192229"
+          }
+        }
+      ]
+    },
+    "Nuevo.d264baa14d3c865b": {
+      "display_name": "Discovery H&H HD",
+      "list": "Lista 2",
+      "number": 133,
+      "group": "Documentales",
+      "source_name": "Discovery H&H HD",
+      "guide": {
+        "source": "claro-guia",
+        "source_id": "claro:colombia:790578"
+      },
+      "verified": "2026-12-28 (pedido del usuario «Ajusta para que soporte Lista 2, aplica la lógica de clones a lo que haya en Lista 2»): Discoveryhh [IP 181.78.8.199 a0c2] y Home & Health HD [IP 187.245.231.226] son la misma señal que Discovery H&H HD [IP 181.78.8.199 a071]: audio 0.998/0.997 (-2.3/-3.8 s) y 0.981/0.920 (2.1/5.5 s); los tres fotogramas muestran «Historias de peso con el Dr. Now» con logo h&h.",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.b64431ca6accb75e",
+          "display_name": "Discovery H&H HD",
+          "source_name": "Discoveryhh [IP 181.78.8.199]",
+          "from_list": "Lista 2",
+          "from_number": 20,
+          "group": "Documentales",
+          "logo": "logos/catalogue/discoveryhomehealthlatinamerica-mx.png",
+          "url": "http://181.78.8.199:8000/play/a0c2/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:790578"
+          }
+        },
+        {
+          "tvg_id": "Nuevo.aab55254156a753e",
+          "display_name": "Discovery H&H HD",
+          "source_name": "Home & Health HD [IP 187.245.231.226]",
+          "from_list": "Lista 2",
+          "from_number": 23,
+          "group": "Documentales",
+          "logo": "logos/catalogue/discoveryhomehealthlatinamerica-mx.png",
+          "url": "http://187.245.231.226:8000/play/a0ol/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:790578"
+          }
+        }
+      ]
+    },
+    "Nuevo.65aca4c84dcff525": {
+      "display_name": "Universal Crime HD",
+      "list": "Lista 2",
+      "number": 134,
+      "group": "Series",
+      "source_name": "Universal Crime HD",
+      "guide": {
+        "source": "claro-guia",
+        "source_id": "claro:colombia:1192228"
+      },
+      "verified": "2026-12-28 (pedido del usuario «Ajusta para que soporte Lista 2, aplica la lógica de clones a lo que haya en Lista 2»): UNIVERSAL CRIME HD [IP 187.245.231.226] es la misma señal que Universal Crime HD [IP 190.108.83.69]: la pista en español de Universal Crime HD coincide con la pista 0 de la otra señal (la señal trae dos pistas etiquetadas eng; audio 0.467/0.637, desfase -5.3 s en la segunda pasada); su pista 1 no coincide (0.519/0.265). Los fotogramas muestran la misma secuencia de pasillo con logo Universal Crime.",
+      "backups": [
+        {
+          "tvg_id": "Nuevo.bea6225ec620a84d",
+          "display_name": "Universal Crime HD",
+          "source_name": "UNIVERSAL CRIME HD [IP 187.245.231.226]",
+          "from_list": "Lista 2",
+          "from_number": 17,
+          "group": "Series",
+          "logo": "logos/lista2/06b667507a50.png",
+          "url": "http://187.245.231.226:8000/play/a0ot/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:colombia:1192228"
           }
         }
       ]

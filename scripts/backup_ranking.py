@@ -474,8 +474,8 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str,
                   hosts: frozenset[str] = frozenset()) -> dict | None:
     """Ordena las copias y, si toca, cambia la principal. Devuelve el cambio o None.
 
-    `principal_url` es la URL publicada de la principal; None si no se puede cambiar
-    (resolutor, Lista 2, sin URL fija).
+    `principal_url` es la URL publicada de la principal (Lista 1 o Lista 2); None si no
+    se puede cambiar (resolutor, sin URL fija o canal fuera de las listas).
     """
     # Orden estable: a igual medición se respeta el orden actual; luego, repartido por servidor.
     sort_copies(entry, principal_url, hosts)

@@ -4857,6 +4857,40 @@ def apply_stream_overrides(
     return applied
 
 
+def lista2_new_block_channels(path: Path | None = None) -> list[Channel]:
+    """Canales del bloque manual de señales nuevas de Lista 2."""
+    block_path = LISTA2_NEW_BLOCK_PATH if path is None else path
+    if not block_path.is_file():
+        return []
+    return parse_channels(block_path.read_text(encoding="utf-8-sig").splitlines())
+
+
+def apply_stream_overrides_to_lista2_new_block(
+    overrides: dict[str, str] | None = None,
+    path: Path | None = None,
+) -> set[str]:
+    """Aplica las URLs fijadas al bloque de señales nuevas de Lista 2.
+
+    El bloque es la fuente de esas filas al escribir m3u-externa.m3u, así que un cambio
+    dirigido o la medición diaria debe actualizarlo antes de regenerar las listas.
+    """
+    block_path = LISTA2_NEW_BLOCK_PATH if path is None else path
+    if not block_path.is_file():
+        return set()
+    urls = overrides if overrides is not None else stream_override_urls()
+    original = block_path.read_text(encoding="utf-8-sig")
+    lines = original.splitlines()
+    present = {channel.tvg_id for channel in parse_channels(lines)}
+    wanted = {key: url for key, url in urls.items() if key in present}
+    if not wanted:
+        return set()
+    applied = apply_stream_overrides(lines, wanted)
+    updated = "\n".join(lines) + "\n"
+    if applied and updated != original:
+        block_path.write_text(updated, encoding="utf-8", newline="\n")
+    return applied
+
+
 def pin_resolver_metadata(lines: list[str]) -> bool:
     changed = False
     for channel in parse_channels(lines):
@@ -12285,7 +12319,21 @@ def main() -> int:
         source_playlist.name,
         presentation_overrides,
     )
-    manual_stream_ids = apply_stream_overrides(lines)
+    stream_overrides = stream_override_urls()
+    block_ids = {channel.tvg_id for channel in lista2_new_block_channels()}
+    manual_stream_ids = apply_stream_overrides(
+        lines,
+        {key: url for key, url in stream_overrides.items() if key not in block_ids},
+    )
+    manual_stream_ids |= apply_stream_overrides_to_lista2_new_block(
+        {key: url for key, url in stream_overrides.items() if key in block_ids}
+    )
+    unknown_stream_ids = sorted(set(stream_overrides) - manual_stream_ids)
+    if unknown_stream_ids:
+        raise ValueError(
+            "stream-overrides.json contiene canales fuera del catalogo: "
+            + ", ".join(unknown_stream_ids)
+        )
     if presentation_override_changed:
         print("  [MANUAL] Decisiones de orden/metadatos reaplicadas")
     if manual_stream_ids:

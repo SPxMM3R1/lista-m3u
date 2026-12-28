@@ -89,13 +89,9 @@ export const PROMOTE_FILES = {
 };
 export const REQUESTS_DIR = "data/app-requests";
 const PLAYLIST = "m3u.m3u";
+const EXTERNAL_PLAYLIST = "m3u-externa.m3u";
 
-/**
- * tvg-id → URL directa de Lista 1 (sin resolutor); la fijada en stream-overrides.json manda.
- * Misma regla que `published_principal_urls` de scripts/measure_backup_quality.py.
- */
-export function publishedPrincipalUrls(playlist, streams) {
-  const urls = {};
+function directPrincipalUrls(playlist, urls) {
   let pending = null;
   for (const raw of String(playlist ?? "").replace(/^\uFEFF/, "").split(/\r?\n/)) {
     const line = raw.trim();
@@ -107,6 +103,17 @@ export function publishedPrincipalUrls(playlist, streams) {
       pending = null;
     }
   }
+}
+
+/**
+ * tvg-id → URL directa de Lista 1 y Lista 2 (sin resolutor); la fijada en
+ * stream-overrides.json manda. Misma regla que `published_principal_urls` de
+ * scripts/measure_backup_quality.py.
+ */
+export function publishedPrincipalUrls(playlist, streams, externalPlaylist = "") {
+  const urls = {};
+  directPrincipalUrls(playlist, urls);
+  directPrincipalUrls(externalPlaylist, urls);
   const fixed = streams?.channels ?? {};
   for (const key of Object.keys(urls)) if (fixed[key]?.url) urls[key] = fixed[key].url;
   return urls;
@@ -371,7 +378,9 @@ async function main() {
     backups: read(PROMOTE_FILES.backups), overrides: read(PROMOTE_FILES.overrides), l2Map: read(PROMOTE_FILES.l2Map),
     streams: existsSync(join(root, PROMOTE_FILES.streams)) ? read(PROMOTE_FILES.streams) : { schema: 1, channels: {} } };
   documents.principalUrls = publishedPrincipalUrls(
-    existsSync(join(root, PLAYLIST)) ? readFileSync(join(root, PLAYLIST), "utf8") : "", documents.streams);
+    existsSync(join(root, PLAYLIST)) ? readFileSync(join(root, PLAYLIST), "utf8") : "",
+    documents.streams,
+    existsSync(join(root, EXTERNAL_PLAYLIST)) ? readFileSync(join(root, EXTERNAL_PLAYLIST), "utf8") : "");
   const blockPath = join(root, BLOCK_FILES.block);
   documents.blockKeys = existsSync(blockPath) ? blockKeys(readFileSync(blockPath, "utf8")) : new Set();
   const trashPath = join(root, BLOCK_FILES.trash);

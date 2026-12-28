@@ -343,13 +343,21 @@ test("quitar un respaldo que no es del canal o ya está en la papelera se omite"
   }
 });
 
-test("publishedPrincipalUrls: Lista 1 sin resolutores y con la URL fijada encima", () => {
+test("publishedPrincipalUrls: Lista 1 y Lista 2 sin resolutores y con la URL fijada encima", () => {
   const playlist = [
     "#EXTM3U",
     '#EXTINF:-1 tvg-id="A",A', "http://a/1.m3u8",
     '#EXTINF:-1 tvg-id="R" x-resolver="tvn",R', "http://r/1.m3u8",
     '#EXTINF:-1 tvg-id="F",F', "http://f/vieja.m3u8",
   ].join("\r\n");
-  assert.deepEqual(publishedPrincipalUrls(playlist, { channels: { F: { url: "http://f/nueva.m3u8" } } }),
-    { A: "http://a/1.m3u8", F: "http://f/nueva.m3u8" });
+  const external = [
+    "#EXTM3U",
+    '#EXTINF:-1 tvg-id="Nuevo.B" x-vibem3u-block="nuevas",B', "http://b/vieja.m3u8",
+    '#EXTINF:-1 tvg-id="Nuevo.R" x-resolver="tvn",R2', "http://r2/1.m3u8",
+  ].join("\n");
+  assert.deepEqual(
+    publishedPrincipalUrls(playlist, { channels: { F: { url: "http://f/nueva.m3u8" },
+      "Nuevo.B": { url: "http://b/nueva.m3u8" } } }, external),
+    { A: "http://a/1.m3u8", F: "http://f/nueva.m3u8", "Nuevo.B": "http://b/nueva.m3u8" },
+  );
 });

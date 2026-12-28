@@ -537,7 +537,18 @@ def _validate_partition(updated: dict[Path, list[str]]) -> None:
 
 
 def _write_playlists(updated: dict[Path, list[str]]) -> None:
+    # El bloque de señales nuevas es la fuente de esas filas en m3u-externa.m3u: se escribe
+    # primero para que with_lista2_new_block lea ya las URLs/metadatos actualizados.
+    block_path = update_m3u.LISTA2_NEW_BLOCK_PATH
+    if block_path in updated:
+        block_text = "\n".join(updated[block_path]) + "\n"
+        current = block_path.read_text(encoding="utf-8-sig") if block_path.is_file() else None
+        if current != block_text:
+            block_path.parent.mkdir(parents=True, exist_ok=True)
+            block_path.write_text(block_text, encoding="utf-8", newline="\n")
     for path, lines in updated.items():
+        if path == block_path:
+            continue
         if path.name == "m3u-externa.m3u":
             # Bloque TvVoo y señales nuevas de Lista 2 (fuera del layout y del catálogo):
             # siempre al final, igual que en update_m3u.
@@ -560,6 +571,7 @@ def apply_presentation(
     persist_presentation_overrides(plan, before, after)
     info_updates = _collect_info_updates(plan, before, after)
     updated = _apply_playlist_updates({}, info_updates)
+    _with_lista2_new_block_updates(updated, {}, info_updates)
     if "channel-catalog.m3u" in plan.changed_files:
         catalog_before = before.get("channel-catalog.m3u", "")
         catalog_after = after.get("channel-catalog.m3u", "")
@@ -642,6 +654,23 @@ def apply_presentation(
     print(f"Cambio editorial validado sin red: {', '.join(plan.changed_files)}")
 
 
+def _with_lista2_new_block_updates(
+    updated: dict[Path, list[str]],
+    url_updates: dict[str, str],
+    info_updates: dict[str, str],
+) -> None:
+    block_path = update_m3u.LISTA2_NEW_BLOCK_PATH
+    if not block_path.is_file():
+        return
+    block_text = block_path.read_text(encoding="utf-8-sig")
+    if not block_text.endswith("\n"):
+        block_text += "\n"
+    changed = apply_playlist_text_updates(
+        {"data/lista2-nuevas.m3u": block_text}, url_updates, info_updates
+    )["data/lista2-nuevas.m3u"]
+    updated[block_path] = changed.splitlines()
+
+
 def apply_stream(
     plan: change_plan.ChangePlan,
     before: dict[str, str],
@@ -654,14 +683,20 @@ def apply_stream(
         update_m3u.stream_override_urls(),
         info_updates,
     )
+    _with_lista2_new_block_updates(updated, update_m3u.stream_override_urls(), info_updates)
     catalog_lines = updated[PROJECT_ROOT / "channel-catalog.m3u"]
     catalog_channels = {
         channel.tvg_id: channel
         for channel in update_m3u.parse_channels(catalog_lines)
     }
+    block_path = update_m3u.LISTA2_NEW_BLOCK_PATH
+    block_channels = {
+        channel.tvg_id: channel
+        for channel in update_m3u.parse_channels(updated.get(block_path, []))
+    }
     allow_geo = bool(os.environ.get("CI", "").lower() == "true")
     for channel_id in plan.channel_ids:
-        channel = catalog_channels.get(channel_id)
+        channel = catalog_channels.get(channel_id) or block_channels.get(channel_id)
         if channel is None:
             raise RuntimeError(f"stream dirigido: falta el canal {channel_id}")
         result = update_m3u.check_channel(channel, allow_ci_geo_block=allow_geo)

@@ -1,8 +1,8 @@
 """Actualiza los números de los canales principales en backups.json (2026-10-24).
 
 El emparejamiento de respaldos es por tvg-id (la clave de cada canal); el campo ``number`` es solo
-de referencia para quien lee el archivo. Cuando Lista 1 se renumera, este script lo pone al día
-con el número actual del catálogo y reordena por número. No toca nada más.
+de referencia para quien lee el archivo. Cuando Lista 1 o Lista 2 se renumeran, este script
+lo pone al día con el número actual del layout y reordena por número. No toca nada más.
 """
 
 from __future__ import annotations

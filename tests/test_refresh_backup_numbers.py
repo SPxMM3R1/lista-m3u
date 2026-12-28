@@ -34,6 +34,18 @@ class RefreshBackupNumbersTest(unittest.TestCase):
         self.assertEqual([], refresh(backups, {"channels": []}))
         self.assertEqual(5, backups["channels"]["A"]["number"])
 
+    def test_list_two_principal_uses_its_layout_number(self):
+        backups = {"updated": "2026-01-01", "channels": {
+            "A": {"display_name": "Canal A", "list": "Lista 1", "number": 1, "backups": []},
+            "Nuevo.B": {"display_name": "Canal B", "list": "Lista 2", "number": 9, "backups": []},
+        }}
+        layout = {"channels": [
+            {"tvgId": "A", "sourceList": "1.m3u", "number": 1},
+            {"tvgId": "Nuevo.B", "sourceList": "2.m3u", "number": 130},
+        ]}
+        self.assertEqual(["Canal B: 9 \u2192 130"], refresh(backups, layout))
+        self.assertEqual(130, backups["channels"]["Nuevo.B"]["number"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,126 @@
+{
+  "fecha": "2026-12-28",
+  "pedido": "Ajusta para que soporte Lista 2, aplica la lógica de clones a lo que haya en Lista 2",
+  "metodo": "Desde GitHub Actions (EE. UU.) el 2026-12-28: dos pasadas de 75 s de audio por grupo, grabadas en paralelo (máximo 4 señales), pista en español si existía, envolvente RMS de 50 ms con salto de 20 ms y correlación cruzada con desfase ±90 s; clon = correlación ≥ 0,6 en una pasada (la regla del repo), anotando el desfase de cada pasada. Después se capturó un fotograma por señal para verificar el canal en pantalla. En Universal Crime se probaron además las dos pistas de audio de cada señal.",
+  "grupos": [
+    {
+      "principal": {
+        "tvg_id": "Nuevo.e9239a68699eb69f",
+        "name": "Claro Sports 1 HD",
+        "url": "http://45.5.118.152:8000/play/a0bi/index.m3u8",
+        "guide": {
+          "source": "claro-guia",
+          "source_id": "claro:colombia:1160519"
+        }
+      },
+      "copies": [
+        {
+          "tvg_id": "Nuevo.c489b0f538250729",
+          "name": "Claro Sports 3 HD",
+          "url": "http://187.245.231.226:8000/play/a0us/index.m3u8",
+          "evidence": "audio 0.664/0.990 con desfase 1.18/1.18 s; misma guía y fotograma TGL Boston vs Detroit (2026-12-28)"
+        }
+      ]
+    },
+    {
+      "principal": {
+        "tvg_id": "Nuevo.8c06011355008267",
+        "name": "A&E (PRINCIPAL)",
+        "url": "http://181.78.8.199:8000/play/a0k0/index.m3u8",
+        "guide": {
+          "source": "claro-guia",
+          "source_id": "claro:argentina:762204"
+        }
+      },
+      "copies": [
+        {
+          "tvg_id": "Nuevo.f0baf1e175d5dea2",
+          "name": "A&E HD",
+          "url": "http://187.245.231.226:8000/play/a0mb/index.m3u8",
+          "evidence": "audio 0.932/0.911, desfase 29.6/29.2 s; fotograma «EL ACOSADOR NOCTURNO» con logo A&E"
+        },
+        {
+          "tvg_id": "Nuevo.26b5ae4371a7c2a9",
+          "name": "AE",
+          "url": "http://181.78.8.199:8000/play/a0ct/index.m3u8",
+          "evidence": "audio 0.997/0.993, desfase -2.9/-3.0 s; fotograma «EL ACOSADOR NOCTURNO» con logo A&E"
+        },
+        {
+          "tvg_id": "Nuevo.f48ce68925247769",
+          "name": "AE",
+          "url": "http://181.78.8.199:8000/play/a0al/index.m3u8",
+          "evidence": "audio 0.997/0.977, desfase 17.0/18.0 s; fotograma «EL ACOSADOR NOCTURNO» con logo A&E"
+        }
+      ]
+    },
+    {
+      "principal": {
+        "tvg_id": "Nuevo.94aee328faeed30e",
+        "name": "UNIVERSAL COMEDY",
+        "url": "http://200.115.120.1:8000/play/c391/index.m3u8",
+        "guide": {
+          "source": "claro-guia",
+          "source_id": "claro:colombia:1192229"
+        }
+      },
+      "copies": [
+        {
+          "tvg_id": "Nuevo.2dfaf70d8b0745a5",
+          "name": "Universal Comedy HD",
+          "url": "http://190.108.83.69:8000/play/a0fo/index.m3u8",
+          "evidence": "audio 0.509/0.954 en 2 pasadas, desfase 31.4/28.3 s; misma escena con logo Universal Comedy"
+        },
+        {
+          "tvg_id": "Nuevo.594df80d28ae03d9",
+          "name": "UNIVERSAL COMEDY HD",
+          "url": "http://187.245.231.226:8000/play/a0ou/index.m3u8",
+          "evidence": "audio 0.999/1.000, desfase 23.7/23.0 s; misma escena con logo Universal Comedy"
+        }
+      ]
+    },
+    {
+      "principal": {
+        "tvg_id": "Nuevo.d264baa14d3c865b",
+        "name": "Discovery H&H HD",
+        "url": "http://181.78.8.199:8000/play/a071/index.m3u8",
+        "guide": {
+          "source": "claro-guia",
+          "source_id": "claro:colombia:790578"
+        }
+      },
+      "copies": [
+        {
+          "tvg_id": "Nuevo.b64431ca6accb75e",
+          "name": "Discoveryhh",
+          "url": "http://181.78.8.199:8000/play/a0c2/index.m3u8",
+          "evidence": "audio 0.998/0.997, desfase -2.3/-3.8 s; fotograma «Historias de peso con el Dr. Now» con logo h&h"
+        },
+        {
+          "tvg_id": "Nuevo.aab55254156a753e",
+          "name": "Home & Health HD",
+          "url": "http://187.245.231.226:8000/play/a0ol/index.m3u8",
+          "evidence": "audio 0.981/0.920, desfase 2.1/5.5 s; fotograma «Historias de peso con el Dr. Now» con logo h&h"
+        }
+      ]
+    },
+    {
+      "principal": {
+        "tvg_id": "Nuevo.65aca4c84dcff525",
+        "name": "Universal Crime HD",
+        "url": "http://190.108.83.69:8000/play/a0fp/index.m3u8",
+        "guide": {
+          "source": "claro-guia",
+          "source_id": "claro:colombia:1192228"
+        }
+      },
+      "copies": [
+        {
+          "tvg_id": "Nuevo.bea6225ec620a84d",
+          "name": "UNIVERSAL CRIME HD",
+          "url": "http://187.245.231.226:8000/play/a0ot/index.m3u8",
+          "evidence": "pista 0 vs pista en español de Universal Crime HD: audio 0.467/0.637 (desfase -5.3 s en la pasada 2); fotograma de pasillo con logo Universal Crime"
+        }
+      ]
+    }
+  ]
+}

@@ -45,13 +45,15 @@ import backup_ranking  # noqa: E402
 
 BACKUPS_PATH = ROOT / "backups.json"
 PLAYLIST_PATH = ROOT / "m3u.m3u"
+EXTERNAL_PLAYLIST_PATH = ROOT / "m3u-externa.m3u"
+PLAYLIST_PATHS = (PLAYLIST_PATH, EXTERNAL_PLAYLIST_PATH)
 STREAMS_PATH = ROOT / "stream-overrides.json"
 ATTR = re.compile(r'(\S+?)="([^"]*)"')
 CONTENDER_COPIES = 2
 
 
 def principal_urls(path: Path) -> dict[str, str]:
-    """tvg-id → URL directa de Lista 1 (sin los canales que dependen de un resolutor)."""
+    """tvg-id → URL directa de una lista M3U (sin los canales que dependen de un resolutor)."""
     urls: dict[str, str] = {}
     pending = None
     for line in path.read_text(encoding="utf-8-sig").splitlines():
@@ -66,10 +68,22 @@ def principal_urls(path: Path) -> dict[str, str]:
     return urls
 
 
-def published_principal_urls(path: Path = PLAYLIST_PATH, streams: dict | None = None) -> dict[str, str]:
-    """URL de cada principal directa: la fijada en stream-overrides.json manda sobre la de la lista
-    (el runner la aplica en la corrida siguiente)."""
-    urls = principal_urls(path)
+def published_principal_urls(
+    path: Path | tuple[Path, ...] | list[Path] | None = None,
+    streams: dict | None = None,
+) -> dict[str, str]:
+    """URL de cada principal directa de Lista 1 y Lista 2: la fijada en stream-overrides.json
+    manda sobre la de la lista (el runner la aplica en la corrida siguiente)."""
+    if path is None:
+        paths = PLAYLIST_PATHS
+    elif isinstance(path, (tuple, list)):
+        paths = tuple(path)
+    else:
+        paths = (path,)
+    urls: dict[str, str] = {}
+    for playlist in paths:
+        for key, url in principal_urls(playlist).items():
+            urls.setdefault(key, url)
     fixed = (streams or {}).get("channels", {})
     for key in urls:
         if isinstance(fixed.get(key), dict) and fixed[key].get("url"):
@@ -274,7 +288,7 @@ def main() -> int:
     args = parser.parse_args()
     backups = json.loads(BACKUPS_PATH.read_text(encoding="utf-8"))
     streams = json.loads(STREAMS_PATH.read_text(encoding="utf-8"))
-    urls = published_principal_urls(PLAYLIST_PATH, streams)
+    urls = published_principal_urls(streams=streams)
     if args.apply:
         saved = json.loads(Path(args.apply).read_text(encoding="utf-8"))
         results, measured_at = saved["results"], saved["measured_at"]

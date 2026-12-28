@@ -629,3 +629,45 @@ class Lista2NewBlockTest(unittest.TestCase):
             text = external.read_text(encoding="utf-8")
             self.assertIn('tvg-id="A"', text)
             self.assertEqual(text.count('x-vibem3u-block="nuevas"'), 1)
+
+    def test_stream_override_updates_lista2_new_block_file(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            block = Path(directory) / "nuevas.m3u"
+            block.write_text(
+                '#EXTM3U\n#EXTINF:-1 tvg-id="Nuevo.1" x-vibem3u-block="nuevas",Nueva\n'
+                "http://example.invalid/vieja.m3u8\n",
+                encoding="utf-8",
+            )
+            applied = update_m3u.apply_stream_overrides_to_lista2_new_block(
+                {"Nuevo.1": "http://example.invalid/nueva.m3u8"}, path=block
+            )
+            self.assertEqual({"Nuevo.1"}, applied)
+            self.assertIn("http://example.invalid/nueva.m3u8", block.read_text(encoding="utf-8"))
+            self.assertNotIn("http://example.invalid/vieja.m3u8", block.read_text(encoding="utf-8"))
+
+    def test_write_playlists_uses_updated_lista2_new_block_before_external(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            block = root / "nuevas.m3u"
+            block.write_text(
+                '#EXTM3U\n#EXTINF:-1 tvg-id="Nuevo.1" x-vibem3u-block="nuevas",Nueva\n'
+                "http://example.invalid/vieja.m3u8\n",
+                encoding="utf-8",
+            )
+            external = root / "m3u-externa.m3u"
+            external.write_text("#EXTM3U\n", encoding="utf-8")
+            updated = {
+                block: [
+                    "#EXTM3U",
+                    '#EXTINF:-1 tvg-id="Nuevo.1" x-vibem3u-block="nuevas",Nueva',
+                    "http://example.invalid/nueva.m3u8",
+                ],
+                external: ["#EXTM3U"],
+            }
+            with patch.object(update_m3u, "LISTA2_NEW_BLOCK_PATH", block), patch.object(
+                update_m3u, "sync_short_playlist_aliases"
+            ):
+                targeted_update._write_playlists(updated)
+            text = external.read_text(encoding="utf-8")
+            self.assertIn("http://example.invalid/nueva.m3u8", text)
+            self.assertNotIn("http://example.invalid/vieja.m3u8", text)
