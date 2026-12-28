@@ -33,7 +33,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 ## Guía (EPG)
 
-- Lista 1: todos con programación; 30 canales tienen una sola fuente porque ninguna segunda
+- Lista 1: todos con programación; 29 canales tienen una sola fuente porque ninguna segunda
   guía pública coincide aún (`epg_single_source_channels`; el detalle sale en la issue
   `epg-fuentes-caidas`).
 - Red Bull TV Español y World: fuente de 16–24 h, exigencia 12 h
