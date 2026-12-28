@@ -50,16 +50,15 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 ## Pendientes y decisiones abiertas
 
-- **5.1**: 4 canales lo tienen solo como pista secundaria.
+- **5.1**: 27 URLs en 5 IPs (17 nuevas; `docs/scan-ip-51.md`), bono solo 1.ª pista.
 - **Bitred**: búsqueda profunda sin señales nuevas; 7 slugs abren y `mega` no (`docs/bitred-senales-publicas.md`).
 - **Meganoticias**: código listo en ambos; falta publicar la APK (vigente 0.7.17).
 - **EPG según fuente**: La Red de madrugada puede figurar con «hueco» sin faltar guía.
 - **RWND**: `/senal/m3u/playlist.m3u8` (ver docs); falta confirmarla en la TV.
 - **Logos**: manda `logoPath` (app ≥0.6.84). Lista 1: 95 SVG para 101 filas, 31/37 revisados;
-  faltan Sky ×4, Real Wild y RedBull; H2 aproximado; rutas en PNG, sin re-sello ni release
-  (`docs/lista1-vectorial-candidatos.md`). Familias HBO, ESPN y Golden al píxel
-  (`docs/decisiones-por-canal.md`); HBO Family/Pop/Xtreme: texto inferior al tamaño/posición
-  oficial.
+  faltan Sky ×4, Real Wild y RedBull; H2 aproximado; PNG sin re-sello ni release
+  (`docs/lista1-vectorial-candidatos.md`). HBO, ESPN y Golden al píxel
+  (`docs/decisiones-por-canal.md`); HBO Family/Pop/Xtreme: texto menor al tamaño/posición oficial.
 
 ## Cómo trabaja el usuario
 
