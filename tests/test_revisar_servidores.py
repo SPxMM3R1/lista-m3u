@@ -242,8 +242,18 @@ class InventoryAndAnalysisTest(unittest.TestCase):
         self.assertTrue(report["summary"]["estado_actualizado"])
         self.assertGreaterEqual(report["summary"]["baseline_hosts"], 1)
         state = json.loads(state_path.read_text(encoding="utf-8"))
-        self.assertIn("/play/a100/index.m3u8", state["hosts"]["203.0.113.10:8000"])
-        self.assertIn("/play/a200/index.m3u8", state["hosts"]["203.0.113.10:8000"])
+        host = "203.0.113.10:8000"
+        id_a100 = rv.state_endpoint_id(
+            host, rv.canonical_endpoint("http://203.0.113.10:8000/play/a100/index.m3u8")
+        )
+        id_a200 = rv.state_endpoint_id(
+            host, rv.canonical_endpoint("http://203.0.113.10:8000/play/a200/index.m3u8")
+        )
+        self.assertEqual(sorted([id_a100, id_a200]), state["hosts"][host])
+        self.assertNotIn("/play/a100/index.m3u8", state_path.read_text(encoding="utf-8"))
+        # Estado anterior con rutas crudas se migra solo a huellas.
+        self.assertEqual(id_a100, rv.normalize_state_endpoint(host, "/play/a100/index.m3u8"))
+        self.assertEqual(id_a100, rv.normalize_state_endpoint(host, id_a100))
 
         # Segunda lectura con error: conserva el estado anterior y no reporta nada.
         report, _md, _inv = rv.run_scan(
@@ -265,7 +275,10 @@ class InventoryAndAnalysisTest(unittest.TestCase):
                          [item["url"] for item in report["candidates"]])
         self.assertTrue(report["summary"]["estado_actualizado"])
         state_final = json.loads(state_path.read_text(encoding="utf-8"))
-        self.assertIn("/play/a300/index.m3u8", state_final["hosts"]["203.0.113.10:8000"])
+        id_a300 = rv.state_endpoint_id(
+            host, rv.canonical_endpoint("http://203.0.113.10:8000/play/a300/index.m3u8")
+        )
+        self.assertIn(id_a300, state_final["hosts"][host])
 
     def test_trash_only_channels_are_not_reported_as_known_active_signals(self):
         root = self.make_root()

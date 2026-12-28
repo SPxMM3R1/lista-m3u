@@ -20,6 +20,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import ipaddress
 import json
 import re
@@ -341,10 +342,28 @@ def is_active_entity(entity: dict) -> bool:
     return entity_state(entity).startswith("Lista ")
 
 
-def state_endpoint_key(host: str, endpoint: tuple[str, str, str]) -> str:
+def state_endpoint_id(host: str, endpoint: tuple[str, str, str]) -> str:
+    """Huella corta de un endpoint (no se guardan rutas HLS crudas en git)."""
     netloc, path, query = endpoint
     prefix = "" if netloc == host else f"//{netloc}"
-    return prefix + (path or "/") + (("?" + query) if query else "")
+    raw = prefix + (path or "/") + (("?" + query) if query else "")
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def normalize_state_endpoint(host: str, value: str) -> str:
+    """Acepta huellas nuevas o rutas crudas del estado anterior y las convierte en huella."""
+    value = str(value)
+    if re.fullmatch(r"[0-9a-f]{16}", value):
+        return value
+    if value.startswith("//"):
+        rest = value[2:]
+        netloc, _, tail = rest.partition("/")
+        path, _, query = tail.partition("?")
+        endpoint = (netloc, "/" + path if path else "/", query)
+    else:
+        path, _, query = value.partition("?")
+        endpoint = (host, path or "/", query)
+    return state_endpoint_id(host, endpoint)
 
 
 def match_entity(label: str, key_to_entity: dict[str, dict]) -> tuple[dict | None, str]:
@@ -445,7 +464,7 @@ def analyze_playlists(
         server["ok"] = True
         server["entries"] = len(unique_items)
         listed_endpoints = unique_endpoints
-        current_keys = sorted(state_endpoint_key(host, endpoint) for endpoint in listed_endpoints)
+        current_keys = sorted(state_endpoint_id(host, endpoint) for endpoint in listed_endpoints)
         if previous_state is not None:
             if host not in previous_state:
                 server["baseline"] = True
@@ -458,7 +477,7 @@ def analyze_playlists(
             state_updates[host] = current_keys
         for item in unique_items:
             endpoint = canonical_endpoint(item["url"])
-            key = state_endpoint_key(host, endpoint)
+            key = state_endpoint_id(host, endpoint)
             if endpoint in inventory["known_endpoints"]:
                 server["known"] += 1
                 continue
@@ -558,7 +577,7 @@ def run_scan(
     previous_state = None
     if state_doc is not None:
         previous_state = {
-            str(host): [str(item) for item in entries]
+            str(host): sorted(normalize_state_endpoint(str(host), item) for item in entries)
             for host, entries in (state_doc.get("hosts") or {}).items()
             if isinstance(entries, list)
         }
