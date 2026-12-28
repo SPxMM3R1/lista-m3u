@@ -39,6 +39,42 @@ class RankKeyTest(unittest.TestCase):
         self.assertEqual(ranking.score(q(1080, ac3=True, audio_channels=6)),
                          ranking.score(q(1080)) + 10)
 
+    def test_51_in_any_track_gives_positive_points(self):
+        # 2026-12-28: el +5 lo da cualquier pista con 6+ canales, aunque la 1.ª (audio_channels) sea 2.
+        self.assertEqual(ranking.score(q(1080)) + 5,
+                         ranking.score(q(1080, audio_channels=2, audio_51=True)))
+        self.assertEqual(ranking.score(q(1080)) + 5, ranking.score(q(1080, audio_51=True)))
+        # audio_51 explícito manda sobre audio_channels: false no suma aunque la 1.ª declare 6.
+        self.assertEqual(ranking.score(q(1080)),
+                         ranking.score(q(1080, audio_channels=6, audio_51=False)))
+        # Mediciones viejas sin audio_51: cae a audio_channels ≥ 6.
+        self.assertEqual(ranking.score(q(1080)) + 5,
+                         ranking.score(q(1080, audio_channels=6)))
+        self.assertEqual(ranking.score(q(1080)), ranking.score(q(1080, audio_channels=2)))
+        self.assertTrue(ranking.is_surround({"audio_51": True, "audio_channels": 2}))
+        self.assertFalse(ranking.is_surround({"audio_51": False, "audio_channels": 6}))
+        self.assertTrue(ranking.is_surround({"audio_channels": 6}))
+        self.assertFalse(ranking.is_surround({"audio_channels": 2}))
+        self.assertFalse(ranking.is_surround({}))
+
+    def test_51_bonus_is_independent_of_audio_language(self):
+        # El castigo por falta de español sigue aparte; el 5.1 suma en cualquier idioma.
+        self.assertEqual(ranking.score(q(1080)) - 15 + 5,
+                         ranking.score(q(1080, audio_51=True, audio_langs=["eng"])))
+        self.assertEqual(ranking.score(q(1080, audio_langs=["eng"])) + 5,
+                         ranking.score(q(1080, audio_51=True, audio_langs=["eng"])))
+        self.assertEqual(ranking.score(q(1080)) + 5,
+                         ranking.score(q(1080, audio_51=True, audio_langs=["eng", "spa"])))
+
+    def test_51_does_not_override_missing_audio(self):
+        # Sin audio confirmado sigue valiendo 0 total, aunque haya 5.1 o AC3.
+        self.assertEqual(0.0, ranking.score(q(1080, audio="", audio_51=True)))
+        self.assertEqual(0.0, ranking.score(q(1080, audio="", audio_channels=6, audio_51=True)))
+
+    def test_ac3_and_51_in_any_track_add_up(self):
+        self.assertEqual(ranking.score(q(1080)) + 10,
+                         ranking.score(q(1080, ac3=True, audio_channels=2, audio_51=True)))
+
     def test_ac3_host_gives_preference_to_all_its_versions(self):
         # «las señales que vengan de la misma IP que viene Cartoon Network ahora con AC3».
         versions = [(f"http://177.234.218.66:8084/{n}/index.m3u8", q(ac3=True)) for n in range(4)]
@@ -124,6 +160,24 @@ class RankKeyTest(unittest.TestCase):
         self.assertEqual(ranking.rank_key(good), ranking.rank_key(ranking.carry_failures(good, q(ok=False, height=0))))
         twice = ranking.carry_failures(ranking.carry_failures(good, q(ok=False)), q(ok=False))
         self.assertEqual((0,), ranking.rank_key(twice))
+
+    def test_audio_51_survives_carry_and_last_ok_fallback(self):
+        # 2026-12-28: audio_51=True con audio_channels=2 sobrevive a carry_quality y a una falla
+        # (effective usa last_ok); el puntaje con falla conserva el +5.
+        with_51 = ranking.carry_quality(None, q(1080, audio_channels=2, audio_51=True),
+                                        "2026-12-28 09:15 UTC")
+        self.assertTrue(with_51["audio_51"])
+        failed = ranking.carry_quality(with_51, q(ok=False, height=0, stable=None), "2026-12-28 23:30 UTC")
+        self.assertFalse(failed["ok"])
+        self.assertTrue(failed["last_ok"]["audio_51"])
+        self.assertTrue(ranking.is_surround(ranking.effective(failed)))
+        self.assertEqual(2, ranking.effective(failed)["audio_channels"])
+        without = ranking.carry_quality(None, q(1080, audio_channels=2), "2026-12-28 09:15 UTC")
+        failed_without = ranking.carry_quality(without, q(ok=False, height=0, stable=None),
+                                               "2026-12-28 23:30 UTC")
+        self.assertEqual(ranking.score(failed_without) + 5, ranking.score(failed))
+        # El dict del día que falla no inventa audio_51: solo lo conserva en last_ok.
+        self.assertNotIn("audio_51", {key: value for key, value in failed.items() if key != "last_ok"})
 
     def test_old_measurements_without_audio_are_not_penalized(self):
         old = {"height": 1080, "fps": 29.97, "kbps": 3000, "ok": True}
@@ -476,6 +530,20 @@ class ImprovementsTest(unittest.TestCase):
         self.assertEqual(ranking.score(q()) - 15, ranking.score(q(audio_langs=["eng"])))
         self.assertEqual(ranking.score(q()), ranking.score(q(audio_langs=["eng", "spa"])))
         self.assertEqual(ranking.score(q()), ranking.score(q(audio_langs=["und"])))
+
+    def test_audio_51_in_secondary_track_can_decide_the_principal(self):
+        # 1.ª pista estéreo + 5.1 en la 3.ª: audio_51=True da el +5 que desempata el margen de 10.
+        principal = q(1080, kbps=6000, stable=90)  # 95
+        entry = {"display_name": "Golden", "principal_quality": principal,
+                 "backups": [copy("zx", q(1080, kbps=6000, stable=100, audio_channels=2, audio_51=True))]}
+        change = ranking.order_channel(entry, "http://x/p.m3u8", "d1")
+        self.assertEqual("zx", change["slot"])
+        self.assertTrue(entry["principal_quality"]["audio_51"])
+        self.assertEqual(2, entry["principal_quality"]["audio_channels"])
+        # Sin el 5.1 en pista secundaria, la misma copia no le gana por 10 (100 < 95 + 10).
+        entry = {"display_name": "Golden", "principal_quality": q(1080, kbps=6000, stable=90),
+                 "backups": [copy("zx2", q(1080, kbps=6000, stable=100, audio_channels=2))]}
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d1"))
 
 
 class ProgressivePreferenceTest(unittest.TestCase):

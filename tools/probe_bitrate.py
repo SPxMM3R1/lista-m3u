@@ -6,6 +6,11 @@ SECONDS segundos (bytes / duración). Canales con x-resolver se omiten (dependen
 
 Si la variante de video no trae audio (HLS lo publica como `EXT-X-MEDIA` aparte, p. ej. Mega),
 las pistas se leen de la lista maestra antes de concluir que no hay audio (2026-12-28).
+
+Desde 2026-12-28 también expone todas las pistas de audio: `audio_channels_all` (canales de cada
+pista, 0 si ffprobe no los declara) y `audio_51` (alguna pista con 6+ canales), incluidas las que
+`complete_separate_audio` agrega desde la maestra. `audio_codec` y `audio_channels` siguen siendo
+los de la primera pista.
 """
 from __future__ import annotations
 
@@ -28,6 +33,8 @@ TIMEOUT = 25
 # señal lenta o muerta se corta sola sin alargar la medición entera.
 SIGNAL_BUDGET = 60
 ATTR = re.compile(r'(\S+?)="([^"]*)"')
+# Audio 5.1 o más canales (2026-12-28): cualquier pista cuenta para el bono del ranking.
+SURROUND_MIN_CHANNELS = 6
 
 
 def entries(path: Path):
@@ -106,6 +113,28 @@ def complete_separate_audio(info: dict, master_url: str, variant_url: str, deadl
     return True
 
 
+def audio_streams(info: dict) -> list[dict]:
+    """Todas las pistas de audio de `info`, incluidas las agregadas desde la maestra."""
+    return [stream for stream in info.get("streams", []) if stream.get("codec_type") == "audio"]
+
+
+def channel_count(stream: dict) -> int:
+    """Canales declarados de una pista de audio; 0 si ffprobe no los trae."""
+    try:
+        return int(stream.get("channels") or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def audio_track_info(streams: list[dict]) -> dict:
+    """Canales de todas las pistas y si alguna trae 5.1 (2026-12-28)."""
+    channels = [channel_count(stream) for stream in streams]
+    return {
+        "audio_channels_all": channels,
+        "audio_51": any(count >= SURROUND_MIN_CHANNELS for count in channels),
+    }
+
+
 def probe(item):
     tvg_id, name, url = item
     result = {"tvg_id": tvg_id, "name": name, "url": url, "ok": False}
@@ -117,26 +146,29 @@ def probe(item):
         result["variant_url"] = url
         info = read_streams(url, deadline)
         video = next((s for s in info.get("streams", []) if s.get("codec_type") == "video"), None)
-        audio = next((s for s in info.get("streams", []) if s.get("codec_type") == "audio"), None)
         # 2026-12-13: lo que tardó en abrir (lista maestra + primera lectura) para el ranking.
         result["abre_ms"] = round((time.monotonic() - started) * 1000)
         if not info.get("streams"):
             # No abrió: no se gastan dos lecturas más en una señal muerta.
             result["error"] = "no abre"
             return result
-        if complete_separate_audio(info, master_url, url, deadline):
-            audio = next((s for s in info.get("streams", []) if s.get("codec_type") == "audio"), None)
+        complete_separate_audio(info, master_url, url, deadline)
+        audio = audio_streams(info)
+        first_audio = audio[0] if audio else None
         if video:
             result.update(width=video.get("width"), height=video.get("height"),
                           fps=video.get("avg_frame_rate"), video_codec=video.get("codec_name"))
-        if audio:
-            result.update(audio_codec=audio.get("codec_name"), audio_channels=audio.get("channels"))
+        if first_audio:
+            result.update(audio_codec=first_audio.get("codec_name"),
+                          audio_channels=first_audio.get("channels"))
+        # 2026-12-28: todas las pistas de audio (también las que vienen de la maestra) para el
+        # bono de 5.1 del ranking; `audio_channels` sigue siendo solo la de la primera pista.
+        result.update(audio_track_info(audio))
         # 2026-12-13: idioma de cada pista de audio (el ranking castiga si ninguna es español).
         result["audio_langs"] = [str((s.get("tags") or {}).get("language") or "").lower()
-                                 for s in info.get("streams", []) if s.get("codec_type") == "audio"]
+                                 for s in audio]
         # 2026-12-07: todas las pistas de audio (una versión con AC3 va primero en backups.json).
-        result["audio_codecs"] = sorted({s.get("codec_name") for s in info.get("streams", [])
-                                         if s.get("codec_type") == "audio" and s.get("codec_name")})
+        result["audio_codecs"] = sorted({s.get("codec_name") for s in audio if s.get("codec_name")})
         packets = json.loads(run(["ffprobe", "-v", "error", "-read_intervals", f"%+{SECONDS}",
                                   "-show_entries", "packet=size,pts_time",
                                   "-of", "json", url], deadline) or "{}").get("packets", [])

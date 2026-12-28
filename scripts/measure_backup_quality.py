@@ -9,8 +9,10 @@ dibuja una barra por señal cuyo alto es su bitrate. Este script mide el princip
   ``{"height", "width", "fps", "kbps", "ok"}`` (``ok`` = abrió y se pudo medir);
 - ``quality_measured``: fecha y hora UTC de la medición.
 
-Desde 2026-12-07 también guarda el audio (``audio``: códec de la primera pista, ``ac3``: alguna
-pista AC3/E-AC3, que solo muestra la app); desde 2026-12-08 lee cada versión que abre 30 s en vivo
+Desde 2026-12-07 también guarda el audio (``audio``: códec de la primera pista; ``audio_channels``:
+canales de la primera pista; ``audio_51``: alguna pista con 6+ canales —desde 2026-12-28, también
+las secundarias—; ``ac3``: alguna pista AC3/E-AC3, que solo muestra la app); desde 2026-12-08 lee
+cada versión que abre 30 s en vivo
 (90 s la principal y las 2 primeras copias desde 2026-12-23)
 (``tools/probe_stability.py``) y guarda su estabilidad; después de medir, ordena las versiones de cada canal por calidad y cambia la
 principal cuando corresponde (``scripts/backup_ranking.py``; la URL nueva va a
@@ -97,6 +99,29 @@ def published_principal_urls(
     return urls
 
 
+def channel_count(value) -> int:
+    """Canales de una pista (0 si falta o no es un entero)."""
+    try:
+        return int(value or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def has_surround_audio(result: dict) -> bool:
+    """¿Alguna pista de audio trae 6 o más canales? (2026-12-28)
+
+    ``audio_51`` manda si viene del probe; si el resultado trae ``audio_channels_all`` se deriva
+    de todas las pistas; un resultado viejo que solo trae ``audio_channels`` se deriva de la
+    primera pista. Sin pistas o sin datos es ``False`` (no hay 5.1 que bonificar).
+    """
+    if isinstance(result.get("audio_51"), bool):
+        return result["audio_51"]
+    channels_all = result.get("audio_channels_all")
+    if isinstance(channels_all, list):
+        return any(channel_count(value) >= backup_ranking.SURROUND_MIN_CHANNELS for value in channels_all)
+    return channel_count(result.get("audio_channels")) >= backup_ranking.SURROUND_MIN_CHANNELS
+
+
 def audio_fields(result: dict) -> dict:
     codecs = [str(codec).lower() for codec in result.get("audio_codecs") or [] if codec]
     first = str(result.get("audio_codec") or (codecs[0] if codecs else "")).lower()
@@ -107,10 +132,12 @@ def audio_fields(result: dict) -> dict:
         fields["audio_langs"] = langs
     if isinstance(result.get("abre_ms"), (int, float)):
         fields["abre_ms"] = int(result["abre_ms"])
-    # 2026-12-27: canales de la primera pista de audio (6 = 5.1, suma en backup_ranking).
+    # 2026-12-27: canales de la primera pista de audio (6 = 5.1). 2026-12-28: `audio_channels`
+    # sigue siendo solo la 1.ª pista; `audio_51` mira todas y es lo que bonifica backup_ranking.
     channels = result.get("audio_channels")
     if isinstance(channels, int) and channels > 0:
         fields["audio_channels"] = channels
+    fields["audio_51"] = has_surround_audio(result)
     return fields
 
 
@@ -253,7 +280,10 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
         "Medición de la señal (variante HLS mayor): height, width, fps (cuadros; en entrelazado, "
         "los campos declarados se dividen por 2), kbps, ok (abrió y se "
         "midió), audio (códec de la primera pista; vacío = sin pista tras revisar la variante y la "
-        "maestra), ac3 (alguna pista AC3/E-AC3; solo la muestra la "
+        "maestra), audio_channels (canales de la primera pista), audio_51 (alguna pista de audio "
+        "con 6+ canales; false si no hay pistas; desde 2026-12-28 mira todas las pistas y da el "
+        "+5 de 5.1 en cualquier idioma; las mediciones viejas sin audio_51 caen a audio_channels "
+        "≥ 6), audio_langs (idioma de cada pista), ac3 (alguna pista AC3/E-AC3; solo la muestra la "
         "app), estabilidad (dias: hasta 21 muestras de 30 s en vivo ≈7 días; puntaje: su promedio "
         "simple; el ranking pondera 50 % las últimas 5 muestras y 50 % la ventana, con prior/TV/"
         "tope sin audio; cortes y errores de hoy); calidad (dias: puntaje de calidad de las últimas "
@@ -265,7 +295,8 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
         "calidad) / 2; calidad = 25% alto + 25% Mbps + 50% visual (bpp/bloqueo/desenfoque) cuando hay "
         "probe visual; si no, 40% alto + 60% Mbps; con historial manda el promedio de calidad "
         "de las últimas 4 mediciones buenas. Sin audio confirmado = 0 puntos totales (estabilidad máx. 40); si no abre, al "
-        "final; +5 con AC3 y +10 en un servidor donde casi todo trae AC3. ESPN: solo ≤1280×720 "
+        "final; +5 con AC3 y +10 en un servidor donde casi todo trae AC3; +5 si alguna pista de "
+        "audio es 5.1 (6+ canales, audio_51, en cualquier idioma). ESPN: solo ≤1280×720 "
         "progresivo ≥59 fps."
     )
     fields["papelera"] = (

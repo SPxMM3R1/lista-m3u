@@ -50,11 +50,14 @@
   entre días. Así un 720p de 3.807 kbps puede superar a un 1080p de 2.487 kbps. Estabilidad sin medir = 65; una
   versión con audio confirmado ausente (medición buena con `audio` vacío) puntúa 0 total y su estabilidad
   queda en máx. 40; una que no abre dos veces seguidas va al final. AC3 suma +5 (ver abajo) y
-  audio 5.1 o más (`audio_channels` ≥ 6) suma +5 aparte (2026-12-27); en la
-  mañana del 2026-12-08 no contaba («el parámetro ac3 sácalo»); `ac3` también da la etiqueta de la app.
-  `audio_channels` es el de la **primera pista** de audio; un 5.1 en una pista posterior no suma.
+  audio 5.1 o más suma +5 aparte (2026-12-27) cuando **cualquier pista** de audio trae 6 o más
+  canales (`audio_51`; 2026-12-28, «Hazlo»), en cualquier idioma; en la mañana del 2026-12-08 no
+  contaba («el parámetro ac3 sácalo»); `ac3` también da la etiqueta de la app. `audio_channels`
+  sigue siendo el de la **primera pista** (compatibilidad con la app); un 5.1 en una pista
+  posterior ahora sí suma, y las mediciones viejas sin `audio_51` caen a `audio_channels` ≥ 6.
   El escaneo por IP de las playlists públicas (2026-12-28) encontró 27 URLs con 5.1 en 5 hosts,
-  17 no registradas antes y casi todas en pistas secundarias; ver `docs/scan-ip-51.md`.
+  17 no registradas antes y casi todas en pistas secundarias; ver `docs/scan-ip-51.md`. Las
+  mediciones anteriores al cambio no traen `audio_51`; el efecto se ve en las próximas.
 - Estabilidad (`tools/probe_stability.py`): cada versión que abre se lee 30 s en vivo con ffmpeg
   (copia a null, máx. 3 a la vez por servidor). Puntaje del día: 100 − 25 por corte (el video
   bajado queda > 3 s atrás de lo que mostraría un reproductor) − 5 por error de red o de
@@ -142,6 +145,16 @@
   < 30 fps restan 10; desde 2026-12-28 el 88 % rige para todo entrelazado y el bono de fps es
   solo de progresivo (ver «Progresivo antes que entrelazado»).
 - **Audio** (`audio_langs`): si las pistas traen idioma y ninguna es español, −15 puntos.
+- **5.1 en cualquier pista** (2026-12-28, «Hazlo»): `tools/probe_bitrate.py` expone
+  `audio_channels_all` (canales de cada pista; incluye las que `complete_separate_audio` agrega
+  desde la maestra) y `audio_51` (alguna pista con 6+ canales). `scripts/measure_backup_quality.py`
+  guarda `audio_51` en la calidad (false si no hay pistas) y `scripts/backup_ranking.py` da el +5
+  de 5.1 con `audio_51`, en cualquier idioma y sin importar que sea la 1.ª pista. `audio_channels`
+  sigue guardando solo la 1.ª; si un resultado viejo no trae `audio_51`, el ranking cae a
+  `audio_channels` ≥ 6. El castigo `lacks_spanish` no cambia. El bono premia que la señal ofrezca
+  5.1, no que la app elija esa pista por defecto (puede quedarse con la 1.ª estéreo o con una
+  pista en inglés). `tests/test_probe_bitrate.py`, `tests/test_measure_backup_quality.py` y
+  `tests/test_backup_ranking.py` lo cubren.
 - **Sin audio confirmado (2026-12-28)**: una medición buena con `audio` vacío vale 0 puntos totales,
   aunque tenga AC3, 5.1, 60 fps o estabilidad alta. Las mediciones anteriores sin el campo `audio` no
   se castigan. Como su estabilidad también queda en máx. 40, no cuenta como estable para «estable

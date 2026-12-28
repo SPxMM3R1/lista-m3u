@@ -16,13 +16,13 @@ class MeasureBackupQualityTest(unittest.TestCase):
     def test_summary_keeps_what_the_app_reads(self):
         self.assertEqual(
             {"height": 1080, "width": 1920, "fps": 29.97, "kbps": 2600, "ok": True, "interlaced": False,
-             "audio": "aac", "ac3": True},
+             "audio": "aac", "ac3": True, "audio_51": False},
             measure.summary({"ok": True, "height": 1080, "width": 1920, "fps": "30000/1001", "kbps": 2600,
                              "audio_codec": "aac", "audio_codecs": ["aac", "ac3"]}),
         )
         self.assertEqual(
             {"height": 0, "width": 0, "fps": 0.0, "kbps": 0, "ok": False, "interlaced": False,
-             "audio": "", "ac3": False},
+             "audio": "", "ac3": False, "audio_51": False},
             measure.summary({"ok": False, "fps": "0/0"}),
         )
 
@@ -50,6 +50,41 @@ class MeasureBackupQualityTest(unittest.TestCase):
         )
         self.assertEqual(6, summary["audio_channels"])
         self.assertTrue(summary["ac3"])
+        # Resultado viejo sin audio_51: se deriva de la 1.ª pista (audio_channels ≥ 6).
+        self.assertTrue(summary["audio_51"])
+
+    def test_summary_marks_51_when_a_secondary_track_has_six_channels(self):
+        # 2026-12-28: 1.ª pista estéreo + 3.ª 5.1 (Golden, Golden Edge, Telehit...).
+        summary = measure.summary(
+            {"ok": True, "height": 1080, "width": 1920, "fps": "30000/1001", "kbps": 3000,
+             "audio_codec": "ac3", "audio_codecs": ["ac3"], "audio_channels": 2,
+             "audio_channels_all": [2, 2, 6], "audio_51": True}
+        )
+        self.assertEqual(2, summary["audio_channels"])   # sigue siendo la 1.ª pista
+        self.assertTrue(summary["audio_51"])
+
+    def test_summary_derives_audio_51_from_all_tracks_when_flag_is_missing(self):
+        summary = measure.summary(
+            {"ok": True, "height": 1080, "audio_channels": 2, "audio_channels_all": [2, 2, 6]}
+        )
+        self.assertEqual(2, summary["audio_channels"])
+        self.assertTrue(summary["audio_51"])
+        self.assertFalse(measure.summary(
+            {"ok": True, "height": 1080, "audio_channels": 2, "audio_channels_all": [2, 2]}
+        )["audio_51"])
+
+    def test_summary_explicit_audio_51_false_wins_over_audio_channels(self):
+        # Un audio_51 explícito manda: si ninguna pista tiene 6+, no hay bono aunque la 1.ª
+        # declare 6 (no debería pasar en el probe, pero fija la precedencia para el ranking).
+        summary = measure.summary({"ok": True, "height": 1080, "audio_channels": 6, "audio_51": False})
+        self.assertEqual(6, summary["audio_channels"])
+        self.assertFalse(summary["audio_51"])
+
+    def test_summary_without_audio_stores_false_audio_51(self):
+        summary = measure.summary({"ok": True, "height": 1080, "fps": "30000/1001", "kbps": 3000})
+        self.assertEqual("", summary["audio"])
+        self.assertFalse(summary["audio_51"])
+        self.assertNotIn("audio_channels", summary)
 
     def test_summary_marks_interlaced(self):
         # 2026-11-02: VibeM3U 0.6.55 muestra «1080i» con interlaced = True.
@@ -76,6 +111,31 @@ class MeasureBackupQualityTest(unittest.TestCase):
         self.assertEqual(1900, doc["channels"]["b"]["principal_quality"]["kbps"])
         self.assertFalse(doc["channels"]["b"]["backups"][0]["quality"]["ok"])
         self.assertEqual("2026-10-31 12:00 UTC", doc["quality_measured"])
+
+    def test_apply_keeps_audio_51_and_documents_it(self):
+        # 2026-12-28: audio_51 sobrevive a apply y al carry/last_ok tras una falla.
+        good = measure.summary(
+            {"ok": True, "height": 1080, "width": 1920, "fps": "30000/1001", "kbps": 3000,
+             "audio_codec": "ac3", "audio_codecs": ["ac3"], "audio_channels": 2,
+             "audio_channels_all": [2, 2, 6], "audio_51": True}
+        )
+        bad = measure.summary({"ok": False, "fps": "0/0"})
+        doc = {"channels": {"b": {"display_name": "Golden", "backups": []}}}
+        measure.apply(doc, {"b": good}, "2026-12-28 23:30 UTC")
+        quality = doc["channels"]["b"]["principal_quality"]
+        self.assertEqual(2, quality["audio_channels"])
+        self.assertTrue(quality["audio_51"])
+        self.assertIn("audio_51", doc["fields"]["principal_quality / backups[].quality"])
+        self.assertIn("audio_51", doc["fields"]["backups[] (orden)"])
+        # Falla: la medición del día no trae pistas (false), pero last_ok conserva el +5.
+        measure.apply(doc, {"b": bad}, "2026-12-29 09:15 UTC")
+        failed = doc["channels"]["b"]["principal_quality"]
+        self.assertFalse(failed["audio_51"])
+        self.assertTrue(failed["last_ok"]["audio_51"])
+        self.assertEqual(2, failed["last_ok"]["audio_channels"])
+        # Al volver a abrir, el audio_51 del resultado nuevo se escribe tal cual.
+        measure.apply(doc, {"b": good}, "2026-12-29 23:30 UTC")
+        self.assertTrue(doc["channels"]["b"]["principal_quality"]["audio_51"])
 
     def test_published_principal_url_prefers_stream_override(self):
         with tempfile.TemporaryDirectory() as folder:

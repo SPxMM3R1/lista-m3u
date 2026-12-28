@@ -59,6 +59,10 @@ Mejoras del 2026-12-13 (pedido del usuario «Sí, aplica las propuestas»):
   (con menos de 3 muestras se promedia con 2 muestras ficticias de 65), así una copia nueva
   no salta sobre una medida;
 - audio: si las pistas traen idioma y ninguna es español, −15 puntos (`audio_langs`).
+- audio 5.1 (2026-12-27; cualquier pista desde 2026-12-28, «Hazlo»): +5 puntos si alguna pista
+  de audio trae 6 o más canales (`audio_51`), en cualquier idioma; `audio_channels` sigue siendo
+  solo el de la primera pista y las mediciones viejas sin `audio_51` caen a `audio_channels` ≥ 6.
+  El castigo por falta de español sigue aparte.
 - sin audio confirmado (2026-12-28, «si algo no tiene audio (confirmado) obtenga 0 puntos
   totales»): una medición buena con `audio` vacío (el probe revisa también la maestra si el audio
   va aparte; mide pista presente, no volumen ni códecs) puntúa 0 total, aunque tenga AC3, 5.1, fps
@@ -175,7 +179,8 @@ GOOD_KBPS = ((1080, 6000), (720, 4000), (1, 2500))
 ESPN_MAX_WIDTH, ESPN_MAX_HEIGHT, ESPN_MIN_FPS = 1280, 720, 59
 AC3_BONUS, AC3_HOST_BONUS = 5, 10
 AC3_HOST_SHARE, AC3_HOST_MIN = 0.8, 3
-# Audio 5.1 (o más canales, 2026-12-27): empujón de +5 puntos, igual que AC3.
+# Audio 5.1 (o más canales, 2026-12-27; cualquier pista, 2026-12-28): empujón de +5 puntos, igual
+# que AC3. `audio_51` resume todas las pistas; `audio_channels` sigue siendo solo la 1.ª.
 SURROUND_BONUS, SURROUND_MIN_CHANNELS = 5, 6
 TRASH_NO_SIGNAL, TRASH_ESPN = "sin señal 7 días", "regla ESPN"
 # Quitado a mano desde la app (scripts/apply_app_requests.mjs, «trash-backup»): no vuelve solo.
@@ -381,7 +386,14 @@ def open_penalty(value: dict, tv: dict | None = None) -> float:
 
 
 def is_surround(value: dict) -> bool:
-    """La primera pista trae 5.1 o más canales (6+; medido en ``audio_channels``)."""
+    """Alguna pista de audio trae 5.1 o más canales (6+), en cualquier idioma.
+
+    Desde 2026-12-28 manda ``audio_51`` (medido sobre todas las pistas; ``audio_channels``
+    sigue siendo solo la primera). Las mediciones viejas sin ``audio_51`` caen a
+    ``audio_channels`` ≥ 6; sin pistas o sin datos es False.
+    """
+    if isinstance(value.get("audio_51"), bool):
+        return value["audio_51"]
     try:
         return int(value.get("audio_channels") or 0) >= SURROUND_MIN_CHANNELS
     except (TypeError, ValueError):
@@ -397,8 +409,8 @@ def lacks_spanish(value: dict) -> bool:
 
 def score(quality: dict | None, url: str | None = None, hosts: frozenset[str] = frozenset(),
           sports: bool = False, tv: dict | None = None) -> float | None:
-    """Estabilidad y calidad con el mismo peso, más AC3 y los ajustes de 2026-12-13 (Deportes,
-    apertura, audio sin español); None si no hay medición útil."""
+    """Estabilidad y calidad con el mismo peso, más AC3, 5.1 de cualquier pista y los ajustes
+    de 2026-12-13 (Deportes, apertura, audio sin español); None si no hay medición útil."""
     value = effective(quality)
     if not value:
         return None
