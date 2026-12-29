@@ -8,7 +8,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git; `datos-generados.yml` sube el snapshot.
-- **Lista 1**: 125 canales sin huecos (5 TvVoo, clave en `orders`). Grupos en orden:
+- **Lista 1**: 126 canales sin huecos (5 TvVoo, clave en `orders`). Grupos en orden:
   Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música, Adultos; español. Protegidos por
   `contracts/respaldos-protegidos.json` (890).
@@ -51,7 +51,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 ## Pendientes y decisiones abiertas
 
 - **5.1**: 41 URLs en 5 IPs (31 nuevas; `docs/scan-ip-51.md`); bono +5 por cualquier pista; GOLDEN EDGE-IXP es respaldo.
-- **ESPN Sur**: 2 Sur en prueba, sin EPG; 3 Sur no califica como respaldo (audio distinto).
+- **ESPN Sur**: 2 Sur y 3 Sur 2 en prueba, sin EPG; 3 Sur 2 va aparte (audio distinto).
 - **Meganoticias**: código listo en ambos; falta publicar la APK (0.7.17).
 - **EPG según fuente**: La Red de madrugada puede figurar con «hueco».
 - **RWND**: `/senal/m3u/playlist.m3u8` (ver docs); falta confirmarla en la TV.
