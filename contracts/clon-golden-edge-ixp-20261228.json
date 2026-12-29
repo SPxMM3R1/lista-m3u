@@ -1,0 +1,277 @@
+{
+ "fecha": "2026-12-28",
+ "pedido": "«Hazlo» (aprobado en el chat): agregar GOLDEN EDGE-IXP como respaldo de Golden Edge",
+ "veredicto": "clon",
+ "resumen": "GOLDEN EDGE-IXP [IP 138.59.177.78] (play/a07p) es la misma señal que Golden Edge: dos pasadas de audio 5.1 en español con r=1.0000 y desfase 0.00 s, PCM idéntico, y fotogramas a 2 fps idénticos byte a byte en el solape; en la pasada 2 los dos MPEG-TS capturados son idénticos byte a byte. Clon confirmado (≥ 0,6 en ambas pasadas).",
+ "metodo": "Desde el PC del usuario el 2026-12-28, en dos pasadas (23:43:18–23:45:43 UTC y 23:48:28–23:50:51 UTC): captura en paralelo de 150 s por señal a MPEG-TS con video y la pista AC3 5.1 en español (Golden Edge: 3.ª pista, 0:a:2; GOLDEN EDGE-IXP: única pista, 0:a:0). Se detectaron huecos en los PTS de audio y se tomó el tramo continuo más largo de cada señal; sobre PCM mono a 16 kHz se calculó la envolvente RMS (ventana 50 ms, salto 20 ms) y la correlación cruzada normalizada con desfase ±90 s (solape mínimo 15 s); clon = r ≥ 0,6 en una pasada. El desfase se refinó con el PCM (±0,25 s, resolución de muestra) y se compararon fotogramas a 2 fps (640×360, gris 160×90, Pearson) alineados al desfase de audio, con SHA-256 de cada fotograma y de los TS.",
+ "principal": {
+  "tvg_id": "PublicDirect.d232b1eca5d8562c42007165",
+  "display_name": "Golden Edge",
+  "name": "ALCATEL GOLDEN EDGE MD2 [IP 177.234.218.66]",
+  "url": "http://177.234.218.66:8084/play/a07x/index.m3u8",
+  "list": "Lista 1",
+  "number": 76,
+  "group": "Cine",
+  "logo": "logos/golden-familia/golden-edge.png",
+  "guide": {
+   "source": "uy1",
+   "source_id": "GOLDEN.EDGE.HD.uy"
+  },
+  "pistas_audio": [
+   {
+    "i": 1,
+    "codec": "ac3",
+    "ch": 2,
+    "layout": "stereo",
+    "lang": "spa",
+    "bitrate": "128000"
+   },
+   {
+    "i": 2,
+    "codec": "ac3",
+    "ch": 2,
+    "layout": "stereo",
+    "lang": "eng",
+    "bitrate": "128000"
+   },
+   {
+    "i": 3,
+    "codec": "ac3",
+    "ch": 6,
+    "layout": "5.1(side)",
+    "lang": "spa",
+    "bitrate": "384000"
+   },
+   {
+    "i": 4,
+    "codec": "ac3",
+    "ch": 6,
+    "layout": "5.1(side)",
+    "lang": "eng",
+    "bitrate": "384000"
+   }
+  ],
+  "pista_usada": "0:a:2 (3.ª pista: ac3 6ch 5.1(side) spa)"
+ },
+ "candidato": {
+  "tvg_id": "PublicDirect.433bb3014fc7bdd5cb0b89b4",
+  "display_name": "Golden Edge",
+  "name": "GOLDEN EDGE-IXP [IP 138.59.177.78]",
+  "url": "http://138.59.177.78:9999/play/a07p/index.m3u8",
+  "layout": {
+   "order": 13518,
+   "number": 1165,
+   "sourceList": "2.m3u",
+   "group": "Cine",
+   "state": "deleted",
+   "trial": true,
+   "logoPath": "logos/lista2/9aa8194ea952.png"
+  },
+  "pistas_audio": [
+   {
+    "i": 1,
+    "codec": "ac3",
+    "ch": 6,
+    "layout": "5.1(side)",
+    "lang": "spa",
+    "bitrate": "384000"
+   }
+  ],
+  "pista_usada": "0:a:0 (única pista: ac3 6ch 5.1(side) spa)",
+  "guide_heredada": {
+   "source": "uy1",
+   "source_id": "GOLDEN.EDGE.HD.uy"
+  }
+ },
+ "pasadas": [
+  {
+   "pasada": "pass1",
+   "inicio_utc": "2026-12-28T23:43:18.392450+00:00",
+   "captura": {
+    "principal": {
+     "inicio_utc": "2026-12-28T23:43:18.417207+00:00",
+     "url": "http://177.234.218.66:8084/play/a07x/index.m3u8",
+     "pista_mapeada": "0:a:2"
+    },
+    "candidato": {
+     "inicio_utc": "2026-12-28T23:43:18.439925+00:00",
+     "url": "http://138.59.177.78:9999/play/a07p/index.m3u8",
+     "pista_mapeada": "0:a:0"
+    }
+   },
+   "tramos_continuos": {
+    "principal_s": 146.94,
+    "candidato_s": 147.07,
+    "huecos_audio": {
+     "principal": [],
+     "candidato": []
+    },
+    "nota": "PTS de audio sin huecos > 0,5 s: el tramo continuo más largo es toda la captura."
+   },
+   "audio": {
+    "r_envolvente": 0.9999995400757873,
+    "desfase_candidato_s": 0.0,
+    "solape_s": 146.9,
+    "ventanas_20s_paso_10s": {
+     "n": 13,
+     "min": 1.0,
+     "max": 1.0,
+     "media": 1.0
+    },
+    "pcm": {
+     "r": 1.0,
+     "desfase_candidato_s": 0.0,
+     "tramo_s": 80.0
+    }
+   },
+   "imagen": {
+    "fps": 2,
+    "fotogramas_por_senal": {
+     "principal": 291,
+     "candidato": 291
+    },
+    "pares_comparados": 290,
+    "identicos_sha256": 289,
+    "desfase_s": 0.0,
+    "r_media": 0.9995,
+    "r_mediana": 1.0,
+    "r_min": 0.8651,
+    "r_max": 1.0,
+    "nota": "el único par no idéntico es el del borde de captura (t=145,0 s, idx 290, r=0,8651); los 289 pares anteriores (t=0,5–144,5 s) coinciden byte a byte; también coincide el idx 0 (t=0 s)."
+   },
+   "ts": {
+    "principal": {
+     "bytes": 82744440,
+     "sha256": "6d84028af20787990fac5fa8fcbaacde9c7cbe11cc295a035a0059da1dd23b81"
+    },
+    "candidato": {
+     "bytes": 82850096,
+     "sha256": "d56b5935c22267ca9a72cc11967521c7f1990e1fc92ec22ade50fb88c4e7b434"
+    }
+   },
+   "ts_identicos": false
+  },
+  {
+   "pasada": "pass2",
+   "inicio_utc": "2026-12-28T23:48:27.800170+00:00",
+   "captura": {
+    "principal": {
+     "inicio_utc": "2026-12-28T23:48:27.834528+00:00",
+     "url": "http://177.234.218.66:8084/play/a07x/index.m3u8",
+     "pista_mapeada": "0:a:2"
+    },
+    "candidato": {
+     "inicio_utc": "2026-12-28T23:48:27.863145+00:00",
+     "url": "http://138.59.177.78:9999/play/a07p/index.m3u8",
+     "pista_mapeada": "0:a:0"
+    }
+   },
+   "tramos_continuos": {
+    "principal_s": 147.04,
+    "candidato_s": 147.04,
+    "huecos_audio": {
+     "principal": [],
+     "candidato": []
+    },
+    "nota": "PTS de audio sin huecos > 0,5 s: el tramo continuo más largo es toda la captura."
+   },
+   "audio": {
+    "r_envolvente": 0.9999999999999972,
+    "desfase_candidato_s": 0.0,
+    "solape_s": 147.0,
+    "ventanas_20s_paso_10s": {
+     "n": 13,
+     "min": 1.0,
+     "max": 1.0,
+     "media": 1.0
+    },
+    "pcm": {
+     "r": 1.0,
+     "desfase_candidato_s": 0.0,
+     "tramo_s": 80.0
+    }
+   },
+   "imagen": {
+    "fps": 2,
+    "fotogramas_por_senal": {
+     "principal": 292,
+     "candidato": 292
+    },
+    "pares_comparados": 291,
+    "identicos_sha256": 291,
+    "desfase_s": 0.0,
+    "r_media": 1.0,
+    "r_mediana": 1.0,
+    "r_min": 1.0,
+    "r_max": 1.0
+   },
+   "ts": {
+    "principal": {
+     "bytes": 104651328,
+     "sha256": "3a38aa581bf486d0904bea462d87f3a42a75c8b03daae23255306eecd8d8b5f4"
+    },
+    "candidato": {
+     "bytes": 104651328,
+     "sha256": "3a38aa581bf486d0904bea462d87f3a42a75c8b03daae23255306eecd8d8b5f4"
+    }
+   },
+   "ts_identicos": true
+  }
+ ],
+ "fotogramas_evidencia": [
+  {
+   "run": "pass1",
+   "idx": 180,
+   "pts_s": 90.0,
+   "principal_sha256": "762d8770eb0a4763e1563959e8e229feb31621b241d003efdb4bd72b2de15ff5",
+   "candidate_sha256": "762d8770eb0a4763e1563959e8e229feb31621b241d003efdb4bd72b2de15ff5",
+   "identical": true,
+   "out": "golden-edge-ixp-pass1-t090.jpg"
+  },
+  {
+   "run": "pass2",
+   "idx": 80,
+   "pts_s": 40.0,
+   "principal_sha256": "293c5a42144c06d1b736c111bbb2189de199581eac3656c9ef0e2c08ff0ad546",
+   "candidate_sha256": "293c5a42144c06d1b736c111bbb2189de199581eac3656c9ef0e2c08ff0ad546",
+   "identical": true,
+   "out": "golden-edge-ixp-pass2-t040.jpg"
+  },
+  {
+   "run": "pass2",
+   "idx": 160,
+   "pts_s": 80.0,
+   "principal_sha256": "bc47d8127e02cfabe7ba12237e072a49a25dcfca52b03cce405498849c1897aa",
+   "candidate_sha256": "bc47d8127e02cfabe7ba12237e072a49a25dcfca52b03cce405498849c1897aa",
+   "identical": true,
+   "out": "golden-edge-ixp-pass2-t080.jpg"
+  }
+ ],
+ "evidencia": {
+  "contrato": "contracts/clon-golden-edge-ixp-20261228.json",
+  "imagenes": [
+   "contracts/evidencia-golden-edge-ixp-20261228/golden-edge-ixp-pass1-t090.jpg",
+   "contracts/evidencia-golden-edge-ixp-20261228/golden-edge-ixp-pass2-t040.jpg",
+   "contracts/evidencia-golden-edge-ixp-20261228/golden-edge-ixp-pass2-t080.jpg"
+  ],
+  "hashes": "contracts/evidencia-golden-edge-ixp-20261228/fotogramas.json",
+  "capturas_locales": "outputs/golden-edge-ixp-20261228/ (ignorado por git)"
+ },
+ "clones": [
+  {
+   "l1": "Golden Edge",
+   "l2": "GOLDEN EDGE-IXP",
+   "u1": "http://177.234.218.66:8084/play/a07x/index.m3u8",
+   "u2": "http://138.59.177.78:9999/play/a07p/index.m3u8",
+   "principal": "PublicDirect.d232b1eca5d8562c42007165",
+   "copia": "PublicDirect.433bb3014fc7bdd5cb0b89b4",
+   "evidencia": "audio 1.0000/1.0000, desfase 0.00 s; fotogramas idénticos a 2 fps; TS de la pasada 2 idénticos"
+  }
+ ],
+ "conclusion": "Clon confirmado: la correlación de audio en español es 1,0000 en las dos pasadas (desfase 0,00 s; regla ≥ 0,6 en una), el PCM es idéntico y los fotogramas simultáneos coinciden byte a byte (salvo el último fotograma del borde en la pasada 1). GOLDEN EDGE-IXP puede entrar como respaldo de Golden Edge con la guía uy1 GOLDEN.EDGE.HD.uy.",
+ "notas": [
+  "La fila del layout de GOLDEN EDGE-IXP (orden 13518, n.º 1165, sourceList 2.m3u, trial) sigue deleted; no se activa ni se agrega a listas.",
+  "El respaldo se agrega sin campo quality: no se midió con tools/probe_bitrate.py; la próxima corrida de backup-quality lo medirá (scripts/measure_backup_quality.py).",
+  "No se tocaron la principal, otros respaldos, listas, stream-overrides.json ni el layout."
+ ]
+}

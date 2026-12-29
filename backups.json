@@ -33225,7 +33225,7 @@
         "source": "uy1",
         "source_id": "GOLDEN.EDGE.HD.uy"
       },
-      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (pedido del usuario «¿Por qué los Golden no los pusiste como backup del Golden que ya está en la lista 1? Si yo los veo transmitiendo lo mismo»): fotogramas simultáneos con la misma película (Forrest Gump en Golden; misma escena en Golden Edge); las capturas de 40 s no llegaban a 0,85 por imagen oscura y quieta.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - GOLDEN EDGE HD [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,65; tramos 0,97-0,98).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): GOLDEN EDGE [IP 181.78.8.199] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.925/0.729, audio 0.778/0.665).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): Goldenedge [IP 181.78.8.199] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.773/0.777, audio 0.678/0.718).; 2026-12-26 (pedido del usuario «Los que no son clones pasalos como algun feed vee cual» (2026-12-26)): EDGE (PRINCIPAL) [IP 181.78.8.199] misma señal en 3 rondas desde GitHub (imagen ≥ 0,6 en las 3 rondas con desfase estable (imagen 0.69/0.82/0.62); audio de 181.78.8.199 degradado).",
+      "verified": "2026-11-02 (pedido del usuario «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261102); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-03 (pedido del usuario «¿Por qué los Golden no los pusiste como backup del Golden que ya está en la lista 1? Si yo los veo transmitiendo lo mismo»): fotogramas simultáneos con la misma película (Forrest Gump en Golden; misma escena en Golden Edge); las capturas de 40 s no llegaban a 0,85 por imagen oscura y quieta.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.; 2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - GOLDEN EDGE HD [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,65; tramos 0,97-0,98).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): GOLDEN EDGE [IP 181.78.8.199] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.925/0.729, audio 0.778/0.665).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): Goldenedge [IP 181.78.8.199] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.773/0.777, audio 0.678/0.718).; 2026-12-26 (pedido del usuario «Los que no son clones pasalos como algun feed vee cual» (2026-12-26)): EDGE (PRINCIPAL) [IP 181.78.8.199] misma señal en 3 rondas desde GitHub (imagen ≥ 0,6 en las 3 rondas con desfase estable (imagen 0.69/0.82/0.62); audio de 181.78.8.199 degradado).; 2026-12-28 (pedido del usuario «Hazlo»): GOLDEN EDGE-IXP [IP 138.59.177.78] (play/a07p) es clon de Golden Edge: dos pasadas en paralelo de audio 5.1 en español (3.ª pista AC3 6ch del principal, única pista AC3 6ch del candidato), tramos continuos de 146,94/147,04 s sin huecos, envolvente RMS 50 ms/salto 20 ms con desfase ±90 s: correlación 1,0000 en ambas (0,9999995/0,9999999), PCM 1,0000 con desfase 0,00 s; fotogramas simultáneos a 2 fps idénticos byte a byte (pasada 1: 289/290 pares, solo difiere el último del borde; pasada 2: 291/291 y los dos MPEG-TS idénticos byte a byte), misma escena con logo GOLDEN EDGE. Evidencia: contracts/clon-golden-edge-ixp-20261228.json y contracts/evidencia-golden-edge-ixp-20261228/.",
       "backups": [
         {
           "tvg_id": "Nuevo.b69b933e28c426a8",
@@ -33840,6 +33840,20 @@
               "cortes": 0,
               "errores": 0
             }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.433bb3014fc7bdd5cb0b89b4",
+          "display_name": "Golden Edge",
+          "source_name": "GOLDEN EDGE-IXP [IP 138.59.177.78]",
+          "from_list": "Lista 2",
+          "from_number": 1165,
+          "group": "Cine",
+          "logo": "logos/lista2/9aa8194ea952.png",
+          "url": "http://138.59.177.78:9999/play/a07p/index.m3u8",
+          "guide": {
+            "source": "uy1",
+            "source_id": "GOLDEN.EDGE.HD.uy"
           }
         }
       ],
