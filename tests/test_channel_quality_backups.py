@@ -347,8 +347,10 @@ class Espn3Sur2PlacementTest(unittest.TestCase):
         self.assertIs(True, target.get("trial"))
         self.assertEqual(self.SUR_ID, ordered[ordered.index(target) - 1]["tvgId"])
         self.assertEqual(self.NORTE_ID, ordered[ordered.index(target) + 1]["tvgId"])
-        self.assertEqual(130, len(rows))
-        self.assertEqual(list(range(1, 131)), sorted(row["number"] for row in rows))
+        # Tras las bajas de la app del 2026-12-28 (Movie Music y Claro Sports 1 HD),
+        # Lista 2 queda con sus 2 canales Stingray y Lista 1 conserva 126 filas.
+        self.assertEqual(128, len(rows))
+        self.assertEqual(list(range(1, 129)), sorted(row["number"] for row in rows))
         # La fila de ESPN 3 Sur no se movió ni perdió sus respaldos.
         sur = next(row for row in rows if row.get("tvgId") == self.SUR_ID)
         self.assertEqual((32, "ESPN 3 Sur"), (sur["number"], sur["displayName"]))

@@ -105,8 +105,8 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   `resolverSlug`, `providerResourceId: leaf:<slug>`, `backupTvVoo` si había), más el `catalogKey` en
   `HIGHFLY_RESOLVER_CHANNELS`, `parse_highfly_live_resolver_map`, el mapa EPG,
   `appCompatibleHighflyIdentity` y una entrada en `channel-catalog.m3u` (copiar la de Sky Sports
-  Tennis; si falta, `validate_playlist_resolvers` falla con «faltan canales Highfly»). Highfly rota
-  sus slugs a diario: nunca recalcular `x-resolver-id` por nombre.
+  Tennis; si falta, `validate_playlist_resolvers` falla). Highfly rota sus slugs: mapear por
+  nombre, no por slug; nunca recalcular `x-resolver-id`.
 - Resolutores TvVoo por identidad: `resolver_attributes_for()` usa el `tvg-id`
   (`TVVOO_STREAM_RESOLVER_IDS_BY_TVG_ID`); el título nunca convierte una fila directa en TvVoo.
 - Catálogo: al agregar o quitar registros de `channel-catalog.m3u`, mantener

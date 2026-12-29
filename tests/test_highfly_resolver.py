@@ -50,6 +50,26 @@ class HighflyResolverTest(unittest.TestCase):
             update_m3u.parse_highfly_live_resolver_map(payload),
         )
 
+    def test_darts_leaves_ending_in_f1_do_not_map_to_sky_sports_f1(self) -> None:
+        payload = {
+            "metas": [
+                {
+                    "id": "leaf:now-sky-sports45545-f1",
+                    "name": "(FHD) : SKY SPORTS DARTS",
+                },
+                {
+                    "id": "leaf:now-sky-sp54545orts-f1",
+                    "name": "(4K) : SKY SPORTS DARTS",
+                },
+                {"id": "leaf:now-tnt-s6456port-1", "name": "(FHD) : TNT SPORTS 1"},
+            ]
+        }
+
+        self.assertEqual(
+            {"TNTSports1.uk": "now-tnt-s6456port-1"},
+            update_m3u.parse_highfly_live_resolver_map(payload),
+        )
+
     def test_highfly_stream_response_rejects_upgrade_and_non_leaf_urls(self) -> None:
         payload = {
             "streams": [

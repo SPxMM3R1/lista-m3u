@@ -197,6 +197,15 @@
 
 ### Señales y respaldos
 
+- **Sky Sports F1 apuntaba a Darts por el slug (2026-12-28)**: Highfly ya no publica Sky
+  Sports F1 en su catálogo; sus dos hojas de Sky Sports Darts tienen slugs terminados en `-f1`
+  (`now-sky-sports45545-f1`, `now-sky-sp54545orts-f1`), y `parse_highfly_live_resolver_map` los
+  tomaba como F1. El mapa ahora clasifica solo por el nombre del meta, nunca por el slug.
+  `SkySportsF1.uk` (#46) y `SkySportsF1UHD.uk` (borrado) conservan sus últimos slugs reales
+  (`now-344343`, `now-4344344`); la app intenta Highfly y pasa a su respaldo TvVoo. Sin alta,
+  baja, número ni identidad nuevos. Regresión en `tests/test_highfly_resolver.py`; el host HLS
+  de Highfly se lee del JSON de streams en VibeM3U.
+
 - Lista 1 sin coletilla de feed (2026-12-05, pedido del usuario): se quitó el país de 60 nombres
   visibles. Las filas TvVoo/Highfly (Sky, TNT Sports, DAZN F1, Eurosport 2) mantienen en el texto
   del M3U el nombre que busca `TVVOO_STREAM_RESOLVER_IDS`; el nombre corto va en `displayName`.

@@ -5620,7 +5620,10 @@ def parse_highfly_live_resolver_map(payload: bytes | str | dict) -> dict[str, st
         if not slug:
             continue
         raw_name = _highfly_catalog_text(meta.get("name"), 180)
-        searchable = f"{slug} {raw_name}".casefold()
+        # El slug no identifica al canal: Highfly publica Sky Sports Darts en hojas
+        # terminadas en "-f1" (now-sky-sports45545-f1). Clasificar solo por el
+        # nombre evita publicar Darts como Sky Sports F1.
+        searchable = raw_name.casefold()
         is_sky_f1 = bool(
             re.search(r"\bsky\s+sports?\b.*\bf1\b", searchable)
             or re.search(r"\bf1\b.*\bsky\s+sports?\b", searchable)

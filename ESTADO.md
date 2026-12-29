@@ -12,8 +12,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música, Adultos; español. Protegidos por
   `contracts/respaldos-protegidos.json` (890).
-- **Lista 2**: 4 canales: tres Stingray (Movie Music, Pluto TV Shows y ZenLIFE; guía <18 h) y
-  Claro Sports 1 HD (bloque de nuevas). Clones internos en `backups.json`; las 4 se miden.
+- **Lista 2**: 2 canales Stingray (Pluto TV Shows y ZenLIFE; guía <18 h). Clones internos en
+  `backups.json`; las 2 se miden.
 - Bajo 720p a papelera (contrato 20261226).
 - **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).
 - Respaldos que no son canales: CHV HD (91.206 y 83.69) y Adult Swim IXP.
@@ -23,8 +23,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; Hits sigue en Lista 1.
   Rock x Metal en papelera (app).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública
-  retirada); Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL`. El runner
-  ya no consulta la señal Highfly: la app la consulta al abrir el canal (Premium se pega en cada TV). Nauta y M6Foot no existen.
+  retirada); Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL`. La app
+  resuelve Highfly al abrir (Premium se pega en cada TV); F1 no está en Highfly: mapear por nombre y cae a TvVoo.
 - Nombres de feed: 34 confirmados; ESPN 2/4/5 Norte y Love Nature sin ficha en LyngSat.
 - La app lee `data/app-layout.json`; el layout completo (~16.000 filas, casi todas borradas) tiene `order` 1..N sin repetir.
 
