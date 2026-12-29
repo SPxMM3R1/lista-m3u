@@ -1,0 +1,215 @@
+{
+ "schemaVersion": 1,
+ "at": "2026-12-28T21:47:00-03:00",
+ "request": {
+  "text": "Agregalas a lista 1 esas 2",
+  "scope": "ESPN 2 SUR y ESPN 3 SUR de 181.78.106.127:5000",
+  "context": "Tras el escaneo de 5.1 (commit f9ae60ef1, contrato scan-ip-51-20261228.json). Las dos señales SUR están en esa IP; ESPN 2 SUR no estaba en Lista 1 y ESPN 3 SUR ya era el canal WinSports.co@Direct181 (n.º 31 antes del alta)."
+ },
+ "summary": {
+  "espn2_sur": "Alta como canal nuevo en Lista 1 en prueba (trial), sin EPG, identidad PublicDirect.2f94f68563ee3b5cf130751e reutilizada, URL principal 181.78.106.127:5000 a00i; n.º 31.",
+  "espn3_sur": "NO se agrega: ya existe en Lista 1 y la señal nueva no cumple la regla de respaldo por audio (correlación 0,27–0,38 < 0,6 frente al principal; control 1,00). No se duplica como canal aparte."
+ },
+ "espn3_sur": {
+  "existing_channel": {
+   "tvgId": "WinSports.co@Direct181",
+   "displayName": "ESPN 3 Sur",
+   "list": "Lista 1",
+   "number_before": 31,
+   "number_after": 32,
+   "principal_url": "http://190.108.91.206:9050/play/a039/index.m3u8",
+   "epg": "epg-overrides.json: co1 / ESPN.3.co (verificado por fotograma el 2026-11-07), respaldo claro-guia chile 907763",
+   "other_backups": "10 copias existentes en backups.json (ESPN 3 HD, 720p59,94 en su mayoría); no se tocaron"
+  },
+  "candidate": {
+   "source_url": "http://181.78.106.127:5000/play/a00g/index.m3u8",
+   "playlist_name": "ESPN 3 SUR",
+   "video": "H.264 High, 1280x720, yuv420p, progresivo, 60000/1001",
+   "fps_measured_decoded": 59.94,
+   "video_bitrate_kbps": 3560,
+   "audio": "1 pista MP2 estéreo 2.0, 128 kbps, spa; sin 5.1",
+   "variants": 1,
+   "abre_ms": 2714,
+   "opens": true,
+   "es_legible_hoy": "2026-12-28 21:32–21:45 Chile"
+  },
+  "osd_and_content": {
+   "method": "ffmpeg -i URL -vf fps=1/3 -frames:v 3, dos capturas simultáneas (candidato y principal) y una de referencia (respaldo 181.224.200.5:2277/a02g). Frames en outputs/espn-evidence/ (no versionados); composite versionado.",
+   "candidate_frame_sha256": "2501779023f61f909520b9737ce5be3036945105f32e1176a22697747e18522f",
+   "principal_frame_sha256": "cbdec6d605a825457fb8a3a5036e8c4f74572a49938ae77713aebafa581651e9",
+   "reference_backup_frame_sha256": "cbdec6d605a825457fb8a3a5036e8c4f74572a49938ae77713aebafa581651e9",
+   "reference_backup_equals_principal": true,
+   "observado": "Mismo partido de rugby Australia 21–34 Francia, mismo marcador, mismo OSD 'ESPN 3' arriba a la derecha; reloj 61:57 en el candidato y 61:56 en el principal (1 s de diferencia).",
+   "composite": "contracts/evidencia-espn3-sur-20261228.png",
+   "composite_sha256": "0380b5d774107ba80a9eaddfc13b15969b7c3c7cf81b59437e5bbab9cfc24e8c"
+  },
+  "audio_comparison": {
+   "method": "ffmpeg -t 35 -vn -ac 1 -ar 16000 -f s16le, capturas simultáneas; correlación cruzada normalizada por FFT con búsqueda ±15 s. Control: principal vs respaldo de referencia 181.224.200.5:2277/a02g.",
+   "control_principal_vs_reference_backup": {
+    "corr_max": 1.0,
+    "lag_s": 0.0
+   },
+   "candidate_vs_principal": {
+    "corr_max_pasada_larga": 0.2696,
+    "lag_s": -1.584,
+    "corr_envelope_ventana_5s": 0.01,
+    "corr_max_envelope": 0.3586,
+    "lag_envelope_s": -1.6
+   },
+   "other_passes": [
+    {
+     "corr_max": 0.2829,
+     "lag_s": 1.416,
+     "ventana_s": 10.8
+    },
+    {
+     "corr_max": 0.3842,
+     "lag_s": -1.152,
+     "ventana_s": 10.8
+    }
+   ]
+  },
+  "decision": "NO agregar como respaldo ni como canal aparte.",
+  "reasons": [
+   "Ya existe el canal 'ESPN 3 Sur' en Lista 1 (WinSports.co@Direct181); duplicarlo violaría 'un canal por feed'.",
+   "Regla de respaldos (docs/respaldos.md y AGENTS § Señales): la copia debe ser la misma señal con audio correlacionado ≥ 0,6 grabado en paralelo. El candidato no correlaciona con el principal (0,27–0,38; control 1,00): el audio es distinto, por lo que no se puede confirmar como la misma señal.",
+   "Aunque el vídeo/OSD coinciden y cumple 720p59,94 real, el audio distinto impide clasificarlo como respaldo válido; se documenta para el lead."
+  ]
+ },
+ "espn2_sur": {
+  "identity": {
+   "tvgId": "PublicDirect.2f94f68563ee3b5cf130751e",
+   "why": "Ficha directa existente de 'ESPN 2 Sur' (name original 'ESPN 2 SUR [IP 167.249.23.102]', displayName 'ESPN 2 Sur'), ya en channel-catalog.m3u; se reutiliza y se apunta el principal a la señal nueva con stream-overrides.json. No se crea ficha nueva en el release.",
+   "alternative_rejected": "IPTVOrg.ESPN2LatinAmerica.us-South (ficha IPTVOrg 'ESPN 2 Latin America (1080p)'): es un proveedor Externo/IPTVOrg, no una señal directa; la identidad PublicDirect es la coherente para un feed directo de esta IP.",
+   "catalog_url_before": "http://167.249.23.102:8000/play/a0hz/index.m3u8",
+   "url_after": "http://181.78.106.127:5000/play/a00i/index.m3u8"
+  },
+  "signal": {
+   "playlist_name": "ESPN 2 SUR",
+   "url": "http://181.78.106.127:5000/play/a00i/index.m3u8",
+   "video": "H.264 High, 1280x720, yuv420p, progresivo, 60000/1001",
+   "fps_measured_decoded": 59.94,
+   "video_bitrate_kbps": 2801,
+   "audio": "1 pista MP2 estéreo 2.0, 128 kbps, spa; sin 5.1",
+   "variants": 1,
+   "abre_ms": 2477,
+   "opens": true,
+   "distinct_feed_evidence": {
+    "method": "ffmpeg -t 25 -vn -ac 1 -ar 16000, capturas simultáneas; correlación ±12 s",
+    "vs_espn2_norte_backup_ca034": {
+     "corr_max": 0.0174,
+     "lag_s": -0.355
+    },
+    "vs_espn2_chile_principal_200.7.99.59_a0jl": {
+     "corr_max": 0.3634,
+     "lag_s": -2.448
+    },
+    "vs_espn2_norte_vs_espn2_chile": {
+     "corr_max": 0.0161,
+     "lag_s": 3.556
+    },
+    "conclusion": "No es clon por audio de ESPN 2 Norte ni de ESPN 2 Chile (<0,6); se trata como feed distinto ('ESPN 2 Sur')."
+   }
+  },
+  "editorial_changes": {
+   "layout": {
+    "file": "data/channel-editor-layout.json",
+    "row_before": {
+     "state": "deleted",
+     "sourceList": "2.m3u",
+     "number": 189,
+     "logoPath": "logos/lista2/c5f053da5123.png",
+     "displayName": "ESPN 2 Sur"
+    },
+    "row_after": {
+     "state": "active",
+     "sourceList": "1.m3u",
+     "number": 31,
+     "order": 31,
+     "group": "Deportes",
+     "displayName": "ESPN 2 Sur",
+     "name": "ESPN 2 SUR [IP 181.78.106.127]",
+     "logoPath": "logos/espn-2.png",
+     "logoOverride": "logos/espn-2.png",
+     "trial": true
+    },
+    "placement": "después de ESPN 2 Norte (n.º 30), antes de ESPN 3 Sur (n.º 32)",
+    "approval": {
+     "source": "chat",
+     "sha256": "70dcca971e7241e8d427c8cb9ce513946023af72268dc75d1f1136f297471b46"
+    },
+    "why_chat": "Pedido explícito del usuario en el chat: «Agregalas a lista 1 esas 2» (2026-12-28). Solo se sella por ese pedido; no para silenciar pruebas."
+   },
+   "presentation": {
+    "file": "presentation-overrides.json",
+    "changes": [
+     "orders 1.m3u y m3u.m3u: alta en posición 31",
+     "trial_m3u: incluye el ID",
+     "excluded_m3u: quita el ID",
+     "info_lines: logo logos/espn-2.png y texto ESPN 2 Sur",
+     "logos: logos/espn-2.png",
+     "orders channel-catalog.m3u: sin cambio (ya estaba)"
+    ]
+   },
+   "stream_overrides": {
+    "file": "stream-overrides.json",
+    "entry": {
+     "url": "http://181.78.106.127:5000/play/a00i/index.m3u8",
+     "reason": "señal ESPN 2 Sur 2026-12-28 (pedido del usuario «Agregalas a lista 1 esas 2»; antes http://167.249.23.102:8000/play/a0hz/index.m3u8)"
+    }
+   },
+   "backups": {
+    "file": "backups.json",
+    "entry": {
+     "display_name": "ESPN 2 Sur",
+     "list": "Lista 1",
+     "number": 31,
+     "group": "Deportes",
+     "source_name": "ESPN 2 SUR [IP 181.78.106.127]",
+     "guide": {
+      "source": "",
+      "source_id": ""
+     },
+     "regla_espn": false,
+     "backups": []
+    },
+    "why": "Entrada de principal sin copias para que el medidor de calidad del selector mida el canal (mismo caso que las Stingray de Lista 2); sin quality inventada. regla_espn=false coherente con los otros feeds ESPN 2 (Chile/Colombia/Norte).",
+    "renumbered": "scripts/refresh_backup_numbers.py: 69 principales posteriores al 31 pasan +1; se conserva el orden por número."
+   },
+   "lists": {
+    "1.m3u_y_m3u.m3u": "materializadas con python targeted_update.py --mode presentation: +2 líneas en posición 31 con URL 181.78.106.127:5000/a00i; resto igual.",
+    "2.m3u_y_m3u-externa.m3u": "sin cambio de contenido",
+    "app_layout": "data/app-layout.json regenerado con scripts/build_app_layout.py (129 filas activas/ocultas)"
+   },
+   "epg": {
+    "status": "pendiente; canal en trial: true, sin fuente EPG asignada",
+    "reason": "No se encontró una guía verificable por fotograma para esta señal en la evidencia disponible (epg.xml local no tiene display-name 'ESPN 2 Sur' ni override previo para 2f94); no se inventa guía. Al verificar con fotograma, quitar trial y agregar override/verificación."
+   }
+  },
+  "tests": {
+   "python": "python -m unittest discover -s tests -p \"test_*.py\": 664 tests OK, 7 skipped (incluye nuevo Espn2SurPlacementTest y test_channel_quality_backups actualizado)",
+   "node": "node --test tests/*.mjs: 73 pass, 0 fail",
+   "app_layout_check": "python scripts/build_app_layout.py --check: OK",
+   "layout_approval": "tests.catalog_approval.approved_by_user(layout) = true (source chat)"
+  },
+  "publication_steps_lead": [
+   "Cherry-pick este commit sobre main (puede haber conflictos en backups.json, stream-overrides.json, presentation-overrides.json, 1.m3u/m3u.m3u y data/channel-editor-layout.json por la corrida de calidad 6695c425e; conservar ambos lados).",
+   "No se requiere actualizar el release datos: la ficha PublicDirect.2f94f68563ee3b5cf130751e ya existe en channel-catalog.m3u.",
+   "Tras el merge, ejecutar el mantenimiento dirigido/publicación para materializar Lista 1 y app-layout si main reordena; verificar 1.m3u/m3u.m3u con la línea ESPN 2 Sur y la URL nueva.",
+   "Opcional: lanzar backup-quality para medir la principal nueva; la entrada de backups.json ya está para el medidor.",
+   "EPG: hoy queda en trial sin guía. Cuando se verifique con fotograma una fuente (p. ej. la de ESPN 2 Sur de UY1/Claro que corresponda), agregar override y quitar trial; nunca asignar por parecido."
+  ]
+ },
+ "files": [
+  "contracts/espn-sur-lista1-20261228.json",
+  "contracts/evidencia-espn3-sur-20261228.png",
+  "data/channel-editor-layout.json",
+  "data/app-layout.json",
+  "presentation-overrides.json",
+  "stream-overrides.json",
+  "backups.json",
+  "1.m3u",
+  "m3u.m3u",
+  "tests/test_channel_quality_backups.py"
+ ]
+}

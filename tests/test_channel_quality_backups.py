@@ -121,7 +121,8 @@ class EspnChilePlacementTest(unittest.TestCase):
         # 2026-12-25: entran ESPN 3 Norte y ESPN 4 Norte (canal por feed): TNT Sports 4 en 48.
         # 2026-12-26: ESPN Norte (480i) a la papelera («Todo lo confirmado sub mándalo a papelera»): TNT Sports 4 en 47.
         # 2026-12-26: entra ESPN 5 Sudamérica (canal por feed; hoy «ESPN 5 América Latina»): TNT Sports 4 en 48.
-        self.assertEqual(51, tnt4["number"])
+        # 2026-12-28: entra ESPN 2 Sur (canal por feed) en 31: TNT Sports 4 en 52.
+        self.assertEqual(52, tnt4["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed; desde 2026-12-24 los ESPN con más de un feed lo llevan.
         self.assertEqual("ESPN Chile", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
@@ -262,8 +263,9 @@ class Espn4PlacementTest(unittest.TestCase):
         # 2026-12-24: ESPN por feed («Agrega ambos, con nombre del feed»): ESPN 3 en 29 y ESPN 4 en 30.
         # 2026-12-25: ESPN 3 Norte entra tras ESPN 3 Chile (canal por feed): ESPN 4 Chile en 31.
         # 2026-12-26: ESPN Norte (480i) a la papelera («Todo lo confirmado sub mándalo a papelera»): ESPN 3 en 28 y ESPN 4 en 30.
-        self.assertEqual(33, target["number"])
-        self.assertEqual(31, espn3["number"])
+        # 2026-12-28: entra ESPN 2 Sur en 31: ESPN 3 Sur en 32 y ESPN 4 América Latina en 34.
+        self.assertEqual(34, target["number"])
+        self.assertEqual(32, espn3["number"])
         self.assertEqual("ESPN 4 América Latina", target["displayName"])
         self.assertEqual("ESPN 3 Norte", ordered[ordered.index(espn3) + 1]["displayName"])
         self.assertEqual(target, ordered[ordered.index(espn3) + 2])
@@ -276,6 +278,48 @@ class Espn4PlacementTest(unittest.TestCase):
             self.assertEqual(self.ESPN3_ID, order[target_index - 2])
             channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
             self.assertEqual("ESPN 4 América Latina", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
+
+
+class Espn2SurPlacementTest(unittest.TestCase):
+    """2026-12-28: alta de ESPN 2 Sur como canal nuevo de Lista 1 (pedido «Agregalas a lista 1 esas 2»)."""
+
+    TARGET_ID = "PublicDirect.2f94f68563ee3b5cf130751e"
+    NORTE_ID = "PublicDirect.0582fb453d77a1c7253c2c25"
+    ESPN3_ID = "WinSports.co@Direct181"
+    URL = "http://181.78.106.127:5000/play/a00i/index.m3u8"
+
+    def test_espn_2_sur_is_after_espn_2_norte_in_trial_with_the_new_feed(self):
+        layout = json.loads((ROOT / "data/channel-editor-layout.json").read_text(encoding="utf-8"))
+        rows = [row for row in layout["channels"] if row.get("state") == "active"]
+        target = next(row for row in rows if row.get("tvgId") == self.TARGET_ID)
+        ordered = sorted(rows, key=lambda row: row["order"])
+        self.assertEqual((31, "ESPN 2 Sur", "Deportes", "1.m3u"),
+                         (target["number"], target["displayName"], target["group"], target["sourceList"]))
+        self.assertEqual("logos/espn-2.png", target["logoPath"])
+        self.assertIs(True, target.get("trial"))
+        self.assertEqual(self.NORTE_ID, ordered[ordered.index(target) - 1]["tvgId"])
+        self.assertEqual(self.ESPN3_ID, ordered[ordered.index(target) + 1]["tvgId"])
+
+        presentation = json.loads((ROOT / "presentation-overrides.json").read_text(encoding="utf-8"))
+        self.assertIn(self.TARGET_ID, presentation["trial_m3u"])
+        self.assertNotIn(self.TARGET_ID, presentation["excluded_m3u"])
+        self.assertIn("logos/espn-2.png", presentation["info_lines"][self.TARGET_ID])
+        for playlist_name in ("1.m3u", "m3u.m3u"):
+            order = presentation["orders"][playlist_name]
+            self.assertEqual(self.NORTE_ID, order[order.index(self.TARGET_ID) - 1])
+            channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
+            channel = next(channel for channel in channels if channel.tvg_id == self.TARGET_ID)
+            self.assertEqual("ESPN 2 Sur", channel.name)
+            self.assertEqual(self.URL, channel.url)
+
+        stream = json.loads((ROOT / "stream-overrides.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.URL, stream["channels"][self.TARGET_ID]["url"])
+        backups = json.loads((ROOT / "backups.json").read_text(encoding="utf-8"))["channels"]
+        self.assertEqual([], backups[self.TARGET_ID]["backups"])
+        self.assertIs(False, backups[self.TARGET_ID].get("regla_espn"))
+        # Sin guía verificada con fotograma: queda en prueba y sin override de EPG.
+        epg = json.loads((ROOT / "epg-overrides.json").read_text(encoding="utf-8"))
+        self.assertNotIn(self.TARGET_ID, epg["channels"])
 
 
 if __name__ == "__main__":
