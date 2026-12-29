@@ -8,10 +8,10 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git; `datos-generados.yml` sube el snapshot.
-- **Lista 1**: 124 canales sin huecos (5 TvVoo, clave en `orders`). Grupos en orden:
+- **Lista 1**: 125 canales sin huecos (5 TvVoo, clave en `orders`). Grupos en orden:
   Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música, Adultos; español. Protegidos por
-  `contracts/respaldos-protegidos.json` (889).
+  `contracts/respaldos-protegidos.json` (890).
 - **Lista 2**: 4 canales: tres Stingray (Movie Music, Pluto TV Shows y ZenLIFE; guía <18 h) y
   Claro Sports 1 HD (bloque de nuevas). Clones internos en `backups.json`; las 4 se miden.
 - Bajo 720p a papelera (contrato 20261226).
@@ -30,7 +30,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 ## Guía (EPG)
 
-- Lista 1: todos con programación; 29 canales tienen una sola fuente (`epg_single_source_channels`; detalle en la issue `epg-fuentes-caidas`).
+- Lista 1: todos los no-trial con programación; 29 canales tienen una sola fuente (`epg_single_source_channels`; detalle en la issue `epg-fuentes-caidas`).
 - Red Bull TV Español y World: guía de 16–24 h, exigencia 12 h; World usa el feed 1723.
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
 - Atrescine: mi.tv `ar/a3cine` (fuente `mitv`, pedido 2026-12-20) con respaldo GatoTV `a3cine`.
@@ -51,9 +51,9 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 ## Pendientes y decisiones abiertas
 
 - **5.1**: 41 URLs en 5 IPs (31 nuevas; `docs/scan-ip-51.md`); bono +5 por cualquier pista; GOLDEN EDGE-IXP es respaldo.
-- **Bitred**: búsqueda profunda sin señales nuevas (`docs/bitred-senales-publicas.md`).
+- **ESPN Sur**: 2 Sur en prueba, sin EPG; 3 Sur no califica como respaldo (audio distinto).
 - **Meganoticias**: código listo en ambos; falta publicar la APK (0.7.17).
-- **EPG según fuente**: La Red de madrugada puede figurar con «hueco» sin faltar guía.
+- **EPG según fuente**: La Red de madrugada puede figurar con «hueco».
 - **RWND**: `/senal/m3u/playlist.m3u8` (ver docs); falta confirmarla en la TV.
 - **Logos**: manda `logoPath` (app ≥0.6.84). Lista 1: 95 SVG para 101 filas, 31/37 revisados;
   faltan Sky ×4, Real Wild y RedBull; H2 aproximado; PNG sin re-sello ni release
