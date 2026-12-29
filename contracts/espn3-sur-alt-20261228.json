@@ -1,0 +1,138 @@
+{
+ "schemaVersion": 1,
+ "at": "2026-12-28T22:13:00-03:00",
+ "base_commit": "cf41841ba",
+ "branch": "agent/espn3-lado",
+ "request": {
+  "text": "Pero agregala igual al lado y yo veo",
+  "previous": "El usuario pidió «Agregalas a lista 1 esas 2» (ESPN 2 SUR y ESPN 3 SUR); ESPN 2 Sur se dio de alta en el commit 9f2685a92. Para ESPN 3 Sur se explicó que ya existe en Lista 1 y que la señal nueva no calificaba como respaldo, y el usuario respondió con la frase de arriba.",
+  "decision": "Agregar la señal nueva 181.78.106.127:5000/play/a00g como canal aparte en Lista 1, en prueba, inmediatamente después de ESPN 3 Sur, para que el usuario lo compare."
+ },
+ "signal": {
+  "url": "http://181.78.106.127:5000/play/a00g/index.m3u8",
+  "origin_playlist_name": "ESPN 3 SUR",
+  "video": "H.264 High, 1280x720, yuv420p, progresivo, 60000/1001",
+  "fps_measured_decoded": 59.94,
+  "video_bitrate_kbps": 3560,
+  "audio": "1 pista MP2 estéreo 2.0, 128 kbps, spa; sin 5.1",
+  "variants": 1,
+  "opens": true,
+  "measured_at": "2026-12-28 21:30–21:45 Chile"
+ },
+ "why_separate_channel_not_backup": {
+  "video_osd": "Coincide con ESPN 3 Sur (WinSports.co@Direct181, principal 190.108.91.206:9050/a039): mismo partido Australia 21–34 Francia, mismo OSD «ESPN 3» y reloj 61:57 vs 61:56 (1 s). Evidencia: contracts/evidencia-espn3-sur-20261228.png y contracts/espn-sur-lista1-20261228.json.",
+  "audio": "No correlaciona con el principal: 0,27–0,38 en 3 pasadas (35 s, ±15 s) frente a 1,00 del control principal vs respaldo de referencia (181.224.200.5:2277/a02g). Regla de respaldo: audio ≥ 0,6 en paralelo.",
+  "conclusion": "No es respaldo válido (no se toca backups.json de WinSports ni contracts/respaldos-protegidos.json). Por pedido explícito del usuario se agrega como canal independiente en prueba; no se afirma que sea un clon."
+ },
+ "identity": {
+  "tvgId": "IPTVOrg.ESPN3LatinAmerica.us-South",
+  "why": "Ficha existente ya en channel-catalog.m3u (URL de catálogo https://barinaslive1.boldmss.com/ESPN_3/ESPN_3.isml/ESPN_3.m3u8); fila de layout en state deleted, sourceList 2.m3u, displayName 'ESPN 3 Sur', logo logos/espn-3.png, group Deportes. No se crea ficha nueva ni se actualiza el release.",
+  "previous_state": {
+   "state": "deleted",
+   "sourceList": "2.m3u",
+   "number": 217,
+   "order": 964,
+   "displayName": "ESPN 3 Sur",
+   "name": "ESPN 3 Latin America (1080p)"
+  },
+  "checks": [
+   "No estaba en backups.json",
+   "No tenía guía en epg-overrides.json ni en epg-l2-map.json",
+   "No estaba en contracts/respaldos-protegidos.json (no es respaldo)"
+  ]
+ },
+ "editorial_changes": {
+  "layout": {
+   "file": "data/channel-editor-layout.json",
+   "row_after": {
+    "kind": "m3u",
+    "tvgId": "IPTVOrg.ESPN3LatinAmerica.us-South",
+    "name": "ESPN 3 SUR [IP 181.78.106.127]",
+    "group": "Deportes",
+    "country": "",
+    "sourceList": "1.m3u",
+    "logoPath": "logos/espn-3.png",
+    "logoOverride": "logos/espn-3.png",
+    "displayName": "ESPN 3 Sur 2",
+    "order": 33,
+    "number": 33,
+    "state": "active",
+    "trial": true
+   },
+   "placement": "inmediatamente después de ESPN 3 Sur (WinSports.co@Direct181, n.º 32) y antes de ESPN 3 Norte (n.º 34)",
+   "win_sports_row_untouched": true,
+   "active_rows": 130,
+   "numbers": "1..130 sin huecos ni duplicados",
+   "approval": {
+    "source": "chat",
+    "sha256": "dda9e3bbf221caf0ef6d20caa08d059c5b6a5351422180f78e5c74d97f2db593"
+   },
+   "approval_reason": "Pedido explícito del usuario en el chat: «Pero agregala igual al lado y yo veo» (2026-12-28). No para silenciar pruebas."
+  },
+  "presentation": {
+   "file": "presentation-overrides.json",
+   "orders": {
+    "1.m3u": "125 -> 126; alta en posición posterior a WinSports.co@Direct181",
+    "m3u.m3u": "125 -> 126",
+    "channel-catalog.m3u": "sin cambio (ya estaba)"
+   },
+   "trial_m3u": "incluye el ID",
+   "excluded_m3u": "quita el ID",
+   "info_lines": "#EXTINF:-1 tvg-id=\"IPTVOrg.ESPN3LatinAmerica.us-South\" group-title=\"Deportes\" tvg-logo=\"https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/logos/espn-3.png\",ESPN 3 Sur 2",
+   "logos": "logos/espn-3.png",
+   "names": "ESPN 3 Sur 2"
+  },
+  "stream_overrides": {
+   "file": "stream-overrides.json",
+   "entry": {
+    "url": "http://181.78.106.127:5000/play/a00g/index.m3u8",
+    "reason": "señal alterna ESPN 3 Sur 2 2026-12-28 (pedido del usuario «Pero agregala igual al lado y yo veo»; antes https://barinaslive1.boldmss.com/ESPN_3/ESPN_3.isml/ESPN_3.m3u8)"
+   }
+  },
+  "backups": {
+   "file": "backups.json",
+   "entry": {
+    "display_name": "ESPN 3 Sur 2",
+    "list": "Lista 1",
+    "number": 33,
+    "group": "Deportes",
+    "source_name": "ESPN 3 SUR [IP 181.78.106.127]",
+    "guide": {
+     "source": "",
+     "source_id": ""
+    },
+    "backups": []
+   },
+   "regla_espn": "sin campo regla_espn, igual que WinSports.co@Direct181 (ESPN 3 Sur) y ESPN4.co@Direct181; rige la regla ESPN estricta por defecto. No se exime.",
+   "quality": "sin quality inventada; entrada de principal sin copias para que el medidor de calidad del selector la mida",
+   "win_sports_entry_untouched": true,
+   "refresh_numbers": "scripts/refresh_backup_numbers.py: 68 números de principales se corrieron +1 (p. ej. ESPN 3 Norte 33→34, ESPN 4 Chile 34→35, TNT Sports 4 52→53); solo cambió number en esos canales y se añadió la entrada nueva."
+  },
+  "lists": {
+   "1.m3u_y_m3u.m3u": "125 -> 126 entradas; +2 líneas en posición 33 con la URL nueva; resto igual (se restauró una línea de SkySportsF1 que targeted_update había materializado desde stream-overrides y no era parte de este cambio)",
+   "2.m3u_y_m3u-externa.m3u": "sin cambios de contenido (4 entradas)",
+   "app_layout": "data/app-layout.json regenerado con scripts/build_app_layout.py (130 filas)",
+   "selection": "data/vibem3u-selection.json sin cambios (solo proveedores; los directos no van allí)"
+  },
+  "epg": {
+   "status": "sin EPG; canal en trial: true",
+   "reason": "No tenía guía (epg-overrides.json/epg-l2-map.json sin el ID) y no se verificó una por fotograma; no se asigna por parecido."
+  }
+ },
+ "tests": {
+  "python": "python -m unittest discover -s tests -p \"test_*.py\": 680 tests OK (7 skipped)",
+  "node": "node --test tests/*.mjs: 73 pass, 0 fail",
+  "app_layout_check": "python scripts/build_app_layout.py --check: OK",
+  "layout_validation": "validateLayout: 0 problemas; normalizeLists idempotente; 130 activos, números 1..130, order 1..16203 único",
+  "new_test": "tests/test_channel_quality_backups.py::Espn3Sur2PlacementTest (posición, estado, nombre, URL, trial, sin EPG, backup de principal, listas y órdenes)",
+  "updated_tests": "TNT Sports 4 53; ESPN 4 América Latina 35; ESPN 3 Norte 34; vecindad de ESPN 4 (ESPN 3 Sur → ESPN 3 Sur 2 → ESPN 3 Norte → ESPN 4) y orders"
+ },
+ "publication_steps": [
+  "Cherry-pick este commit sobre main (base cf41841ba).",
+  "No hace falta actualizar el release datos: IPTVOrg.ESPN3LatinAmerica.us-South ya está en channel-catalog.m3u.",
+  "Tras el merge, si hace falta, regenerar con python targeted_update.py --mode presentation (y --mode stream si main pisa la URL), python scripts/build_app_layout.py; verificar 1.m3u/m3u.m3u con 126 entradas y la línea ESPN 3 Sur 2.",
+  "Opcional: corrida de backup-quality para medir la principal nueva (la entrada de backups.json ya está, sin copias).",
+  "EPG: queda en prueba sin guía; si el usuario decide oficializarlo, verificar una fuente por fotograma y aplicar la guía/estado que corresponda.",
+  "No se toca WinSports.co@Direct181 ni sus respaldos; no se toca Lista 2; el lead actualiza docs/decisiones y ESTADO."
+ ]
+}
