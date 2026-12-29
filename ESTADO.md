@@ -52,7 +52,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 - **5.1**: 41 URLs en 5 IPs (31 nuevas; `docs/scan-ip-51.md`); bono +5 por cualquier pista; GOLDEN EDGE-IXP es respaldo.
 - **ESPN Sur**: 2 Sur y 3 Sur 2 en prueba, sin EPG; 3 Sur 2 va aparte (audio distinto).
-- **Meganoticias**: código listo en ambos; falta publicar la APK (0.7.17).
+- **Meganoticias**: app 0.7.18; falta verificar en TV.
+- **F1**: Sky no lo lista (3835 = SkySp Darts); TvVoo dio verde en VibeTV; ver si se oculta.
 - **EPG según fuente**: La Red de madrugada puede figurar con «hueco».
 - **RWND**: `/senal/m3u/playlist.m3u8` (ver docs); falta confirmarla en la TV.
 - **Logos**: manda `logoPath` (app ≥0.6.84). Lista 1: 95 SVG para 101 filas, 31/37 revisados;

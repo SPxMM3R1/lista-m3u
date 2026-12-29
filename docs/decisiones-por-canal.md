@@ -205,6 +205,11 @@
   (`now-344343`, `now-4344344`); la app intenta Highfly y pasa a su respaldo TvVoo. Sin alta,
   baja, número ni identidad nuevos. Regresión en `tests/test_highfly_resolver.py`; el host HLS
   de Highfly se lee del JSON de streams en VibeM3U.
+  Comprobación en VibeTV (2026-12-29): la app 0.7.18 abrió los demás Highfly, pero F1 pasó a su
+  respaldo TvVoo (3 versiones, 720p50 H.265) con el cuadro verde; la EPG de Sky mostró «World
+  Darts Championship» y su listado oficial tiene `sid 3835 = SkySp DartsHD`, sin Sky Sports F1.
+  No dar F1 por operativo; revisar cuando Sky reponga la señal y decidir mientras tanto si la
+  fila se oculta.
 
 - Lista 1 sin coletilla de feed (2026-12-05, pedido del usuario): se quitó el país de 60 nombres
   visibles. Las filas TvVoo/Highfly (Sky, TNT Sports, DAZN F1, Eurosport 2) mantienen en el texto
