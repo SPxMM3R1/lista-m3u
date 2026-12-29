@@ -26,8 +26,10 @@ Para repetir o ampliar: [`tools/probe_ip_51.py`](../tools/probe_ip_51.py).
   (8 nuevas + Star Channel y las 5 copias de respaldo); las otras **27** la traen
   en pista **secundaria** (3.ª/4.ª detrás de estéreo; 2.ª en `@DIG - CARACOL TV HD`).
   Si la app reproduce la primera pista, esas 27 no entregan 5.1 por defecto.
-- **No se modificó** `backups.json`, `stream-overrides.json`, listas, layout ni
-  ranking. Tampoco se agregó ningún canal.
+- **Cambios posteriores** (pedido «Hazlo»): la medición ahora guarda `audio_51` y el
+  ranking da +5 si **cualquier** pista trae 5.1 (ver `docs/respaldos.md`);
+  `GOLDEN EDGE-IXP` se confirmó clon y se agregó como respaldo de Golden Edge. El
+  escaneo en sí no modificó listas, layout ni canales.
 
 ## Cobertura por IP
 
@@ -151,12 +153,14 @@ pistas pero **todas estéreo** (mp2 2 canales): no son 5.1. Lo mismo `ZXHISTORY`
 
 Todas se leyeron dos veces. «Ficha» es la coincidencia por URL en
 `channel-catalog.m3u` (catálogo publicado, leído del checkout principal; no está
-versionado en git). Ninguna está en Lista 1 ni en `2.m3u`; 3 ya eran copias de
+versionado en git). Ninguna estaba en Lista 1 ni en `2.m3u`; 3 ya eran copias de
 `backups.json` (Golden ZX, Golden Edge ZX y Telehit ZX, marcadas con
-`audio_channels=2` porque la medición de respaldos solo mira la 1.ª pista).
-**27 de las 31 tienen ficha por URL**; las 4 sin coincidencia exacta por URL son
-`ALCATEL ADRENALINA`, `TELEVISA CON ENTRETEIMENT`, `TELEVISA DE 3 CANALES` y
-`UNIVISION` (`a0er`).
+`audio_channels=2` porque en ese momento la medición de respaldos solo miraba la
+1.ª pista; después se amplió a todas con `audio_51`, ver `docs/respaldos.md`) y
+`GOLDEN EDGE-IXP` se agregó después como respaldo (ver «Propuesta y cambios
+aplicados»). **27 de las 31 tienen ficha por URL**; las 4 sin coincidencia exacta
+por URL son `ALCATEL ADRENALINA`, `TELEVISA CON ENTRETEIMENT`, `TELEVISA DE 3
+CANALES` y `UNIVISION` (`a0er`).
 
 | # | Host | Señal | URL | 5.1 | Ficha/catálogo |
 | ---: | --- | --- | --- | --- | --- |
@@ -192,40 +196,34 @@ versionado en git). Ninguna está en Lista 1 ni en `2.m3u`; 3 ya eran copias de
 | 30 | 181.78.14.26:4000 | ZXUNIVISION | <http://181.78.14.26:4000/play/a0a8/index.m3u8> | 3.ª spa | UNIVISION |
 | 31 | 181.78.14.26:4000 | @DIG - CARACOL TV HD | <http://181.78.14.26:4000/play/a02r/index.m3u8> | 2.ª eng | CARACOL TV |
 
-## Propuesta (sin ejecutar cambios)
+## Propuesta y cambios aplicados
 
-1. **5.1 directo (única o primera pista)**: además de Star Channel en Lista 1 y de
-   las 5 copias de `backups.json` que ya están marcadas con `audio_channels=6`
-   (Cinecanal `a094`, Golden Edge `a0ab` y `GOLDEN PLUS` `ca078`, Telehit `ca065`
-   y `a009`), aparecen **8 URLs nuevas con 5.1 directo**: `GOLDEN EDGE-IXP`
-   (Golden Edge), `BANDA MAX-IXP` (BANDA MAX), `DISTRITO COMEDIA` en 106.127 y
-   138.59, `TUDN-IXP` y `TUDN (MX)`, `BANDAMAX` (106.127) y `UNIVISION` (8.199).
-   Son las candidatas más interesantes como respaldo 5.1 directo o para revisar
-   en la app; antes habría que confirmar clonado y audio, que no se probó aquí.
-2. **5.1 en pista secundaria**: las 23 señales nuevas restantes y las 4 conocidas
+1. **GOLDEN EDGE-IXP**: verificado como clon de Golden Edge (dos pasadas de audio
+   5.1 español, correlación 1,0000 y mismo TS en la pasada 2) y agregado como
+   respaldo de Golden Edge, protegido en `contracts/respaldos-protegidos.json`.
+   Queda sin `quality` hasta la próxima medición; la fila del layout sigue `deleted`.
+2. **5.1 directo (única o primera pista)**: además de Star Channel y de las 5 copias
+   ya marcadas con `audio_channels=6` (Cinecanal `a094`, Golden Edge `a0ab` y
+   `GOLDEN PLUS` `ca078`, Telehit `ca065` y `a009`), aparecen 8 URLs nuevas con 5.1
+   directo: `GOLDEN EDGE-IXP` (ya agregada), `BANDA MAX-IXP`, `DISTRITO COMEDIA` en
+   106.127 y 138.59, `TUDN-IXP`, `TUDN (MX)`, `BANDAMAX` (106.127) y `UNIVISION`
+   (8.199). Las otras 7 URLs con 5.1 directo no están activas en Lista 1 ni Lista 2
+   (son fichas borradas de la antigua Lista 2); no se agregaron como canales.
+3. **5.1 en pista secundaria**: las 23 señales nuevas restantes y las 4 principales
    de Lista 1 (Golden, Golden Edge, Telehit y Telehit Música) lo traen en la
-   3.ª/4.ª pista. Solo sirven si la app permite/deja elegir la pista; si reproduce
-   la primera, no aportan 5.1 por defecto. Entre ellas están las 3 copias ZX de
-   Golden/Golden Edge/Telehit en 14.26, las 8 `ALCATEL …` de 177.234.218.66 y los
-   feeds Televisa/Estrellas/TLNovelas/Univisión/Canal de las Estrellas.
-3. **Copias ZX en `backups.json`**: Golden ZX, Golden Edge ZX y Telehit ZX son
-   respaldos de Golden, Golden Edge y Telehit con 5.1 en la 3.ª/4.ª pista, pero
-   `backups.json` las mide como `audio_channels=2` porque
-   `measure_backup_quality.py` solo lee la 1.ª pista. Si se quiere que el ranking
-   valore el 5.1 secundario, habría que ampliar la medición a todas las pistas
-   (fuera del alcance de esta revisión).
-4. **Canales de catálogo fuera de Lista 1**: las nuevas fichas (`BANDA MAX`,
-   `DISTRITO COMEDIA`, `TUDN`, `ESTRELLAS`, `TLNOVELAS`, `UNIVISION`,
-   `ALCATEL BANDAMAX`, `ALCATEL DE PELICULA`, `ALCATEL DISTRITO COMEDIA MD2`,
-   `ALCATEL LAS ESTRELLAS MD2`, `ALCATEL TELENOVELAS MD 2`, `ALCATEL UNIVISION MD1`,
-   `DEPELICULA`, `CARACOL TV`, `Golden ZX`, `Golden Edge ZX`, `Telehit ZX`) son
-   fichas existentes que no están en Lista 1; si el usuario quiere ampliar la
-   lista de canales 5.1, son las candidatas a revisar en la app. Las señales sin
-   ficha por URL (`ALCATEL ADRENALINA`, los feeds `TELEVISA …` y `UNIVISION`
-   `a0er`) necesitarían ficha o mapeo a un canal existente antes de plantearlas.
-5. **Sin cambios** en `backups.json`, `stream-overrides.json`, listas, layout ni
-   ranking; ningún canal nuevo. Las 10 que ya eran 5.1 siguen igual; las 31 nuevas
-   son evidencia para decidir.
+   3.ª/4.ª pista. La medición ahora guarda `audio_51` y el ranking cuenta cualquier
+   pista, pero la app puede seguir eligiendo la 1.ª pista por defecto. Las copias ZX
+   y `GOLDEN EDGE-IXP` aprovechan el 5.1 en la próxima medición.
+4. **Canales de catálogo fuera de lista**: las fichas nuevas (`BANDA MAX`, `DISTRITO
+   COMEDIA`, `TUDN`, `ESTRELLAS`, `TLNOVELAS`, `UNIVISION`, `ALCATEL ...`,
+   `DEPELICULA`, `CARACOL TV`, `Golden ZX`, etc.) corresponden a filas `deleted` de
+   la antigua Lista 2 (o de Lista 1 en las ZX). No se reactivaron; si se quiere
+   ampliar las listas con 5.1 son las candidatas a revisar en la app. Las 4 señales
+   sin ficha por URL (`ALCATEL ADRENALINA`, feeds `TELEVISA`, `UNIVISION` `a0er`)
+   necesitarían ficha o mapeo.
+5. **Estado final**: el escaneo fue solo lectura. Después, por «Hazlo», se agregó
+   `GOLDEN EDGE-IXP` como respaldo y se amplió la medición/ranking; no se agregaron
+   canales ni se reactivaron filas (`docs/respaldos.md`, `docs/decisiones-por-canal.md`).
 
 ## Qué se probó y qué no
 

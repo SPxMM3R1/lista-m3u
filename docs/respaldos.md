@@ -55,8 +55,9 @@
   contaba («el parámetro ac3 sácalo»); `ac3` también da la etiqueta de la app. `audio_channels`
   sigue siendo el de la **primera pista** (compatibilidad con la app); un 5.1 en una pista
   posterior ahora sí suma, y las mediciones viejas sin `audio_51` caen a `audio_channels` ≥ 6.
-  El escaneo por IP de las playlists públicas (2026-12-28) encontró 27 URLs con 5.1 en 5 hosts,
-  17 no registradas antes y casi todas en pistas secundarias; ver `docs/scan-ip-51.md`. Las
+  El escaneo por IP de las playlists públicas (2026-12-28) sondeó las 1020 URLs únicas y encontró
+  41 con 5.1 en 5 hosts, 31 no registradas antes y la mayoría en pistas secundarias; `GOLDEN
+  EDGE-IXP` se confirmó clon de Golden Edge y quedó como respaldo; ver `docs/scan-ip-51.md`. Las
   mediciones anteriores al cambio no traen `audio_51`; el efecto se ve en las próximas.
 - Estabilidad (`tools/probe_stability.py`): cada versión que abre se lee 30 s en vivo con ffmpeg
   (copia a null, máx. 3 a la vez por servidor). Puntaje del día: 100 − 25 por corte (el video
