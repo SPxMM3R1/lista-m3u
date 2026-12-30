@@ -369,6 +369,7 @@
 - Pedido del usuario: «Los cambios de canales como stingray clone y xite no los publicaste?». XITE Hits (#119, `XITEHits.nl@Germany`) usaba el feed Samsung UK de AMAGI; devolvía 403 y llevaba 33 fallos seguidos, con último ok el 2026-12-20 (`channel-health-state.json`).
 - Nuevo feed: `https://xite-samsung-de-tsv2-g31rd.amagi.tv/playlist/xiteaaaaa-xite-samsung-de/playlist.m3u8`, que la lista pública rotula como XITE Hits (Samsung TV Plus Alemania). Responde 200, anuncia video 640×360/848×480/1280×720 y audio AAC, y el fotograma muestra el logo XITE. Sus segmentos pasan por redirecciones publicitarias: `ffmpeg` lo lee con `-extension_picky 0`; `check_hls_first_segment` y `check_channel` del repo lo aceptan.
 - Cambio: URL fijada en `stream-overrides.json`, fallback de `KNOWN_STREAM_FALLBACKS` actualizado y `1.m3u`/`m3u.m3u` regenerados con `targeted_update.py --mode stream`. Registro: `contracts/xite-hits-samsung-de-20261230.json`.
+- Verificado en VibeTV (VibeM3U 0.7.18): abrió y reprodujo con el feed nuevo (`outcome=playing`, primer cuadro en 4,75 s). El monitor lo marcó `recovered` el 2026-12-30T01:13:10Z y el catálogo del release `datos` ya tiene la URL nueva.
 
 ## Pluto TV Shows por Stingray: respaldo de Qello (2026-12-30)
 

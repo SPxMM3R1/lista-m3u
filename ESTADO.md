@@ -11,7 +11,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - **Lista 1**: 126 canales sin huecos (5 TvVoo, clave en `orders`). Grupos en orden:
   Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música, Adultos; español. Protegidos por
-  `contracts/respaldos-protegidos.json` (890).
+  `contracts/respaldos-protegidos.json` (891).
 - **Lista 2**: 1 Stingray (ZenLIFE, guía <18 h); Pluto TV Shows es respaldo de Qello.
 - Bajo 720p a papelera (contrato 20261226).
 - **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).

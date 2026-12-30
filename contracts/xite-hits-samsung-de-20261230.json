@@ -20,5 +20,6 @@
     "1.m3u y m3u.m3u regenerados con targeted_update.py --mode stream --channel-ids XITEHits.nl@Germany",
     "tests/test_xite_stingray_20261230.py"
   ],
-  "pendiente": "Confirmar la reproducción en VibeM3U; el feed usa redirecciones publicitarias que el monitor del repo acepta."
+  "verificado_en_app": "VibeTV (VibeM3U 0.7.18): XITE Hits abrió y reprodujo el 2026-12-30 (outcome=playing, firstFrameMs=4754; log VibeM3U-Startup).",
+  "monitor": "El 2026-12-30T01:13:10Z quedó status recovered, consecutive_failures 0; el catálogo del release datos ya publica la URL nueva."
 }
