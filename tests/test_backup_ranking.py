@@ -817,6 +817,23 @@ class EvidenceRuleTest(unittest.TestCase):
         self.assertEqual(1, len(report["violaciones"]))
         self.assertIn("no es una de las medidas", report["violaciones"][0]["motivo"])
 
+    def test_audit_flags_a_quality_bearing_copy_not_measured_for_this_channel(self):
+        principal = history_q(height=1080, kbps=6000, qdays=[100.0] * 4, stable=100, sdays=[100.0] * 10)
+        measured_copy = copy("a", history_q(height=720, kbps=3000, qdays=[70.0] * 4,
+                                           stable=90, sdays=[90.0] * 10))
+        unmeasured = copy("intrusa", history_q(height=720, kbps=4000, qdays=[80.0] * 4,
+                                               stable=90, sdays=[90.0] * 10),
+                          "http://x/intrusa.m3u8")
+        manifest = {"channels": {"b": {
+            "principal": "http://x/p.m3u8",
+            "copies": {"a": "http://x/a.m3u8"},
+        }}}
+        report = ranking.audit_principals(
+            {"channels": {"b": self.entry(principal, measured_copy, unmeasured)}},
+            {"b": "http://x/p.m3u8"}, manifest=manifest)
+        self.assertTrue(any("copias con calidad" in item["motivo"]
+                            for item in report["violaciones"]))
+
     def test_tv_data_travels_with_the_url_when_the_principal_changes(self):
         principal = history_q(height=480, kbps=900, qdays=[41.6] * 4, stable=100, sdays=[100.0] * 10)
         challenger = history_q(height=1080, kbps=6000, qdays=[100.0] * 4, stable=85, sdays=[85.0] * 10)
