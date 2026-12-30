@@ -49,8 +49,10 @@ ALCATEL_LISTA1 = {
         "trial": False,
     },
     "PublicDirect.bf407e29eec656d628dfa2d7": {
-        # 2026-12-26: un canal por feed: «Universal TV Centroamérica» y «Universal TV Colombia»; 2026-12-28, nombres FTA «Universal TV América Latina» y «Universal TV América Latina Este».
-        "name": "Universal TV América Latina",
+        # 2026-12-26: un canal por feed: «Universal TV Centroamérica» y «Universal TV Colombia»;
+        # 2026-12-28, nombres FTA «Universal TV América Latina» y «Universal TV América Latina Este»;
+        # 2026-12-30, el usuario los fusiona (dan lo mismo) y queda «Universal TV» a secas.
+        "name": "Universal TV",
         "logo": "logos/catalogue/universaltvlatinamerica-us.png",
         "trial": False,
     },

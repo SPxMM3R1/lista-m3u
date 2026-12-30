@@ -41,8 +41,8 @@ class SonyChannelFusionTest(unittest.TestCase):
         self.assertEqual("Sony Channel", self.presentation["names"][SONY])
         active = [row for row in self.layout["channels"] if row.get("state") == "active"]
         main = [row for row in active if row.get("sourceList") == "1.m3u"]
-        self.assertEqual(125, len(main))
-        self.assertEqual(126, len(active))
+        self.assertEqual(124, len(main))
+        self.assertEqual(125, len(active))
         self.assertIs(approved_by_user(self.layout), True)
         self.assertEqual("chat", self.layout["approval"]["source"])
         self.assertEqual(self.layout["approval"]["sha256"], layout_approval_digest(self.layout))
@@ -69,7 +69,7 @@ class SonyChannelFusionTest(unittest.TestCase):
         for name in ("1.m3u", "m3u.m3u"):
             text = (ROOT / name).read_text(encoding="utf-8")
             channels = update_m3u.parse_channels(text.splitlines())
-            self.assertEqual(125, len(channels))
+            self.assertEqual(124, len(channels))
             sony = [channel for channel in channels if channel.tvg_id == SONY]
             self.assertEqual(["Sony Channel"], [channel.name for channel in sony])
             self.assertFalse(any(channel.tvg_id == CENTRO for channel in channels))

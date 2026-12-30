@@ -1,0 +1,42 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«Los 2 Universal TV lo mismo»",
+  "principal": {
+    "tvg_id": "PublicDirect.bf407e29eec656d628dfa2d7",
+    "nombre_anterior": "Universal TV América Latina",
+    "nombre_nuevo": "Universal TV",
+    "numero": 90,
+    "url": "http://177.234.218.66:8084/play/a082/index.m3u8",
+    "guia": "EPGShare PA1 Canal.Universal.TV.(Panamá).pa con GatoTV panregional de respaldo (sin cambio)"
+  },
+  "absorbido": {
+    "tvg_id": "PublicDirect.58ea257f46ae089abc03d60b",
+    "nombre_anterior": "Universal TV América Latina Este",
+    "nombre_nuevo": "Universal TV",
+    "numero": 91,
+    "url": "http://181.78.8.199:8000/play/a09t/index.m3u8",
+    "guia": "EPGShare CO1 Universal.TV.co (se conserva en el respaldo)",
+    "trial": true,
+    "verificacion_anterior": "2026-12-26: se habían visto avisos distintos (Médicos Sin Fronteras en pesos colombianos en el absorbido, frente a avisos de Honduras y República Dominicana en el principal) y se separó como canal por feed. El 2026-12-30 el usuario indica que los dos dan lo mismo y pide fusionarlos."
+  },
+  "cambios": [
+    "La fila de Universal TV América Latina queda activa como «Universal TV»; la de Universal TV América Latina Este pasa a deleted y sale de Lista 1.",
+    "Universal TV América Latina Este pasa a backups[] de Universal TV, con su URL, guía CO1 propia, procedencia (Lista 1 n.º 91) y su última medición.",
+    "Se sella el layout con origen chat, se regeneran presentation-overrides, data/app-layout.json, las listas y los números de los principales activos en backups.json, y se suma la copia a contracts/respaldos-protegidos.json.",
+    "La guía EPG del principal no se cambia; el respaldo conserva la suya en su metadata. Se quita el id absorbido de EPG_TRIAL_GUIDE_IDS."
+  ],
+  "resultado": {
+    "lista_1": 124,
+    "lista_2": 1,
+    "respaldos_protegidos": 893,
+    "principal": "PublicDirect.bf407e29eec656d628dfa2d7",
+    "respaldo_nuevo": "PublicDirect.58ea257f46ae089abc03d60b"
+  },
+  "pruebas": [
+    "tests/test_universal_tv_20261230.py",
+    "tests/test_alcatel_lista1.py",
+    "tests/test_channel_quality_backups.py",
+    "tests/test_sony_channel_20261230.py",
+    "tests/test_xite_stingray_20261230.py"
+  ]
+}
