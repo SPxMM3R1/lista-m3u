@@ -1,5 +1,7 @@
 """Cobertura EPG del 2026-11-23: Red Bull World, NTV y Stingray iConcerts.
 
+Actualizado el 2026-12-30: iConcerts usa PT1 sin desfase (se quitó el +60).
+
 Pedido del usuario: «Revisa la programación de ambas listas, 1 por 1. No puede
 quedar ningún canal sin programación, eso es imperativo». Las tres entradas
 quedan declaradas en ``epg-overrides.json`` con una fuente real y un respaldo
@@ -28,10 +30,11 @@ class EpgOverrides20261123Test(unittest.TestCase):
         self.assertEqual(("claro-guia", "claro:chile:908362", True),
                          (entry["source"], entry["source_id"], entry.get("primary")))
 
-    def test_stingray_iconcerts_uses_pt1_with_measured_shift(self):
+    def test_stingray_iconcerts_uses_pt1_without_shift(self):
         entry = self.channels["PublicDirect.650a768cd537cb17d491e369"]
-        self.assertEqual(("pt1", "Stingray.iConcerts.HD.pt", 60),
-                         (entry["source"], entry["source_id"], entry["shift_minutes"]))
+        self.assertEqual(("pt1", "Stingray.iConcerts.HD.pt"),
+                         (entry["source"], entry["source_id"]))
+        self.assertNotIn("shift_minutes", entry)
 
     def test_espn_premium_chile_uses_gatotv_chile(self):
         entry = self.channels["PublicDirect.9cd6da14085f95bfe651ca1e"]
