@@ -184,13 +184,14 @@
 - History `PublicDirect.8da65ba545fa9fd2512f9901`: parrilla de Chile (Zapping `history` + CL1
   `Canal.History.(Chile).cl`), Colombia de respaldo, sin el −10 provisional. History 2 suma Zapping `h2`.
 - TVN `0104`: GatoTV `tvn_chile` con `"primary": true` (la oficial da 404; Zapping erraba).
-- ESPN de Lista 1: Zapping Chile manda en las horas cercanas y `epg-overrides.json` rellena
-  (salvo ESPN 5, fuera de `ZAPPING_EPG_CHANNELS`: su señal es la de Paraguay/Colombia).
-  ESPN 2: CL1 ESPN 2 Chile, Bolivia (AR1) de respaldo. ESPN 3 `WinSports.co@Direct181`: CO1
-  `ESPN.3.co`, Claro de respaldo. ESPN 4 `ESPN4.co@Direct181`: Claro Argentina
-  `claro:argentina:888068` con `primary` (trae el nombre de cada programa); CO1 `ESPN.4.co` y Zapping
-  `espn4` solo rellenan. ESPN 5 `WinPlusFutbol.co@Direct181`: Claro Paraguay
-  `claro:paraguay:952450`, CO1 de respaldo. Claro Chile no sirve para ESPN (horarios corridos).
+- ESPN de Lista 1: Zapping Chile (nowplaying) solo para ESPN y ESPN 2 Chile, los feeds de Chile
+  verificados; `epg-overrides.json` rellena el resto. ESPN 2: CL1 `Canal.ESPN.2.(Chile).cl`,
+  Bolivia (AR1) de respaldo. ESPN 3 Sur `WinSports.co@Direct181`: CO1 `ESPN.3.co`, Claro de
+  respaldo. ESPN 4 América Latina `ESPN4.co@Direct181`: Claro Argentina `claro:argentina:888068`
+  con `primary`; CO1 `ESPN.4.co` de respaldo. ESPN 5 Chile `WinPlusFutbol.co@Direct181`: Claro
+  Paraguay `claro:paraguay:952450`, CO1 de respaldo. ESPN 6 `ESPN7.co@Direct181`: CO1
+  `ESPN.6.HD.co`, SV1 Centroamérica de respaldo. ESPN 7 `PublicDirect.ac1fca2303c88b6a69359958`:
+  CO1 `ESPN.7.HD.co`, Claro Paraguay de respaldo. Claro Chile no sirve para ESPN (horarios corridos).
 - ESPN Premium (dos, en prueba): Chile GatoTV `espn_premium_chile`; Argentina Claro `888160`.
 - HBO 2 `PublicDirect.0812ad5e7a912f09fdebd000`: MX1 `Canal.HBO.2.Latinoamérica.mx`, UY1 de
   respaldo. Los demás HBO siguen con GatoTV (GatoTV solo trae sinopsis de algunas películas).
@@ -415,3 +416,11 @@
 - Pedido del usuario: «Esas se incluyeron? si no ponlas en lista 2, con la etiqueta correcta para que queden ocultos a menos que la app las desbloquee».
 - Seis señales adultas del escaneo del 2026-12-28 no estaban publicadas: Playboy y VENUS en `181.78.106.127:5000`, y Playboy, PlayBoy Latino, SexTream y VENUS en `138.59.177.78:9999`. Se agregan a Lista 2 en el bloque de nuevas, con `group-title="Adultos"`, `x-vibem3u-block="nuevas"`, fila activa en el layout (n.º 126–131) y entrada en `backups.json` para que el medidor las mida; sus seis `tvg-id` se suman a `adultos.json` (106), que es lo que usa la app para ocultarlas hasta desbloquearlas. No van en Lista 1.
 - Las cuatro de `138.59.177.78:9999` daban 404 en el escaneo; se incluyen igual por pedido explícito. Registro: `contracts/adultos-ac3-lista2-20261230.json`; pruebas: `tests/test_adultos_ac3_20261230.py` y `tests/test_adultos_json.py`.
+
+## ESPN 6 y 7: guías corregidas (2026-12-30)
+
+- Pedido del usuario: «Los ESPN Tienen mal la programacion, haz un analisis paso a paso, de calidad de la informacion».
+- El análisis de los 17 ESPN activos mostró EPG de 24 h sin huecos y sin pendientes. En capturas de 22:24–22:37 UTC la mayoría coincidía; ESPN 6 y ESPN 7 también coincidían en ese tramo, pero solo porque Zapping (que entrega el programa actual y hasta dos siguientes) pisaba la guía primaria.
+- `ESPN7.co@Direct181` (ESPN 6) tenía de primaria UY1 `ESPN.6.HD.uy`, que anunciaba US Open (22:00–00:00), Laver Cup Review Show (00:00–01:00) y ESPN Knockout; la señal mostraba ESPN Compact Bayern Munich–PSG (22:00–23:00) y PSG–Arsenal (23:00–00:00), como CO1 `ESPN.6.HD.co`, SV1 Centroamérica y Zapping `espn6cl`. `PublicDirect.ac1fca2303c88b6a69359958` (ESPN 7) tenía de primaria UY1 `ESPN.7.HD.uy` (Moto 2 de Gran Bretaña y Japón), mientras la señal daba Wimbledon, como CO1 `ESPN.7.HD.co`, `[ESPN7SS].ESPN.7.uy`, SV1 Chile, Claro Paraguay y Zapping `espn7cl`.
+- Ambas pasaron a UY1 el 2026-11-01 por coincidencia de parrilla (15/22 y 18/22), sin comprobar la señal; su guía original del 2026-10-19 era CO1 (`contracts/espn6-lista1-20261019.json`, `contracts/espn7-lista1-20261019.json`). Se restauran CO1 `ESPN.6.HD.co` y `ESPN.7.HD.co`, con SV1 Centroamérica y Claro Paraguay de respaldo.
+- El mapeo de Zapping se limita a ESPN y ESPN 2 Chile: ESPN 3 Sur, ESPN 4 América Latina, ESPN 6 y ESPN 7 ya no reciben su nowplaying. Registro: `contracts/espn-epg-20261230.json`; pruebas: `tests/test_espn_epg_20261230.py`.

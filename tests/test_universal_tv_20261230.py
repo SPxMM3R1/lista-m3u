@@ -32,7 +32,8 @@ class UniversalTvFusionTest(unittest.TestCase):
     def test_principal_has_clean_name_and_absorbed_row_is_deleted(self):
         row = self.rows[UNIVERSAL]
         absorbed = self.rows[ESTE]
-        self.assertEqual(("active", "1.m3u", 90, "Universal TV"),
+        # 2026-12-30: las bajas de ESPN 2 Sur y ESPN 3 Sur 2 desde la app corren dos números.
+        self.assertEqual(("active", "1.m3u", 88, "Universal TV"),
                          (row["state"], row["sourceList"], row["number"], row["displayName"]))
         self.assertEqual(("deleted", "Universal TV"),
                          (absorbed["state"], absorbed["displayName"]))
@@ -45,10 +46,11 @@ class UniversalTvFusionTest(unittest.TestCase):
         self.assertEqual("Universal TV", self.presentation["names"][ESTE])
         active = [row for row in self.layout["channels"] if row.get("state") == "active"]
         main = [row for row in active if row.get("sourceList") == "1.m3u"]
-        self.assertEqual(124, len(main))
-        self.assertEqual(131, len(active))
+        self.assertEqual(122, len(main))
+        self.assertEqual(129, len(active))
         self.assertIs(approved_by_user(self.layout), True)
-        self.assertEqual("chat", self.layout["approval"]["source"])
+        # 2026-12-30: la papelera desde la app vuelve a sellar el layout con origen «app».
+        self.assertEqual("app", self.layout["approval"]["source"])
         self.assertEqual(self.layout["approval"]["sha256"], layout_approval_digest(self.layout))
 
     def test_principal_keeps_signal_and_guide(self):
@@ -86,14 +88,14 @@ class UniversalTvFusionTest(unittest.TestCase):
         for name in ("1.m3u", "m3u.m3u"):
             text = (ROOT / name).read_text(encoding="utf-8")
             channels = update_m3u.parse_channels(text.splitlines())
-            self.assertEqual(124, len(channels))
+            self.assertEqual(122, len(channels))
             universal = [channel for channel in channels if channel.tvg_id == UNIVERSAL]
             self.assertEqual(["Universal TV"], [channel.name for channel in universal])
             self.assertEqual([UNIVERSAL_URL], [channel.url for channel in universal])
             self.assertFalse(any(channel.tvg_id == ESTE for channel in channels))
         app = json.loads((ROOT / "data" / "app-layout.json").read_text(encoding="utf-8"))
         app_ids = {row.get("tvgId") for row in app["channels"]}
-        self.assertEqual(131, len(app["channels"]))
+        self.assertEqual(129, len(app["channels"]))
         self.assertNotIn(ESTE, app_ids)
         self.assertIn(UNIVERSAL, app_ids)
 

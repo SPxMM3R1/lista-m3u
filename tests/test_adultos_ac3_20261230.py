@@ -15,47 +15,49 @@ ZENLIFE = "IPTVOrg.ZenLIFEbyStingray.ca-HD"
 LOGO_BASE = "https://raw.githubusercontent.com/SPxMM3R1/lista-m3u/main/"
 
 ESPERADOS = [
+    # 2026-12-30: las bajas de ESPN 2 Sur y ESPN 3 Sur 2 desde la app corren el bloque
+    # dos números: queda en 124–129.
     {
         "tvg_id": "Nuevo.79a391565ad5b1b3",
         "nombre": "Playboy",
         "url": "http://181.78.106.127:5000/play/a0oo/index.m3u8",
         "logo": "logos/lista2/45698fbc3e27.png",
-        "numero": 126,
+        "numero": 124,
     },
     {
         "tvg_id": "Nuevo.62093e8d093825b5",
         "nombre": "Playboy",
         "url": "http://138.59.177.78:9999/play/a0bu/index.m3u8",
         "logo": "logos/lista2/45698fbc3e27.png",
-        "numero": 127,
+        "numero": 125,
     },
     {
         "tvg_id": "Nuevo.2a20506aaa2c92c9",
         "nombre": "PlayBoy Latino",
         "url": "http://138.59.177.78:9999/play/a0ak/index.m3u8",
         "logo": "logos/lista2/texto-playboy-latino.png",
-        "numero": 128,
+        "numero": 126,
     },
     {
         "tvg_id": "Nuevo.c058f11415ba4acc",
         "nombre": "SexTream",
         "url": "http://138.59.177.78:9999/play/a0aj/index.m3u8",
         "logo": "logos/lista2/texto-sextream.png",
-        "numero": 129,
+        "numero": 127,
     },
     {
         "tvg_id": "Nuevo.af751bd93099949f",
         "nombre": "VENUS",
         "url": "http://181.78.106.127:5000/play/a0so/index.m3u8",
         "logo": "logos/lista2/eb4a659dba75.png",
-        "numero": 130,
+        "numero": 128,
     },
     {
         "tvg_id": "Nuevo.e1fd31b92ecbad0c",
         "nombre": "VENUS",
         "url": "http://138.59.177.78:9999/play/a0dj/index.m3u8",
         "logo": "logos/lista2/eb4a659dba75.png",
-        "numero": 131,
+        "numero": 129,
     },
 ]
 IDS = [item["tvg_id"] for item in ESPERADOS]
@@ -119,8 +121,10 @@ class AdultosAc3Lista2Test(unittest.TestCase):
         active = [row for row in self.layout["channels"] if row.get("state") == "active"]
         main = [row for row in active if row.get("sourceList") == "1.m3u"]
         external = [row for row in active if row.get("sourceList") == "2.m3u"]
-        self.assertEqual((131, 124, 7), (len(active), len(main), len(external)))
-        self.assertEqual(list(range(1, 132)), sorted(row["number"] for row in active))
+        # 2026-12-30: la app manda a papelera ESPN 2 Sur y ESPN 3 Sur 2 (Lista 1: 124 → 122;
+        # activos: 131 → 129); el bloque de adultos conserva sus 6 filas al final.
+        self.assertEqual((129, 122, 7), (len(active), len(main), len(external)))
+        self.assertEqual(list(range(1, 130)), sorted(row["number"] for row in active))
         for channel_id in IDS:
             self.assertNotIn(channel_id, self.presentation["orders"]["2.m3u"])
             self.assertNotIn(channel_id, self.presentation["orders"]["m3u-externa.m3u"])
@@ -147,7 +151,7 @@ class AdultosAc3Lista2Test(unittest.TestCase):
         }
         self.assertTrue(set(IDS).isdisjoint(main_ids))
         app = json.loads((ROOT / "data" / "app-layout.json").read_text(encoding="utf-8"))
-        self.assertEqual(131, len(app["channels"]))
+        self.assertEqual(129, len(app["channels"]))
         app_rows = {row.get("tvgId"): row for row in app["channels"]}
         for channel_id in IDS:
             self.assertEqual("Adultos", app_rows[channel_id]["group"])

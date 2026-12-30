@@ -1,8 +1,9 @@
 """Regresiones del 2026-12-30: feed alemán de XITE Hits y Pluto como respaldo de Qello.
 
 Pedido del usuario: «y el 125 es clon del 122» y «Los cambios de canales como stingray
-clone y xite no los publicaste?». El 125 visible (Lista 2 activa y adultos ocultos) es
-Pluto TV Shows por Stingray; el 122 es Qello Concerts.
+clone y xite no los publicaste?». El 2026-12-30 Pluto TV Shows por Stingray quedó como
+respaldo de Qello Concerts y la app lo mandó a papelera; el bloque de adultos ocupa
+124–129.
 """
 
 import json
@@ -57,8 +58,9 @@ class QelloPlutoBackupTest(unittest.TestCase):
     def test_pluto_is_a_backup_of_qello_and_not_a_list_two_principal(self):
         self.assertNotIn(PLUTO_ID, self.backups)
         qello = self.backups[QELLO_ID]
-        # 2026-12-30: al fusionar Sony Channel y Universal TV, Qello pasa de 122 a 120.
-        self.assertEqual(("Qello Concerts by Stingray", "Lista 1", 120),
+        # 2026-12-30: al fusionar Sony Channel y Universal TV, Qello pasa de 122 a 120; las
+        # bajas de ESPN 2 Sur y ESPN 3 Sur 2 desde la app lo corren dos más, hasta 118.
+        self.assertEqual(("Qello Concerts by Stingray", "Lista 1", 118),
                          (qello["display_name"], qello["list"], qello["number"]))
         copy = next(item for item in qello["backups"] if item["tvg_id"] == PLUTO_ID)
         self.assertEqual(("Lista 2", 127, "https://jmp2.uk/plu-604b91e0692f770007d9f33f.m3u8"),
@@ -71,13 +73,14 @@ class QelloPlutoBackupTest(unittest.TestCase):
         self.assertEqual("deleted", pluto["state"])
         self.assertEqual("2.m3u", pluto["sourceList"])
         active = [row for row in self.layout["channels"] if row.get("state") == "active"]
-        self.assertEqual(131, len(active))
-        self.assertEqual(list(range(1, 132)), sorted(row["number"] for row in active))
-        self.assertEqual(125, self.rows[ZENLIFE_ID]["number"])
+        self.assertEqual(129, len(active))
+        self.assertEqual(list(range(1, 130)), sorted(row["number"] for row in active))
+        self.assertEqual(123, self.rows[ZENLIFE_ID]["number"])
         self.assertTrue(approved_by_user(self.layout))
         self.assertEqual(self.layout["approval"]["sha256"],
                          layout_approval_digest(self.layout))
-        self.assertEqual("chat", self.layout["approval"]["source"])
+        # 2026-12-30: la papelera desde la app vuelve a sellar el layout con origen «app».
+        self.assertEqual("app", self.layout["approval"]["source"])
 
     def test_list_two_publishes_zenlife_and_hidden_adult_block(self):
         adults = [
