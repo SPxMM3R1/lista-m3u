@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«iconcerts esta corrida unos minutos»",
+  "canal": "Stingray iConcerts",
+  "tvg_id": "PublicDirect.650a768cd537cb17d491e369",
+  "diagnostico": {
+    "guia_anterior": "pt1 / Stingray.iConcerts.HD.pt con shift_minutes 60",
+    "observacion": "14:54 UTC (11:54 CL): el directo emitía «Noel Gallagher - Live in London 2012»; la guía publicada con +60 mostraba «Oasis - Live at Wembley Arena 2008».",
+    "parrilla_base": "PT1 y EPGShare BA1, BE2, CH1, CZ1, FI1, HU1, MT1, PL1, RO1, RS1, SK1 y UA1: 14:22–16:02 UTC (11:22–13:02 CL); SK1 y UA1 14:23–16:03; GR1 14:25–16:05.",
+    "evidencia": "contracts/evidencia-iconcerts-20261230.jpg"
+  },
+  "cambio": "Se quita shift_minutes de epg-overrides.json; la fuente sigue siendo PT1.",
+  "pendiente": "Confirmar con fotogramas si el directo mantiene una deriva de minutos respecto de la parrilla en el próximo cambio de programa (base: 16:02 UTC)."
+}

@@ -186,8 +186,8 @@
   793485 ni UY1 (otra señal).
 - Discovery Turbo `PublicDirect.7e4fe7ff47c91a001130c27b`: Claro Colombia 790838, MX1 de respaldo.
 - Europa Europa: AR1, MX1 de respaldo. Music Box Hits/Classic: EPGShare CZ1 (`Music.Box.*.cz`).
-- NTV: Claro Chile 908362 como primaria. Stingray iConcerts: PT1 `Stingray.iConcerts.HD.pt` con
-  `shift_minutes: 60` (medido con fotograma).
+- NTV: Claro Chile 908362 como primaria. Stingray iConcerts: PT1 `Stingray.iConcerts.HD.pt` sin
+  desfase (2026-12-30; ver «Stingray iConcerts: sin desfase»).
 - Red Bull TV World (`RedBullWorldEnglish.int`): API global, relay nzxmltv (10001) y CZ1
   `Red.Bull.TV.cz` de respaldo (la API da 404 desde Actions). Red Bull TV Español: página es_CL.
 - Autentic History: WhaleTV+ por la API v2 firmada (~120 h), con Samsung TV Plus GB
@@ -377,3 +377,9 @@
 - Por indicación expresa del usuario, `IPTVOrg.PlutoTVShowsporStingray.us-BR` sale de Lista 2 (fila `deleted`; `2.m3u` queda solo con ZenLIFE) y queda como respaldo de `QelloConcertsbyStingray.ca` en `backups.json`, con su URL, logo y guía propios (`pluto 604b91e0692f770007d9f33f`). La principal conserva su guía (`plex1 / plex.tv.Qello.Concerts.plex`). Se sella el layout con origen `chat`, se regeneran presentación, `data/app-layout.json`, listas y números de `backups.json`, y se suma la copia a `contracts/respaldos-protegidos.json`.
 - **No es un clon validado por audio/fotograma**: el 2026-12-27 se midió ≤0,16/0,43 contra Qello en 150 s, y el 2026-12-30 una comparación simultánea de 90 s dio r ≤0,03; las guías también difieren. Queda como respaldo por pedido del usuario, no por regla de clones. Si no sirve como respaldo, separarlo y devolverlo a Lista 2.
 - Registro: `contracts/pluto-qello-respaldo-20261230.json`. Pruebas: `tests/test_xite_stingray_20261230.py` y `tests/test_channel_quality_backups.py`.
+
+## Stingray iConcerts: sin desfase (2026-12-30)
+
+- Reporte del usuario: «iconcerts esta corrida unos minutos». La guía publicada usaba PT1 con `shift_minutes: 60`.
+- A las 14:54 UTC (11:54 CL) el directo emitía «Noel Gallagher - Live in London 2012» (fotograma: `contracts/evidencia-iconcerts-20261230.jpg`). La parrilla base de PT1 y las guías EPGShare de BA1, BE2, CH1, CZ1, FI1, HU1, MT1, PL1, RO1, RS1, SK1 y UA1 listan ese concierto a las 14:22–16:02 UTC (11:22–13:02 CL; SK1 y UA1 14:23–16:03; GR1 14:25–16:05). La guía publicada con +60 mostraba «Oasis - Live at Wembley Arena 2008» a esa misma hora; el +60 no corresponde.
+- Cambio: se quita `shift_minutes` de `epg-overrides.json`; la fuente sigue siendo PT1. Queda pendiente confirmar si el directo mantiene una deriva de pocos minutos respecto de la parrilla; se medirá al observar el próximo cambio de programa. Registro: `contracts/iconcerts-sin-desfase-20261230.json`; prueba: `tests/test_epg_overrides_20261123.py`.
