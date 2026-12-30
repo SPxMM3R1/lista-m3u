@@ -10,12 +10,19 @@ ranking = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(ranking)
 
 
-def q(height=1080, fps=29.97, kbps=3000, ok=True, audio="aac", ac3=False, interlaced=False, stable=95, **extra):
+def q(height=1080, fps=29.97, kbps=3000, ok=True, audio="aac", ac3=False, interlaced=False,
+      stable=95, qdays=None, sdays=None, **extra):
     value = {"height": height, "width": height * 16 // 9, "fps": fps, "kbps": kbps, "ok": ok,
              "interlaced": interlaced, "audio": audio, "ac3": ac3, **extra}
-    if stable is not None:
+    if sdays is not None:
+        value["estabilidad"] = {"v": 2, "dias": list(sdays), "puntaje": sum(sdays) / len(sdays),
+                                "cortes": 0, "errores": 0}
+    elif stable is not None:
         # Tres muestras: desde ahí manda lo medido (2026-12-13).
         value["estabilidad"] = {"dias": [stable] * 3, "puntaje": stable, "cortes": 0, "errores": 0}
+    if qdays is not None:
+        value["calidad"] = {"dias": list(qdays), "puntaje": sum(qdays) / len(qdays), "v": 2,
+                            "hasta": "2026-12-30"}
     return value
 
 
@@ -119,7 +126,7 @@ class RankKeyTest(unittest.TestCase):
         # Star Channel: 1080p 2.487 kbps contra 720p 3.807 kbps, ambos estables.
         principal = q(1080, kbps=2487, stable=100)
         challenger = q(720, kbps=3807, stable=100)
-        self.assertGreater(ranking.score(challenger), ranking.score(principal) + ranking.SWAP_MARGIN)
+        self.assertGreater(ranking.score(challenger), ranking.score(principal))
         entry = {"display_name": "Star Channel", "principal_quality": principal,
                  "backups": [copy("a", challenger)]}
         swap = ranking.order_channel(entry, "http://x/p.m3u8", "d1")
@@ -198,6 +205,7 @@ class RankKeyTest(unittest.TestCase):
 
     def test_quality_is_the_average_of_the_last_good_days(self):
         # 2026-12-11: una ventana de 8 s salta mucho entre días; se promedia como la estabilidad.
+        # 2026-12-30: para ordenar pesa más lo reciente; «puntaje» guardado sigue siendo el promedio.
         quality = None
         for day, kbps in ((1, 6000), (2, 3000), (3, 6000), (4, 1000), (5, 4000)):
             quality = ranking.carry_quality(quality, q(1080, kbps=kbps, stable=None),
@@ -205,14 +213,17 @@ class RankKeyTest(unittest.TestCase):
         # Ultimas 4 buenas (3000→70, 6000→100, 1000→50, 4000→80): promedio 75.
         self.assertEqual([70.0, 100.0, 50.0, 80.0], quality["calidad"]["dias"])
         self.assertEqual(75.0, quality["calidad"]["puntaje"])
-        self.assertEqual(75.0, ranking.quality_points(quality))
+        # Para ordenar: 50 % los últimos 2 días (65) + 50 % la ventana (75) = 70.
+        self.assertEqual(70.0, ranking.quality_points(quality))
         # Re-correr el mismo día reemplaza la muestra del día, no la duplica.
         quality = ranking.carry_quality(quality, q(1080, kbps=6000, stable=None), "2026-12-05 22:00 UTC")
         self.assertEqual([70.0, 100.0, 50.0, 100.0], quality["calidad"]["dias"])
+        self.assertEqual(80.0, quality["calidad"]["puntaje"])
+        self.assertEqual(77.5, ranking.quality_points(quality))
         # Una falla no suma muestra: manda el promedio guardado en last_ok.
         failed = ranking.carry_quality(quality, q(ok=False, height=0, stable=None), "2026-12-06 09:15 UTC")
         self.assertEqual(quality["calidad"]["dias"], failed["last_ok"]["calidad"]["dias"])
-        self.assertEqual(80.0, ranking.quality_points(failed))
+        self.assertEqual(77.5, ranking.quality_points(failed))
         # Al volver a abrir, el historial se retoma desde last_ok, no parte de cero.
         back = ranking.carry_quality(failed, q(1080, kbps=6000, stable=None), "2026-12-07 09:15 UTC")
         self.assertEqual([100.0, 50.0, 100.0, 100.0], back["calidad"]["dias"])
@@ -236,7 +247,7 @@ class OrderChannelTest(unittest.TestCase):
 
     def test_clear_win_needed_to_change_principal(self):
         entry = self.entry(q(720, stable=90), copy("a", q(1080, kbps=6000, stable=100)))
-        # 2026-12-28: una sola medición basta para cambiar si la copia gana por 10 o más.
+        # 2026-12-30: una sola medición basta si la copia gana por el margen de evidencia.
         change = ranking.order_channel(entry, "http://x/p.m3u8", "d1")
         self.assertEqual(("a", "mejor versión medida"), (change["slot"], change["why"]))
         entry = self.entry(q(1080, kbps=6000, stable=92), copy("a", q(1080, kbps=6000, stable=100)))
@@ -251,26 +262,54 @@ class OrderChannelTest(unittest.TestCase):
             self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", day))
         self.assertNotIn("candidata", entry)
 
-    def test_stable_first(self):
-        # 2026-12-24 («se están pegando»; tarjeta «Sí, estable primero»): una copia que se corta no
-        # quita una principal estable por nítida que sea, y una principal inestable cede ante una
-        # estable aunque no le gane por 10 puntos.
-        entry = self.entry(q(480, kbps=900, stable=100), copy("a", q(1080, kbps=6000, stable=85)))
-        ranking.order_channel(entry, "http://x/p.m3u8", "d1")
-        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d2"))
-        # Star 2026-12-24: 720p 3,9 Mbps con 56 de estabilidad frente a 1080i 1,8 Mbps con 100.
-        entry = self.entry(q(720, kbps=3900, stable=56), copy("a", q(1080, kbps=1800, interlaced=True, stable=100)),
-                           copy("b", q(1080, kbps=6000, stable=70)))
-        change = ranking.order_channel(entry, "http://x/p.m3u8", "d1")
-        self.assertEqual(("a", "estable primero"), (change["slot"], change["why"]))
-        # Sin ninguna estable, manda el puntaje como siempre.
-        entry = self.entry(q(480, kbps=900, stable=70), copy("a", q(1080, kbps=6000, stable=75)))
-        change = ranking.order_channel(entry, "http://x/p.m3u8", "d1")
+    def test_stability_floor_does_not_override_score(self):
+        # 2026-12-30: «estable primero» deja de ser veto. Una copia con estabilidad 85 (regular)
+        # y mucho mejor puntaje esperado reemplaza a una principal estable de 480p.
+        entry = self.entry(
+            q(480, kbps=900, stable=100, qdays=[41.6] * 4, sdays=[100] * 10),
+            copy("a", q(1080, kbps=6000, stable=85, qdays=[100] * 4, sdays=[85] * 10)),
+        )
+        change = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-30 09:15 UTC")
         self.assertEqual(("a", "mejor versión medida"), (change["slot"], change["why"]))
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-30 23:30 UTC"))
+        # Star 2026-12-24 (720p 3,9 Mbps con 56 de estabilidad; 1080i 1,8 Mbps con 100;
+        # 1080p 6 Mbps con 70): ya no gana la más estable, sino la de mejor puntaje (b).
+        entry = self.entry(
+            q(720, kbps=3900, stable=56, qdays=[90.5] * 4, sdays=[56] * 10),
+            copy("a", q(1080, kbps=1800, interlaced=True, stable=100, qdays=[53.2] * 4, sdays=[100] * 10)),
+            copy("b", q(1080, kbps=6000, stable=70, qdays=[100] * 4, sdays=[70] * 10)),
+        )
+        change = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-30 09:15 UTC")
+        self.assertEqual(("b", "mejor versión medida"), (change["slot"], change["why"]))
 
-    def test_recent_instability_swaps_discovery_chile_by_stable_first(self):
-        # 2026-12-28, caso del usuario: el promedio de 7 días de la principal sigue sobre 90,
-        # pero la caída reciente la deja inestable y la copia estable entra por «estable primero».
+    def test_unstable_copy_cannot_be_promoted(self):
+        # La estabilidad mínima (60) sí es un requisito: una copia de 59 con más puntaje no entra.
+        principal = q(720, kbps=2000, stable=90, qdays=[62.0] * 4, sdays=[90] * 10)
+        low = q(1080, kbps=6000, stable=59, qdays=[100.0] * 4, sdays=[59] * 10)
+        self.assertGreater(ranking.score(low), ranking.score(principal) + 3.0)
+        self.assertIsNone(ranking.order_channel(self.entry(principal, copy("a", low)),
+                                                "http://x/p.m3u8", "2026-12-30 09:15 UTC"))
+        # Con 60 justo ya puede competir y gana por 4 puntos contra un margen de 3.
+        edge = q(1080, kbps=6000, stable=60, qdays=[100.0] * 4, sdays=[60] * 10)
+        change = ranking.order_channel(self.entry(principal, copy("b", edge)),
+                                       "http://x/p.m3u8", "2026-12-30 09:15 UTC")
+        self.assertEqual("b", change["slot"])
+
+    def test_unstable_principal_is_not_forced_to_a_worse_scoring_copy(self):
+        # Tampoco hay veto inverso: si la principal está bajo 90 pero su puntaje es mayor que el
+        # de una copia más estable, no se cambia solo por «estable primero».
+        principal = q(1080, kbps=6000, stable=50, qdays=[100.0] * 4, sdays=[50] * 10)
+        stable_but_worse = q(480, kbps=500, stable=100, qdays=[32.0] * 4, sdays=[100] * 10)
+        self.assertLess(ranking.stability_points(principal), ranking.REGULAR)
+        self.assertGreater(ranking.score(principal), ranking.score(stable_but_worse))
+        self.assertIsNone(ranking.order_channel(
+            self.entry(principal, copy("a", stable_but_worse)), "http://x/p.m3u8", "2026-12-30 09:15 UTC"))
+
+    def test_recent_instability_lowers_score_but_does_not_override_evidence(self):
+        # 2026-12-28, caso del usuario: la caída reciente deja la principal en 89,9 y la copia en
+        # 94,4. Desde 2026-12-30 no entra por «estable primero»: la diferencia de puntaje (3,0)
+        # no supera el margen de evidencia (13,7) de muestras tan dispares, así que se espera
+        # más evidencia en las próximas corridas.
         principal = q(1080, fps=29.97, kbps=2810, interlaced=True)
         principal["estabilidad"] = {"v": 2, "dias": [100, 100, 83, 100, 92, 83, 83, 100, 83],
                                     "puntaje": 92}
@@ -282,8 +321,11 @@ class OrderChannelTest(unittest.TestCase):
         self.assertEqual((1, 2), (ranking.stability_band(principal), ranking.stability_band(backup)))
         entry = {"display_name": "Discovery Chile", "group": "Documentales",
                  "principal_quality": principal, "backups": [copy("3fa8", backup)]}
-        change = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-28 23:30 UTC")
-        self.assertEqual(("3fa8", "estable primero"), (change["slot"], change["why"]))
+        decision = ranking.assess_principal(entry, "http://x/p.m3u8")
+        self.assertFalse(decision["promote"])
+        self.assertGreater(decision["gap"], 0)
+        self.assertGreater(decision["margin"], decision["gap"])
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-30 09:15 UTC"))
 
     def test_principal_changes_after_one_measurement(self):
         entry = self.entry(q(720, kbps=800), copy("a", q(1080, kbps=5000)), copy("b", q(1080)))
@@ -297,7 +339,7 @@ class OrderChannelTest(unittest.TestCase):
         self.assertEqual("http://x/p.m3u8", entry["backups"][1]["url"])
 
     def test_legacy_candidate_is_cleared_with_one_measurement(self):
-        # Desde 2026-12-28 no se guarda candidata: la copia que gana por 10 cambia en el acto.
+        # No se guarda candidata: la copia que gana por evidencia cambia en el acto.
         entry = self.entry(q(720, kbps=800), copy("a", q(1080, kbps=5000)))
         entry["candidata"] = {"url": "http://x/a.m3u8", "tvg_id": "a", "mediciones": 1,
                               "ultima": "2026-12-08 05:09 UTC"}
@@ -532,18 +574,22 @@ class ImprovementsTest(unittest.TestCase):
         self.assertEqual(ranking.score(q()), ranking.score(q(audio_langs=["und"])))
 
     def test_audio_51_in_secondary_track_can_decide_the_principal(self):
-        # 1.ª pista estéreo + 5.1 en la 3.ª: audio_51=True da el +5 que desempata el margen de 10.
-        principal = q(1080, kbps=6000, stable=90)  # 95
+        # 1.ª pista estéreo + 5.1 en la 3.ª: audio_51=True da +5, más que el margen de evidencia
+        # de 3,0 de dos historiales consistentes; antes el margen fijo era 10 y no alcanzaba.
+        principal = q(1080, kbps=6000, stable=90,
+                      qdays=[100.0] * 4, sdays=[90] * 10)
         entry = {"display_name": "Golden", "principal_quality": principal,
-                 "backups": [copy("zx", q(1080, kbps=6000, stable=100, audio_channels=2, audio_51=True))]}
-        change = ranking.order_channel(entry, "http://x/p.m3u8", "d1")
+                 "backups": [copy("zx", q(1080, kbps=6000, stable=90, audio_channels=2,
+                                         audio_51=True, qdays=[100.0] * 4, sdays=[90] * 10))]}
+        change = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-30 09:15 UTC")
         self.assertEqual("zx", change["slot"])
         self.assertTrue(entry["principal_quality"]["audio_51"])
         self.assertEqual(2, entry["principal_quality"]["audio_channels"])
-        # Sin el 5.1 en pista secundaria, la misma copia no le gana por 10 (100 < 95 + 10).
-        entry = {"display_name": "Golden", "principal_quality": q(1080, kbps=6000, stable=90),
-                 "backups": [copy("zx2", q(1080, kbps=6000, stable=100, audio_channels=2))]}
-        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "d1"))
+        # Sin el 5.1 en pista secundaria, la misma copia empata en puntaje y no cambia nada.
+        entry = {"display_name": "Golden", "principal_quality": principal,
+                 "backups": [copy("zx2", q(1080, kbps=6000, stable=90, audio_channels=2,
+                                           qdays=[100.0] * 4, sdays=[90] * 10))]}
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-30 09:15 UTC"))
 
 
 class ProgressivePreferenceTest(unittest.TestCase):
@@ -640,6 +686,148 @@ class ProgressivePreferenceTest(unittest.TestCase):
         again = ranking.carry_quality(
             migrated, q(720, kbps=4000, visual=visual, interlaced=True), "2026-12-28 23:30 UTC")
         self.assertAlmostEqual(77.6, ranking.quality_points(again))
+
+
+def history_q(**kwargs):
+    """Calidad con historial y estabilidad consistente para probar la regla de evidencia."""
+    qdays = kwargs.pop("qdays", [kwargs.get("score", 80.0)] * 4)
+    sdays = kwargs.pop("sdays", [kwargs.get("stable", 90)] * 10)
+    qdays = [float(value) for value in qdays]
+    sdays = [float(value) for value in sdays]
+    return q(qdays=qdays, sdays=sdays, **kwargs)
+
+
+class EvidenceRuleTest(unittest.TestCase):
+    """2026-12-30: el mejor puntaje esperado con evidencia reemplaza al margen fijo de 10."""
+
+    def entry(self, principal, *copies):
+        return {"display_name": "AXN", "group": "Cine", "principal_quality": principal,
+                "backups": list(copies)}
+
+    def test_quality_weighs_recent_days_and_reacts_to_a_fast_drop(self):
+        # 50 % promedio de los últimos 2 días + 50 % de la ventana de 4.
+        value = q(stable=None, qdays=[95.0, 90.0, 85.0, 80.0])
+        self.assertEqual([95.0, 90.0, 85.0, 80.0], value["calidad"]["dias"])
+        self.assertEqual(87.5, value["calidad"]["puntaje"])          # promedio guardado
+        self.assertAlmostEqual(85.0, ranking.quality_points(value))  # recent2 82,5, full 87,5
+        # Si el último día cae 40 puntos, se le da otro 50 %: 0,5·85 + 0,5·60 = 72,5.
+        dropped = q(stable=None, qdays=[100.0, 100.0, 100.0, 60.0])
+        self.assertAlmostEqual(72.5, ranking.quality_points(dropped))
+        # Con dos días y una caída de 20: promedio 90 y luego 0,5·90 + 0,5·80 = 85.
+        two_days = q(stable=None, qdays=[100.0, 80.0])
+        self.assertAlmostEqual(85.0, ranking.quality_points(two_days))
+        # Las subidas no reciben ese empujón extra: [60, 60, 100, 100] → recent2 100, full 80.
+        rising = q(stable=None, qdays=[60.0, 60.0, 100.0, 100.0])
+        self.assertAlmostEqual(90.0, ranking.quality_points(rising))
+
+    def test_uncertainty_uses_dispersion_and_sample_count(self):
+        consistent = q(stable=None, qdays=[80.0] * 4, sdays=[90.0] * 10)
+        wild = q(stable=None, qdays=[100.0, 60.0, 100.0, 60.0], sdays=[100.0, 40.0] * 5)
+        self.assertAlmostEqual(2.0, ranking.quality_uncertainty(consistent))
+        self.assertGreater(ranking.quality_uncertainty(wild), ranking.quality_uncertainty(consistent))
+        self.assertAlmostEqual(2.0, ranking.stability_uncertainty(consistent))
+        self.assertGreater(ranking.stability_uncertainty(wild), 8.0)
+        self.assertAlmostEqual(10.0, ranking.quality_uncertainty(q(stable=None)))
+        self.assertAlmostEqual(8.0, ranking.quality_uncertainty(q(stable=None, qdays=[80.0])))
+        self.assertAlmostEqual(12.0, ranking.stability_uncertainty(q(stable=None)))
+        # Sin audio confirmado el puntaje es 0 y no tiene incertidumbre.
+        silent = q(1080, audio="", stable=None, qdays=[80.0] * 4)
+        self.assertEqual(0.0, ranking.score_uncertainty(silent))
+
+    def test_small_consistent_win_can_pass_without_fixed_ten(self):
+        # Dos historiales consistentes: margen 3,0. La copia gana por 5,5 (antes no llegaba a 10).
+        principal = history_q(kbps=3000, qdays=[70.0] * 4, stable=90, sdays=[90.0] * 10)
+        challenger = history_q(kbps=3600, qdays=[76.0] * 4, stable=95, sdays=[95.0] * 10)
+        entry = self.entry(principal, copy("a", challenger))
+        decision = ranking.assess_principal(entry, "http://x/p.m3u8")
+        self.assertTrue(decision["promote"])
+        self.assertAlmostEqual(5.5, decision["gap"])
+        self.assertAlmostEqual(3.0, decision["margin"])
+        self.assertTrue(decision["revisar"])       # solo 2,5 sobre el margen: se revisa
+        change = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-30 09:15 UTC")
+        self.assertEqual("a", change["slot"])
+
+    def test_high_dispersion_keeps_the_principal_despite_higher_score(self):
+        # La copia tiene mejor puntaje (75,3 contra 70), pero sus muestras son tan dispares que
+        # el margen (8,3) no se alcanza: no se cambia solo porque el promedio sea mayor.
+        principal = history_q(kbps=3000, qdays=[70.0] * 4, stable=70, sdays=[70.0] * 10)
+        challenger = history_q(kbps=3600, qdays=[76.0] * 4, stable=90,
+                               sdays=[100.0, 40.0, 100.0, 40.0, 100.0, 40.0, 100.0, 40.0, 100.0])
+        entry = self.entry(principal, copy("a", challenger))
+        decision = ranking.assess_principal(entry, "http://x/p.m3u8")
+        self.assertGreater(decision["challenger_score"], decision["principal_score"])
+        self.assertFalse(decision["promote"])
+        self.assertGreater(decision["margin"], decision["gap"])
+        self.assertIsNone(ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-30 09:15 UTC"))
+
+    def test_recheck_ids_marks_only_close_decisions(self):
+        close_entry = self.entry(
+            history_q(kbps=3000, qdays=[70.0] * 4, stable=90, sdays=[90.0] * 10),
+            copy("a", history_q(kbps=3600, qdays=[76.0] * 4, stable=95, sdays=[95.0] * 10)),
+        )
+        clear_entry = self.entry(
+            history_q(kbps=3000, qdays=[70.0] * 4, stable=90, sdays=[90.0] * 10),
+            copy("a", history_q(kbps=6000, qdays=[100.0] * 4, stable=100, sdays=[100.0] * 10)),
+        )
+        backups = {"channels": {"close": close_entry, "clear": clear_entry}}
+        urls = {"close": "http://x/p.m3u8", "clear": "http://x/p.m3u8"}
+        self.assertEqual({"close", "a"}, ranking.recheck_ids(backups, urls))
+        # La misma copia cercana sin pasar el margen también se revisa si falta ≤3 puntos.
+        edge_entry = self.entry(
+            history_q(kbps=3000, qdays=[70.0] * 4, stable=90, sdays=[90.0] * 10),
+            copy("a", history_q(kbps=3050, qdays=[70.0] * 4, stable=95, sdays=[95.0] * 10)),
+        )
+        self.assertEqual({"edge", "a"}, ranking.recheck_ids({"channels": {"edge": edge_entry}},
+                                                          {"edge": "http://x/p.m3u8"}))
+
+    def test_audit_passes_after_ordering_and_flags_an_unexplained_better_copy(self):
+        principal = history_q(height=480, kbps=900, qdays=[41.6] * 4, stable=100, sdays=[100.0] * 10)
+        challenger = history_q(height=1080, kbps=6000, qdays=[100.0] * 4, stable=85, sdays=[85.0] * 10)
+        backups = {"channels": {"b": self.entry(principal, copy("a", challenger))}}
+        urls = {"b": "http://x/p.m3u8"}
+        before = ranking.audit_principals(backups, urls)
+        self.assertEqual(1, len(before["violaciones"]))
+        self.assertEqual("a", before["violaciones"][0]["copia_tvg_id"])
+
+        streams = {"channels": {}}
+        self.assertEqual(["b"], ranking.order_all(backups, urls, streams, "2026-12-30 09:15 UTC"))
+        published = {**urls, "b": streams["channels"]["b"]["url"]}
+        after = ranking.audit_principals(backups, published)
+        self.assertEqual([], after["violaciones"])
+        self.assertEqual(1, after["revisados"])
+
+    def test_audit_declares_exceptions_and_manifest_mismatches(self):
+        principal = history_q(height=480, kbps=900, qdays=[41.6] * 4, stable=100, sdays=[100.0] * 10)
+        challenger = history_q(height=1080, kbps=6000, qdays=[100.0] * 4, stable=85, sdays=[85.0] * 10)
+        pinned = {**self.entry(principal, copy("a", challenger)),
+                  "principal_manual": {"url": "http://x/p.m3u8"}}
+        report = ranking.audit_principals({"channels": {"b": pinned}}, {"b": "http://x/p.m3u8"})
+        self.assertEqual([], report["violaciones"])
+        self.assertEqual("principal elegida en la app", report["excepciones"][0]["motivo"])
+
+        fixed = {**self.entry(principal, copy("a", challenger)), "orden_fijo": True}
+        report = ranking.audit_principals({"channels": {"c": fixed}}, {"c": "http://x/p.m3u8"})
+        self.assertEqual([], report["violaciones"])
+        self.assertEqual("orden_fijo", report["excepciones"][0]["motivo"])
+
+        manifest = {"channels": {"b": {"principal": "http://x/otra.m3u8",
+                                        "copies": {"a": "http://x/a.m3u8"}}}}
+        report = ranking.audit_principals({"channels": {"b": self.entry(principal, copy("a", challenger))}},
+                                          {"b": "http://x/p.m3u8"}, manifest=manifest)
+        self.assertEqual(1, len(report["violaciones"]))
+        self.assertIn("no es una de las medidas", report["violaciones"][0]["motivo"])
+
+    def test_tv_data_travels_with_the_url_when_the_principal_changes(self):
+        principal = history_q(height=480, kbps=900, qdays=[41.6] * 4, stable=100, sdays=[100.0] * 10)
+        challenger = history_q(height=1080, kbps=6000, qdays=[100.0] * 4, stable=85, sdays=[85.0] * 10)
+        entry = self.entry(principal, copy("a", challenger))
+        entry["principal_tv"] = {"marca": "principal vieja"}
+        entry["backups"][0]["tv"] = {"marca": "copia nueva"}
+        change = ranking.order_channel(entry, "http://x/p.m3u8", "2026-12-30 09:15 UTC")
+        self.assertEqual("a", change["slot"])
+        self.assertEqual({"marca": "copia nueva"}, entry["principal_tv"])
+        old_principal = next(item for item in entry["backups"] if item["url"] == "http://x/p.m3u8")
+        self.assertEqual({"marca": "principal vieja"}, old_principal["tv"])
 
 
 if __name__ == "__main__":

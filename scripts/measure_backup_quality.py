@@ -12,8 +12,8 @@ dibuja una barra por señal cuyo alto es su bitrate. Este script mide el princip
 Desde 2026-12-07 también guarda el audio (``audio``: códec de la primera pista; ``audio_channels``:
 canales de la primera pista; ``audio_51``: alguna pista con 6+ canales —desde 2026-12-28, también
 las secundarias—; ``ac3``: alguna pista AC3/E-AC3, que solo muestra la app); desde 2026-12-08 lee
-cada versión que abre 30 s en vivo
-(90 s la principal y las 2 primeras copias desde 2026-12-23)
+cada versión que abre 30 s en vivo (90 s la principal y, desde 2026-12-30, hasta 5 copias que
+quedan cerca del líder o son nuevas y prometedoras)
 (``tools/probe_stability.py``) y guarda su estabilidad; después de medir, ordena las versiones de cada canal por calidad y cambia la
 principal cuando corresponde (``scripts/backup_ranking.py``; la URL nueva va a
 ``stream-overrides.json`` y los tvg-id cambiados a ``--changed``).
@@ -26,12 +26,16 @@ la tasa declarada de campos (50/59,94/60) se divide por 2 (2026-12-28).
 
 Uso: ``python scripts/measure_backup_quality.py`` (mide y escribe) o
 ``--save resultados.json`` / ``--apply resultados.json`` para volver a escribir una medición
-ya hecha (el workflow lo usa si otro commit cambió backups.json mientras medía).
+ya hecha. El artefacto guarda un manifiesto de URLs medidas; ``--apply`` no toca canales cuya
+principal o copia cambió mientras se medía (los informa en ``--stale``) y, si la diferencia entre
+principal y aspirante es chica, la corrida hace una segunda medición cara a cara antes de
+guardar. Antes de escribir corre la auditoría de ``backup_ranking.audit_principals``.
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import sys
@@ -57,7 +61,12 @@ EXTERNAL_PLAYLIST_PATH = ROOT / "m3u-externa.m3u"
 PLAYLIST_PATHS = (PLAYLIST_PATH, EXTERNAL_PLAYLIST_PATH)
 STREAMS_PATH = ROOT / "stream-overrides.json"
 ATTR = re.compile(r'(\S+?)="([^"]*)"')
-CONTENDER_COPIES = 2
+# 2026-12-30: la lectura larga de 90 s ya no es solo para las 2 primeras copias. Se da a la
+# principal y a las copias que quedan cerca del líder por puntaje (hasta 5), más las copias
+# nuevas o con pocas muestras cuya calidad está cerca de la principal. El resto se criba con 30 s.
+CONTENDER_COPIES = 5
+CONTENDER_SCORE_MARGIN = 10.0
+CONTENDER_QUALITY_MARGIN = 10.0
 
 
 def principal_urls(path: Path) -> dict[str, str]:
@@ -186,15 +195,69 @@ def targets(backups: dict, urls: dict[str, str]) -> list[tuple[str, str, str]]:
     return items
 
 
+def measurement_manifest(backups: dict, urls: dict[str, str]) -> dict:
+    """tvg-id → URL medida (principal y copias) para validar el artefacto antes de aplicarlo.
+
+    El job que mide y el que publica son distintos: entre medio puede cambiar una principal o
+    una copia (un pedido de la app, otro publicador). El manifiesto viaja con ``calidad.json`` y
+    `apply` no toca ningún canal cuya URL actual no sea la que se midió. ``principal`` es None en
+    canales sin URL directa (resolutores, TvVoo, Highfly o fuera de las listas).
+    """
+    channels = {}
+    for key, entry in backups.get("channels", {}).items():
+        principal = urls.get(key)
+        copies = {copy["tvg_id"]: copy["url"]
+                  for copy in entry.get("backups", []) + entry.get("papelera", [])}
+        if principal is None and not copies:
+            continue
+        channels[key] = {"principal": principal, "copies": copies}
+    return {"channels": channels}
+
+
 def contenders(backups: dict, urls: dict[str, str]) -> set[str]:
-    """tvg-id de lo que compite por ser la principal: la principal y las 2 primeras copias que
-    abrieron en la medición anterior. Se leen STABILITY_LONG_SECONDS (2026-12-23, «Aplica las 3»)."""
+    """tvg-id que se leen STABILITY_LONG_SECONDS en esta corrida (2026-12-30).
+
+    Además de la principal, se leen 90 s las copias que en la última medición quedaron a ≤10
+    puntos del líder (hasta 5), y las copias nuevas o con menos de 3 muestras de estabilidad
+    cuya calidad está a ≤10 puntos de la principal: una copia prometedora no queda condenada a
+    la criba de 30 s por estar fuera del top 2. El resto se mide con 30 s, como antes.
+    """
     chosen: set[str] = set()
+    hosts = backup_ranking.ac3_hosts_for(backups, urls)
     for key, entry in backups.get("channels", {}).items():
         if key in urls:
             chosen.add(key)
-        top = [copy for copy in entry.get("backups", []) if backup_ranking.effective(copy.get("quality"))]
-        chosen.update(copy["tvg_id"] for copy in top[:CONTENDER_COPIES])
+        sports = backup_ranking.is_sports(entry)
+        principal = entry.get("principal_quality")
+        valid_principal = bool(backup_ranking.effective(principal))
+        principal_score = (backup_ranking.score(principal, urls.get(key), hosts, sports)
+                           if valid_principal else None)
+        principal_quality = (backup_ranking.quality_points(principal)
+                             if valid_principal else None)
+        candidates = []
+        for copy in entry.get("backups", []):
+            quality = copy.get("quality")
+            if not backup_ranking.effective(quality):
+                continue
+            points = backup_ranking.score(quality, copy.get("url"), hosts, sports, copy.get("tv"))
+            if points is None:
+                continue
+            candidates.append((points, copy, backup_ranking.quality_points(quality),
+                               backup_ranking.stability_sample_count(quality)))
+        if not candidates:
+            continue
+        leader = max([points for points, *_ in candidates]
+                     + ([principal_score] if principal_score is not None else []))
+        picks = []
+        for points, copy, quality_points, samples in candidates:
+            close = points >= leader - CONTENDER_SCORE_MARGIN
+            promising = (samples < backup_ranking.STABILITY_TRUSTED
+                         and principal_quality is not None
+                         and quality_points >= principal_quality - CONTENDER_QUALITY_MARGIN)
+            if close or promising:
+                picks.append((points, copy))
+        picks.sort(key=lambda row: row[0], reverse=True)
+        chosen.update(copy["tvg_id"] for _, copy in picks[:CONTENDER_COPIES])
     return chosen
 
 
@@ -259,10 +322,39 @@ def measure(items: list[tuple[str, str, str]], long_ids: set[str] | None = None)
     return results
 
 
-def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
-    """Escribe las mediciones en backups.json; devuelve cuántas señales quedaron medidas."""
+def apply(backups: dict, results: dict[str, dict], measured_at: str, *,
+          urls: dict[str, str] | None = None, manifest: dict | None = None,
+          stale: list[str] | None = None) -> int:
+    """Escribe las mediciones en backups.json; devuelve cuántas señales quedaron medidas.
+
+    Con `manifest` (el que viaja en ``calidad.json``) valida que la principal y cada copia
+    actuales sean las mismas URLs que se midieron. Si un canal cambió mientras se medía, se
+    omite entero y su clave queda en `stale`: no se le asigna una calidad de otra URL y tampoco
+    se ordena en esta corrida. Así `medir` y `publicar` no se desalinean si otro commit cambia
+    una principal entre medio.
+    """
     written = 0
+    validating = manifest is not None
+    measured_channels = (manifest or {}).get("channels") or {}
+    stale = stale if stale is not None else []
     for key, entry in backups.get("channels", {}).items():
+        if validating:
+            measured = measured_channels.get(key)
+            measured = measured if isinstance(measured, dict) else {}
+            current_principal = (urls or {}).get(key)
+            if current_principal != measured.get("principal"):
+                if key not in stale:
+                    stale.append(key)
+                continue
+            measured_copies = measured.get("copies") or {}
+            changed_copy = any(
+                copy["tvg_id"] in measured_copies and measured_copies[copy["tvg_id"]] != copy.get("url")
+                for copy in entry.get("backups", []) + entry.get("papelera", [])
+            )
+            if changed_copy:
+                if key not in stale:
+                    stale.append(key)
+                continue
         if key in results:
             entry["principal_quality"] = backup_ranking.carry_quality(entry.get("principal_quality"), results[key],
                                                                      measured_at)
@@ -274,7 +366,8 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
                 copy["quality"] = backup_ranking.carry_quality(copy.get("quality"), results[copy["tvg_id"]],
                                                                measured_at)
                 written += 1
-    backups["quality_measured"] = measured_at
+    if written or not validating:
+        backups["quality_measured"] = measured_at
     fields = backups.setdefault("fields", {})
     fields["principal_quality / backups[].quality"] = (
         "Medición de la señal (variante HLS mayor): height, width, fps (cuadros; en entrelazado, "
@@ -287,14 +380,18 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
         "app), estabilidad (dias: hasta 21 muestras de 30 s en vivo ≈7 días; puntaje: su promedio "
         "simple; el ranking pondera 50 % las últimas 5 muestras y 50 % la ventana, con prior/TV/"
         "tope sin audio; cortes y errores de hoy); calidad (dias: puntaje de calidad de las últimas "
-        "mediciones buenas, una por fecha; puntaje: su promedio); si no abrió, fails (fallas seguidas), sin_senal_desde "
+        "4 mediciones buenas, una por fecha; puntaje: su promedio simple; el ranking pondera 50 % "
+        "el promedio de los últimos 2 días + 50 % la ventana de 4 y acelera una caída de 15+ puntos); "
+        "si no abrió, fails (fallas seguidas), sin_senal_desde "
         "(fecha) y last_ok (última medición buena). La app VibeM3U dibuja con esto las barras del selector de respaldos."
     )
     fields["backups[] (orden)"] = (
         "La medición diaria ordena las copias (scripts/backup_ranking.py) por puntaje = (estabilidad + "
         "calidad) / 2; calidad = 25% alto + 25% Mbps + 50% visual (bpp/bloqueo/desenfoque) cuando hay "
-        "probe visual; si no, 40% alto + 60% Mbps; con historial manda el promedio de calidad "
-        "de las últimas 4 mediciones buenas. Sin audio confirmado = 0 puntos totales (estabilidad máx. 40); si no abre, al "
+        "probe visual; si no, 40% alto + 60% Mbps; con historial manda la calidad ponderada hacia "
+        "lo reciente. La copia debe tener estabilidad ≥60 y superar a la principal por el margen "
+        "de evidencia (incertidumbre de las muestras); si la diferencia es chica se revisa cara a "
+        "cara en la misma corrida. Sin audio confirmado = 0 puntos totales (estabilidad máx. 40); si no abre, al "
         "final; +5 con AC3 y +10 en un servidor donde casi todo trae AC3; +5 si alguna pista de "
         "audio es 5.1 (6+ canales, audio_51, en cualquier idioma). ESPN: solo ≤1280×720 "
         "progresivo ≥59 fps."
@@ -305,9 +402,10 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str) -> int:
         "que abren (y, en un ESPN, cumplen la regla)."
     )
     fields["candidata"] = (
-        "Campo legado: copia que había ganado en la medición anterior. Desde 2026-12-28 la "
-        "principal cambia en la misma medición si la copia le gana por 10 puntos o más (o por "
-        "«estable primero»), y scripts/backup_ranking.py limpia este campo."
+        "Campo legado: copia que había ganado en la medición anterior. Desde 2026-12-30 la "
+        "principal cambia en la misma medición si la copia supera a la principal por el margen "
+        "de evidencia (estabilidad ≥60 y puntaje esperado; ver docs/respaldos.md); "
+        "scripts/backup_ranking.py limpia este campo."
     )
     fields["quality_measured"] = "Fecha y hora UTC de la última medición (scripts/measure_backup_quality.py)."
     return written
@@ -323,39 +421,96 @@ def write_streams(streams: dict) -> None:
                             encoding="utf-8", newline="\n")
 
 
+def recheck_signals(backups: dict, urls: dict[str, str], results: dict[str, dict],
+                    measured_at: str, manifest: dict | None = None, *,
+                    use_tv: bool = True) -> set[str]:
+    """Señales que necesitan una segunda medición cara a cara en esta corrida.
+
+    Se aplica una copia provisional de los resultados (con el informe de la TV si está
+    disponible) y se evalúa la regla de promoción. Solo se revisan las diferencias chicas:
+    el aspirante que gana cerca del margen o el que aún no lo alcanza por ≤3 puntos.
+    """
+    provisional = copy.deepcopy(backups)
+    apply(provisional, results, measured_at, urls=urls, manifest=manifest)
+    if use_tv:
+        try:
+            import apply_tv_reports
+            apply_tv_reports.load_tv_into(provisional, urls)
+        except Exception as error:  # noqa: BLE001 - un informe ausente no impide medir
+            print(f"Revisión cara a cara sin informe de TV: {type(error).__name__}", flush=True)
+    return backup_ranking.recheck_ids(provisional, urls)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--save", help="guarda también los resultados en este archivo")
     parser.add_argument("--apply", help="no mide: escribe los resultados de este archivo")
     parser.add_argument("--changed", help="escribe aquí los tvg-id cuya principal cambió (uno por línea)")
+    parser.add_argument("--stale", help="escribe aquí los tvg-id cuya medición quedó desactualizada")
     args = parser.parse_args()
     backups = json.loads(BACKUPS_PATH.read_text(encoding="utf-8"))
     streams = json.loads(STREAMS_PATH.read_text(encoding="utf-8"))
     urls = published_principal_urls(streams=streams)
+    stale: list[str] = []
     if args.apply:
         saved = json.loads(Path(args.apply).read_text(encoding="utf-8"))
         results, measured_at = saved["results"], saved["measured_at"]
+        manifest = saved.get("manifest")
+        if manifest is None:
+            raise SystemExit("El artefacto de medición no trae manifiesto de URLs; no se aplica.")
     else:
-        results = measure(targets(backups, urls), contenders(backups, urls))
+        manifest = measurement_manifest(backups, urls)
+        items = targets(backups, urls)
+        results = measure(items, contenders(backups, urls))
         measured_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        recheck = recheck_signals(backups, urls, results, measured_at, manifest)
+        if recheck:
+            channels = len(recheck) // 2
+            print(f"Revisión cara a cara: {len(recheck)} señales en {channels} "
+                  f"{'canal' if channels == 1 else 'canales'} "
+                  f"({', '.join(sorted(recheck))})", flush=True)
+            second = measure([item for item in items if item[0] in recheck], recheck)
+            results.update(second)
         if args.save:
             Path(args.save).write_text(
-                json.dumps({"measured_at": measured_at, "results": results}, ensure_ascii=False),
+                json.dumps({"measured_at": measured_at, "manifest": manifest, "results": results},
+                           ensure_ascii=False),
                 encoding="utf-8",
             )
-    written = apply(backups, results, measured_at)
+    written = apply(backups, results, measured_at, urls=urls, manifest=manifest, stale=stale)
+    if stale:
+        print(f"Medición desactualizada por cambios de URL: {', '.join(stale)} (no se ordenan)",
+              flush=True)
     # Informe de la TV (cifrado): se carga al vuelo para el ranking y no se guarda en claro.
     import apply_tv_reports
     loaded = apply_tv_reports.load_tv_into(backups, urls)
     if loaded:
         print(f"Informe de la TV: {loaded} señales con datos de la casa")
-    changed = backup_ranking.order_all(backups, urls, streams, measured_at)
+    changed = backup_ranking.order_all(backups, urls, streams, measured_at, skip=stale)
+    # Auditoría previa a escribir: ninguna principal debe quedar por debajo de una copia que
+    # gana por evidencia, y la URL publicada debe ser una de las medidas en esta corrida.
+    audit_urls = dict(urls)
+    for key, value in (streams.get("channels") or {}).items():
+        if key in audit_urls and isinstance(value, dict) and value.get("url"):
+            audit_urls[key] = value["url"]
+    report = backup_ranking.audit_principals(backups, audit_urls, manifest=manifest, skipped=stale)
+    if report["violaciones"]:
+        print(f"AUDITORÍA: {len(report['violaciones'])} violación(es) de la regla de principales; "
+              "no se publica.", flush=True)
+        for item in report["violaciones"][:12]:
+            print(f"  - {item.get('nombre')} ({item.get('canal')}): {item.get('motivo')}", flush=True)
+        return 1
+    print(f"Auditoría: {report['revisados']} principales revisadas, "
+          f"{len(report['excepciones'])} excepciones declaradas, "
+          f"{len(report['cerca'])} diferencias chicas sin cambiar", flush=True)
     apply_tv_reports.strip_tv(backups)
     write(backups)
     if changed:
         write_streams(streams)
     if args.changed:
         Path(args.changed).write_text("".join(f"{key}\n" for key in changed), encoding="utf-8")
+    if args.stale:
+        Path(args.stale).write_text("".join(f"{key}\n" for key in stale), encoding="utf-8")
     ok = sum(1 for value in results.values() if value["ok"])
     print(f"backups.json: {written} señales con medición ({ok} abrieron), {measured_at}")
     print(f"Principal cambiada por mejor versión: {', '.join(changed) or 'ninguna'}")

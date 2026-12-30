@@ -94,10 +94,13 @@ Secuencias para las tareas editoriales típicas. Las reglas duras viven en `REGL
 - Desde la TV: el usuario elige «Promover a principal» en el selector y la app deja un pedido
   `promote-main` en `data/app-requests/`; lo aplica `app-requests.yml`. No lo hagas a mano salvo
   pedido expreso en el chat.
-- Automático: la medición diaria cambia la principal cuando una copia gana por 10+ en dos
-  fechas distintas (`scripts/backup_ranking.py`, `docs/respaldos.md`). La URL nueva se fija en
+- Automático: la medición diaria cambia la principal cuando la mejor copia gana por el margen
+  de evidencia (estabilidad ≥60, puntaje esperado e incertidumbre de las muestras; si la
+  diferencia es chica se revisa cara a cara en la misma corrida:
+  `scripts/backup_ranking.py`, `docs/respaldos.md`). La URL nueva se fija en
   `stream-overrides.json` y se publica con `python targeted_update.py --mode stream`; el
-  `tvg-id` nunca cambia.
+  `tvg-id` nunca cambia. Después de publicar, `scripts/verify_backup_principals.py` audita la
+  principal contra `backups.json`, las listas y el artefacto de medición.
 
 ## Trampa: la guía no vive en git
 

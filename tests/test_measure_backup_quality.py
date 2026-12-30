@@ -2,9 +2,11 @@
 
 import importlib.util
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("measure_backup_quality", ROOT / "scripts/measure_backup_quality.py")
@@ -180,6 +182,171 @@ class MeasureBackupQualityTest(unittest.TestCase):
         self.assertEqual({"dias": [59.0], "puntaje": 59.0, "hasta": "2026-12-09"}, quality.pop("calidad"))
         self.assertEqual(good, quality)
 
+    def test_manifest_and_apply_skip_channels_changed_while_measuring(self):
+        def result(kbps):
+            return {"ok": True, "height": 1080, "width": 1920, "fps": 30.0, "kbps": kbps,
+                    "interlaced": False, "audio": "aac", "ac3": False, "audio_51": False,
+                    "estabilidad_hoy": {"segundos": 90.0, "cortes": 0, "errores": 0, "puntaje": 95}}
+
+        doc = {"channels": {
+            "b": {"display_name": "AXN", "principal_quality": {"ok": True, "height": 720, "kbps": 1000},
+                  "backups": [{"tvg_id": "c", "url": "http://x/c.m3u8"}]},
+            "ok": {"display_name": "Otro"},
+        }}
+        urls_before = {"b": "http://x/p.m3u8", "ok": "http://x/o.m3u8"}
+        manifest = measure.measurement_manifest(doc, urls_before)
+        self.assertEqual({"b": {"principal": "http://x/p.m3u8", "copies": {"c": "http://x/c.m3u8"}},
+                          "ok": {"principal": "http://x/o.m3u8", "copies": {}}}, manifest["channels"])
+        before_b = json.loads(json.dumps(doc["channels"]["b"]))
+        # La principal de «b» cambió entre medir y publicar; «ok» sigue igual.
+        urls_after = {"b": "http://x/nueva.m3u8", "ok": "http://x/o.m3u8"}
+        stale = []
+        written = measure.apply(doc, {"b": result(5000), "c": result(3000), "ok": result(4000)},
+                                "2026-12-30 09:15 UTC", urls=urls_after, manifest=manifest, stale=stale)
+        self.assertEqual(["b"], stale)
+        self.assertEqual(before_b, doc["channels"]["b"])
+        self.assertEqual(1, written)
+        self.assertEqual(4000, doc["channels"]["ok"]["principal_quality"]["kbps"])
+
+    def test_apply_skips_the_channel_when_a_copy_url_changed(self):
+        def result(kbps):
+            return {"ok": True, "height": 1080, "width": 1920, "fps": 30.0, "kbps": kbps,
+                    "interlaced": False, "audio": "aac", "ac3": False, "audio_51": False}
+
+        doc = {"channels": {"b": {
+            "principal_quality": {"ok": True, "height": 1080, "kbps": 1000},
+            "backups": [{"tvg_id": "c", "url": "http://x/c.m3u8"}],
+        }}}
+        urls = {"b": "http://x/p.m3u8"}
+        manifest = measure.measurement_manifest(doc, urls)
+        doc["channels"]["b"]["backups"][0]["url"] = "http://x/c-nueva.m3u8"
+        before = json.loads(json.dumps(doc))
+        stale = []
+        written = measure.apply(doc, {"b": result(7000), "c": result(6000)},
+                                "2026-12-30 09:15 UTC", urls=urls, manifest=manifest, stale=stale)
+        self.assertEqual(["b"], stale)
+        self.assertEqual(before["channels"], doc["channels"])
+        self.assertEqual(0, written)
+
+    def test_apply_with_matching_manifest_updates_principal_and_copies(self):
+        def result(kbps):
+            return {"ok": True, "height": 1080, "width": 1920, "fps": 30.0, "kbps": kbps,
+                    "interlaced": False, "audio": "aac", "ac3": False, "audio_51": False}
+
+        doc = {"channels": {"b": {
+            "principal_quality": {"ok": True, "height": 720, "kbps": 1000},
+            "backups": [{"tvg_id": "c", "url": "http://x/c.m3u8"}],
+        }}}
+        urls = {"b": "http://x/p.m3u8"}
+        manifest = measure.measurement_manifest(doc, urls)
+        stale = []
+        written = measure.apply(doc, {"b": result(5000), "c": result(3000)},
+                                "2026-12-30 09:15 UTC", urls=urls, manifest=manifest, stale=stale)
+        self.assertEqual([], stale)
+        self.assertEqual(2, written)
+        self.assertEqual(5000, doc["channels"]["b"]["principal_quality"]["kbps"])
+        self.assertEqual(3000, doc["channels"]["b"]["backups"][0]["quality"]["kbps"])
+
+    def test_recheck_signals_flags_close_races_only(self):
+        def quality(kbps, stability):
+            base = 70.0 if kbps == 3000 else 76.0 if kbps == 3600 else 100.0
+            return {
+                "ok": True, "height": 1080, "width": 1920, "fps": 30.0, "kbps": kbps,
+                "interlaced": False, "audio": "aac", "ac3": False,
+                "calidad": {"v": 2, "dias": [base] * 4, "puntaje": base, "hasta": "2026-12-29"},
+                "estabilidad": {"v": 2, "dias": [stability] * 10, "puntaje": stability},
+            }
+
+        def measured(kbps, stability):
+            return {
+                "ok": True, "height": 1080, "width": 1920, "fps": 30.0, "kbps": kbps,
+                "interlaced": False, "audio": "aac", "ac3": False, "audio_51": False,
+                "estabilidad_hoy": {"segundos": 90.0, "cortes": 0, "errores": 0,
+                                    "puntaje": stability},
+            }
+
+        principal = quality(3000, 90.0)
+        doc = {"channels": {
+            "close": {"principal_quality": principal,
+                      "backups": [{"tvg_id": "a", "url": "http://x/a.m3u8",
+                                   "quality": quality(3600, 95.0)}]},
+            "clear": {"principal_quality": principal,
+                      "backups": [{"tvg_id": "b", "url": "http://x/b.m3u8",
+                                   "quality": quality(6000, 100.0)}]},
+        }}
+        urls = {"close": "http://x/close.m3u8", "clear": "http://x/clear.m3u8"}
+        results = {"close": measured(3000, 90.0), "a": measured(3600, 95.0),
+                   "clear": measured(3000, 90.0), "b": measured(6000, 100.0)}
+        self.assertEqual({"close", "a"},
+                         measure.recheck_signals(doc, urls, results, "2026-12-30 09:15 UTC",
+                                                 use_tv=False))
+
+    def test_main_rechecks_a_close_race_before_changing_the_principal(self):
+        def quality(kbps, points, stability):
+            return {"ok": True, "height": 1080, "width": 1920, "fps": 30.0, "kbps": kbps,
+                    "interlaced": False, "audio": "aac", "ac3": False,
+                    "calidad": {"v": 2, "dias": [points] * 4, "puntaje": points,
+                                "hasta": "2026-12-29"},
+                    "estabilidad": {"v": 2, "dias": [stability] * 10, "puntaje": stability}}
+
+        def measured(kbps, stability):
+            return {"ok": True, "height": 1080, "width": 1920, "fps": 30.0, "kbps": kbps,
+                    "interlaced": False, "audio": "aac", "ac3": False, "audio_51": False,
+                    "estabilidad_hoy": {"segundos": 90.0, "cortes": 0, "errores": 0,
+                                        "puntaje": stability}}
+
+        principal = quality(3000, 70.0, 90.0)
+        backups = {"channels": {
+            "close": {"display_name": "Close", "principal_quality": principal,
+                      "backups": [{"tvg_id": "a", "url": "http://x/a.m3u8",
+                                   "quality": quality(3600, 76.0, 95.0)}]},
+            "clear": {"display_name": "Clear", "principal_quality": principal,
+                      "backups": [{"tvg_id": "b", "url": "http://x/b.m3u8",
+                                   "quality": quality(6000, 100.0, 100.0)}]},
+        }}
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            main_list = root / "m3u.m3u"
+            main_list.write_text(
+                '#EXTM3U\n#EXTINF:-1 tvg-id="close",Close\nhttp://x/close.m3u8\n'
+                '#EXTINF:-1 tvg-id="clear",Clear\nhttp://x/clear.m3u8\n', encoding="utf-8")
+            (root / "m3u-externa.m3u").write_text("#EXTM3U\n", encoding="utf-8")
+            backups_path = root / "backups.json"
+            streams_path = root / "stream-overrides.json"
+            backups_path.write_text(json.dumps(backups), encoding="utf-8")
+            streams_path.write_text(json.dumps({"channels": {}}), encoding="utf-8")
+            artifact, changed, stale = root / "calidad.json", root / "cambiados.txt", root / "estancados.txt"
+            calls = []
+
+            def fake_measure(items, long_ids=None):
+                calls.append(([item[0] for item in items], set(long_ids or set())))
+                if len(calls) == 1:
+                    return {"close": measured(3000, 90.0), "a": measured(3600, 95.0),
+                            "clear": measured(3000, 90.0), "b": measured(6000, 100.0)}
+                # La segunda lectura desmiente la ventaja de la copia: no debe cambiar.
+                return {"close": measured(3000, 90.0), "a": measured(2400, 80.0)}
+
+            with mock.patch.object(measure, "BACKUPS_PATH", backups_path), \
+                    mock.patch.object(measure, "STREAMS_PATH", streams_path), \
+                    mock.patch.object(measure, "PLAYLIST_PATHS",
+                                      (main_list, root / "m3u-externa.m3u")), \
+                    mock.patch.object(measure, "measure", side_effect=fake_measure), \
+                    mock.patch.object(sys, "argv", [
+                        "measure_backup_quality.py", "--save", str(artifact),
+                        "--changed", str(changed), "--stale", str(stale)]):
+                self.assertEqual(0, measure.main())
+
+            self.assertEqual(2, len(calls))
+            self.assertEqual({"close", "a"}, set(calls[1][0]))
+            self.assertEqual({"close", "a"}, calls[1][1])
+            self.assertEqual("clear\n", changed.read_text(encoding="utf-8"))
+            final_streams = json.loads(streams_path.read_text(encoding="utf-8"))
+            self.assertEqual({"clear"}, set(final_streams["channels"]))
+            self.assertEqual("http://x/b.m3u8", final_streams["channels"]["clear"]["url"])
+            saved = json.loads(artifact.read_text(encoding="utf-8"))
+            self.assertIn("manifest", saved)
+            self.assertEqual(2400, saved["results"]["a"]["kbps"])
+
     def test_every_direct_list_two_channel_is_measured(self):
         # 2026-12-28: las 4 activas de Lista 2 (incluidas las 3 Stingray sin copias) tienen entrada
         # y entran al medidor; el workflow lee las principales directas de ambas listas.
@@ -214,14 +381,61 @@ class MeasureBackupQualityTest(unittest.TestCase):
                          [row["url"] for row in measure.by_host_turns(rows)])
 
 
-    def test_contenders_are_principal_and_two_best_copies_that_open(self):
-        ok = {"ok": True, "height": 720}
+    def test_contenders_are_principal_close_copies_and_promising_new_ones(self):
+        def quality(height, kbps, qdays, sdays):
+            value = {"ok": True, "height": height, "width": height * 16 // 9, "fps": 30.0,
+                     "kbps": kbps, "interlaced": False, "audio": "aac", "ac3": False}
+            if qdays:
+                value["calidad"] = {"dias": qdays, "puntaje": sum(qdays) / len(qdays), "v": 2}
+            if sdays:
+                value["estabilidad"] = {"v": 2, "dias": sdays,
+                                        "puntaje": sum(sdays) / len(sdays)}
+            return value
+
+        principal = quality(720, 2000, [62.0] * 4, [90.0] * 10)
         backups = {"channels": {
-            "A": {"backups": [{"tvg_id": "a1", "quality": {"ok": False, "fails": 3}}, {"tvg_id": "a2", "quality": ok},
-                              {"tvg_id": "a3", "quality": ok}, {"tvg_id": "a4", "quality": ok}]},
-            "B": {"backups": [{"tvg_id": "b1"}]},
+            "A": {
+                "principal_quality": principal,
+                "backups": [
+                    {"tvg_id": "a1", "url": "http://x/a1.m3u8", "quality": {"ok": False, "fails": 3}},
+                    {"tvg_id": "a2", "url": "http://x/a2.m3u8",
+                     "quality": quality(1080, 6000, [100.0] * 4, [95.0] * 10)},
+                    {"tvg_id": "a3", "url": "http://x/a3.m3u8",
+                     "quality": quality(1080, 6000, [100.0] * 4, [85.0] * 10)},
+                    {"tvg_id": "a4", "url": "http://x/a4.m3u8",
+                     "quality": quality(480, 500, [32.0] * 4, [20.0] * 10)},
+                    # Nueva prometedora: calidad cerca de la principal pero una sola muestra.
+                    {"tvg_id": "a5", "url": "http://x/a5.m3u8",
+                     "quality": quality(1080, 5000, [95.0], [90.0])},
+                ],
+            },
+            "B": {"principal_quality": principal, "backups": []},
         }}
-        self.assertEqual({"A", "a2", "a3"}, measure.contenders(backups, {"A": "http://x/a.m3u8"}))
+        self.assertEqual({"A", "a2", "a3", "a5", "B"},
+                         measure.contenders(backups, {"A": "http://x/a.m3u8", "B": "http://x/b.m3u8"}))
+
+    def test_contenders_cap_the_long_reads_at_five_copies(self):
+        def high(index):
+            return {"tvg_id": f"c{index}", "url": f"http://x/c{index}.m3u8",
+                    "quality": {"ok": True, "height": 1080, "width": 1920, "fps": 30.0, "kbps": 6000,
+                                "interlaced": False, "audio": "aac", "ac3": False,
+                                "calidad": {"dias": [100.0] * 4, "puntaje": 100.0, "v": 2},
+                                "estabilidad": {"v": 2, "dias": [100.0] * 10, "puntaje": 100.0}}}
+
+        copies = [high(index) for index in range(7)]
+        backups = {"channels": {"A": {"backups": copies}}}
+        self.assertEqual({"A", "c0", "c1", "c2", "c3", "c4"},
+                         measure.contenders(backups, {"A": "http://x/a.m3u8"}))
+
+
+class BackupQualityWorkflowTest(unittest.TestCase):
+    def test_publish_does_not_swallow_list_failures_and_verifies_before_and_after(self):
+        workflow = (ROOT / ".github" / "workflows" / "backup-quality.yml").read_text(encoding="utf-8")
+        self.assertNotIn('|| echo "Aviso', workflow)
+        self.assertIn("verify_backup_principals.py", workflow)
+        self.assertIn("--artifact \"$RUNNER_TEMP/calidad.json\"", workflow)
+        self.assertIn("--stale \"$RUNNER_TEMP/estancados.txt\"", workflow)
+        self.assertEqual(2, workflow.count("python scripts/verify_backup_principals.py"))
 
 
 if __name__ == "__main__":

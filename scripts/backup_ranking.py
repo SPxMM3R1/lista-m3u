@@ -11,9 +11,9 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
   estabilidad máx. 40; 2026-12-28, más peso a lo reciente) y
   calidad = 25% alto + 25% Mbps + 50% probe visual (bpp/bloqueo/desenfoque) cuando existe;
   sin probe visual, 40% alto + 60% Mbps; lo que no abre va al final. La calidad se promedia en
-  las últimas 4 mediciones buenas por fecha (`calidad` en cada medición): una sola ventana de
-  8 s y un probe de 5 s saltan mucho entre días (2026-12-11: 5 de 42 principales se movieron
-  20+ puntos de calidad en un día, contra mediana 4,4; la estabilidad se pondera reciente),
+  las últimas 4 mediciones buenas por fecha (`calidad` en cada medición), con más peso a lo
+  reciente (50 % promedio de los últimos 2 días + 50 % ventana de 4) y un empujón al último día
+  si cae 15+ puntos (2026-12-30; ver abajo),
 - se prefieran las versiones con AC3 y sus servidores (2026-12-08, «las señales que vengan de la
   misma IP que viene Cartoon Network ahora con AC3, dales preferencia, y en general a las IP con
   AC3»): +5 puntos a una versión con AC3 y +10 a toda versión de un servidor «AC3» (≥80 % de sus
@@ -25,10 +25,12 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
   mejor copia que sí cumple;
 - una versión que no abre una vez conserve su lugar con su última medición buena; desde la segunda
   falla seguida baja al final (GitHub mide desde EE. UU. y a veces no abre lo que en Chile sí);
-- la principal cambie solo cuando la misma versión le gana claro (10 puntos o más) en una
-  medición (2026-12-28; antes hacían falta dos fechas distintas); si la principal no abre una vez
-  se la respeta (puede ser bloqueo desde EE. UU.), pero con dos fallas seguidas sí se la puede
-  reemplazar por quien le gane a su última medición buena;
+- la principal cambie solo cuando la mejor copia le gana por el **margen de evidencia** de sus
+  muestras (2026-12-30; se acabaron el margen fijo de 10 y el veto «estable primero»); si la
+  diferencia es chica se remide cara a cara en la misma corrida. Una copia con estabilidad < 60
+  no puede aspirar a principal. Si la principal no abre una vez se la respeta (puede ser bloqueo
+  desde EE. UU.), pero con dos fallas seguidas sí se la puede reemplazar por quien le gane a su
+  última medición buena;
 - el canal conserve su tvg-id (guía, logo, número): la URL ganadora se fija en
   `stream-overrides.json`, como el «promover respaldo» de la app, y la URL anterior pasa al lugar de
   la copia que ganó;
@@ -77,11 +79,31 @@ recibe el bono, así que un 1080i a 59,94 no gana por fps a un 1080p a 29,97. El
 calidad anterior a esta regla se ajusta al leerlo (marca `v` al recalcularlo) y
 `measure_backup_quality.summary` normaliza la tasa declarada de campos si falta `fps_measured`.
 
-Estabilidad reciente y una fecha (2026-12-28, «Hazlo»): el puntaje de estabilidad pondera 50 %
-las últimas 5 muestras y 50 % la ventana de 21, conservando el prior de 65 con menos de 3
-muestras, la mezcla con la TV y el tope de 40 sin audio; la principal cambia con una sola
-medición si una copia le gana por 10 puntos o más (o por «estable primero»), y `candidata` queda
-como campo legado que se limpia al ordenar.
+Estabilidad reciente (2026-12-28, «Hazlo»): el puntaje de estabilidad pondera 50 % las últimas
+5 muestras y 50 % la ventana de 21, conservando el prior de 65 con menos de 3 muestras, la
+mezcla con la TV y el tope de 40 sin audio; `candidata` queda como campo legado que se limpia
+al ordenar.
+
+Principal siempre la mejor (2026-12-30, pedido del usuario «que el principal siempre sea el
+mejor»): el puntaje esperado manda y la evidencia decide cuándo la diferencia es real.
+
+- El margen para cambiar ya no es 10 fijo: `evidence_margin` suma la incertidumbre de las
+  muestras de ambas señales (dispersión y cantidad de días de calidad, de muestras de
+  estabilidad y de la TV). La copia debe superar `score(principal) + margen`; una copia nueva o
+  con muestras dispares necesita más ventaja, una con historial consistente necesita menos.
+- «Estable primero» deja de ser veto: la estabilidad pesa la mitad del puntaje y una copia con
+  `stability_points < 60` no puede ser principal, pero una copia de 60–89 con mejor puntaje
+  esperado sí puede reemplazar a una de 90+. Una principal inestable no es desalojada por una
+  copia de menor puntaje.
+- Si la diferencia cae a ≤3 puntos del margen, `recheck_ids` marca principal y mejor copia y
+  `measure_backup_quality.py` vuelve a medirlas cara a cara con lectura de 90 s en la misma
+  corrida; solo se cambia si la segunda medición confirma.
+- El artefacto de medición lleva un manifiesto `tvg-id → URL`; `apply` no toca un canal cuya
+  principal o copia cambió mientras se medía y `order_all` lo saltea. `audit_principals` (y
+  `scripts/verify_backup_principals.py`, antes y después de publicar) comprueba que ninguna
+  copia elegible gane por evidencia sin promoverse, que la principal publicada sea una URL
+  medida y que `stream-overrides.json` coincida con la lista. Las excepciones (pin manual,
+  `orden_fijo`, sin URL fija, regla ESPN, falla única) se informan como tales.
 
 Informe de la TV (VibeM3U 0.7.04, 2026-12-13, «Haz solo la primera»): `tv` en cada copia y
 `principal_tv` en el canal (cargados al vuelo desde el resumen cifrado, `scripts/apply_tv_reports.py`) cuentan por día cuántas veces abrió y
@@ -92,13 +114,12 @@ el tiempo hasta la imagen medido en la TV reemplaza al de GitHub.
 
 from __future__ import annotations
 
+import math
+import statistics
 from datetime import date
 from urllib.parse import urlparse
 
 AC3_CODECS = {"ac3", "eac3"}
-# Mínimo de mediciones para cambiar por puntaje: desde 2026-12-28 basta una (la calidad y la
-# estabilidad ya promedian varios días). `candidata` quedó como campo legado.
-RUNS_TO_SWAP = 1
 FAILS_TO_DROP = 2
 MANUAL_FAILS_TO_RELEASE = 2
 # Días seguidos sin abrir para pasar a la papelera: del 1.º al 7.º día de falla hay 6 días.
@@ -130,7 +151,26 @@ def effective(quality: dict | None) -> dict | None:
     return None
 
 
-SWAP_MARGIN = 10
+# Evidencia (2026-12-30, pedido del usuario «que el principal siempre sea el mejor»): se acabó
+# el margen fijo de 10 y el veto «estable primero». Gana quien tiene mejor puntaje esperado y,
+# además, supera al principal por el margen que corresponde a la incertidumbre de sus muestras.
+# Si la diferencia cae dentro de esa banda, la corrida hace una segunda medición cara a cara.
+# La estabilidad sigue valiendo la mitad del puntaje y una copia con estabilidad < REGULAR (60)
+# no puede aspirar a principal; no se promueve una señal inestable por nítida que sea.
+EVIDENCE_Z = 1.5
+RECHECK_BAND = 3.0
+QUALITY_RECENT_DAYS = 2
+QUALITY_RECENT_WEIGHT = 0.5
+QUALITY_DROP_POINTS = 15.0
+QUALITY_DROP_WEIGHT = 0.5
+QUALITY_NOISE_FLOOR = 2.0
+QUALITY_SINGLE_SPREAD = 8.0
+QUALITY_UNKNOWN_SPREAD = 10.0
+STABILITY_NOISE_FLOOR = 2.0
+STABILITY_SINGLE_SPREAD = 20.0
+STABILITY_PRIOR_SPREAD = 10.0
+STABILITY_UNKNOWN_SPREAD = 12.0
+TV_STABILITY_NOISE = 6.0
 # Muestras de estabilidad de la ventana: 3 mediciones al día ≈ 7 días (2026-12-13).
 STABILITY_SAMPLES = 21
 STABILITY_DAYS = STABILITY_SAMPLES
@@ -140,6 +180,7 @@ STABILITY_RECENT_SAMPLES = 5
 STABILITY_RECENT_WEIGHT = 0.5
 QUALITY_DAYS = 4
 STABLE, REGULAR = 90, 60
+MIN_STABILITY = REGULAR
 STABILITY_VERSION = 2
 # Sin medir vale 65 y cada muestra acerca a lo medido: media con STABILITY_PRIOR_WEIGHT muestras
 # ficticias de STABILITY_PRIOR (2026-12-13). Antes «sin medir = 75» dejaba a una copia nueva
@@ -198,6 +239,11 @@ def _stability_samples(quality: dict | None) -> list[float]:
     if not samples and "puntaje" in measured:
         samples = [float(measured["puntaje"])]
     return samples
+
+
+def stability_sample_count(quality: dict | None) -> int:
+    """Cantidad de muestras de estabilidad reales (sin contar el prior)."""
+    return len(_stability_samples(quality))
 
 
 def _recent_stability(samples: list[float]) -> float:
@@ -298,24 +344,118 @@ def _quality_points_base(value: dict) -> float:
     return height_points * 0.4 + bitrate * 0.6
 
 
-def quality_points(quality: dict | None) -> float:
-    """Calidad con la que se ordena: promedio de las últimas mediciones buenas (`calidad`).
+def _quality_days(value: dict) -> list[float]:
+    """Días de calidad ya ajustados por la regla de entrelazado (sin tocar el JSON guardado)."""
+    averaged = value.get("calidad") or {}
+    days = [float(p) for p in averaged.get("dias") or [] if isinstance(p, (int, float))]
+    if days and averaged.get("v") != QUALITY_VERSION:
+        # 2026-12-28: un historial viejo de un entrelazado bajo 1080 no trae el castigo.
+        gap = _legacy_interlaced_gap(value)
+        if gap:
+            days = [max(0.0, day - gap) for day in days]
+    return days
 
-    Una ventana de 8 s y un probe de 5 s saltan mucho entre días; promediar 4 como la
-    estabilidad promedia 7 evita que el ruido del día fabrique o borre un «gana por 10».
-    Sin historial (mediciones viejas o de prueba) se usa la fórmula del día.
+
+def _recent_quality(days: list[float]) -> float:
+    """Calidad con peso reciente y caída rápida (2026-12-30).
+
+    Mitad promedio de los últimos QUALITY_RECENT_DAYS días + mitad promedio de la ventana de
+    QUALITY_DAYS. Así un cambio de dos días pesa más que una medición vieja, sin que un solo
+    probe ruidoso decida. Si el último día cae QUALITY_DROP_POINTS o más respecto del promedio
+    anterior, se da otro 50 % al último valor: una caída fuerte se nota en la misma corrida.
+    """
+    if not days:
+        return 0.0
+    if len(days) == 1:
+        return days[0]
+    recent = days[-QUALITY_RECENT_DAYS:]
+    weighted = (QUALITY_RECENT_WEIGHT * (sum(recent) / len(recent))
+                + (1 - QUALITY_RECENT_WEIGHT) * (sum(days) / len(days)))
+    previous = sum(days[:-1]) / (len(days) - 1)
+    if previous - days[-1] >= QUALITY_DROP_POINTS:
+        weighted = ((1 - QUALITY_DROP_WEIGHT) * weighted
+                    + QUALITY_DROP_WEIGHT * days[-1])
+    return weighted
+
+
+def quality_points(quality: dict | None) -> float:
+    """Calidad con la que se ordena, con más peso a lo reciente (`calidad.dias`).
+
+    `calidad.puntaje` sigue siendo el promedio simple guardado para mostrar; para ordenar se
+    recalcula desde los días con `_recent_quality`. Sin historial (mediciones viejas o de
+    prueba) se usa la fórmula del día.
     """
     value = effective(quality)
     if not value:
         return 0.0
+    days = _quality_days(value)
+    if days:
+        return _recent_quality(days)
     averaged = (value.get("calidad") or {}).get("puntaje")
     if isinstance(averaged, (int, float)):
         points = float(averaged)
         if (value.get("calidad") or {}).get("v") != QUALITY_VERSION:
-            # 2026-12-28: un historial viejo de un entrelazado bajo 1080 no trae el castigo.
             points = max(0.0, points - _legacy_interlaced_gap(value))
         return points
     return _quality_points_base(value)
+
+
+def quality_uncertainty(quality: dict | None) -> float:
+    """Incertidumbre de la calidad (puntos 0–100): error estándar de los días medidos.
+
+    Con un solo día o sin historial no hay dispersión estimable y se usa una banda amplia; con
+    dos o más se usa el error estándar, con un piso por el ruido del probe.
+    """
+    value = effective(quality)
+    if not value:
+        return 0.0
+    days = _quality_days(value)
+    if len(days) >= 2:
+        return max(QUALITY_NOISE_FLOOR, statistics.stdev(days) / math.sqrt(len(days)))
+    if len(days) == 1:
+        return QUALITY_SINGLE_SPREAD
+    return QUALITY_UNKNOWN_SPREAD
+
+
+def stability_uncertainty(quality: dict | None, tv: dict | None = None) -> float:
+    """Incertidumbre de la estabilidad, con el mismo prior y la misma TV que `stability_points`."""
+    value = effective(quality) or quality or {}
+    if "audio" in value and not value.get("audio"):
+        return 0.0
+    samples = _stability_samples(quality)
+    count = len(samples)
+    prior_weight = STABILITY_PRIOR_WEIGHT if count < STABILITY_TRUSTED else 0
+    if count == 0:
+        measured = STABILITY_UNKNOWN_SPREAD
+    elif count == 1:
+        measured = (math.sqrt(STABILITY_SINGLE_SPREAD ** 2
+                              + prior_weight * STABILITY_PRIOR_SPREAD ** 2)
+                    / (count + prior_weight))
+    elif count == 2:
+        measured = (math.sqrt(2 * statistics.variance(samples)
+                              + prior_weight * STABILITY_PRIOR_SPREAD ** 2)
+                    / (count + prior_weight))
+    else:
+        measured = max(STABILITY_NOISE_FLOOR, statistics.stdev(samples) / math.sqrt(count))
+    home = tv_stability(tv)
+    if home:
+        weight = home[1]
+        measured = math.sqrt(((1 - weight) * measured) ** 2
+                             + (weight * TV_STABILITY_NOISE) ** 2)
+    return measured
+
+
+def score_uncertainty(quality: dict | None, url: str | None = None,
+                      hosts: frozenset[str] = frozenset(), sports: bool = False,
+                      tv: dict | None = None) -> float:
+    """Incertidumbre del puntaje total (misma escala que `score`)."""
+    value = effective(quality)
+    if not value:
+        return 0.0
+    if "audio" in value and not value.get("audio"):
+        return 0.0
+    return 0.5 * math.sqrt(quality_uncertainty(quality) ** 2
+                           + stability_uncertainty(quality, tv) ** 2)
 
 
 def host_of(url: str | None) -> str:
@@ -336,6 +476,15 @@ def ac3_hosts(versions) -> frozenset[str]:
         seen[1] += bool(value.get("ac3"))
     return frozenset(host for host, (total, ac3) in counts.items()
                      if total >= AC3_HOST_MIN and ac3 >= AC3_HOST_SHARE * total)
+
+
+def ac3_hosts_for(backups: dict, principal_urls: dict[str, str]) -> frozenset[str]:
+    """Servidores AC3 considerando las principales publicadas y todas las copias/papelera."""
+    channels = backups.get("channels", {})
+    return ac3_hosts([(principal_urls.get(key), entry.get("principal_quality"))
+                      for key, entry in channels.items()]
+                     + [(copy.get("url"), copy.get("quality")) for entry in channels.values()
+                        for copy in entry.get("backups", []) + entry.get("papelera", [])])
 
 
 def frame_fps(fps, interlaced: bool = False) -> float:
@@ -481,11 +630,11 @@ def sort_copies(entry: dict, principal_url: str | None, hosts: frozenset[str]) -
     entry["backups"] = diversify(copies, host_of(principal_url))
 
 
-def beats(challenger: float | None, principal: float | None) -> bool:
-    """Gana claro: 10 puntos más (puntajes de `score`). Diferencias chicas solo ordenan respaldos."""
+def beats(challenger: float | None, principal: float | None, margin: float = 0.0) -> bool:
+    """El aspirante supera al principal por el margen de evidencia de esta comparación."""
     if challenger is None:
         return False
-    return principal is None or challenger >= principal + SWAP_MARGIN
+    return principal is None or challenger >= principal + margin
 
 
 def is_espn(entry: dict) -> bool:
@@ -570,16 +719,145 @@ def carry_failures(previous: dict | None, current: dict) -> dict:
     return current
 
 
+def pin_active(entry: dict, principal_url: str | None) -> bool:
+    """Principal fijada en la app, vigente (sin mutar la entrada)."""
+    pin = entry.get("principal_manual")
+    if not isinstance(pin, dict) or not pin or pin.get("url") != principal_url:
+        return False
+    return int((entry.get("principal_quality") or {}).get("fails") or 0) < MANUAL_FAILS_TO_RELEASE
+
+
 def manual_pin(entry: dict, principal_url: str | None) -> bool:
     """Principal elegida en la app: manda mientras abra; se suelta con 2 fallas seguidas o si cambió."""
-    pin = entry.get("principal_manual")
-    if not pin:
+    if not entry.get("principal_manual"):
         return False
-    fails = int((entry.get("principal_quality") or {}).get("fails") or 0)
-    if not isinstance(pin, dict) or pin.get("url") != principal_url or fails >= MANUAL_FAILS_TO_RELEASE:
-        entry.pop("principal_manual", None)
-        return False
-    return True
+    if pin_active(entry, principal_url):
+        return True
+    entry.pop("principal_manual", None)
+    return False
+
+
+def eligible_copies(entry: dict, hosts: frozenset[str]) -> list[dict]:
+    """Copias que pueden aspirar a la principal: abren, URL fija, regla ESPN y estabilidad ≥60."""
+    return [copy for copy in entry.get("backups", [])
+            if (copy.get("quality") or {}).get("ok")
+            and is_persistable_url(copy.get("url"))
+            and allowed(entry, copy.get("quality"))
+            and stability_points(copy.get("quality"), copy.get("tv")) >= MIN_STABILITY]
+
+
+def _principal_reference(entry: dict) -> tuple[dict | None, str | None]:
+    """Medición contra la que compite una copia: la de hoy o la última buena, con la
+    estabilidad de hoy encima si la principal ya lleva dos fallas."""
+    quality = entry.get("principal_quality") or {}
+    if not quality:
+        return None, "principal sin medición"
+    if quality.get("ok"):
+        return quality, None
+    if int(quality.get("fails") or 0) < FAILS_TO_DROP:
+        return None, "principal con una sola falla"
+    reference = {**(quality.get("last_ok") or {}),
+                 "estabilidad": quality.get("estabilidad")}
+    if not reference.get("height"):
+        return None, "principal sin última medición buena"
+    return reference, None
+
+
+def evidence_margin(principal_quality: dict, principal_url: str | None,
+                    challenger_quality: dict, challenger_url: str | None,
+                    hosts: frozenset[str] = frozenset(), sports: bool = False,
+                    principal_tv: dict | None = None, challenger_tv: dict | None = None) -> float:
+    """Cuánto tiene que ganar el aspirante para que la diferencia no sea ruido de las muestras."""
+    principal = score_uncertainty(principal_quality, principal_url, hosts, sports, principal_tv)
+    challenger = score_uncertainty(challenger_quality, challenger_url, hosts, sports, challenger_tv)
+    return EVIDENCE_Z * math.sqrt(principal ** 2 + challenger ** 2)
+
+
+def assess_principal(entry: dict, principal_url: str | None,
+                     hosts: frozenset[str] = frozenset()) -> dict:
+    """Decide sin mutar si una copia debe reemplazar a la principal (2026-12-30).
+
+    `tipo` puede ser:
+    - ``candidato``: hay comparación por puntaje esperado; ``promote`` y ``revisar`` dicen si gana
+      por la evidencia y si la diferencia es tan chica que conviene una medición cara a cara.
+    - ``espn``: la principal no cumple la regla 720p60 y hay una copia que sí.
+    - ``excluido``: `orden_fijo`, sin URL fija, pin manual, falla única, etc. (``motivo``).
+
+    La estabilidad mínima ya se aplicó al armar las copias elegibles; una copia inestable no
+    reemplaza a nadie aunque su calidad sea mejor. Una principal inestable no es desalojada por
+    una copia de menor puntaje: eso habría sido volver a «estable primero» por encima del puntaje.
+    """
+    if entry.get("orden_fijo"):
+        return {"tipo": "excluido", "motivo": "orden_fijo", "promote": False, "revisar": False}
+    if not principal_url or not is_persistable_url(principal_url):
+        return {"tipo": "excluido", "motivo": "sin URL fija", "promote": False, "revisar": False}
+    if not allowed(entry, entry.get("principal_quality")):
+        # Regla ESPN: en la misma medición; si ninguna copia cumple, la principal se queda.
+        best = max((copy for copy in entry.get("backups", [])
+                    if (copy.get("quality") or {}).get("ok")
+                    and meets_espn_rule(copy["quality"]) and is_persistable_url(copy.get("url"))),
+                   key=copy_key(hosts, is_sports(entry)), default=None)
+        if best:
+            return {"tipo": "espn", "best": best, "motivo": TRASH_ESPN,
+                    "promote": True, "revisar": False}
+        return {"tipo": "excluido", "motivo": "regla ESPN sin copia válida",
+                "promote": False, "revisar": False}
+    if pin_active(entry, principal_url):
+        return {"tipo": "excluido", "motivo": "principal elegida en la app",
+                "promote": False, "revisar": False}
+    reference, issue = _principal_reference(entry)
+    if reference is None:
+        return {"tipo": "excluido", "motivo": issue, "promote": False, "revisar": False}
+
+    sports = is_sports(entry)
+    principal_score = score(reference, principal_url, hosts, sports, entry.get("principal_tv"))
+    best = max(eligible_copies(entry, hosts), key=copy_key(hosts, sports), default=None)
+    result = {
+        "tipo": "candidato", "reference": reference, "best": best,
+        "principal_score": principal_score, "challenger_score": None,
+        "margin": None, "gap": None, "promote": False, "revisar": False,
+    }
+    if best is None or principal_score is None:
+        return result
+    challenger_score = score(best.get("quality"), best.get("url"), hosts, sports, best.get("tv"))
+    margin = evidence_margin(reference, principal_url, best["quality"], best["url"], hosts,
+                             sports, entry.get("principal_tv"), best.get("tv"))
+    result.update({"challenger_score": challenger_score, "margin": margin})
+    if challenger_score is None:
+        return result
+    gap = challenger_score - principal_score
+    promote = beats(challenger_score, principal_score, margin)
+    revisar = False
+    if promote:
+        revisar = gap - margin <= RECHECK_BAND
+    elif gap > 0:
+        revisar = margin - gap <= RECHECK_BAND
+    result.update({"gap": gap, "promote": promote, "revisar": revisar})
+    return result
+
+
+def recheck_ids(backups: dict, principal_urls: dict[str, str],
+                hosts: frozenset[str] | None = None) -> set[str]:
+    """tvg-id que necesitan una segunda medición cara a cara en esta corrida.
+
+    Se revisan solo los canales con una decisión regular (no pines, `orden_fijo`, fallas ni
+    regla ESPN) donde el aspirante gana o queda cerca del margen de evidencia. La idea es que
+    una diferencia chica no cambie la principal con una sola lectura; se vuelve a medir a ambos
+    y solo queda el que confirma. El resultado incluye a la principal y a la mejor copia.
+    """
+    channels = backups.get("channels", {})
+    if hosts is None:
+        hosts = ac3_hosts_for(backups, principal_urls)
+    ids: set[str] = set()
+    for key, entry in channels.items():
+        principal_url = principal_urls.get(key)
+        if not principal_url:
+            continue
+        decision = assess_principal(entry, principal_url, hosts)
+        if decision.get("tipo") == "candidato" and decision.get("revisar") and decision.get("best"):
+            ids.add(key)
+            ids.add(decision["best"]["tvg_id"])
+    return ids
 
 
 def order_channel(entry: dict, principal_url: str | None, measured_at: str,
@@ -591,63 +869,42 @@ def order_channel(entry: dict, principal_url: str | None, measured_at: str,
     """
     # Orden estable: a igual medición se respeta el orden actual; luego, repartido por servidor.
     sort_copies(entry, principal_url, hosts)
-    # 2026-12-28: una sola medición basta; `candidata` es campo legado y se limpia siempre.
+    # `candidata` es campo legado y se limpia siempre.
     entry.pop("candidata", None)
-    copies = entry.get("backups", [])
     if entry.get("orden_fijo") or not principal_url or not is_persistable_url(principal_url):
         return None
     if not allowed(entry, entry.get("principal_quality")):
         # Regla ESPN: en la misma medición; si ninguna copia cumple, la principal se queda.
-        best = max((copy for copy in copies if (copy.get("quality") or {}).get("ok")
+        best = max((copy for copy in entry.get("backups", [])
+                    if (copy.get("quality") or {}).get("ok")
                     and meets_espn_rule(copy["quality"]) and is_persistable_url(copy.get("url"))),
                    key=copy_key(hosts, is_sports(entry)), default=None)
         return _swap(entry, best, principal_url, TRASH_ESPN, hosts) if best else None
-    principal_quality = entry.get("principal_quality") or {}
     if manual_pin(entry, principal_url):
         return None
-    if not principal_quality.get("ok") and int(principal_quality.get("fails") or 0) < FAILS_TO_DROP:
-        # Una sola falla: puede ser bloqueo de país desde EE. UU.; se respeta su lugar.
-        return None
-    # Referencia para ganarle el puesto: la principal de hoy, o su última medición buena si
-    # ya falló dos veces seguidas (con la estabilidad que trae hoy puesta encima).
-    reference = principal_quality
-    if not principal_quality.get("ok"):
-        reference = {**(principal_quality.get("last_ok") or {}),
-                     "estabilidad": principal_quality.get("estabilidad")}
-        if not reference.get("height"):
-            return None
-
-    sports = is_sports(entry)
-    # El ganador se elige por puntaje, no por el orden repartido por servidor.
-    eligible = [copy for copy in copies
-                if (copy.get("quality") or {}).get("ok") and is_persistable_url(copy.get("url"))]
-    # Estable primero (2026-12-24, «Los canales que está eligiendo la lista por calidades se están
-    # pegando»): si alguna copia es estable, solo compiten las estables; una principal inestable
-    # cede ante una estable sin el margen de 10 puntos.
-    stable = [copy for copy in eligible if stability_points(copy.get("quality"), copy.get("tv")) >= STABLE]
-    principal_stable = stability_points(reference, entry.get("principal_tv")) >= STABLE
-    # Una principal estable solo la reemplaza otra estable.
-    best = max(stable if stable or principal_stable else eligible, key=copy_key(hosts, sports), default=None)
-    unstable_out = bool(stable) and not principal_stable
-    if not best or not (unstable_out or beats(score(best["quality"], best["url"], hosts, sports, best.get("tv")),
-                                              score(reference, principal_url, hosts, sports,
-                                                    entry.get("principal_tv")))):
-        return None
-    if unstable_out:
-        # Estable primero manda sin margen ni espera: la estabilidad ya promedia varios días.
-        return _swap(entry, best, principal_url, "estable primero", hosts)
-
-    return _swap(entry, best, principal_url, "mejor versión medida", hosts)
+    decision = assess_principal(entry, principal_url, hosts)
+    if decision.get("tipo") == "candidato" and decision.get("promote"):
+        return _swap(entry, decision["best"], principal_url, "mejor versión medida", hosts)
+    return None
 
 
 def _swap(entry: dict, best: dict, principal_url: str, why: str, hosts: frozenset[str]) -> dict:
     copies = entry["backups"]
     entry.pop("candidata", None)
+    # Los datos de TV viajan con la URL, no con el objeto que ocupaba el puesto. Se cargan al
+    # vuelo antes de ordenar y se quitan antes de guardar; si no se intercambian, la auditoría
+    # y cualquier cálculo posterior mirarían la TV de la señal equivocada.
+    principal_tv = entry.pop("principal_tv", None)
+    best_tv = best.pop("tv", None)
     new_url = best["url"]
     best["url"] = principal_url
     best["quality"], entry["principal_quality"] = entry["principal_quality"], best["quality"]
     if "source_name" in entry and "source_name" in best:
         best["source_name"], entry["source_name"] = entry["source_name"], best["source_name"]
+    if best_tv is not None:
+        entry["principal_tv"] = best_tv
+    if principal_tv is not None:
+        best["tv"] = principal_tv
     sort_copies(entry, new_url, hosts)
     entry.pop("principal_manual", None)
     return {"url": new_url, "slot": best["tvg_id"], "old_url": principal_url, "why": why}
@@ -703,15 +960,124 @@ def move_dead_copies(entry: dict, measured_at: str) -> tuple[int, int]:
     return len(out), len(back)
 
 
-def order_all(backups: dict, principal_urls: dict[str, str], streams: dict, measured_at: str) -> list[str]:
-    """Ordena todos los canales; fija en `streams` (stream-overrides.json) las principales nuevas."""
+def audit_principals(backups: dict, principal_urls: dict[str, str], manifest: dict | None = None,
+                     skipped: set[str] | frozenset[str] = frozenset()) -> dict:
+    """Audita que cada principal publicada sea la mejor con la evidencia disponible (2026-12-30).
+
+    No muta nada. Devuelve listas de ``violaciones`` (hay una copia que gana por evidencia y no
+    se promovió), ``excepciones`` declaradas (pin manual, `orden_fijo`, sin URL fija, falla única,
+    regla ESPN sin copia, principal sin medición) y ``cerca`` (una copia tiene mejor puntaje pero
+    la diferencia aún no alcanza el margen de evidencia). Con `manifest` de la corrida también
+    verifica que la URL publicada como principal sea una de las URLs medidas para ese canal.
+    """
+    channels = backups.get("channels", {})
+    skipped = set(skipped or ())
+    manifests = None if manifest is None else (manifest.get("channels") or {})
+    hosts = ac3_hosts_for(backups, principal_urls)
+    report: dict = {"revisados": 0, "violaciones": [], "excepciones": [], "cerca": []}
+
+    def exception(key: str, entry: dict, motivo: str, **extra) -> None:
+        report["excepciones"].append(
+            {"canal": key, "nombre": entry.get("display_name", key), "motivo": motivo, **extra})
+
+    def violation(key: str, entry: dict, motivo: str, **extra) -> None:
+        report["violaciones"].append(
+            {"canal": key, "nombre": entry.get("display_name", key), "motivo": motivo, **extra})
+
+    for key, entry in channels.items():
+        if key in skipped:
+            exception(key, entry, "medición desactualizada; no se ordenó en esta corrida")
+            continue
+        principal_url = principal_urls.get(key)
+        if not principal_url:
+            exception(key, entry, "sin URL directa (resolutor, TvVoo, Highfly o fuera de listas)")
+            continue
+        if entry.get("orden_fijo"):
+            exception(key, entry, "orden_fijo")
+            continue
+        if not is_persistable_url(principal_url):
+            exception(key, entry, "URL principal no fija (token, resolutor o similar)")
+            continue
+        if manifests is not None:
+            measured = manifests.get(key)
+            measured_urls = set()
+            if isinstance(measured, dict):
+                if measured.get("principal"):
+                    measured_urls.add(measured["principal"])
+                measured_urls.update(url for url in (measured.get("copies") or {}).values() if url)
+            if not measured_urls:
+                violation(key, entry, "la principal no se midió en esta corrida")
+                continue
+            if principal_url not in measured_urls:
+                violation(key, entry, "la URL publicada como principal no es una de las medidas "
+                                      "para este canal en esta corrida",
+                          publicada=principal_url)
+                continue
+        quality = entry.get("principal_quality") or {}
+        if not quality:
+            exception(key, entry, "principal sin medición")
+            continue
+        if not allowed(entry, quality):
+            best = max((copy for copy in entry.get("backups", [])
+                        if (copy.get("quality") or {}).get("ok")
+                        and meets_espn_rule(copy["quality"]) and is_persistable_url(copy.get("url"))),
+                       key=copy_key(hosts, is_sports(entry)), default=None)
+            if best:
+                violation(key, entry, "principal fuera de regla ESPN y hay copia que cumple",
+                          copia=best["tvg_id"], url=best["url"])
+            else:
+                exception(key, entry, "regla ESPN sin copia que cumpla")
+            continue
+        if pin_active(entry, principal_url):
+            exception(key, entry, "principal elegida en la app")
+            continue
+        reference, issue = _principal_reference(entry)
+        if reference is None:
+            exception(key, entry, issue or "principal sin medición")
+            continue
+        sports = is_sports(entry)
+        principal_score = score(reference, principal_url, hosts, sports, entry.get("principal_tv"))
+        if principal_score is None:
+            exception(key, entry, "principal sin puntaje")
+            continue
+        report["revisados"] += 1
+        eligible = eligible_copies(entry, hosts)
+        best = max(eligible, key=copy_key(hosts, sports), default=None) if eligible else None
+        if best is None:
+            continue
+        challenger_score = score(best.get("quality"), best.get("url"), hosts, sports, best.get("tv"))
+        if challenger_score is None:
+            continue
+        margin = evidence_margin(reference, principal_url, best["quality"], best["url"], hosts,
+                                 sports, entry.get("principal_tv"), best.get("tv"))
+        gap = challenger_score - principal_score
+        if gap <= 0:
+            continue
+        item = {"canal": key, "nombre": entry.get("display_name", key),
+                "principal": round(principal_score, 1), "copia": round(challenger_score, 1),
+                "diferencia": round(gap, 1), "margen": round(margin, 1),
+                "copia_tvg_id": best["tvg_id"], "copia_url": best["url"]}
+        if beats(challenger_score, principal_score, margin):
+            report["violaciones"].append({**item, "motivo": "una copia gana por evidencia y no se promovió"})
+        else:
+            report["cerca"].append(item)
+    return report
+
+
+def order_all(backups: dict, principal_urls: dict[str, str], streams: dict, measured_at: str,
+              skip: set[str] | frozenset[str] = frozenset()) -> list[str]:
+    """Ordena todos los canales; fija en `streams` (stream-overrides.json) las principales nuevas.
+
+    `skip` excluye canales cuya medición quedó desactualizada (cambió su URL mientras se medía):
+    no se ordenan ni se mueven copias hasta la próxima corrida.
+    """
     changed = []
     day = measured_at[:10]
     channels = backups.get("channels", {})
-    hosts = ac3_hosts([(principal_urls.get(key), entry.get("principal_quality")) for key, entry in channels.items()]
-                      + [(copy.get("url"), copy.get("quality")) for entry in channels.values()
-                         for copy in entry.get("backups", []) + entry.get("papelera", [])])
+    hosts = ac3_hosts_for(backups, principal_urls)
     for key, entry in channels.items():
+        if key in skip:
+            continue
         move_dead_copies(entry, measured_at)
         swap = order_channel(entry, principal_urls.get(key), measured_at, hosts)
         if swap:

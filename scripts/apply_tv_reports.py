@@ -90,19 +90,22 @@ def apply(stats: dict, reports: list[dict], urls: set[str]) -> int:
     return matched
 
 
-def load_stats(private_pem: bytes) -> dict:
-    if not STATS_PATH.is_file():
+def load_stats(private_pem: bytes, stats_path: Path | None = None) -> dict:
+    path = Path(stats_path) if stats_path is not None else STATS_PATH
+    if not path.is_file():
         return {"urls": {}}
-    return tv_crypto.decrypt(read_json(STATS_PATH), private_pem)
+    return tv_crypto.decrypt(read_json(path), private_pem)
 
 
-def load_tv_into(backups: dict, principal_urls: dict[str, str], private_pem: bytes | None = None) -> int:
+def load_tv_into(backups: dict, principal_urls: dict[str, str],
+                 private_pem: bytes | None = None, stats_path: Path | None = None) -> int:
     """Pone al vuelo `principal_tv` / `tv` en las entradas para el ranking (no se guardan:
     `strip_tv` los quita antes de escribir backups.json). Sin llave o sin resumen, nada."""
     private_pem = private_pem or tv_crypto.private_key_from_env()
-    if not private_pem or not STATS_PATH.is_file() or not tv_crypto.available():
+    path = Path(stats_path) if stats_path is not None else STATS_PATH
+    if not private_pem or not path.is_file() or not tv_crypto.available():
         return 0
-    table = load_stats(private_pem).get("urls", {})
+    table = load_stats(private_pem, path).get("urls", {})
     count = 0
     for key, entry in backups.get("channels", {}).items():
         if principal_urls.get(key) in table:

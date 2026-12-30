@@ -33,8 +33,13 @@ lugar. Si un término no está acá, se busca en el doc del tema antes de asumir
   con 6 o más canales (`audio_51`), en cualquier idioma; `audio_channels` sigue siendo el de la
   primera pista y solo sirve de respaldo para mediciones viejas. Ver `docs/respaldos.md`.
 - **Candidata** (campo legado): copia que había ganado claro (+10) a la principal en una medición;
-  desde 2026-12-28 la principal cambia en la misma medición (ver `docs/respaldos.md`) y el campo
-  viejo se limpia al ordenar. Ya no se guarda.
+  desde 2026-12-30 la principal se elige por puntaje esperado con margen de evidencia (y, si la
+  diferencia es chica, se remide cara a cara en la misma corrida; ver `docs/respaldos.md`). El
+  campo viejo se limpia al ordenar. Ya no se guarda.
+- **Evidencia / cerca**: en el ranking, la diferencia entre puntajes se compara con la
+  incertidumbre de las muestras (`evidence_margin`). Si el aspirante no alcanza el margen o lo
+  supera por ≤3 puntos, la corrida lo remide cara a cara; el informe de auditoría lo llama
+  «cerca». Una copia con estabilidad <60 no puede aspirar a principal.
 - **Trial**: fila publicada pero fuera del mantenimiento, de la EPG y de la compuerta EPG
   (salvo override explícito). Es un estado editorial, no garantía de guía ni de logo.
 - **Release `datos`**: release fijo de GitHub donde viven la guía y el catálogo publicados

@@ -45,9 +45,12 @@
   bloqueo (`blockdetect`) y 25% desenfoque (`blurdetect`), menos hasta 15 puntos por **motion
   blur** (`motion_blur`, 0–100: exceso de blur en cuadros con movimiento `vmafmotion`, descartando
   el 5 % de cortes; 2026-12-27); es una estimación sin referencia, no VMAF
-  absoluto. La calidad que ordena es el promedio de las últimas 4 mediciones buenas (una por
-  fecha; auditoría 2026-12-11), porque una ventana de 8 s y un probe de 5 s saltan mucho
-  entre días. Así un 720p de 3.807 kbps puede superar a un 1080p de 2.487 kbps. Estabilidad sin medir = 65; una
+  absoluto. La calidad que ordena usa las últimas 4 mediciones buenas (una por fecha; auditoría
+  2026-12-11), con más peso a lo reciente (2026-12-30): 50 % del promedio de los últimos 2 días
+  + 50 % del promedio de los 4. Si el último día cae 15 puntos o más respecto del promedio
+  anterior, se le da otro 50 % al último valor (caída fuerte se nota en la misma corrida). El
+  `calidad.puntaje` guardado sigue siendo el promedio simple; el ranking recalcula lo ponderado.
+  Así un 720p de 3.807 kbps puede superar a un 1080p de 2.487 kbps. Estabilidad sin medir = 65; una
   versión con audio confirmado ausente (medición buena con `audio` vacío) puntúa 0 total y su estabilidad
   queda en máx. 40; una que no abre dos veces seguidas va al final. AC3 suma +5 (ver abajo) y
   audio 5.1 o más suma +5 aparte (2026-12-27) cuando **cualquier pista** de audio trae 6 o más
@@ -93,15 +96,17 @@
   demás a papelera»): solo valen copias ≤ 1280×720, progresivas y ≥ 59 fps. El resto va a `papelera`
   con `papelera_motivo: "regla ESPN"` (vuelve si un día mide dentro de la regla). Una principal fuera
   de regla se cambia en el acto por la mejor copia que cumple; si ninguna cumple, se queda.
-- Cambio de principal: la mejor copia le gana claro (10 puntos o más) en **una sola medición**
-  (2026-12-28, «Hazlo»; antes hacían falta dos fechas distintas). Ya no se guarda `candidata`: es
-  un campo legado que `order_channel` limpia; el cambio aplica en la misma corrida con el margen de
-  10 (o por «estable primero», ver abajo). El canal conserva su tvg-id: la URL nueva va a
-  `stream-overrides.json`, se publica con `targeted_update.py --mode stream` y la URL anterior
-  ocupa el lugar de la copia que ganó. Unos pocos Mbps más solo ordenan respaldos.
+- Cambio de principal: desde 2026-12-30 decide el **puntaje esperado con margen de evidencia**
+  (ver «Principal con evidencia» abajo), no un margen fijo de 10 ni «estable primero». Ya no se
+  guarda `candidata`: es un campo legado que `order_channel` limpia; el cambio aplica en la
+  misma corrida si la mejor copia supera a la principal por el margen de sus muestras, o si una
+  segunda medición cara a cara confirma una diferencia chica. El canal conserva su tvg-id: la
+  URL nueva va a `stream-overrides.json`, se publica con `targeted_update.py --mode stream` y
+  la URL anterior ocupa el lugar de la copia que ganó. Unos pocos Mbps más solo ordenan respaldos.
 - No cambian la principal: si no abrió una vez (puede ser bloqueo por país; con dos fallas
   seguidas sí se la puede reemplazar por quien le gane a su última medición buena), si es
-  TvVoo/Highfly o tiene token, si es de Lista 2 o si el canal lleva `"orden_fijo": true`.
+  TvVoo/Highfly o tiene token, o si el canal lleva `"orden_fijo": true`. Tampoco la cambia una
+  copia con estabilidad < 60.
 - **Principal elegida en la app** (2026-12-08, «si en la app yo elijo una señal a mano, que exista
   un botón de promover a principal»): la app deja un pedido `promote-main` en `data/app-requests/`;
   `scripts/apply_app_requests.mjs` intercambia (la URL del respaldo va a `stream-overrides.json` y la
@@ -158,8 +163,8 @@
   `tests/test_backup_ranking.py` lo cubren.
 - **Sin audio confirmado (2026-12-28)**: una medición buena con `audio` vacío vale 0 puntos totales,
   aunque tenga AC3, 5.1, 60 fps o estabilidad alta. Las mediciones anteriores sin el campo `audio` no
-  se castigan. Como su estabilidad también queda en máx. 40, no cuenta como estable para «estable
-  primero». `audio` vacío es ausencia de pista; una pista presente que no se oye (muda, o que el
+  se castigan. Como su estabilidad también queda en máx. 40, no alcanza el mínimo de 60 para
+  aspirar a principal. `audio` vacío es ausencia de pista; una pista presente que no se oye (muda, o que el
   manifiesto/reproductor no activa) no cuenta como «sin audio».
 - **Audio en representación aparte (2026-12-28)**: si la variante de video no trae pista de audio
   (HLS con `EXT-X-MEDIA`, p. ej. Mega), `tools/probe_bitrate.py` lee las pistas de la lista maestra
@@ -190,35 +195,77 @@ fps interlaceado puede pensar que es mejor que 29 progresivo».
   recalcularlos quedan con `v: 2`). Pruebas: `tests/test_backup_ranking.py`
   (`ProgressivePreferenceTest`) y `tests/test_measure_backup_quality.py`.
 
-## Estable primero (2026-12-24, «Los canales que está eligiendo la lista por calidades se están pegando»; tarjeta «Sí, estable primero»)
+## Principal con evidencia (2026-12-30, «que el principal siempre sea el mejor»)
 
-- Para la principal, estable (≥ 90, `STABLE`, contando la TV si hay) va antes que nítida: si alguna copia es
-  estable solo compiten las estables; una principal inestable cede en el acto ante la mejor estable (sin margen
-  ni espera: la estabilidad ya es un promedio ponderado de 7 días con más peso a lo reciente; motivo «estable
-  primero»); una principal estable solo la
-  reemplaza otra estable que le gane por 10. Sin ninguna estable, manda el puntaje 50/50 como antes. Caso: Star en
-  181.78.14.26 (720p 3,9 Mbps, estabilidad 56) seguía de principal frente a copias 1080i con 100. Caso
-  2026-12-28: Discovery Channel Chile, con una caída reciente que deja su principal en 89,9 y su copia
-  `PublicDirect.3fa8b488d1dd602dca6c5b4f` en 94,4, entra por «estable primero».
+El usuario aprobó «Aplica los cambios propuestos» a una revisión del runner. La regla anterior
+(«estable primero», 2026-12-24, más un margen fijo de 10) queda reemplazada por una sola: **la
+principal es la de mejor puntaje esperado y solo se cambia si la evidencia alcanza**.
 
-## Estabilidad reciente y una fecha (2026-12-28)
+- **Puntaje esperado**: `score()` sigue siendo (estabilidad + calidad) / 2, con los bonos y
+  castigos de siempre (AC3, 5.1, apertura, audio sin español, TV, Deportes, ESPN). La calidad que
+  ordena tiene más peso a lo reciente (50 % últimos 2 días + 50 % ventana de 4; caída de 15+
+  puntos en el último día pesa la mitad del último valor, ver arriba). La estabilidad sigue con
+  50 % de las últimas 5 muestras + 50 % de la ventana de 21.
+- **Margen de evidencia**: se acabó el `SWAP_MARGIN = 10`. `evidence_margin()` combina la
+  incertidumbre de las muestras de las dos señales: error estándar de los días de calidad y de
+  las muestras de estabilidad, pisos por ruido del probe, prior de 65 con <3 muestras, dispersión
+  de la TV cuando pesa, y una banda amplia si todavía no hay historial (un solo día de calidad o
+  sin muestras). El aspirante debe cumplir `score(copia) ≥ score(principal) + margen`; con
+  historiales consistentes el margen puede ser ~3 puntos y una diferencia de 5,5 ya pide revisión
+  cara a cara; si la segunda lectura confirma, cambia. Con muestras dispares o pocas, el margen
+  sube y no alcanza. Así una copia nueva o ruidosa necesita más evidencia, no una fecha fija.
+- **Estabilidad mínima, no veto**: una copia con `stability_points < 60` (`REGULAR`,
+  `MIN_STABILITY`) no puede aspirar a principal, por nítida que sea. Pero una copia de 60–89 que
+  tenga mejor puntaje esperado y supere el margen sí reemplaza a una principal estable (≥ 90):
+  «estable primero» ya no manda por encima del puntaje. Una principal inestable no es desalojada
+  por una copia de menor puntaje; si la copia gana por evidencia, cambia igual.
+- **Medición cara a cara**: si el aspirante gana por ≤ 3 puntos sobre el margen, o queda a ≤ 3
+  puntos de alcanzarlo (`RECHECK_BAND`), `recheck_ids()` marca a la principal y a la mejor copia.
+  `measure_backup_quality.py` vuelve a medir a ambos con lectura de 90 s en la misma corrida
+  («Revisión cara a cara» en el log); la segunda lectura reemplaza a la primera y solo se cambia
+  si confirma la evidencia. Si no confirma, la principal se queda y la diferencia queda en el
+  informe de auditoría como «cerca». El cambio se aplica en una sola corrida (no hace falta otra
+  fecha); `candidata` sigue siendo campo legado.
+- **Medir parejo**: la lectura larga de 90 s ya no es solo para la principal y las 2 primeras
+  copias. `contenders()` da 90 s a la principal y hasta 5 copias cercanas al líder (≤ 10 puntos de
+  su puntaje) y a las copias nuevas o con <3 muestras de estabilidad cuya calidad esté a ≤ 10
+  puntos de la principal. El resto se criba con 30 s. Las muestras desiguales se comparan con su
+  incertidumbre, que es mayor para quien tiene menos historial.
+- **Excepciones**: siguen igual el pin manual de la app (`principal_manual`), `"orden_fijo"`, las
+  principales sin URL fija (TvVoo/Highfly, token o resolutor), la regla ESPN (que tiene prioridad
+  incluso sobre el pin), la falla única (se respeta; con dos seguidas se puede reemplazar por
+  quien gane a su última medición buena) y la papelera. El pin manual y `orden_fijo` se informan
+  en la auditoría: con ellos no se puede prometer que la principal sea la mejor.
+- **Manifiesto y publicación**: `medir` y `publicar` son jobs distintos. El artefacto
+  `calidad.json` ahora lleva un manifiesto `tvg-id → URL` de la principal y todas las copias
+  medidas. En `apply`, si la URL actual de la principal o de una copia no es la medida, el canal
+  **no se toca ni se ordena** y se informa en `--stale`; `order_all` lo saltea. Si `medir` y
+  `publicar` no coinciden, no se asigna una calidad a otra URL. Si `targeted_update.py` falla,
+  el workflow ahora **falla** en vez de imprimir un aviso y seguir.
+- **Auditoría**: `audit_principals()` (en `scripts/backup_ranking.py`) y
+  `scripts/verify_backup_principals.py` verifican, antes de commitear y de nuevo después de
+  empujar a `main`, que ninguna copia elegible supere a la principal por el margen sin haberse
+  promovido, que la URL principal publicada sea una de las medidas en la corrida y que
+  `stream-overrides.json` coincida con la lista. Las excepciones anteriores, los canales de
+  medición desactualizada y las diferencias «cerca» se listan, no se ocultan. Una violación
+  bloquea la publicación (y el workflow queda en rojo). `tests/test_backup_ranking.py`,
+  `tests/test_measure_backup_quality.py` y `tests/test_verify_backup_principals.py` lo cubren.
 
-- **Más peso a lo reciente**: el puntaje de estabilidad que ordena es 50 % promedio de las últimas 5 muestras
-  (`STABILITY_RECENT_SAMPLES`) + 50 % promedio de la ventana de 21 (`STABILITY_SAMPLES`, ≈7 días). Se conservan
-  el prior de 65 con menos de 3 muestras, la mezcla con el informe de TV y el tope de 40 por audio confirmado
-  ausente. `estabilidad.puntaje` guardado sigue siendo el promedio simple de `dias`; `stability_band` refleja
-  la ponderación reciente.
-- **Una fecha**: la principal cambia en la misma medición cuando una copia le gana por 10 puntos o más
-  (`RUNS_TO_SWAP = 1`), o por «estable primero». No se guarda `candidata`; el campo viejo se limpia al ordenar.
-  Se mantienen el margen de 10, «estable primero», ESPN, pines manuales, `orden_fijo` y las reglas de fallas.
+Historia: con el margen de 10, 17 de 85 canales directos tenían alguna copia con más puntaje
+que la principal; 11 quedaban frenados solo por ese margen, y «estable primero» podía cambiarla
+sin margen. Casos citados el 2026-12-24 y 2026-12-28 (Star con 56 de estabilidad; Discovery Chile
+con la principal en 89,9 y la copia en 94,4) ahora se resuelven por puntaje con evidencia; en la
+simulación previa a la primera corrida, 7 canales cambiaban y 8 diferencias chicas quedaban cerca.
 
 ## Estabilidad mejorada (2026-12-23, «Aplica las 3»)
 
 - **Red de GitHub**: cada corte y error lleva su hora; uno que pasó a la vez (±5 s) en al menos 2
   servidores más, que son ≥ 30 % de los que se leían, no cuenta (`probe_stability.discount_shared`;
   el log de «Medir» dice cuántos descartó). Varias lecturas del mismo servidor cortadas a la vez sí cuentan.
-- **Lectura larga**: la principal y las 2 primeras copias que abren se leen 90 s (tope 135 s) y van
-  primero; el resto 30 s. Cortes y errores se cuentan por cada 30 s, así el puntaje se compara.
+- **Lectura larga**: la principal y hasta 5 copias cercanas al líder se leen 90 s (tope 135 s) y
+  van primero; también las copias nuevas o con <3 muestras de estabilidad cuya calidad está cerca
+  de la principal. El resto 30 s. Cortes y errores se cuentan por cada 30 s, así el puntaje se
+  compara.
 - **Estabilidad en la casa**: la app que informa `visto` (segundos vistos por URL y día) permite
   cortes por hora: puntaje TV = 100 − 10 por corte por hora. Desde 5 min vistos en 7 días pesa en la
   estabilidad en proporción (1 h = manda sola; `tv_stability`). Días sin `visto` no cuentan.
