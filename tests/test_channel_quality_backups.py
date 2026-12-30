@@ -347,10 +347,11 @@ class Espn3Sur2PlacementTest(unittest.TestCase):
         self.assertIs(True, target.get("trial"))
         self.assertEqual(self.SUR_ID, ordered[ordered.index(target) - 1]["tvgId"])
         self.assertEqual(self.NORTE_ID, ordered[ordered.index(target) + 1]["tvgId"])
-        # Tras fusionar Sony Channel y Universal TV y pasar Pluto TV Shows a respaldo de Qello
-        # (2026-12-30), Lista 2 queda con ZenLIFE y Lista 1 conserva 124 filas.
-        self.assertEqual(125, len(rows))
-        self.assertEqual(list(range(1, 126)), sorted(row["number"] for row in rows))
+        # Tras fusionar Sony Channel y Universal TV, pasar Pluto TV Shows a respaldo de Qello
+        # y sumar seis adultos ocultos al bloque de Lista 2 (2026-12-30), Lista 1 conserva
+        # 124 filas y hay 131 activas (7 en Lista 2).
+        self.assertEqual(131, len(rows))
+        self.assertEqual(list(range(1, 132)), sorted(row["number"] for row in rows))
         # La fila de ESPN 3 Sur no se movió ni perdió sus respaldos.
         sur = next(row for row in rows if row.get("tvgId") == self.SUR_ID)
         self.assertEqual((32, "ESPN 3 Sur"), (sur["number"], sur["displayName"]))

@@ -1,0 +1,84 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«Esas se incluyeron? si no ponlas en lista 2, con la etiqueta correcta para que queden ocultos a menos que la app las desbloquee»",
+  "escaneo": "contracts/scan-ip-51-20261228.json",
+  "antecedente": "Las seis señales adultas del escaneo AC3/5.1 del 2026-12-28 no estaban publicadas en Lista 2. Dos de ellas (PlayBoy Latino y SexTream) habían estado en el bloque de nuevas el 2026-12-25 y se retiraron a data/lista2-nuevas-papelera.m3u; las otras cuatro no se habían agregado.",
+  "agregados": [
+    {
+      "tvg_id": "Nuevo.79a391565ad5b1b3",
+      "nombre": "Playboy",
+      "grupo": "Adultos",
+      "servidor": "181.78.106.127:5000",
+      "url": "http://181.78.106.127:5000/play/a0oo/index.m3u8",
+      "estado_en_escaneo": "abre con audio AAC estéreo; sin 5.1",
+      "logo": "logos/lista2/45698fbc3e27.png"
+    },
+    {
+      "tvg_id": "Nuevo.62093e8d093825b5",
+      "nombre": "Playboy",
+      "grupo": "Adultos",
+      "servidor": "138.59.177.78:9999",
+      "url": "http://138.59.177.78:9999/play/a0bu/index.m3u8",
+      "estado_en_escaneo": "404",
+      "logo": "logos/lista2/45698fbc3e27.png"
+    },
+    {
+      "tvg_id": "Nuevo.2a20506aaa2c92c9",
+      "nombre": "PlayBoy Latino",
+      "grupo": "Adultos",
+      "servidor": "138.59.177.78:9999",
+      "url": "http://138.59.177.78:9999/play/a0ak/index.m3u8",
+      "estado_en_escaneo": "404",
+      "logo": "logos/lista2/texto-playboy-latino.png"
+    },
+    {
+      "tvg_id": "Nuevo.c058f11415ba4acc",
+      "nombre": "SexTream",
+      "grupo": "Adultos",
+      "servidor": "138.59.177.78:9999",
+      "url": "http://138.59.177.78:9999/play/a0aj/index.m3u8",
+      "estado_en_escaneo": "404",
+      "logo": "logos/lista2/texto-sextream.png"
+    },
+    {
+      "tvg_id": "Nuevo.af751bd93099949f",
+      "nombre": "VENUS",
+      "grupo": "Adultos",
+      "servidor": "181.78.106.127:5000",
+      "url": "http://181.78.106.127:5000/play/a0so/index.m3u8",
+      "estado_en_escaneo": "abre con audio AAC estéreo; sin 5.1",
+      "logo": "logos/lista2/eb4a659dba75.png"
+    },
+    {
+      "tvg_id": "Nuevo.e1fd31b92ecbad0c",
+      "nombre": "VENUS",
+      "grupo": "Adultos",
+      "servidor": "138.59.177.78:9999",
+      "url": "http://138.59.177.78:9999/play/a0dj/index.m3u8",
+      "estado_en_escaneo": "404",
+      "logo": "logos/lista2/eb4a659dba75.png"
+    }
+  ],
+  "cambios": [
+    "Las seis van a data/lista2-nuevas.m3u con x-vibem3u-block=\"nuevas\" y group-title=\"Adultos\".",
+    "Se agregan filas activas en data/channel-editor-layout.json (sourceList 2.m3u, grupo Adultos, números 126–131) y se sella el layout con origen chat; por ser señales Nuevo. no entran en orders de presentación.",
+    "Cada una entra a backups.json como principal de Lista 2, sin copias, para que el medidor de calidad las mida.",
+    "Los seis tvg-id se agregan a adultos.json (106 ids ordenados), que es lo que usa VibeM3U para ocultarlas hasta desbloquearlas."
+  ],
+  "resultado": {
+    "lista_1": 124,
+    "lista_2": 7,
+    "adultos_en_lista_2": 6,
+    "adultos_json_ids": 106,
+    "backups_principales": 134
+  },
+  "nota": "Las cuatro señales de 138.59.177.78:9999 daban 404 en el escaneo del 2026-12-28; se incluyen igual por pedido explícito del usuario. El próximo medidor confirmará si abren o pasan a la papelera por no abrir.",
+  "pruebas": [
+    "tests/test_adultos_ac3_20261230.py",
+    "tests/test_adultos_json.py",
+    "tests/test_xite_stingray_20261230.py",
+    "tests/test_channel_quality_backups.py",
+    "tests/test_sony_channel_20261230.py",
+    "tests/test_universal_tv_20261230.py"
+  ]
+}

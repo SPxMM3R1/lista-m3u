@@ -71,22 +71,30 @@ class QelloPlutoBackupTest(unittest.TestCase):
         self.assertEqual("deleted", pluto["state"])
         self.assertEqual("2.m3u", pluto["sourceList"])
         active = [row for row in self.layout["channels"] if row.get("state") == "active"]
-        self.assertEqual(125, len(active))
-        self.assertEqual(list(range(1, 126)), sorted(row["number"] for row in active))
+        self.assertEqual(131, len(active))
+        self.assertEqual(list(range(1, 132)), sorted(row["number"] for row in active))
         self.assertEqual(125, self.rows[ZENLIFE_ID]["number"])
         self.assertTrue(approved_by_user(self.layout))
         self.assertEqual(self.layout["approval"]["sha256"],
                          layout_approval_digest(self.layout))
         self.assertEqual("chat", self.layout["approval"]["source"])
 
-    def test_list_two_only_publishes_zenlife(self):
+    def test_list_two_publishes_zenlife_and_hidden_adult_block(self):
+        adults = [
+            "Nuevo.79a391565ad5b1b3",
+            "Nuevo.62093e8d093825b5",
+            "Nuevo.2a20506aaa2c92c9",
+            "Nuevo.c058f11415ba4acc",
+            "Nuevo.af751bd93099949f",
+            "Nuevo.e1fd31b92ecbad0c",
+        ]
         for name in ("2.m3u", "m3u-externa.m3u"):
             text = (ROOT / name).read_text(encoding="utf-8")
             identities = [
                 channel.tvg_id
                 for channel in update_m3u.parse_channels(text.splitlines())
             ]
-            self.assertEqual([ZENLIFE_ID], identities)
+            self.assertEqual(adults + [ZENLIFE_ID], identities)
         self.assertEqual([ZENLIFE_ID], self.presentation["orders"]["2.m3u"])
         self.assertEqual([ZENLIFE_ID], self.presentation["orders"]["m3u-externa.m3u"])
         self.assertIn(PLUTO_ID, self.presentation["excluded_m3u"])

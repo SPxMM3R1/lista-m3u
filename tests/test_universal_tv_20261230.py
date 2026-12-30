@@ -36,7 +36,7 @@ class UniversalTvFusionTest(unittest.TestCase):
                          (row["state"], row["sourceList"], row["number"], row["displayName"]))
         self.assertEqual(("deleted", "Universal TV"),
                          (absorbed["state"], absorbed["displayName"]))
-        self.assertEqual(126, absorbed["order"])
+        self.assertEqual(132, absorbed["order"])
         self.assertNotIn(ESTE, self.presentation["orders"]["m3u.m3u"])
         self.assertNotIn(ESTE, self.presentation["orders"]["1.m3u"])
         self.assertIn(ESTE, self.presentation["excluded_m3u"])
@@ -46,7 +46,7 @@ class UniversalTvFusionTest(unittest.TestCase):
         active = [row for row in self.layout["channels"] if row.get("state") == "active"]
         main = [row for row in active if row.get("sourceList") == "1.m3u"]
         self.assertEqual(124, len(main))
-        self.assertEqual(125, len(active))
+        self.assertEqual(131, len(active))
         self.assertIs(approved_by_user(self.layout), True)
         self.assertEqual("chat", self.layout["approval"]["source"])
         self.assertEqual(self.layout["approval"]["sha256"], layout_approval_digest(self.layout))
@@ -93,7 +93,7 @@ class UniversalTvFusionTest(unittest.TestCase):
             self.assertFalse(any(channel.tvg_id == ESTE for channel in channels))
         app = json.loads((ROOT / "data" / "app-layout.json").read_text(encoding="utf-8"))
         app_ids = {row.get("tvgId") for row in app["channels"]}
-        self.assertEqual(125, len(app["channels"]))
+        self.assertEqual(131, len(app["channels"]))
         self.assertNotIn(ESTE, app_ids)
         self.assertIn(UNIVERSAL, app_ids)
 

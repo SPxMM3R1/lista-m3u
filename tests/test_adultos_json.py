@@ -69,15 +69,22 @@ class AdultosJsonTest(unittest.TestCase):
         # grupo «Adultos» debe seguir activa. Excepción (2026-10-28, pedido del usuario): los que
         # volvieron de la papelera porque abrían («los canales que borré a propósito, también
         # devuélvelos»), registrados en contracts/papelera-recuperados-20261028.json.
+        # Excepción (2026-12-30, pedido del usuario «si no ponlas en lista 2, con la etiqueta
+        # correcta para que queden ocultos»): las seis señales adultas del escaneo AC3 que se
+        # agregaron al bloque de nuevas, registradas en contracts/adultos-ac3-lista2-20261230.json.
         layout, _ = load()
         recovered = {
             item["tvg_id"]
             for item in json.loads((ROOT / "contracts/papelera-recuperados-20261028.json").read_text(encoding="utf-8"))
         }
+        requested = {
+            item["tvg_id"]
+            for item in json.loads((ROOT / "contracts/adultos-ac3-lista2-20261230.json").read_text(encoding="utf-8"))["agregados"]
+        }
         leftovers = [
             row["tvgId"] for row in layout["channels"]
             if row.get("state") == "active" and row.get("sourceList") == "2.m3u" and row.get("group") == "Adultos"
-            and row["tvgId"] not in recovered
+            and row["tvgId"] not in recovered and row["tvgId"] not in requested
         ]
         self.assertEqual([], leftovers)
         brazzers = next(row for row in layout["channels"] if row.get("tvgId") == "PublicDirect.611041b791c77e57b0831623")
