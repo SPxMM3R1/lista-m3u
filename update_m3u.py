@@ -8568,7 +8568,6 @@ EPG_TRIAL_GUIDE_IDS = frozenset({
     "PublicDirect.db838279440b440794d1e2a3",  # History Chile (CL)
     "PublicDirect.458bdf6e3fd3491c8bea5f6b",  # TNT Argentina (AR1)
     "PublicDirect.58ea257f46ae089abc03d60b",  # Universal TV Colombia (CO1)
-    "PublicDirect.d00547e43ee6a8657892ecf3",  # Sony Channel Centroamérica (PA1)
     "PublicDirect.1f7ca5066e3a2a9977d5e43a",  # ESPN 5 Sudamérica (SV1)
     "PublicDirect.37de16a37ee2bfc0c73d77ef",  # Golden Premiere 2 (MX1)
     "PublicDirect.7725e3c80f88ed0e6f4d1fd5",  # Space Chile (CL)
