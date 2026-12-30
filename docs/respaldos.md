@@ -228,9 +228,9 @@ principal es la de mejor puntaje esperado y solo se cambia si la evidencia alcan
   fecha); `candidata` sigue siendo campo legado.
 - **Medir parejo**: la lectura larga de 90 s ya no es solo para la principal y las 2 primeras
   copias. `contenders()` da 90 s a la principal y hasta 5 copias cercanas al líder (≤ 10 puntos de
-  su puntaje) y a las copias nuevas o con <3 muestras de estabilidad cuya calidad esté a ≤ 10
-  puntos de la principal. El resto se criba con 30 s. Las muestras desiguales se comparan con su
-  incertidumbre, que es mayor para quien tiene menos historial.
+  su puntaje) y, además, hasta 2 copias nuevas o con <3 muestras de estabilidad cuya calidad esté
+  a ≤ 10 puntos de la principal que no entren en esas 5. El resto se criba con 30 s. Las muestras
+  desiguales se comparan con su incertidumbre, que es mayor para quien tiene menos historial.
 - **Excepciones**: siguen igual el pin manual de la app (`principal_manual`), `"orden_fijo"`, las
   principales sin URL fija (TvVoo/Highfly, token o resolutor), la regla ESPN (que tiene prioridad
   incluso sobre el pin), la falla única (se respeta; con dos seguidas se puede reemplazar por
@@ -238,18 +238,22 @@ principal es la de mejor puntaje esperado y solo se cambia si la evidencia alcan
   en la auditoría: con ellos no se puede prometer que la principal sea la mejor.
 - **Manifiesto y publicación**: `medir` y `publicar` son jobs distintos. El artefacto
   `calidad.json` ahora lleva un manifiesto `tvg-id → URL` de la principal y todas las copias
-  medidas. En `apply`, si la URL actual de la principal o de una copia no es la medida, el canal
-  **no se toca ni se ordena** y se informa en `--stale`; `order_all` lo saltea. Si `medir` y
-  `publicar` no coinciden, no se asigna una calidad a otra URL. Si `targeted_update.py` falla,
-  el workflow ahora **falla** en vez de imprimir un aviso y seguir.
+  medidas. En `apply`, si la URL actual de la principal o de una copia no es la medida para ese
+  canal, si una copia se mudó a otro canal con otra URL, o si un `tvg-id` quedó ambiguo entre
+  canales, el canal **no se toca ni se ordena** y se informa en `--stale`; `order_all` lo saltea.
+  La principal de un canal sin URL directa no recibe la medición de una copia que comparta su
+  `tvg-id` (colisiones históricas de `ESPN 2`, Warner y History). Si `medir` y `publicar` no
+  coinciden, no se asigna una calidad a otra URL. Si `targeted_update.py` falla, el workflow
+  ahora **falla** en vez de imprimir un aviso y seguir.
 - **Auditoría**: `audit_principals()` (en `scripts/backup_ranking.py`) y
   `scripts/verify_backup_principals.py` verifican, antes de commitear y de nuevo después de
   empujar a `main`, que ninguna copia elegible supere a la principal por el margen sin haberse
-  promovido, que la URL principal publicada sea una de las medidas en la corrida y que
-  `stream-overrides.json` coincida con la lista. Las excepciones anteriores, los canales de
-  medición desactualizada y las diferencias «cerca» se listan, no se ocultan. Una violación
-  bloquea la publicación (y el workflow queda en rojo). `tests/test_backup_ranking.py`,
-  `tests/test_measure_backup_quality.py` y `tests/test_verify_backup_principals.py` lo cubren.
+  promovido, que la URL principal publicada y las copias con calidad sean URLs medidas para ese
+  canal en la corrida, y que `stream-overrides.json` coincida con la lista. Las excepciones
+  anteriores, los canales de medición desactualizada y las diferencias «cerca» se listan, no se
+  ocultan. Una violación bloquea la publicación (y el workflow queda en rojo).
+  `tests/test_backup_ranking.py`, `tests/test_measure_backup_quality.py` y
+  `tests/test_verify_backup_principals.py` lo cubren.
 
 Historia: con el margen de 10, 17 de 85 canales directos tenían alguna copia con más puntaje
 que la principal; 11 quedaban frenados solo por ese margen, y «estable primero» podía cambiarla

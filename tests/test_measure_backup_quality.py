@@ -247,6 +247,63 @@ class MeasureBackupQualityTest(unittest.TestCase):
         self.assertEqual(5000, doc["channels"]["b"]["principal_quality"]["kbps"])
         self.assertEqual(3000, doc["channels"]["b"]["backups"][0]["quality"]["kbps"])
 
+    def test_apply_skips_a_copy_moved_to_another_channel_with_another_url(self):
+        def result(kbps):
+            return {"ok": True, "height": 1080, "width": 1920, "fps": 30.0, "kbps": kbps,
+                    "interlaced": False, "audio": "aac", "ac3": False, "audio_51": False}
+
+        def old(kbps):
+            return {"ok": True, "height": 480, "width": 854, "fps": 30.0, "kbps": kbps,
+                    "interlaced": False, "audio": "aac", "ac3": False}
+
+        before = {"channels": {
+            "A": {"principal_quality": old(1000), "backups": [
+                {"tvg_id": "X", "url": "http://x/old.m3u8", "quality": old(700)},
+                {"tvg_id": "Y", "url": "http://x/y.m3u8", "quality": old(800)}]},
+            "B": {"principal_quality": old(1200), "backups": []},
+        }}
+        urls = {"A": "http://x/a.m3u8", "B": "http://x/b.m3u8"}
+        manifest = measure.measurement_manifest(before, urls)
+        doc = json.loads(json.dumps(before))
+        moved = doc["channels"]["A"]["backups"].pop(0)
+        moved["url"] = "http://x/new.m3u8"       # se mudó de canal mientras se medía
+        doc["channels"]["B"]["backups"] = [moved]
+        before_b = json.loads(json.dumps(doc["channels"]["B"]))
+        stale = []
+        written = measure.apply(doc, {"A": result(5000), "Y": result(4000),
+                                      "B": result(6000), "X": result(9999)},
+                                "2026-12-30 09:15 UTC", urls=urls, manifest=manifest, stale=stale)
+        self.assertEqual(["B"], stale)
+        self.assertEqual(before_b, doc["channels"]["B"])   # no recibe la medición de old.m3u8
+        self.assertEqual(700, doc["channels"]["B"]["backups"][0]["quality"]["kbps"])
+        self.assertEqual(5000, doc["channels"]["A"]["principal_quality"]["kbps"])
+        self.assertEqual(4000, doc["channels"]["A"]["backups"][0]["quality"]["kbps"])
+        self.assertEqual(2, written)
+
+    def test_apply_does_not_assign_a_copy_measurement_to_a_colliding_orphan_principal(self):
+        def result(kbps):
+            return {"ok": True, "height": 1080, "width": 1920, "fps": 30.0, "kbps": kbps,
+                    "interlaced": False, "audio": "aac", "ac3": False, "audio_51": False}
+
+        old = {"ok": True, "height": 480, "kbps": 100, "fps": 30.0, "audio": "aac"}
+        doc = {"channels": {
+            "huérfano": {"display_name": "ESPN 2 viejo",
+                         "principal_quality": json.loads(json.dumps(old)), "backups": []},
+            "A": {"display_name": "ESPN 2", "principal_quality": json.loads(json.dumps(old)),
+                  "backups": [{"tvg_id": "huérfano", "url": "http://x/copia.m3u8",
+                               "quality": json.loads(json.dumps(old))}]},
+        }}
+        urls = {"A": "http://x/a.m3u8"}   # «huérfano» no tiene URL directa en las listas
+        manifest = measure.measurement_manifest(doc, urls)
+        stale = []
+        written = measure.apply(doc, {"A": result(5000), "huérfano": result(9999)},
+                                "2026-12-30 09:15 UTC", urls=urls, manifest=manifest, stale=stale)
+        self.assertEqual([], stale)
+        self.assertEqual(old, doc["channels"]["huérfano"]["principal_quality"])
+        self.assertEqual(9999, doc["channels"]["A"]["backups"][0]["quality"]["kbps"])
+        self.assertEqual(5000, doc["channels"]["A"]["principal_quality"]["kbps"])
+        self.assertEqual(2, written)
+
     def test_recheck_signals_flags_close_races_only(self):
         def quality(kbps, stability):
             base = 70.0 if kbps == 3000 else 76.0 if kbps == 3600 else 100.0
@@ -425,6 +482,26 @@ class MeasureBackupQualityTest(unittest.TestCase):
         copies = [high(index) for index in range(7)]
         backups = {"channels": {"A": {"backups": copies}}}
         self.assertEqual({"A", "c0", "c1", "c2", "c3", "c4"},
+                         measure.contenders(backups, {"A": "http://x/a.m3u8"}))
+
+    def test_contenders_add_promising_new_copies_beyond_the_five_close_ones(self):
+        def quality(kbps, qdays, sdays):
+            return {"ok": True, "height": 1080, "width": 1920, "fps": 30.0, "kbps": kbps,
+                    "interlaced": False, "audio": "aac", "ac3": False,
+                    "calidad": {"dias": qdays, "puntaje": sum(qdays) / len(qdays), "v": 2},
+                    "estabilidad": {"v": 2, "dias": sdays, "puntaje": sum(sdays) / len(sdays)}}
+
+        close = [{"tvg_id": f"c{index}", "url": f"http://x/c{index}.m3u8",
+                  "quality": quality(6000, [90.0] * 4, [90.0] * 10)} for index in range(5)]
+        # Una sola muestra y calidad a 10 puntos de la principal: no quedan cerca por puntaje
+        # (75 contra 90), pero son prometedoras y reciben un cupo extra de lectura larga.
+        new = [{"tvg_id": f"n{index}", "url": f"http://x/n{index}.m3u8",
+                "quality": quality(4000, [80.0], [80.0])} for index in range(2)]
+        backups = {"channels": {"A": {
+            "principal_quality": quality(6000, [90.0] * 4, [90.0] * 10),
+            "backups": close + new,
+        }}}
+        self.assertEqual({"A", "c0", "c1", "c2", "c3", "c4", "n0", "n1"},
                          measure.contenders(backups, {"A": "http://x/a.m3u8"}))
 
 

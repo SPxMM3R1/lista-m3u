@@ -131,14 +131,14 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   ESPN y deportivos, si en ambas pasadas daban el mismo evento en vivo no cuenta. Máximo 4 señales HD
   a la vez. Al pasar un principal a respaldo hereda sus respaldos.
 - Medición de calidad: `tools/probe_bitrate.py` (variante HLS mayor; fps = cuadros decodificados).
-  `backup-quality.yml` escribe `quality` en `backups.json`: no borrar esos campos a mano. Ordena y
-  cambia la principal por puntaje con margen de evidencia (estabilidad ≥60; revisión cara a cara
-  si está cerca; ver `docs/respaldos.md`), valida el manifiesto de URLs y audita antes/después con
+  `backup-quality.yml` escribe `quality` en `backups.json`: no tocar a mano. Ordena y cambia la
+  principal por puntaje con margen de evidencia (estabilidad ≥60; revisión si está cerca; ver
+  `docs/respaldos.md`), valida el manifiesto de URLs y audita antes/después con
   `verify_backup_principals.py`. `"orden_fijo": true` la deja como está. Tope por señal: apertura
-  60 s, estabilidad 75 s o 135 s (principal y hasta 5 copias), visual 35 s; el job tiene 4 h de
-  red y el log de «Medir» imprime cada fase. A la papelera por no abrir solo va lo que abrió
-  desde GitHub (`last_ok`); lo que solo abre desde Chile queda al final. El cron de
-  09:15 UTC GitHub lo larga ~15 h tarde (de noche en Chile).
+  60 s, estabilidad 75 s o 135 s (principal, 5 copias cercanas y hasta 2 nuevas), visual 35 s;
+  el job tiene 4 h de red y el log de «Medir» imprime cada fase. A la papelera por no abrir solo
+  va lo que abrió desde GitHub (`last_ok`); lo que solo abre desde Chile queda al final. El cron
+  de 09:15 UTC GitHub lo larga ~15 h tarde (de noche en Chile).
 - Clones de Lista 2 medidos desde Chile (2026-12-13, PR #104/#107): pasan a `backups.json` con
   imagen simultánea y audio en español ≥ 0,6 (o misma URL); los distintos (otro feed, doble audio)
   van a Lista 1 en prueba tras su canal. Quedan 21 pares sin medir en

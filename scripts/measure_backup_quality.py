@@ -63,8 +63,10 @@ STREAMS_PATH = ROOT / "stream-overrides.json"
 ATTR = re.compile(r'(\S+?)="([^"]*)"')
 # 2026-12-30: la lectura larga de 90 s ya no es solo para las 2 primeras copias. Se da a la
 # principal y a las copias que quedan cerca del líder por puntaje (hasta 5), más las copias
-# nuevas o con pocas muestras cuya calidad está cerca de la principal. El resto se criba con 30 s.
+# nuevas o con pocas muestras cuya calidad está cerca de la principal (hasta 2 adicionales).
+# El resto se criba con 30 s.
 CONTENDER_COPIES = 5
+CONTENDER_PROMISING = 2
 CONTENDER_SCORE_MARGIN = 10.0
 CONTENDER_QUALITY_MARGIN = 10.0
 
@@ -218,9 +220,10 @@ def contenders(backups: dict, urls: dict[str, str]) -> set[str]:
     """tvg-id que se leen STABILITY_LONG_SECONDS en esta corrida (2026-12-30).
 
     Además de la principal, se leen 90 s las copias que en la última medición quedaron a ≤10
-    puntos del líder (hasta 5), y las copias nuevas o con menos de 3 muestras de estabilidad
-    cuya calidad está a ≤10 puntos de la principal: una copia prometedora no queda condenada a
-    la criba de 30 s por estar fuera del top 2. El resto se mide con 30 s, como antes.
+    puntos del líder (hasta 5), y hasta 2 copias nuevas o con menos de 3 muestras de estabilidad
+    cuya calidad está a ≤10 puntos de la principal que no entren en esas 5: una copia prometedora
+    no queda condenada a la criba de 30 s por estar fuera del top 2. El resto se mide con 30 s,
+    como antes.
     """
     chosen: set[str] = set()
     hosts = backup_ranking.ac3_hosts_for(backups, urls)
@@ -249,15 +252,28 @@ def contenders(backups: dict, urls: dict[str, str]) -> set[str]:
         leader = max([points for points, *_ in candidates]
                      + ([principal_score] if principal_score is not None else []))
         picks = []
+        promising = []
         for points, copy, quality_points, samples in candidates:
             close = points >= leader - CONTENDER_SCORE_MARGIN
-            promising = (samples < backup_ranking.STABILITY_TRUSTED
-                         and principal_quality is not None
-                         and quality_points >= principal_quality - CONTENDER_QUALITY_MARGIN)
-            if close or promising:
+            is_promising = (samples < backup_ranking.STABILITY_TRUSTED
+                            and principal_quality is not None
+                            and quality_points >= principal_quality - CONTENDER_QUALITY_MARGIN)
+            if close:
                 picks.append((points, copy))
+            if is_promising:
+                promising.append((points, copy))
         picks.sort(key=lambda row: row[0], reverse=True)
-        chosen.update(copy["tvg_id"] for _, copy in picks[:CONTENDER_COPIES])
+        selected = picks[:CONTENDER_COPIES]
+        selected_ids = {copy["tvg_id"] for _, copy in selected}
+        extra = []
+        for points, copy in sorted(promising, key=lambda row: row[0], reverse=True):
+            if copy["tvg_id"] in selected_ids or any(copy["tvg_id"] == item["tvg_id"] for _, item in extra):
+                continue
+            extra.append((points, copy))
+            if len(extra) >= CONTENDER_PROMISING:
+                break
+        # Los cupos prometedores son adicionales a los 5 cercanos, no reemplazan a los cercanos.
+        chosen.update(copy["tvg_id"] for _, copy in selected + extra)
     return chosen
 
 
@@ -337,32 +353,84 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str, *,
     validating = manifest is not None
     measured_channels = (manifest or {}).get("channels") or {}
     stale = stale if stale is not None else []
+    measured_urls_by_channel: dict[str, set[str]] = {}
+    measured_urls_by_id: dict[str, set[str]] = {}
+    if validating:
+        for channel_id, measured in measured_channels.items():
+            if not isinstance(measured, dict):
+                continue
+            urls_here: set[str] = set()
+            principal = measured.get("principal")
+            if principal:
+                urls_here.add(principal)
+                measured_urls_by_id.setdefault(channel_id, set()).add(principal)
+            for tvg_id, url in (measured.get("copies") or {}).items():
+                if url:
+                    urls_here.add(url)
+                    measured_urls_by_id.setdefault(tvg_id, set()).add(url)
+            measured_urls_by_channel[channel_id] = urls_here
+
     for key, entry in backups.get("channels", {}).items():
+        measured = measured_channels.get(key) if validating else None
+        measured = measured if isinstance(measured, dict) else {}
         if validating:
-            measured = measured_channels.get(key)
-            measured = measured if isinstance(measured, dict) else {}
             current_principal = (urls or {}).get(key)
-            if current_principal != measured.get("principal"):
+            measured_principal = measured.get("principal")
+            if current_principal != measured_principal:
                 if key not in stale:
                     stale.append(key)
                 continue
-            measured_copies = measured.get("copies") or {}
-            changed_copy = any(
-                copy["tvg_id"] in measured_copies and measured_copies[copy["tvg_id"]] != copy.get("url")
-                for copy in entry.get("backups", []) + entry.get("papelera", [])
-            )
-            if changed_copy:
+            if current_principal is not None and measured_urls_by_id.get(key) != {current_principal}:
+                # La misma identidad se midió con otra URL en otro canal: el resultado por
+                # tvg-id sería ambiguo, así que no se usa para la principal.
                 if key not in stale:
                     stale.append(key)
                 continue
-        if key in results:
-            entry["principal_quality"] = backup_ranking.carry_quality(entry.get("principal_quality"), results[key],
-                                                                     measured_at)
+            channel_urls = measured_urls_by_channel.get(key, set())
+            invalid_copy = False
+            for copy in entry.get("backups", []) + entry.get("papelera", []):
+                copy_url = copy.get("url")
+                measured_for_id = measured_urls_by_id.get(copy["tvg_id"])
+                if measured_for_id is not None:
+                    # También cubre una copia que se mudó de canal mientras se medía: su
+                    # tvg-id puede no estar en este manifiesto, pero se conoce su URL medida.
+                    if measured_for_id != {copy_url} or copy_url not in channel_urls:
+                        invalid_copy = True
+                        break
+                elif copy.get("quality"):
+                    # Copia agregada después de medir con una calidad vieja; no se mezcla.
+                    invalid_copy = True
+                    break
+            if invalid_copy:
+                if key not in stale:
+                    stale.append(key)
+                continue
+            if measured_principal is not None and key not in results:
+                if key not in stale:
+                    stale.append(key)
+                continue
+
+        if validating:
+            if measured.get("principal") is not None and key in results:
+                entry["principal_quality"] = backup_ranking.carry_quality(
+                    entry.get("principal_quality"), results[key], measured_at)
+                written += 1
+            # Sin principal medida (canal sin URL directa, o tvg-id compartido con una copia
+            # de otro canal) no se toca principal_quality: no se le asigna la calidad de otra
+            # URL. El canal no se ordena en cualquier caso si no tiene URL directa.
+        elif key in results:
+            entry["principal_quality"] = backup_ranking.carry_quality(
+                entry.get("principal_quality"), results[key], measured_at)
             written += 1
         else:
             entry.pop("principal_quality", None)
         for copy in entry.get("backups", []) + entry.get("papelera", []):
             if copy["tvg_id"] in results:
+                if validating:
+                    measured_for_id = measured_urls_by_id.get(copy["tvg_id"])
+                    if (measured_for_id != {copy.get("url")}
+                            or copy.get("url") not in measured_urls_by_channel.get(key, set())):
+                        continue
                 copy["quality"] = backup_ranking.carry_quality(copy.get("quality"), results[copy["tvg_id"]],
                                                                measured_at)
                 written += 1

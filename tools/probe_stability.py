@@ -18,8 +18,8 @@ Puntaje del día: 100 − 25 por corte − 5 por error (máx. 10), 0 si no lleg�
 
 - las que compiten por ser la principal se leen STABILITY_LONG_SECONDS; cortes y errores se
   cuentan por cada 30 s para que el puntaje se compare con el de una lectura corta. Desde
-  2026-12-30 son la principal y hasta 5 copias cercanas al líder, más las nuevas prometedoras
-  (`measure_backup_quality.contenders`), no solo las 2 primeras;
+  2026-12-30 son la principal, hasta 5 copias cercanas al líder y hasta 2 nuevas prometedoras
+  adicionales (`measure_backup_quality.contenders`), no solo las 2 primeras;
 - cada corte y error lleva su hora: `discount_shared` no cuenta los que pasaron a la vez en varios
   servidores distintos (fue la red de GitHub, no el canal).
 """

@@ -1013,6 +1013,15 @@ def audit_principals(backups: dict, principal_urls: dict[str, str], manifest: di
                                       "para este canal en esta corrida",
                           publicada=principal_url)
                 continue
+            unmeasured_copies = sorted({
+                copy.get("url") or ""
+                for copy in entry.get("backups", []) + entry.get("papelera", [])
+                if copy.get("quality") and copy.get("url") not in measured_urls
+            })
+            if unmeasured_copies:
+                violation(key, entry, "copias con calidad cuya URL no se midió para este canal "
+                                      "en esta corrida", urls=unmeasured_copies)
+                continue
         quality = entry.get("principal_quality") or {}
         if not quality:
             exception(key, entry, "principal sin medición")
