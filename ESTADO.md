@@ -32,8 +32,9 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Lista 1: todos los no-trial con programación; 29 canales tienen una sola fuente (`epg_single_source_channels`; detalle en la issue `epg-fuentes-caidas`).
 - Red Bull TV Español y World: guía de 16–24 h, exigencia 12 h; World usa el feed 1723.
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
-- Atrescine: mi.tv `ar/a3cine` (fuente `mitv`, pedido 2026-12-20) con respaldo GatoTV `a3cine`.
-- DHE: Claro Colombia `claro:colombia:778928`, EPGShare de respaldo; este daba «2030» en vez de «7500».
+- Atrescine: mi.tv `ar/a3cine` (`mitv`) con respaldo GatoTV `a3cine`.
+- DHE: Claro Colombia `claro:colombia:778928`, EPGShare de respaldo.
+- TNT: cine (SV1/AR1) y series (PA1); ver `docs/decisiones-por-canal.md`.
 - RT en Español: Claro Colombia `claro:colombia:1393998` (principal); la oficial de RT, de respaldo.
 - **TVN3**: Zapping `nowplaying` (~2–5 h); sin Claro Chile, EPGShare ni GatoTV. La grabación
   nocturna + OCR (`tvn3-parrilla.yml`) quedó solo a mano: la parrilla de madrugada era de NTV.
