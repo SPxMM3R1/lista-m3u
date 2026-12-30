@@ -1,4 +1,4 @@
-"""mi.tv: guía pública por canal (2026-12-20, Atrescine; pedido del usuario «Usa esa»).
+"""mi.tv: guía pública por canal (2026-12-20, Atrescine; 2026-12-30, Space).
 
 La página ``mi.tv/<país>/canales/<canal>`` arma la parrilla con
 ``/<país>/async/channel/<canal>/<AAAA-MM-DD>/<desfase en minutos>``. Con desfase 0 las horas
@@ -6,6 +6,11 @@ vienen en UTC. Cada día de mi.tv va de ~05:00 a ~05:00 UTC (02:00 de Argentina)
 horas dan la vuelta a medianoche: cuando una hora es menor que la anterior, pasa al día
 siguiente. La página solo trae el inicio; el fin es el inicio del programa siguiente. Los
 programas salen con canal ``mitv:<país>/<canal>``.
+
+Space (2026-12-30) usa además el título original de las películas: mi.tv lo trae en el
+primer ``<span class="sub-title">`` (p. ej. «Total Recall» para «El vengador del futuro»)
+y las películas llevan el icono ``class="peli"`` en el ``<h2>``. Los subtítulos de episodio
+(«Episodio 45») no se usan. Solo se aplica a las claves de ``MITV_ORIGINAL_TITLE_KEYS``.
 """
 
 from __future__ import annotations
@@ -19,6 +24,7 @@ from update_m3u import (
     BROWSER_USER_AGENT,
     MITV_CHANNELS,
     MITV_ID_PREFIX,
+    MITV_ORIGINAL_TITLE_KEYS,
     Channel,
     fetch_bytes,
     xmltv_format_chile,
@@ -36,14 +42,22 @@ MITV_MAX_PROGRAMME = timedelta(hours=6)
 _ITEM = re.compile(
     r'<span class="time">\s*(\d\d):(\d\d)\s*</span>\s*<h2>(.*?)</h2>(.*?)(?=<li\b|\Z)', re.S)
 _SYNOPSIS = re.compile(r'<p class="synopsis">(.*?)</p>', re.S)
+_SUBTITLE = re.compile(r'<span class="sub-title">(.*?)</span>', re.S)
+_MOVIE_MARK = 'class="peli"'
 
 
 def _clean(text: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
 
 
-def mitv_programmes(page: str, day: date) -> list[tuple[datetime, str, str]]:
-    """Inicios de una página de mi.tv pedida con desfase 0: (inicio UTC, título, sinopsis)."""
+def mitv_programmes(
+    page: str, day: date, *, prefer_original: bool = False
+) -> list[tuple[datetime, str, str]]:
+    """Inicios de una página de mi.tv pedida con desfase 0: (inicio UTC, título, sinopsis).
+
+    Con ``prefer_original`` se usa el título original de las películas (primer subtítulo);
+    las series conservan el nombre del programa y no toman «Episodio NN» como título.
+    """
     result: list[tuple[datetime, str, str]] = []
     current = day
     previous: datetime | None = None
@@ -51,6 +65,10 @@ def mitv_programmes(page: str, day: date) -> list[tuple[datetime, str, str]]:
         title = _clean(raw_title)
         if not title:
             continue
+        if prefer_original and _MOVIE_MARK in raw_title:
+            subtitles = [_clean(item) for item in _SUBTITLE.findall(rest)]
+            if len(subtitles) >= 2 and subtitles[0]:
+                title = subtitles[0]
         start = datetime(current.year, current.month, current.day, int(hour), int(minute),
                          tzinfo=timezone.utc)
         if previous is not None and start < previous:
@@ -95,7 +113,11 @@ def fetch_mitv_epg(
                     timeout=45, limit=2_000_000)
                 if status != 200:
                     raise ValueError(f"HTTP {status}")
-                items = mitv_programmes(body.decode("utf-8", errors="replace"), day)
+                items = mitv_programmes(
+                    body.decode("utf-8", errors="replace"),
+                    day,
+                    prefer_original=key in MITV_ORIGINAL_TITLE_KEYS,
+                )
                 if not items:
                     raise ValueError("página sin programas")
             except Exception as error:  # un día caído no borra los demás
