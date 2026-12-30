@@ -16,7 +16,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Bajo 720p a papelera (contrato 20261226).
 - **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).
 - Respaldos que no son canales: CHV HD (91.206 y 83.69) y Adult Swim IXP.
-- **Mejor versión**: estable (≥90; lo reciente pesa más) primero, luego 50/50 (sin medir: 65), AC3, 5.1 (+5), motion blur (−15 visual), apertura, progresivo antes que entrelazado, fps, audio español (sin pista: 0; MP2 cuenta); 3 mediciones/día; servidores alternados; TV cifrada (`tv`, cortes/hora si la app manda `visto`); cortes simultáneos de GitHub no cuentan; 90 s a las 3 que compiten. Gana (+10) 1 fecha, salvo a mano. Papelera: 7 días sin abrir (si abrió en GitHub) o ESPN no 720p60; «quitado en la app» y «feed no Chile» no vuelven solos.
+- **Mejor versión**: puntaje 50/50 con calidad reciente y evidencia (incertidumbre de muestras; copia ≥60; revisión cara a cara si está cerca; sin margen fijo ni «estable primero»): AC3, 5.1, motion blur, apertura, progresivo y fps, audio español; 3 mediciones/día; TV cifrada; 90 s a la principal y hasta 5 copias cercanas; manifiesto de URLs y auditoría (`verify_backup_principals.py`) antes/después de publicar. Papelera: 7 días sin abrir o ESPN no 720p60; «quitado en la app» y «feed no Chile» no vuelven solos. Ver `docs/respaldos.md`.
 - **Por feed** (REGLAS, `docs/respaldos.md`): ESPN, ESPN 2–5, AXN, Sony, HBO, TNT, Space, Warner,
   History, USA, Discovery, Universal TV y Premiere.
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; XITE Hits sigue en Lista 1

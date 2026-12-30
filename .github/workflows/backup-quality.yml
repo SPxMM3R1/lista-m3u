@@ -2,12 +2,16 @@ name: Medir calidad de respaldos
 
 # 2026-10-31: mide el principal y cada copia de backups.json (alto, fps, bitrate, si abre) para
 # las barras del selector de respaldos de VibeM3U.
-# 2026-12-07: también guarda el audio, ordena las copias y, si una copia le gana claro a la
-# principal dos mediciones seguidas, la fija en stream-overrides.json y la publica
-# (scripts/backup_ranking.py). 2026-12-08: el orden es estabilidad (30 s en vivo por versión,
-# tools/probe_stability.py, promedio de 7 días), alto y Mbps; medir pasa a ~35 min.
+# 2026-12-07: también guarda el audio, ordena las copias y puede cambiar la principal
+# (scripts/backup_ranking.py). 2026-12-08: el orden combina estabilidad (tools/probe_stability.py),
+# alto y Mbps; medir pasa a ~35 min.
 # 2026-12-28: entra Lista 2; sus canales activos directos tienen entrada en backups.json aunque
 # no tengan copias (las tres Stingray), así que el medidor también mide su principal.
+# 2026-12-30: el margen fijo de 10 y «estable primero» se reemplazan por puntaje esperado con
+# margen de evidencia; las diferencias chicas se revisan cara a cara en la misma corrida. El
+# artefacto lleva un manifiesto de URLs medidas y la publicación se verifica antes y después de
+# subir (scripts/verify_backup_principals.py). Si la URL cambió mientras se medía, ese canal no
+# se ordena y se declara; si targeted_update.py falla, no se publica nada.
 on:
   schedule:
     - cron: "15 9 * * *"
@@ -56,7 +60,12 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
 
+      - name: Instalar cifrado para el informe de la TV
+        run: python -m pip install --disable-pip-version-check --no-input cryptography
+
       - name: Medir
+        env:
+          TV_REPORTS_PRIVATE_KEY: ${{ secrets.TV_REPORTS_PRIVATE_KEY }}
         run: python scripts/measure_backup_quality.py --save "$RUNNER_TEMP/calidad.json" --changed "$RUNNER_TEMP/cambiados.txt"
 
       - uses: actions/upload-artifact@v4
@@ -71,7 +80,7 @@ jobs:
     # de listas; medir (40 min) no lo toma.
     needs: medir
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     concurrency:
       group: m3u-publisher
       cancel-in-progress: false
@@ -102,15 +111,24 @@ jobs:
           git config user.email "m3u-bot@users.noreply.github.com"
           files=(backups.json stream-overrides.json m3u.m3u m3u-externa.m3u 1.m3u 2.m3u data/lista2-nuevas.m3u resolver-catalog.json)
           pulled=""
+          rm -f "$RUNNER_TEMP/publicado.sha"
           for attempt in 1 2 3; do
-            python scripts/measure_backup_quality.py --apply "$RUNNER_TEMP/calidad.json" --changed "$RUNNER_TEMP/cambiados.txt"
+            python scripts/measure_backup_quality.py --apply "$RUNNER_TEMP/calidad.json" \
+              --changed "$RUNNER_TEMP/cambiados.txt" --stale "$RUNNER_TEMP/estancados.txt"
             changed=$(tr '\n' ' ' < "$RUNNER_TEMP/cambiados.txt")
             if [ -n "${changed// }" ]; then
               # Igual que «promover respaldo» desde la app: la señal nueva entra ya a las listas.
               if [ -z "$pulled" ]; then python datos_release.py pull; pulled=1; fi
-              python targeted_update.py --mode stream --channel-ids $changed \
-                || echo "Aviso: la señal se fijó pero no se validó; la publica el runner"
+              if ! python targeted_update.py --mode stream --channel-ids $changed; then
+                echo "::error::targeted_update.py no pudo aplicar la principal a las listas; no se publica un estado parcial."
+                exit 1
+              fi
             fi
+            # Antes de commitear: la principal publicada tiene que ser la mejor medida y las
+            # listas/stream-overrides/backups tienen que estar alineados (con las excepciones
+            # declaradas y los canales de medición desactualizada).
+            python scripts/verify_backup_principals.py \
+              --artifact "$RUNNER_TEMP/calidad.json" --stale "$RUNNER_TEMP/estancados.txt"
             if [ -z "$(git status --porcelain -- "${files[@]}")" ]; then
               echo "Sin cambios."
               exit 0
@@ -121,6 +139,7 @@ jobs:
             git commit -q -m "$message [skip ci]"
             if git push origin HEAD:main; then
               if [ -n "$pulled" ]; then python datos_release.py push-changed; fi
+              git rev-parse HEAD > "$RUNNER_TEMP/publicado.sha"
               exit 0
             fi
             git fetch origin main
@@ -128,6 +147,33 @@ jobs:
           done
           echo "No se pudo publicar después de 3 intentos."
           exit 1
+
+      - name: Verificar principales publicadas
+        if: success()
+        shell: bash
+        env:
+          TV_REPORTS_PRIVATE_KEY: ${{ secrets.TV_REPORTS_PRIVATE_KEY }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/publicado.sha" ]; then
+            echo "Sin commit nuevo en esta corrida; la verificación previa ya cubrió el estado actual."
+            exit 0
+          fi
+          rev=$(cat "$RUNNER_TEMP/publicado.sha")
+          git fetch -q origin main
+          if ! git merge-base --is-ancestor "$rev" origin/main; then
+            echo "::error::El commit publicado ($rev) no está en origin/main."
+            exit 1
+          fi
+          snapshot="$RUNNER_TEMP/publicado"
+          rm -rf "$snapshot"; mkdir -p "$snapshot/data"
+          for f in backups.json stream-overrides.json m3u.m3u m3u-externa.m3u; do
+            git show "$rev:$f" > "$snapshot/$f"
+          done
+          if git cat-file -e "$rev:data/tv-stats.enc.json" 2>/dev/null; then
+            git show "$rev:data/tv-stats.enc.json" > "$snapshot/data/tv-stats.enc.json"
+          fi
+          python scripts/verify_backup_principals.py --root "$snapshot" \
+            --artifact "$RUNNER_TEMP/calidad.json" --stale "$RUNNER_TEMP/estancados.txt"
 
   siguiente:
     # Encadena la próxima corrida mientras queden rondas (aunque esta haya fallado).
