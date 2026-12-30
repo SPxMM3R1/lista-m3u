@@ -1,17 +1,21 @@
-"""mi.tv como fuente de guía (2026-12-20, Atrescine sin guía).
+"""mi.tv como fuente de guía (2026-12-20, Atrescine; 2026-12-30, Space).
 
 Pedido del usuario: «https://mi.tv/ar/canales/a3cine Usa esa». mi.tv y GatoTV traen la misma
 parrilla de A3Cine; mi.tv manda y GatoTV queda de respaldo.
+Para Space (2026-12-30) se usa mi.tv cl/space-hd y, en películas, el título original que
+trae su primer subtítulo («El vengador del futuro» → «Total Recall»).
 """
 from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
 import unittest
+import xml.etree.ElementTree as ET
 
 import update_m3u
 from epg_sources import mitv
 from epg_sources.mitv import fetch_mitv_epg, mitv_programmes
 
 ATRESCINE = "PublicDirect.94621245112ef9180accfb2f"
+SPACE = "PublicDirect.7af273823473ac60f6ed4a64"
 
 
 def _item(time: str, title: str, synopsis: str = "") -> str:
@@ -20,6 +24,24 @@ def _item(time: str, title: str, synopsis: str = "") -> str:
         f'<span class="time">{time}</span>\n<h2>\n<img class="peli" src="/i.png">\t{title}\t</h2>'
         f'<span class="sub-title">Drama / 1998</span><p class="synopsis">\n{synopsis}\n</p>'
         f'</div></a></li>'
+    )
+
+
+def _movie_item(time: str, title: str, original: str, meta: str, synopsis: str = "") -> str:
+    return (
+        f'<li><a href="/cl/programas/x" class="program-link"><div class="content">'
+        f'<span class="time">{time}</span><h2><img class="peli" src="/i.png">\t{title}\t</h2>'
+        f'<span class="sub-title">{original}</span><span class="sub-title">{meta}</span>'
+        f'<p class="synopsis">\n{synopsis}\n</p></div></a></li>'
+    )
+
+
+def _episode_item(time: str, title: str, episode: str, synopsis: str = "") -> str:
+    return (
+        f'<li><a href="/cl/programas/x" class="program-link"><div class="content">'
+        f'<span class="time">{time}</span><h2>{title}</h2>'
+        f'<span class="sub-title">{episode}</span>'
+        f'<p class="synopsis">\n{synopsis}\n</p></div></a></li>'
     )
 
 
@@ -48,6 +70,24 @@ class MitvProgrammesTest(unittest.TestCase):
         self.assertIn("hermanos gallegos", items[1][2])
         self.assertEqual("", items[0][2])
 
+    def test_movie_original_title_is_used_only_when_requested(self):
+        page = "<ul>" + "".join([
+            _movie_item(
+                "22:29", "El vengador del futuro", "Total Recall", "C.Ficción / 1990",
+                "Douglas Quaid descubre que sus recuerdos provienen de un circuito implantado.",
+            ),
+            _episode_item(
+                "00:32", "Hollywood One on One", "Episodio 45",
+                "Disfruta de las mejores entrevistas con las personalidades de Hollywood.",
+            ),
+        ]) + "</ul>"
+        local = mitv_programmes(page, date(2026, 12, 30))
+        original = mitv_programmes(page, date(2026, 12, 30), prefer_original=True)
+        self.assertEqual(["El vengador del futuro", "Hollywood One on One"],
+                         [title for _, title, _ in local])
+        self.assertEqual(["Total Recall", "Hollywood One on One"],
+                         [title for _, title, _ in original])
+
     def test_fetch_joins_days_and_ends_each_programme_at_the_next_start(self):
         pages = {"2026-12-20": PAGE_20, "2026-12-21": PAGE_21}
 
@@ -71,6 +111,36 @@ class MitvProgrammesTest(unittest.TestCase):
         self.assertNotIn("Celedonio", text)
         self.assertTrue(any(key.startswith("ar/a3cine:") for key in errors))
 
+    def test_space_fetch_uses_original_movie_titles(self):
+        page = "<ul>" + "".join([
+            _movie_item(
+                "22:29", "El vengador del futuro", "Total Recall", "C.Ficción / 1990",
+                "Douglas Quaid descubre que sus recuerdos provienen de un circuito implantado.",
+            ),
+            _episode_item(
+                "00:32", "Hollywood One on One", "Episodio 45",
+                "Disfruta de las mejores entrevistas con las personalidades de Hollywood.",
+            ),
+            _movie_item(
+                "03:00", "Terminator 2", "Terminator 2: Judgement Day", "C.Ficción / 1991",
+                "Han pasado diez años desde que un Terminator falló en asesinar a Sarah Connor.",
+            ),
+        ]) + "</ul>"
+
+        def fake_fetch(url, headers, **_):
+            day = url.rsplit("/", 2)[1]
+            return (200, page.encode(), "") if day == "2026-12-30" else (404, b"", "")
+
+        channel = update_m3u.Channel(name="Space", tvg_id=SPACE, group="Cine",
+                                     url="http://x/y.m3u8", url_line=1)
+        now = datetime(2026, 12, 30, 23, 0, tzinfo=timezone.utc)
+        with patch.dict(update_m3u.MITV_CHANNELS, {SPACE: "cl/space-hd"}), \
+                patch.object(mitv, "fetch_bytes", fake_fetch):
+            document, errors = fetch_mitv_epg([channel], now)
+        titles = [p.findtext("title") for p in ET.fromstring(document).findall("programme")]
+        self.assertEqual(["Total Recall", "Hollywood One on One"], titles)
+        self.assertNotIn("El vengador del futuro", titles)
+
 
 class AtrescineOverrideTest(unittest.TestCase):
     def test_atrescine_uses_mitv_with_gatotv_backup(self):
@@ -84,6 +154,28 @@ class AtrescineOverrideTest(unittest.TestCase):
             self.assertEqual(("mitv", "mitv:ar/a3cine"), chain[0])
             self.assertIn(("gatotv", "gatotv:a3cine"), chain)
             self.assertEqual({"mitv", "gatotv"}, update_m3u.epg_channel_parts(ATRESCINE))
+            self.assertIn("mitv", update_m3u.epg_part_names())
+
+
+class SpaceMitvOverrideTest(unittest.TestCase):
+    def test_space_uses_mitv_with_original_titles_and_two_backups(self):
+        with patch.dict(update_m3u.MITV_CHANNELS), patch.dict(update_m3u.GATOTV_CHANNELS), \
+                patch.dict(update_m3u.CLARO_GUIDE_CHANNELS), \
+                patch.dict(update_m3u.CLARO_GUIDE_BACKUP_CHANNELS), \
+                patch.dict(update_m3u.EPG_PROGRAMME_SOURCES), \
+                patch.dict(update_m3u.EPGSHARE_BACKUP_CHANNELS), \
+                patch.dict(update_m3u.EPG_EXTRA_BACKUP_CHANNELS), \
+                patch.dict(update_m3u.EPG_SHIFT_BY_TARGET), \
+                patch.object(update_m3u, "EPG_OVERRIDE_PRIMARY_IDS",
+                             set(update_m3u.EPG_OVERRIDE_PRIMARY_IDS)):
+            update_m3u.apply_epg_overrides()
+            self.assertEqual("cl/space-hd", update_m3u.MITV_CHANNELS[SPACE])
+            self.assertIn("cl/space-hd", update_m3u.MITV_ORIGINAL_TITLE_KEYS)
+            self.assertNotIn("ar/a3cine", update_m3u.MITV_ORIGINAL_TITLE_KEYS)
+            chain = update_m3u.epg_source_chain(SPACE)
+            self.assertEqual(("mitv", "mitv:cl/space-hd"), chain[0])
+            self.assertEqual(("co1", "Space.co"), chain[1])
+            self.assertEqual(("epg-publicada-conservada", SPACE), chain[-1])
             self.assertIn("mitv", update_m3u.epg_part_names())
 
 

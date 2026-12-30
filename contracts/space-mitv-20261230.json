@@ -1,0 +1,73 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«Para space puedes usar esa? Pero usar el nombre original? por ejemplo donde dice vengador del futuro = Total Recall», con https://mi.tv/cl/canales/space-hd",
+  "canal": {
+    "nombre": "Space",
+    "numero": 69,
+    "tvg_id": "PublicDirect.7af273823473ac60f6ed4a64",
+    "url": "http://177.234.218.66:8084/play/a09e/index.m3u8",
+    "fuenteAnterior": {
+      "principal": "co1 Space.co",
+      "respaldo": "claro-guia claro:colombia:773894"
+    }
+  },
+  "cambio": {
+    "principal": {
+      "source": "mitv",
+      "source_id": "mitv:cl/space-hd"
+    },
+    "respaldo": {
+      "source": "co1",
+      "source_id": "Space.co"
+    },
+    "cadena": [
+      ["mitv", "mitv:cl/space-hd"],
+      ["co1", "Space.co"],
+      ["epg-publicada-conservada", "PublicDirect.7af273823473ac60f6ed4a64"]
+    ],
+    "nota": "Claro Colombia sale de la cadena: las pruebas del repo solo admiten fuentes EPGShare/FAST en «backups» y mi.tv + CO1 mantienen dos fuentes independientes."
+  },
+  "verificacion": {
+    "parrilla": "mi.tv cl/space-hd contra CO1 Space.co: 26 tramos seguidos del 2026-12-30 04:53 UTC al 2026-01-01 05:30 UTC. Los 26 inicios coinciden; 20 títulos son idénticos y 6 difieren solo en redacción o mayúsculas (p. ej. «Jack Reacher: sin regreso» / «Jack Reacher: Sin regreso», «Terminator 2» / «Terminator 2: El juicio final», «John Wick: Capítulo 3 - Parabellum» / «John Wick 3: Parabellum»).",
+    "senal": "Capturas de Space a las 23:22:54, 23:29:07 y 23:31:39 UTC del 2026-12-30, con el bug Space. mi.tv lista «El vengador del futuro» (1990) de 22:29 a 00:32 UTC y la señal mostraba la película. Una descarga real de fetch_mitv_epg devolvió 54 programas, del 30-12 04:53 al 03-01 05:27 UTC.",
+    "tituloOriginal": {
+      "regla": "En películas (icono class=\"peli\" en el <h2> y al menos dos <span class=\"sub-title\">), se usa el primer sub-title de mi.tv como título. En series se conserva el nombre del programa y no se toma «Episodio NN». Solo se aplica a las claves de MITV_ORIGINAL_TITLE_KEYS (hoy cl/space-hd); Atrescine sigue con el título localizado.",
+      "ejemplos": [
+        ["El vengador del futuro", "Total Recall"],
+        ["El conjuro", "The Conjuring"],
+        ["La colonia", "Double Team"],
+        ["Máximo riesgo", "Maximum Risk"],
+        ["El Hombre Araña 3", "Spider-Man 3"],
+        ["Matrix revoluciones", "The Matrix Revolutions"],
+        ["Terminator 2", "Terminator 2: Judgement Day"],
+        ["Hollywood One on One (Episodio 45)", "Hollywood One on One"]
+      ]
+    }
+  },
+  "cambios": {
+    "update_m3u.py": "MITV_ORIGINAL_TITLE_KEYS = {\"cl/space-hd\"}.",
+    "epg_sources/mitv.py": "mitv_programmes acepta prefer_original; en películas usa el primer sub-title. fetch_mitv_epg lo activa solo para las claves de MITV_ORIGINAL_TITLE_KEYS.",
+    "epg-overrides.json": "Space pasa a mitv cl/space-hd con CO1 Space.co de respaldo.",
+    "tests/test_mitv_epg.py": "Cubre título original en película, que «Episodio 45» no reemplaza al programa, la integración en fetch_mitv_epg y la cadena de Space.",
+    "docs": "docs/decisiones-por-canal.md, docs/epg.md y ESTADO.md."
+  },
+  "pruebas": {
+    "enfocadas": "35 pruebas OK: test_mitv_epg, test_epg_second_source, test_epg_sources y test_docs_size.",
+    "suites": "Python: 734 pruebas, 0 fallos, 0 errores, 9 omitidas. Node: 73 pruebas, 0 fallos."
+  },
+  "evidencia": [
+    "contracts/evidencia-space-20261230.jpg (tres capturas de la señal: 23:22:54, 23:29:07 y 23:31:39 UTC)"
+  ],
+  "limitaciones": [
+    "La coincidencia de parrilla se midió en 26 tramos (~24 h). Si mi.tv queda atrás o cambia, CO1 Space.co sigue de respaldo.",
+    "El título original es el que publica mi.tv en su primer sub-title; no se consulta TMDB ni otra base. Algunos pueden venir abreviados o con otra transliteración (p. ej. «Bing Feng: Yong Heng Zhi Men»).",
+    "Space Chile y Space México están dados de baja desde la app; no se tocan."
+  ],
+  "publicacion": "Tras el merge: targeted-changes.yml mode=epg para PublicDirect.7af273823473ac60f6ed4a64; verificar data-guide-source=mitv y el título original en epg.xml del release datos.",
+  "referencias": [
+    "epg_sources/mitv.py",
+    "tests/test_mitv_epg.py",
+    "docs/decisiones-por-canal.md",
+    "docs/epg.md"
+  ]
+}
