@@ -42,7 +42,7 @@ class SonyChannelFusionTest(unittest.TestCase):
         active = [row for row in self.layout["channels"] if row.get("state") == "active"]
         main = [row for row in active if row.get("sourceList") == "1.m3u"]
         self.assertEqual(124, len(main))
-        self.assertEqual(125, len(active))
+        self.assertEqual(131, len(active))
         self.assertIs(approved_by_user(self.layout), True)
         self.assertEqual("chat", self.layout["approval"]["source"])
         self.assertEqual(self.layout["approval"]["sha256"], layout_approval_digest(self.layout))

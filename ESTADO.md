@@ -12,7 +12,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
   Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música, Adultos; español. Protegidos por
   `contracts/respaldos-protegidos.json` (893).
-- **Lista 2**: 1 Stingray (ZenLIFE, guía <18 h); Pluto TV Shows es respaldo de Qello.
+- **Lista 2**: ZenLIFE (guía <18 h), 6 adultos ocultos y Pluto TV Shows, respaldo de Qello.
 - Bajo 720p a papelera (contrato 20261226).
 - **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).
 - Respaldos que no son canales: CHV HD (91.206 y 83.69) y Adult Swim IXP.

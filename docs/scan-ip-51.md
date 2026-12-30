@@ -48,6 +48,9 @@ Las 16 entradas de adultos se trataron así: las 10 `ADULTOS 1..10` de
 dirigida **por decisión del escaneo** y ninguna dio 5.1 (Playboy y VENUS de
 181.78.106.127 abren con audio AAC estéreo; las 4 de 138.59.177.78 dan 404).
 «Adult Swim» se conservó como canal normal.
+El 2026-12-30, a pedido del usuario, esas seis señales adultas se agregaron a
+Lista 2 en el bloque de nuevas y ocultas por `adultos.json` (ver
+`contracts/adultos-ac3-lista2-20261230.json`).
 
 ## Mapa IP → señales 5.1
 
