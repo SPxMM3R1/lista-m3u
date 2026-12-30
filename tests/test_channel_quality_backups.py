@@ -123,7 +123,8 @@ class EspnChilePlacementTest(unittest.TestCase):
         # 2026-12-26: entra ESPN 5 Sudamérica (canal por feed; hoy «ESPN 5 América Latina»): TNT Sports 4 en 48.
         # 2026-12-28: entra ESPN 2 Sur (canal por feed) en 31: TNT Sports 4 en 52.
         # 2026-12-28: entra ESPN 3 Sur 2 (canal aparte en prueba) en 33: TNT Sports 4 en 53.
-        self.assertEqual(53, tnt4["number"])
+        # 2026-12-30: la app manda a papelera ESPN 2 Sur y ESPN 3 Sur 2: TNT Sports 4 en 51.
+        self.assertEqual(51, tnt4["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed; desde 2026-12-24 los ESPN con más de un feed lo llevan.
         self.assertEqual("ESPN Chile", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
@@ -266,128 +267,81 @@ class Espn4PlacementTest(unittest.TestCase):
         # 2026-12-26: ESPN Norte (480i) a la papelera («Todo lo confirmado sub mándalo a papelera»): ESPN 3 en 28 y ESPN 4 en 30.
         # 2026-12-28: entra ESPN 2 Sur en 31: ESPN 3 Sur en 32 y ESPN 4 América Latina en 34.
         # 2026-12-28: entra ESPN 3 Sur 2 (canal aparte en prueba) en 33: ESPN 4 América Latina en 35.
-        self.assertEqual(35, target["number"])
-        self.assertEqual(32, espn3["number"])
+        # 2026-12-30: la app manda a papelera ESPN 2 Sur y ESPN 3 Sur 2: ESPN 3 Sur queda en 31,
+        # ESPN 3 Norte en 32 y ESPN 4 América Latina en 33.
+        self.assertEqual(33, target["number"])
+        self.assertEqual(31, espn3["number"])
         self.assertEqual("ESPN 4 América Latina", target["displayName"])
-        self.assertEqual("ESPN 3 Sur 2", ordered[ordered.index(espn3) + 1]["displayName"])
-        self.assertEqual("ESPN 3 Norte", ordered[ordered.index(espn3) + 2]["displayName"])
-        self.assertEqual(target, ordered[ordered.index(espn3) + 3])
+        self.assertEqual("ESPN 3 Norte", ordered[ordered.index(espn3) + 1]["displayName"])
+        self.assertEqual(target, ordered[ordered.index(espn3) + 2])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
 
         presentation = json.loads((ROOT / "presentation-overrides.json").read_text(encoding="utf-8"))
         for playlist_name in ("1.m3u", "m3u.m3u"):
             order = presentation["orders"][playlist_name]
             target_index = order.index(self.TARGET_ID)
-            self.assertEqual(self.ESPN3_ID, order[target_index - 3])
-            self.assertEqual("IPTVOrg.ESPN3LatinAmerica.us-South", order[target_index - 2])
+            self.assertEqual(self.ESPN3_ID, order[target_index - 2])
+            self.assertEqual("PublicDirect.d6233fd95453dbb92a04ac58", order[target_index - 1])
             channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
             self.assertEqual("ESPN 4 América Latina", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
-class Espn2SurPlacementTest(unittest.TestCase):
-    """2026-12-28: alta de ESPN 2 Sur como canal nuevo de Lista 1 (pedido «Agregalas a lista 1 esas 2»)."""
+class EspnSurDeletedRowsTest(unittest.TestCase):
+    """2026-12-30: la app manda a papelera ESPN 2 Sur y ESPN 3 Sur 2.
 
-    TARGET_ID = "PublicDirect.2f94f68563ee3b5cf130751e"
-    NORTE_ID = "PublicDirect.0582fb453d77a1c7253c2c25"
-    ESPN3_ID = "WinSports.co@Direct181"
-    URL = "http://181.78.106.127:5000/play/a00i/index.m3u8"
+    Las altas del 2026-12-28 (ESPN 2 Sur y ESPN 3 Sur 2 en prueba) quedan sin efecto:
+    Lista 1 baja a 122 canales y el total activo a 129 (7 en Lista 2). Las filas
+    permanecen en el layout como «deleted» y fuera de las listas publicadas.
+    """
 
-    def test_espn_2_sur_is_after_espn_2_norte_in_trial_with_the_new_feed(self):
-        layout = json.loads((ROOT / "data/channel-editor-layout.json").read_text(encoding="utf-8"))
-        rows = [row for row in layout["channels"] if row.get("state") == "active"]
-        target = next(row for row in rows if row.get("tvgId") == self.TARGET_ID)
-        ordered = sorted(rows, key=lambda row: row["order"])
-        self.assertEqual((31, "ESPN 2 Sur", "Deportes", "1.m3u"),
-                         (target["number"], target["displayName"], target["group"], target["sourceList"]))
-        self.assertEqual("logos/espn-2.png", target["logoPath"])
-        self.assertIs(True, target.get("trial"))
-        self.assertEqual(self.NORTE_ID, ordered[ordered.index(target) - 1]["tvgId"])
-        self.assertEqual(self.ESPN3_ID, ordered[ordered.index(target) + 1]["tvgId"])
+    DELETED = {
+        "PublicDirect.2f94f68563ee3b5cf130751e": "ESPN 2 Sur",
+        "IPTVOrg.ESPN3LatinAmerica.us-South": "ESPN 3 Sur 2",
+    }
 
-        presentation = json.loads((ROOT / "presentation-overrides.json").read_text(encoding="utf-8"))
-        self.assertIn(self.TARGET_ID, presentation["trial_m3u"])
-        self.assertNotIn(self.TARGET_ID, presentation["excluded_m3u"])
-        self.assertIn("logos/espn-2.png", presentation["info_lines"][self.TARGET_ID])
-        for playlist_name in ("1.m3u", "m3u.m3u"):
-            order = presentation["orders"][playlist_name]
-            self.assertEqual(self.NORTE_ID, order[order.index(self.TARGET_ID) - 1])
-            channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
-            channel = next(channel for channel in channels if channel.tvg_id == self.TARGET_ID)
-            self.assertEqual("ESPN 2 Sur", channel.name)
-            self.assertEqual(self.URL, channel.url)
-
-        stream = json.loads((ROOT / "stream-overrides.json").read_text(encoding="utf-8"))
-        self.assertEqual(self.URL, stream["channels"][self.TARGET_ID]["url"])
-        backups = json.loads((ROOT / "backups.json").read_text(encoding="utf-8"))["channels"]
-        self.assertEqual([], backups[self.TARGET_ID]["backups"])
-        self.assertIs(False, backups[self.TARGET_ID].get("regla_espn"))
-        # Sin guía verificada con fotograma: queda en prueba y sin override de EPG.
-        epg = json.loads((ROOT / "epg-overrides.json").read_text(encoding="utf-8"))
-        self.assertNotIn(self.TARGET_ID, epg["channels"])
-
-
-class Espn3Sur2PlacementTest(unittest.TestCase):
-    """2026-12-28: ESPN 3 Sur 2, canal aparte en prueba al lado de ESPN 3 Sur (pedido «Pero agregala igual al lado y yo veo»)."""
-
-    TARGET_ID = "IPTVOrg.ESPN3LatinAmerica.us-South"
-    SUR_ID = "WinSports.co@Direct181"
-    NORTE_ID = "PublicDirect.d6233fd95453dbb92a04ac58"
-    URL = "http://181.78.106.127:5000/play/a00g/index.m3u8"
-
-    def test_espn_3_sur_2_is_next_to_espn_3_sur_in_trial(self):
-        layout = json.loads((ROOT / "data/channel-editor-layout.json").read_text(encoding="utf-8"))
-        rows = [row for row in layout["channels"] if row.get("state") == "active"]
-        target = next(row for row in rows if row.get("tvgId") == self.TARGET_ID)
-        ordered = sorted(rows, key=lambda row: row["order"])
-        self.assertEqual((33, 33, "ESPN 3 Sur 2", "ESPN 3 SUR [IP 181.78.106.127]", "Deportes", "1.m3u"),
-                         (target["number"], target["order"], target["displayName"], target["name"],
-                          target["group"], target["sourceList"]))
-        self.assertEqual("logos/espn-3.png", target["logoPath"])
-        self.assertEqual("logos/espn-3.png", target["logoOverride"])
-        self.assertIs(True, target.get("trial"))
-        self.assertEqual(self.SUR_ID, ordered[ordered.index(target) - 1]["tvgId"])
-        self.assertEqual(self.NORTE_ID, ordered[ordered.index(target) + 1]["tvgId"])
-        # Tras fusionar Sony Channel y Universal TV, pasar Pluto TV Shows a respaldo de Qello
-        # y sumar seis adultos ocultos al bloque de Lista 2 (2026-12-30), Lista 1 conserva
-        # 124 filas y hay 131 activas (7 en Lista 2).
-        self.assertEqual(131, len(rows))
-        self.assertEqual(list(range(1, 132)), sorted(row["number"] for row in rows))
-        # La fila de ESPN 3 Sur no se movió ni perdió sus respaldos.
-        sur = next(row for row in rows if row.get("tvgId") == self.SUR_ID)
-        self.assertEqual((32, "ESPN 3 Sur"), (sur["number"], sur["displayName"]))
-
-        presentation = json.loads((ROOT / "presentation-overrides.json").read_text(encoding="utf-8"))
-        self.assertIn(self.TARGET_ID, presentation["trial_m3u"])
-        self.assertNotIn(self.TARGET_ID, presentation["excluded_m3u"])
-        self.assertIn("logos/espn-3.png", presentation["info_lines"][self.TARGET_ID])
-        self.assertIn("ESPN 3 Sur 2", presentation["info_lines"][self.TARGET_ID])
-        for playlist_name in ("1.m3u", "m3u.m3u"):
-            order = presentation["orders"][playlist_name]
-            self.assertEqual(self.SUR_ID, order[order.index(self.TARGET_ID) - 1])
-            self.assertEqual(self.NORTE_ID, order[order.index(self.TARGET_ID) + 1])
-            lines = (ROOT / playlist_name).read_text(encoding="utf-8").splitlines()
-            self.assertEqual(124, sum(1 for line in lines if line.startswith("#EXTINF")))
-            channels = runner.parse_channels(lines)
-            channel = next(channel for channel in channels if channel.tvg_id == self.TARGET_ID)
-            self.assertEqual("ESPN 3 Sur 2", channel.name)
-            self.assertEqual(self.URL, channel.url)
-        self.assertEqual((ROOT / "1.m3u").read_bytes(), (ROOT / "m3u.m3u").read_bytes())
-
-        stream = json.loads((ROOT / "stream-overrides.json").read_text(encoding="utf-8"))
-        self.assertEqual(self.URL, stream["channels"][self.TARGET_ID]["url"])
-        backups = json.loads((ROOT / "backups.json").read_text(encoding="utf-8"))["channels"]
-        entry = backups[self.TARGET_ID]
-        self.assertEqual(("ESPN 3 Sur 2", "Lista 1", 33, "Deportes", []),
-                         (entry["display_name"], entry["list"], entry["number"], entry["group"], entry["backups"]))
-        self.assertEqual({"source": "", "source_id": ""}, entry["guide"])
-        self.assertNotIn("quality", entry)
-        # Sin regla_espn, igual que WinSports.co@Direct181 y ESPN 4: rige la regla ESPN estricta.
-        self.assertNotIn("regla_espn", entry)
-        self.assertNotIn("regla_espn", backups[self.SUR_ID])
-        self.assertEqual(10, len(backups[self.SUR_ID]["backups"]))
-        # Canal en prueba, sin EPG.
-        epg = json.loads((ROOT / "epg-overrides.json").read_text(encoding="utf-8"))
-        self.assertNotIn(self.TARGET_ID, epg["channels"])
+    def test_deleted_rows_are_not_published(self):
+        layout = json.loads(
+            (ROOT / "data/channel-editor-layout.json").read_text(encoding="utf-8")
+        )
+        rows = {row.get("tvgId"): row for row in layout["channels"] if row.get("tvgId")}
+        presentation = json.loads(
+            (ROOT / "presentation-overrides.json").read_text(encoding="utf-8")
+        )
+        active = [row for row in layout["channels"] if row.get("state") == "active"]
+        self.assertEqual(
+            (129, 122, 7),
+            (
+                len(active),
+                sum(1 for row in active if row.get("sourceList") == "1.m3u"),
+                sum(1 for row in active if row.get("sourceList") == "2.m3u"),
+            ),
+        )
+        published = {
+            channel.tvg_id
+            for name in ("1.m3u", "m3u.m3u")
+            for channel in runner.parse_channels(
+                (ROOT / name).read_text(encoding="utf-8").splitlines()
+            )
+        }
+        app_ids = {
+            row.get("tvgId")
+            for row in json.loads(
+                (ROOT / "data/app-layout.json").read_text(encoding="utf-8")
+            )["channels"]
+        }
+        self.assertEqual(122, len(published))
+        for channel_id, name in self.DELETED.items():
+            with self.subTest(channel=channel_id):
+                row = rows[channel_id]
+                self.assertEqual(
+                    ("deleted", "1.m3u", name),
+                    (row["state"], row["sourceList"], row["displayName"]),
+                )
+                self.assertIn(channel_id, presentation["excluded_m3u"])
+                self.assertNotIn(channel_id, presentation["trial_m3u"])
+                self.assertNotIn(channel_id, presentation["orders"]["m3u.m3u"])
+                self.assertNotIn(channel_id, published)
+                self.assertNotIn(channel_id, app_ids)
 
 
 if __name__ == "__main__":
