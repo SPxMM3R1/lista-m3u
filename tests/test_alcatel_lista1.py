@@ -25,8 +25,10 @@ ALCATEL_LISTA1 = {
         "trial": False,
     },
     "PublicDirect.9c28a0d10a09856e98930cdc": {
-        # 2026-12-26: un canal por feed: «Sony Channel Chile» y «Sony Channel Centroamérica»; 2026-12-28, nombres FTA «Sony Channel Andes» y «Sony Channel Centro».
-        "name": "Sony Channel Andes",
+        # 2026-12-26: un canal por feed: «Sony Channel Chile» y «Sony Channel Centroamérica»;
+        # 2026-12-28, nombres FTA «Sony Channel Andes» y «Sony Channel Centro»; 2026-12-30,
+        # el usuario los fusiona (dan lo mismo) y queda «Sony Channel» sin coletilla de feed.
+        "name": "Sony Channel",
         "logo": "logos/catalogue/sonychannelandes-us.png",
         "trial": False,
     },

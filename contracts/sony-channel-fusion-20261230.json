@@ -1,0 +1,41 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«Los 2 Sony Channel dan lo mismo, fusionaos y eliina la coletilla del feed»",
+  "principal": {
+    "tvg_id": "PublicDirect.9c28a0d10a09856e98930cdc",
+    "nombre_anterior": "Sony Channel Andes",
+    "nombre_nuevo": "Sony Channel",
+    "numero": 89,
+    "url": "http://177.234.218.66:8084/play/a07n/index.m3u8",
+    "guia": "EPGShare CO1 Sony.co con Claro Colombia de respaldo (sin cambio)"
+  },
+  "absorbido": {
+    "tvg_id": "PublicDirect.d00547e43ee6a8657892ecf3",
+    "nombre_anterior": "Sony Channel Centro",
+    "nombre_nuevo": "Sony Channel",
+    "numero": 90,
+    "url": "http://187.245.231.226:8000/play/a0oc/index.m3u8",
+    "guia": "EPGShare PA1 Canal.Sony.(Panamá).pa (se conserva en el respaldo)",
+    "trial": true,
+    "verificacion_anterior": "2026-12-26: se habían visto avisos de publicidad distintos («Publicidad válida para Centroamérica» en el absorbido) y se separó como canal por feed. El 2026-12-30 el usuario indica que los dos dan lo mismo y pide fusionarlos."
+  },
+  "cambios": [
+    "La fila de Sony Channel Andes queda activa como «Sony Channel»; la de Sony Channel Centro pasa a deleted y sale de Lista 1.",
+    "Sony Channel Centro pasa a backups[] de Sony Channel, con su URL, guía propia, procedencia (Lista 1 n.º 90) y su última medición.",
+    "Se sella el layout con origen chat, se regeneran presentation-overrides, data/app-layout.json, las listas y los números de los principales activos en backups.json, y se suma la copia a contracts/respaldos-protegidos.json.",
+    "La guía EPG del principal no se cambia; el respaldo conserva la suya en su metadata."
+  ],
+  "resultado": {
+    "lista_1": 125,
+    "lista_2": 1,
+    "respaldos_protegidos": 892,
+    "principal": "PublicDirect.9c28a0d10a09856e98930cdc",
+    "respaldo_nuevo": "PublicDirect.d00547e43ee6a8657892ecf3"
+  },
+  "pruebas": [
+    "tests/test_sony_channel_20261230.py",
+    "tests/test_alcatel_lista1.py",
+    "tests/test_channel_quality_backups.py",
+    "tests/test_xite_stingray_20261230.py"
+  ]
+}

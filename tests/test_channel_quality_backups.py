@@ -347,10 +347,10 @@ class Espn3Sur2PlacementTest(unittest.TestCase):
         self.assertIs(True, target.get("trial"))
         self.assertEqual(self.SUR_ID, ordered[ordered.index(target) - 1]["tvgId"])
         self.assertEqual(self.NORTE_ID, ordered[ordered.index(target) + 1]["tvgId"])
-        # Tras pasar Pluto TV Shows a respaldo de Qello (2026-12-30), Lista 2 queda con
-        # ZenLIFE y Lista 1 conserva 126 filas.
-        self.assertEqual(127, len(rows))
-        self.assertEqual(list(range(1, 128)), sorted(row["number"] for row in rows))
+        # Tras fusionar los Sony Channel y pasar Pluto TV Shows a respaldo de Qello (2026-12-30),
+        # Lista 2 queda con ZenLIFE y Lista 1 conserva 125 filas.
+        self.assertEqual(126, len(rows))
+        self.assertEqual(list(range(1, 127)), sorted(row["number"] for row in rows))
         # La fila de ESPN 3 Sur no se movió ni perdió sus respaldos.
         sur = next(row for row in rows if row.get("tvgId") == self.SUR_ID)
         self.assertEqual((32, "ESPN 3 Sur"), (sur["number"], sur["displayName"]))
@@ -365,7 +365,7 @@ class Espn3Sur2PlacementTest(unittest.TestCase):
             self.assertEqual(self.SUR_ID, order[order.index(self.TARGET_ID) - 1])
             self.assertEqual(self.NORTE_ID, order[order.index(self.TARGET_ID) + 1])
             lines = (ROOT / playlist_name).read_text(encoding="utf-8").splitlines()
-            self.assertEqual(126, sum(1 for line in lines if line.startswith("#EXTINF")))
+            self.assertEqual(125, sum(1 for line in lines if line.startswith("#EXTINF")))
             channels = runner.parse_channels(lines)
             channel = next(channel for channel in channels if channel.tvg_id == self.TARGET_ID)
             self.assertEqual("ESPN 3 Sur 2", channel.name)

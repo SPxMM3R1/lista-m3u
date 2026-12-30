@@ -395,3 +395,10 @@
 - Reporte del usuario: «iconcerts esta corrida unos minutos». La guía publicada usaba PT1 con `shift_minutes: 60`.
 - A las 14:54 UTC (11:54 CL) el directo emitía «Noel Gallagher - Live in London 2012» (fotograma: `contracts/evidencia-iconcerts-20261230.jpg`). La parrilla base de PT1 y las guías EPGShare de BA1, BE2, CH1, CZ1, FI1, HU1, MT1, PL1, RO1, RS1, SK1 y UA1 listan ese concierto a las 14:22–16:02 UTC (11:22–13:02 CL; SK1 y UA1 14:23–16:03; GR1 14:25–16:05). La guía publicada con +60 mostraba «Oasis - Live at Wembley Arena 2008» a esa misma hora; el +60 no corresponde.
 - Cambio: se quita `shift_minutes` de `epg-overrides.json`; la fuente sigue siendo PT1. Queda pendiente confirmar si el directo mantiene una deriva de pocos minutos respecto de la parrilla; se medirá al observar el próximo cambio de programa. Registro: `contracts/iconcerts-sin-desfase-20261230.json`; prueba: `tests/test_epg_overrides_20261123.py`.
+
+## Sony Channel: un solo canal (2026-12-30)
+
+- Pedido del usuario: «Los 2 Sony Channel dan lo mismo, fusionaos y eliina la coletilla del feed».
+- `PublicDirect.9c28a0d10a09856e98930cdc` (Sony Channel Andes, n.º 89) sigue como principal y pasa a llamarse **Sony Channel**; conserva su señal y su guía (CO1 `Sony.co`, Claro de respaldo). `PublicDirect.d00547e43ee6a8657892ecf3` (Sony Channel Centro, n.º 90, `trial`) pasa a respaldo en `backups.json`, con su URL, su guía PA1 propia y su última medición; su fila del layout queda `deleted` y sale de Lista 1, que queda con **125 canales**.
+- Se sella el layout con origen `chat`, se regeneran presentación, `data/app-layout.json`, listas y números de `backups.json`, y se suma la copia a `contracts/respaldos-protegidos.json` (892). La verificación del 2026-12-26 había visto avisos publicitarios distintos (Chile vs. Centroamérica); la fusión es por indicación expresa del usuario, que señala que el contenido es el mismo.
+- Registro: `contracts/sony-channel-fusion-20261230.json`. Pruebas: `tests/test_sony_channel_20261230.py`, `tests/test_alcatel_lista1.py`, `tests/test_channel_quality_backups.py` y `tests/test_xite_stingray_20261230.py`.
