@@ -1,0 +1,79 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«La EPG de los TNT esta mal»",
+  "zona_horaria": "America/Santiago (UTC-3)",
+  "diagnostico": "Los tres canales de cine/serie TNT de Lista 1 tenían fuentes de EPGShare/Claro que no coincidían con la señal. Se compararon fotogramas del directo con las guías EPGShare AR1, CL1, CO1, CR1, DO1, EC1, MX1, PA1, SV1 y UY1 descargadas el 2026-12-30 entre 18:36 y 18:41 UTC.",
+  "canales": [
+    {
+      "canal": "TNT América Latina",
+      "tvg_id": "PublicDirect.ef0023b214fe77f7918ee36f",
+      "url": "http://177.234.218.66:8084/play/a08o/index.m3u8",
+      "observacion": "18:39–18:43 UTC (15:39–15:43 CL): créditos de «Barbie» y aviso «Ya comienza Son como niños 2»; 18:45 UTC: el aviso ya no estaba y había empezado el bloque siguiente.",
+      "guia_anterior": {
+        "source": "claro-guia",
+        "source_id": "claro:dominicana:1109660",
+        "programa": "Un Jefe En Pañales 15:00–16:50 CL"
+      },
+      "guia_nueva": {
+        "source": "sv1",
+        "source_id": "Canal.TNT.(Centroamérica.y.Caribe).sv",
+        "programa": "Barbie 13:39–15:44 CL; Son como niños 2 15:44–17:29 CL"
+      },
+      "coinciden": [
+        "sv1 Canal.TNT.(Centroamérica.y.Caribe).sv",
+        "pa1 Canal.TNT.(Panamá).pa",
+        "cr1 Canal.TNT.(Costa.Rica).cr",
+        "do1 Canal.TNT.(República.Dominicana).do"
+      ],
+      "respaldo": "pa1 Canal.TNT.(Panamá).pa",
+      "evidencia": "contracts/evidencia-tnt-latam-20261230.jpg"
+    },
+    {
+      "canal": "TNT Argentina",
+      "tvg_id": "PublicDirect.458bdf6e3fd3491c8bea5f6b",
+      "url": "http://190.60.46.228:8888/play/a02h/index.m3u8",
+      "observacion": "18:40 y 18:45 UTC (15:40 y 15:45 CL): escenas de «Jurassic Park» (los actores en el vehículo del parque).",
+      "guia_anterior": {
+        "source": "uy1",
+        "source_id": "TNT.HD.uy",
+        "programa": "La mejor de mis bodas 14:32–16:20 CL; Son como niños 16:20–18:19 CL"
+      },
+      "guia_nueva": {
+        "source": "ar1",
+        "source_id": "Canal.TNT.(Argentina).ar",
+        "programa": "Jurassic Park 14:06–16:27 CL; El mundo perdido: Jurassic Park 16:27–18:49 CL"
+      },
+      "coinciden": [
+        "ar1 Canal.TNT.(Argentina).ar",
+        "sv1 Canal.TNT.(Sur).sv"
+      ],
+      "respaldo": "sv1 Canal.TNT.(Sur).sv",
+      "evidencia": "contracts/evidencia-tnt-argentina-20261230.jpg"
+    },
+    {
+      "canal": "TNT Series",
+      "tvg_id": "PublicDirect.1e188ecfa187cff642af518c",
+      "url": "http://177.234.218.66:8084/play/a09c/index.m3u8",
+      "observacion": "18:39–18:45 UTC (15:39–15:45 CL): aviso «Ya comienza CSI S03E12» con el rótulo MARATÓN.",
+      "guia_anterior": {
+        "source": "co1",
+        "source_id": "TNT.Series.co",
+        "programa": "CSI S03E12 (Got Murder?) 15:27–16:24 CL"
+      },
+      "guia_nueva": {
+        "source": "pa1",
+        "source_id": "Canal.TNT.Series.(Panamá).pa",
+        "programa": "CSI S03E12 (Got Murder) 15:44–16:52 CL"
+      },
+      "coinciden": [
+        "pa1 Canal.TNT.Series.(Panamá).pa",
+        "cr1 Canal.TNT.Series.(Costa.Rica).cr",
+        "do1 Canal.TNT.Series.(República.Dominicana).do"
+      ],
+      "respaldo": null,
+      "evidencia": "contracts/evidencia-tnt-series-20261230.jpg"
+    }
+  ],
+  "sin_cambio": "TNT Sports Premium (PublicDirect.475329883c23116340a88ef6): el fotograma de las 18:39 UTC mostraba Dep. Temuco - U. Católica (Apertura 2016-2017, 0-0, 49:58), igual que su EPG 14:10–15:50 CL.",
+  "cambio": "epg-overrides.json: TNT América Latina pasa de Claro Dominicana 1109660 a SV1 Centroamérica y Caribe (respaldo PA1); TNT Argentina pasa de UY1 TNT.HD.uy a AR1 Argentina (respaldo SV1 Sur); TNT Series pasa de CO1 a PA1 Panamá (sin respaldo). Sin desfases de minutos."
+}

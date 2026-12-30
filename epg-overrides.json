@@ -186,12 +186,12 @@
       "verified": "2026-10-25: EPGShare Uruguay con títulos reales; 8 de 8 inicios coinciden con Claro Argentina 766244 (que solo trae «Venus»)"
     },
     "PublicDirect.ef0023b214fe77f7918ee36f": {
-      "source": "claro-guia",
-      "source_id": "claro:dominicana:1109660",
-      "verified": "2026-12-25: comparada en pantalla (pedido del usuario «Comparala con las anteriores, asegurate al 100% que estaban mal»): inicios de La Orden del Fénix ~22:36 UTC y El misterio del príncipe ~01:18:40 UTC; Claro Dominicana 1109660 los da a las 22:35 y 01:18, PA1 a 22:47 y 01:22, CO1 TNT.co a 22:31 y 00:59. Avisos de Venezuela/Centroamérica. 24-12 puede tener programación especial: repetir un día normal. Antes: 2026-12-24: guía del feed que de verdad pasa (pedido del usuario «Aprovecha de ir agregando la EPG considerando que ya sabes que señal es»); feed Colombia (fotograma 19:07–20:28 UTC: Harry Potter y El Cáliz de Fuego desde 19:51 UTC como CO1; Chile y Panamá iban distintos). Antes: pa1 Canal.TNT.(Panamá).pa.",
+      "source": "sv1",
+      "source_id": "Canal.TNT.(Centroamérica.y.Caribe).sv",
+      "verified": "2026-12-30 18:43–18:45 UTC (15:43–15:45 CL): el directo de TNT América Latina emitía los créditos de «Barbie» con el aviso «Ya comienza Son como niños 2»; a las 18:45 UTC el aviso ya no estaba y empezaba el bloque siguiente. EPGShare SV1 Canal.TNT.(Centroamérica.y.Caribe).sv da Barbie 13:39–15:44 CL y Son como niños 2 15:44–17:29 CL (lo mismo PA1, CR1 y DO1). La fuente anterior, Claro Dominicana 1109660, daba «Un Jefe En Pañales» 15:00–16:50. Se cambia a SV1; PA1 de respaldo. Antes: 2026-12-25 Claro Dominicana; 2026-12-24 CO1; antes PA1.",
       "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:ecuador:930330"
+        "source": "pa1",
+        "source_id": "Canal.TNT.(Panamá).pa"
       }
     },
     "PublicDirect.7af273823473ac60f6ed4a64": {
@@ -914,13 +914,9 @@
       "verified": "2026-10-31: el usuario vio Coquimbo vs Universidad/La Calera y la guía decía Boston Celtics vs Detroit Pistons. Claro Chile 908414 es TNT Sports básico (489), no el Premium (Claro Chile no trae el Premium, ex CDF Premium). Fotograma 13:41: «TNT Sports Premium», COQ 0-0 ULC; TecnoCentro «486 TNT Sports Premium» (LCH546) marca Coquimbo Unido vs. CD Unión La Calera 13:30-15:30. Sin Claro de respaldo."
     },
     "PublicDirect.1e188ecfa187cff642af518c": {
-      "source": "co1",
-      "source_id": "TNT.Series.co",
-      "verified": "2026-11-01: pedido del usuario («¿Podrías cambiar todas las de Claro a EPG Share? Porque parece que todas están igual», tras HBO y Adult Swim); EPGShare CO1 TNT.Series.co tiene la misma parrilla que Claro (25 de 41 programas con el mismo título y hora ±3 min); Claro queda de respaldo. Antes: 2026-10-27: misma guía que tenía en Lista 2 (Claro Colombia TNT Series); sin comprobar con fotograma",
-      "backup": {
-        "source": "claro-guia",
-        "source_id": "claro:colombia:773938"
-      }
+      "source": "pa1",
+      "source_id": "Canal.TNT.Series.(Panamá).pa",
+      "verified": "2026-12-30 18:43–18:45 UTC (15:43–15:45 CL): el directo mostraba «Ya comienza CSI S03E12» con el rótulo MARATÓN; EPGShare PA1 Canal.TNT.Series.(Panamá).pa da CSI S03E12 «Got Murder» de 15:44 a 16:52 CL (igual CR1 y DO1). CO1 TNT.Series.co, la fuente anterior, lo daba desde las 15:27, ≈17 min adelantado. Se cambia a PA1; sin respaldo. Antes: 2026-11-01 CO1."
     },
     "IPTVOrg.CNNInternational.us-Europe": {
       "source": "us2",
@@ -2237,9 +2233,13 @@
       "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: Grandes misterios y Nikola Tesla (inicio 01:45–01:59 UTC, guía de Chile 01:49), con aviso de teléfonos de Chile y Argentina; sin los 19 min de atraso de la otra señal."
     },
     "PublicDirect.458bdf6e3fd3491c8bea5f6b": {
-      "source": "uy1",
-      "source_id": "TNT.HD.uy",
-      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: MasterChef hasta las 01:26 UTC y Harry Potter desde las 01:27, como la guía de Uruguay (01:26); la de Chile de EPGShare no calza."
+      "source": "ar1",
+      "source_id": "Canal.TNT.(Argentina).ar",
+      "verified": "2026-12-30 18:43–18:45 UTC (15:43–15:45 CL): el directo emitía «Jurassic Park» (fotograma con los actores en el vehículo del parque). EPGShare AR1 Canal.TNT.(Argentina).ar y SV1 Canal.TNT.(Sur).sv dan Jurassic Park 14:06–16:27 CL y El mundo perdido: Jurassic Park 16:27–18:49 CL. La fuente anterior, UY1 TNT.HD.uy, daba «La mejor de mis bodas» 14:32–16:20 y «Son como niños» 16:20. Se cambia a AR1; SV1 Sur de respaldo. Antes: 2026-12-25 UY1.",
+      "backup": {
+        "source": "sv1",
+        "source_id": "Canal.TNT.(Sur).sv"
+      }
     },
     "PublicDirect.a8b59c546c1a10f16dad3f74": {
       "source": "cl",

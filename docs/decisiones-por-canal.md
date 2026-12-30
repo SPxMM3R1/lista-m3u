@@ -167,8 +167,20 @@
 
 ### Guía (fuente principal → respaldo)
 
-- TNT `PublicDirect.ef0023b214fe77f7918ee36f`: EPGShare PA1 `Canal.TNT.(Panamá).pa`, Claro Colombia
-  de respaldo, sin desfase (Claro iba corrido entre 11 y 17 min según la hora).
+- TNT América Latina `PublicDirect.ef0023b214fe77f7918ee36f`: EPGShare SV1
+  `Canal.TNT.(Centroamérica.y.Caribe).sv`, PA1 `Canal.TNT.(Panamá).pa` de respaldo, sin desfase.
+  El 2026-12-30 la guía anterior (Claro Dominicana 1109660) daba «Un Jefe En Pañales» 15:00–16:50
+  mientras el directo pasaba los créditos de «Barbie» (13:39–15:44) y «Son como niños 2»
+  (15:44–17:29), como SV1; PA1, CR1 y DO1 coinciden. Antes: CO1 y PA1.
+- TNT Argentina `PublicDirect.458bdf6e3fd3491c8bea5f6b`: EPGShare AR1
+  `Canal.TNT.(Argentina).ar`, SV1 `Canal.TNT.(Sur).sv` de respaldo, sin desfase. El 2026-12-30
+  la fuente anterior (UY1 `TNT.HD.uy`) daba «La mejor de mis bodas» 14:32–16:20 y «Son como niños»
+  16:20, pero el directo emitía «Jurassic Park», como AR1 y SV1 Sur (14:06–16:27; luego «El mundo
+  perdido: Jurassic Park» 16:27–18:49).
+- TNT Series `PublicDirect.1e188ecfa187cff642af518c`: EPGShare PA1
+  `Canal.TNT.Series.(Panamá).pa`, sin respaldo. El 2026-12-30 el directo mostraba «Ya comienza
+  CSI S03E12» hasta las 15:45 CL; PA1, CR1 y DO1 dan CSI S03E12 «Got Murder» de 15:44 a 16:52 CL,
+  mientras la fuente anterior (CO1 `TNT.Series.co`) lo daba desde las 15:27, ≈17 min adelantado.
 - History `PublicDirect.8da65ba545fa9fd2512f9901`: parrilla de Chile (Zapping `history` + CL1
   `Canal.History.(Chile).cl`), Colombia de respaldo, sin el −10 provisional. History 2 suma Zapping `h2`.
 - TVN `0104`: GatoTV `tvn_chile` con `"primary": true` (la oficial da 404; Zapping erraba).
