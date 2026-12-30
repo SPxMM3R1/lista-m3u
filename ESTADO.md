@@ -51,7 +51,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 ## Pendientes y decisiones abiertas
 
 - **5.1**: 41 URLs en 5 IPs (ver `docs/scan-ip-51.md`); bono +5 por cualquier pista; GOLDEN EDGE-IXP respaldo.
-- **ESPN Sur**: 2 Sur y 3 Sur 2 en prueba, sin EPG; 3 Sur 2 va aparte.
+- **ESPN 6 y 7**: guía CO1 (2026-12-30); Zapping solo para ESPN y ESPN 2 Chile.
 - **Meganoticias**: app 0.7.18; verificar en TV.
 - **F1**: Sky no lo lista (3835 = SkySp Darts); TvVoo dio verde en VibeTV; ver si se oculta.
 - **EPG según fuente**: La Red de madrugada puede figurar con «hueco»; iConcerts sin +60, falta medir deriva fina.

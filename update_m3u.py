@@ -1222,19 +1222,13 @@ ZAPPING_EPG_CHANNELS = {
     "45": "ntv",
     "1437": "tvn3",
     "13C.cl@SD": "13cable",
-    # ESPN de Lista 1 con la guía de Chile (2026-11-21, pedido del usuario: «el ESPN 1 es Chile,
-    # el 2 también debe ser Chile, los demás también»). Zapping solo entrega hoy el programa
-    # actual y unas horas (nowplaying): manda en ese tramo y epg-overrides.json rellena el resto.
-    # Fotograma 20:37: coincidieron ESPN, 2, 4, 5 y 7; ESPN 3 y 6 mostraban otro partido.
+    # ESPN de Lista 1: Zapping solo para los feeds de Chile verificados (ESPN y ESPN 2 Chile,
+    # 2026-11-21). Zapping entrega el programa actual y unas horas (nowplaying): manda en ese
+    # tramo y epg-overrides.json rellena el resto. ESPN 5 no usa Zapping (2026-12-01: la señal
+    # es de Paraguay/Colombia). ESPN 3 Sur, ESPN 4 América Latina, ESPN 6 y ESPN 7 son otros
+    # feeds: desde 2026-12-30 no se les aplica Zapping y usan su guía propia.
     "ESPN.co@Direct181": "espn",
     "PublicDirect.42095e66e7aa9b52a50125ae": "espn2",
-    "WinSports.co@Direct181": "espn3",
-    "ESPN4.co@Direct181": "espn4",
-    # ESPN 5 sin Zapping Chile (2026-12-01): la señal es ESPN 5 de Paraguay/Colombia (fotogramas
-    # 20:57 y 22:35: Premier Padel y béisbol colombiano mientras Chile daba otra cosa); manda Claro
-    # Paraguay (epg-overrides.json).
-    "ESPN7.co@Direct181": "espn6cl",
-    "PublicDirect.ac1fca2303c88b6a69359958": "espn7cl",
     # History 2 con la parrilla de Chile (2026-11-21). History ya no (2026-12-25, pedido del
     # usuario «hisory esta dando civilizacion perdida»): la señal no es la de Chile y Zapping
     # tapaba en las horas cercanas la guía de Panamá de epg-overrides.json.

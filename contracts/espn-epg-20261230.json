@@ -1,0 +1,266 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«Los ESPN Tienen mal la programacion, haz un analisis paso a paso, de calidad de la informacion»",
+  "alcance": {
+    "canales": 17,
+    "lista": "Lista 1",
+    "enPrueba": [
+      "ESPN Colombia",
+      "ESPN 2 Colombia",
+      "ESPN 2 Norte",
+      "ESPN 3 Norte",
+      "ESPN 4 Norte",
+      "ESPN 5 Norte",
+      "ESPN 5 América Latina"
+    ],
+    "nota": "No se auditaron los demás canales del catálogo. El arreglo de esta rama solo cambia guías de ESPN, pruebas y documentación."
+  },
+  "guiaPublicada": {
+    "release": "datos",
+    "archivo": "epg.xml",
+    "generado": "2026-12-30T21:47:44+00:00",
+    "bytes": 5135762,
+    "ventanaAnalizada": "2026-12-30 22:00 UTC a 2026-12-31 22:00 UTC (24 h)",
+    "bloques": 312,
+    "coberturaHorasPorCanal": "24,0 h en los 17 canales; 0 huecos; 408 h-canal",
+    "bloquesPorCanal": "13 a 24",
+    "titulosDistintos": 169,
+    "titulosConPipe": 11,
+    "pendientesESPN": 0,
+    "fuentePublicada": {
+      "ESPN Chile": "zapping-guia-publica",
+      "ESPN Colombia": "co1",
+      "ESPN 2 Chile": "zapping-guia-publica",
+      "ESPN 2 Colombia": "co1",
+      "ESPN 2 Norte": "pa1",
+      "ESPN 3 Sur": "zapping-guia-publica",
+      "ESPN 3 Norte": "mx1",
+      "ESPN 4 América Latina": "claro-guia",
+      "ESPN 4 Norte": "pa1",
+      "ESPN 5 Chile": "claro-guia",
+      "ESPN 5 Norte": "mx1",
+      "ESPN 5 América Latina": "sv1",
+      "ESPN 6": "zapping-guia-publica",
+      "ESPN 7": "zapping-guia-publica",
+      "ESPN 8 The Ocho": "us2",
+      "ESPN Premium Chile": "gatotv",
+      "ESPN Premium Argentina": "claro-guia"
+    },
+    "calidadTitulos": "Hay 169 títulos distintos en 312 bloques y 11 bloques con títulos concatenados con «|» que vienen de Zapping. Persisten títulos de programa sin evento en el título (SportsCenter, ESPN Compact, ESPN F360, ESPN KnockOut, NBA esta noche…), a veces con el evento en <sub-title>. No es un problema de cobertura ni de asignación de fuente y no se cambia en este arreglo."
+  },
+  "metodo": [
+    "Inventario de los 17 ESPN activos: id, nombre visible, número, trial, fuente primaria y cadena EPG.",
+    "Descarga de la EPG publicada y de los feeds crudos EPGShare (CL1, CO1, AR1, MX1, PA1, SV1, UY1 y US2), Zapping nowplaying, Claro y GatoTV.",
+    "Captura de fotogramas reales con ffmpeg (UA VLC, 15 s de timeout) en 5 rondas entre las 22:24 y las 23:06 UTC; contraste con la EPG publicada y con las fuentes crudas.",
+    "Comparación horaria de la EPG publicada contra CO1 y UY1 en las 24 h siguientes, y revisión de los contratos históricos para fechar el cambio de fuente."
+  ],
+  "muestras": {
+    "rondas": [
+      {
+        "etiqueta": "22:24 UTC",
+        "inicio": "2026-12-30T22:24:03Z",
+        "fin": "2026-12-30T22:24:57Z",
+        "intentos": 17,
+        "ok": 16,
+        "fallidos": ["ESPN Premium Argentina"]
+      },
+      {
+        "etiqueta": "22:30 UTC",
+        "inicio": "2026-12-30T22:30:38Z",
+        "fin": "2026-12-30T22:30:52Z",
+        "intentos": 8,
+        "ok": 8,
+        "fallidos": []
+      },
+      {
+        "etiqueta": "22:37 UTC",
+        "inicio": "2026-12-30T22:37:03Z",
+        "fin": "2026-12-30T22:37:14Z",
+        "intentos": 6,
+        "ok": 6,
+        "fallidos": []
+      },
+      {
+        "etiqueta": "23:02 UTC",
+        "inicio": "2026-12-30T23:02:16Z",
+        "fin": "2026-12-30T23:03:21Z",
+        "intentos": 17,
+        "ok": 16,
+        "fallidos": ["ESPN Premium Argentina"]
+      },
+      {
+        "etiqueta": "23:06 UTC",
+        "inicio": "2026-12-30T23:06:56Z",
+        "fin": "2026-12-30T23:06:58Z",
+        "intentos": 2,
+        "ok": 1,
+        "fallidos": ["ESPN Premium Argentina"]
+      }
+    ],
+    "total": {
+      "fotogramasOk": 47,
+      "fallos": 3,
+      "senalesVerificadas": 16,
+      "senalesNoVerificadas": 1
+    },
+    "noVerificada": {
+      "canal": "ESPN Premium Argentina",
+      "url": "http://158.172.155.130:8000/play/a0ao/index.m3u8",
+      "error": "HTTP 403 Forbidden (servidor Astra) en tres intentos (22:24, 23:03 y 23:06 UTC). La guía Claro Argentina claro:argentina:888160 no se pudo contrastar con la señal."
+    }
+  },
+  "resultadosSenal": [
+    {
+      "canal": "ESPN Chile",
+      "observado": "SportsCenter con bug SC (22:24) y ESPN F360 con Palmeiras–Estudiantes en pantalla (23:02).",
+      "resultado": "Coincide con la EPG (SportsCenter 22:10–23:00; ESPN F360 23:00–00:00)."
+    },
+    {
+      "canal": "ESPN Colombia",
+      "observado": "SportsCenter (22:24 y 23:02).",
+      "resultado": "Coincide."
+    },
+    {
+      "canal": "ESPN 2 Chile",
+      "observado": "El show de la Copa CONMEBOL Sudamericana: estudio (22:30) y repeticiones de cuartos/semifinales (MCT–CIE 22:24, BOC–VAS 22:37, MIN–TOR 23:02).",
+      "resultado": "Coincide. El partido que aparece en pantalla es material del programa, no un desajuste."
+    },
+    {
+      "canal": "ESPN 2 Colombia",
+      "observado": "ESPN F360 (22:24 y 23:02).",
+      "resultado": "Coincide."
+    },
+    {
+      "canal": "ESPN 2 Norte",
+      "observado": "SportsCenter (22:24) y Houston–Oregon (23:02).",
+      "resultado": "Coincide."
+    },
+    {
+      "canal": "ESPN 3 Sur",
+      "observado": "ESPN Compact Rayo Vallecano–Crystal Palace (22:24) e intro del compacto Aston Villa–Friburgo (23:02).",
+      "resultado": "Coincide."
+    },
+    {
+      "canal": "ESPN 3 Norte",
+      "observado": "Southampton–West Ham (22:24) y promoción de la EFL en pausa (23:02).",
+      "resultado": "Coincide."
+    },
+    {
+      "canal": "ESPN 4 América Latina",
+      "observado": "Hockey Argentina–Australia (22:24 y 23:02).",
+      "resultado": "Coincide."
+    },
+    {
+      "canal": "ESPN 4 Norte",
+      "observado": "California–North Carolina (22:30 y 23:02). A las 23:02 seguía el baloncesto (2ND 1:59, 59–74); a las 23:06 ya estaba ESPN tenis (Wimbledon).",
+      "resultado": "El evento y la fuente son correctos; la guía cierra el baloncesto a las 23:00 y pone ESPN tenis, así que hay un desfase de borde de unos 6 minutos por evento en vivo. No se cambió la fuente."
+    },
+    {
+      "canal": "ESPN 5 Chile",
+      "observado": "Newcastle–Nottingham (22:24) y estadísticas del primer tiempo (23:02).",
+      "resultado": "Coincide."
+    },
+    {
+      "canal": "ESPN 5 Norte",
+      "observado": "Lens–Bodø/Glimt (22:24) y estudio de medio tiempo (23:02).",
+      "resultado": "Coincide."
+    },
+    {
+      "canal": "ESPN 5 América Latina",
+      "observado": "Newcastle–Nottingham (22:24) y pausa/promoción (23:02).",
+      "resultado": "Coincide."
+    },
+    {
+      "canal": "ESPN 6",
+      "observado": "Bayern Munich–PSG (22:24, bug ESPN 6) y compacto PSG–Arsenal (23:02).",
+      "resultado": "Coincide con CO1/SV1; la primaria UY1 anterior anunciaba US Open, Laver Cup Review Show y ESPN Knockout."
+    },
+    {
+      "canal": "ESPN 7",
+      "observado": "Wimbledon Sinner–Zverev (22:24 y 23:02).",
+      "resultado": "Coincide con CO1; la primaria UY1 anterior anunciaba Moto 2 de Gran Bretaña y Japón."
+    },
+    {
+      "canal": "ESPN 8 The Ocho",
+      "observado": "NHRL Robot Fighting (22:24) y Never Tell Me The Odds (23:02).",
+      "resultado": "Coincide."
+    },
+    {
+      "canal": "ESPN Premium Chile",
+      "observado": "Southampton–West Ham (22:24 y 23:02).",
+      "resultado": "Coincide."
+    },
+    {
+      "canal": "ESPN Premium Argentina",
+      "observado": "No se pudo abrir el stream (HTTP 403, Astra) en tres intentos.",
+      "resultado": "Sin verificar; su guía Claro Argentina no se contrastó con la señal."
+    }
+  ],
+  "hallazgos": {
+    "espn6": {
+      "id": "ESPN7.co@Direct181",
+      "senal": "ESPN Compact Bayern Munich–PSG (22:00–23:00 UTC) y PSG–Arsenal (23:00–00:00 UTC), con bug ESPN 6.",
+      "guiaAnterior": "UY1 ESPN.6.HD.uy: US Open 22:00–00:00; Laver Cup Review Show 00:00–01:00; ESPN Knockout 01:00–03:00.",
+      "guiaCorrecta": "CO1 ESPN.6.HD.co: ESPN Compact Bayern–PSG 22:00–23:00; PSG–Arsenal 23:00–00:00; Palmeiras–Estudiantes (Copa Libertadores) 00:00–01:00.",
+      "fuentesQueCoinciden": ["CO1 ESPN.6.HD.co", "SV1 Canal.ESPN.6.(Centroamérica y República Dominicana).sv", "Zapping espn6cl"]
+    },
+    "espn7": {
+      "id": "PublicDirect.ac1fca2303c88b6a69359958",
+      "senal": "Wimbledon 2026 (Sinner–Zverev) de 22:00 a 01:00 UTC, con bug ESPN 7.",
+      "guiaAnterior": "UY1 ESPN.7.HD.uy: Moto 2 Gran Bretaña y Japón 22:00–00:00; NFL Semanal 00:00–01:00.",
+      "guiaCorrecta": "CO1 ESPN.7.HD.co: Campeonato de Wimbledon 2026 22:00–01:00; Serie Mundial MLB 01:00–04:00.",
+      "fuentesQueCoinciden": ["CO1 ESPN.7.HD.co", "UY1 [ESPN7SS].ESPN.7.uy", "SV1 Canal.ESPN.7.(Chile).sv", "Claro Paraguay 953254", "Zapping espn7cl"]
+    },
+    "causaRaiz": [
+      "2026-10-19: ESPN 6 (ESPN7.co@Direct181) y ESPN 7 (PublicDirect.ac1fca2303c88b6a69359958) se dieron de alta con guía CO1 (ESPN.6.HD.co y ESPN.7.HD.co), verificadas con fotogramas (contracts/espn6-lista1-20261019.json y contracts/espn7-lista1-20261019.json).",
+      "2026-11-01: en el cambio de Claro a EPGShare (contracts/epg-claro-a-epgshare-20261101.json) ambos recibieron UY1 ESPN.6.HD.uy y ESPN.7.HD.uy por coincidencia de parrilla (15/22 y 18/22 programas), sin captura de señal. UY1 no correspondía a esas señales.",
+      "2026-11-21: Zapping nowplaying se aplicó a todos los ESPN de Lista 1 asumiendo que eran feeds de Chile. En el tramo cercano tapaba la guía UY1 errónea, por eso la EPG publicada se veía bien; a partir de unas horas caía a UY1 y quedaba mal. El mapeo también se aplicaba a ESPN 3 Sur, ESPN 4 América Latina, ESPN 6 y ESPN 7, que no son los feeds de Chile."
+    ],
+    "impactoEPGPublicada": {
+      "espn6": {
+        "muestrasHorarias24h": 24,
+        "coincidenciasConCO1": 2,
+        "coincidenciasConUY1": 22,
+        "primeraDivergencia": "2026-12-31T00:00:00Z"
+      },
+      "espn7": {
+        "muestrasHorarias24h": 24,
+        "coincidenciasConCO1": 6,
+        "coincidenciasConUY1": 19,
+        "primeraDivergencia": "2026-12-31T04:00:00Z"
+      },
+      "nota": "La EPG se veía correcta en las horas cercanas porque Zapping pisaba la primaria; el error aparecía en el resto de la ventana de 24 h. La cobertura formal (24 h, 0 huecos) no detectaba el problema."
+    }
+  },
+  "cambios": {
+    "epg-overrides.json": "ESPN6 -> co1 ESPN.6.HD.co con respaldo sv1 Canal.ESPN.6.(Centroamérica.y.República.Dominicana).sv; ESPN7 -> co1 ESPN.7.HD.co con respaldo claro-guia claro:paraguay:953254. Se actualizan las notas verified.",
+    "update_m3u.py": "ZAPPING_EPG_CHANNELS queda solo con ESPN.co@Direct181 -> espn y PublicDirect.42095e66e7aa9b52a50125ae -> espn2. Se retiran espn3, espn4, espn6cl y espn7cl de ESPN 3 Sur, ESPN 4 América Latina, ESPN 6 y ESPN 7.",
+    "tests": "tests/test_espn_epg_20261230.py: cadenas de ESPN 6/7, ausencia de UY1/Zapping y Zapping solo en los feeds de Chile. Se actualizan además pruebas de feature cuya numeración quedó desfasada por las bajas de ESPN 2 Sur y ESPN 3 Sur 2 desde la app (16 fallos y 2 errores preexistentes en main).",
+    "docs": "docs/decisiones-por-canal.md, docs/epg.md, docs/bitacora/2026-12.md y ESTADO.md.",
+    "evidencia": [
+      "contracts/evidencia-espn6-20261230.jpg (22:24 UTC: Bayern–PSG, bug ESPN 6)",
+      "contracts/evidencia-espn7-20261230.jpg (22:24 UTC: Wimbledon, bug ESPN 7)",
+      "contracts/evidencia-espn6-20261230-2302.jpg (23:02 UTC: compacto PSG–Arsenal, bug ESPN 6)",
+      "contracts/evidencia-espn7-20261230-2302.jpg (23:02 UTC: Wimbledon, bug ESPN 7)"
+    ]
+  },
+  "pruebas": {
+    "enfocadas": "96 pruebas OK en test_espn_epg_20261230, test_tvn_epg, test_epg_hardening, test_epg_fragments, test_espn8_event_titles y test_epg_overrides_20261123.",
+    "lineaBaseMain": "En origin/main 6007d20dd la suite Python tenía 16 fallos y 2 errores por expectativas numéricas obsoletas tras las bajas de ESPN 2 Sur y ESPN 3 Sur 2 desde la app (commits fd64c67c2, 559961da7 y 83b930831). Reproducido en un worktree limpio de main.",
+    "suites": "Python: 731 pruebas, 0 fallos, 0 errores, 9 omitidas. Node: 73 pruebas, 0 fallos."
+  },
+  "limitaciones": [
+    "ESPN Premium Argentina no se pudo verificar: el stream devuelve HTTP 403 Forbidden (Astra) en este entorno. Su guía Claro Argentina queda sin contraste de señal.",
+    "Las capturas son muestras puntuales (5 rondas entre 22:24 y 23:06 UTC), no un monitoreo continuo.",
+    "ESPN 4 Norte: la guía cierra el baloncesto a las 23:00 aunque la señal siguió jugando; es un desfase de borde por evento en vivo (~6 min), no una fuente equivocada. No se cambió.",
+    "Persisten títulos genéricos de programa y 11 bloques con títulos concatenados de Zapping; este arreglo no cambia la presentación de títulos."
+  ],
+  "referencias": [
+    "contracts/espn6-lista1-20261019.json",
+    "contracts/espn7-lista1-20261019.json",
+    "contracts/epg-claro-a-epgshare-20261101.json",
+    "tests/test_espn_epg_20261230.py",
+    "docs/decisiones-por-canal.md",
+    "docs/epg.md"
+  ]
+}
