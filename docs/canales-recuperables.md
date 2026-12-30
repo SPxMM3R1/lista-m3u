@@ -16,7 +16,8 @@ Apuntaban al mismo playlist genérico de Rakuten
 - XITE 90s Throwback
 - XITE Just Chill
 
-Siguen en Lista 1 **XITE Hits** (AMAGI/Samsung UK) y **XITE Rock x Metal** (Pluto).
+Sigue en Lista 1 **XITE Hits** (Samsung Alemania desde el 2026-12-30); **XITE Rock x Metal**
+(Pluto) está en la papelera desde la app.
 
 ## M1 y M2 (2)
 

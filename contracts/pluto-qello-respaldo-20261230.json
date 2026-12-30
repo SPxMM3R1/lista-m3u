@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«y el 125 es clon del 122»; «Los cambios de canales como stingray clone y xite no los publicaste?»",
+  "numeracion": {
+    "122": "Qello Concerts by Stingray (Lista 1)",
+    "125": "Pluto TV Shows por Stingray (Lista 2, con adultos ocultos; fila 127 del layout)",
+    "nota": "La app resta los canales de adultos a los números del layout; con Lista 1 y Lista 2 activas, 127 pasa a 125."
+  },
+  "decision": "Por indicación expresa del usuario, Pluto TV Shows por Stingray sale de Lista 2 y queda como respaldo de Qello Concerts by Stingray en backups.json.",
+  "medicion": {
+    "2026-12-27": "150 s por señal: correlación de audio máxima 0,16 contra Qello (0,21–0,43 contra los demás Stingray); la guía detallada de Qello no cuadraba.",
+    "2026-12-30": "90 s de audio simultáneo (Qello) y 80 s (Pluto), 16 kHz mono; búsqueda de ventanas de 20 s con desfase ±90 s: r máxima 0,029; en ventanas de 5 s con desfase ±2 s, r máxima 0,066. No se confirmó clon.",
+    "guias": {
+      "qello": {"source": "plex1", "source_id": "plex.tv.Qello.Concerts.plex"},
+      "pluto": {"source": "pluto", "source_id": "604b91e0692f770007d9f33f"},
+      "nota": "Son guías distintas; la copia conserva la guía propia de Pluto."
+    }
+  },
+  "cambios": [
+    "backups.json: entrada de QelloConcertsbyStingray.ca con Pluto TV Shows como respaldo; se elimina la entrada principal de Pluto",
+    "data/channel-editor-layout.json: fila de Pluto a deleted, re-sellada con origen chat; activos 127",
+    "presentation-overrides.json, 2.m3u/m3u-externa.m3u, data/app-layout.json y números de backups.json regenerados; Lista 2 queda solo con ZenLIFE (n.º 127)",
+    "contracts/respaldos-protegidos.json: Pluto queda protegido como respaldo",
+    "tests/test_xite_stingray_20261230.py y tests/test_channel_quality_backups.py"
+  ],
+  "advertencia": "Es una decisión editorial del usuario, no un clon validado por la regla de audio/fotograma. Si no corresponde como respaldo, hay que separarlo y devolverlo a Lista 2."
+}

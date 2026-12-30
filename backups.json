@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "description": "Copias (casi todas de Lista 2) que respaldan a un canal de Lista 1: misma señal, confirmada con captura. Esas copias ya no se publican en Lista 2; la app las prueba en orden si la señal principal falla.",
   "fields": {
     "channels.<clave>": "tvg-id del canal principal en Lista 1 o Lista 2 (la identidad estable; el número puede cambiar).",
@@ -62048,6 +62048,76 @@
         }
       ]
     },
+    "QelloConcertsbyStingray.ca": {
+      "display_name": "Qello Concerts by Stingray",
+      "list": "Lista 1",
+      "number": 122,
+      "group": "Música",
+      "source_name": "Qello Concerts by Stingray",
+      "guide": {
+        "source": "plex1",
+        "source_id": "plex.tv.Qello.Concerts.plex"
+      },
+      "verified": "2026-12-30 (pedido del usuario «y el 125 es clon del 122»; «Los cambios de canales como stingray clone y xite no los publicaste?»): se agrupa Pluto TV Shows por Stingray (125 visible en la app; Lista 2) como respaldo de Qello Concerts (122). La comparación de audio simultáneo de 90 s del 2026-12-30 no confirmó clon (r ≤ 0,03), igual que la de 150 s del 2026-12-27 (≤ 0,16 contra Qello); queda como respaldo por indicación expresa del usuario, con la guía propia de Pluto. Revisar si corresponde mantenerlo.",
+      "backups": [
+        {
+          "tvg_id": "IPTVOrg.PlutoTVShowsporStingray.us-BR",
+          "display_name": "Pluto TV Shows por Stingray",
+          "source_name": "Pluto TV Shows por Stingray (720p)",
+          "from_list": "Lista 2",
+          "from_number": 127,
+          "group": "Música",
+          "logo": "logos/pluto-tv-shows-stingray.png",
+          "url": "https://jmp2.uk/plu-604b91e0692f770007d9f33f.m3u8",
+          "guide": {
+            "source": "pluto",
+            "source_id": "604b91e0692f770007d9f33f"
+          },
+          "quality": {
+            "height": 720,
+            "width": 1280,
+            "fps": 30.0,
+            "kbps": 2344,
+            "ok": true,
+            "interlaced": false,
+            "audio": "aac",
+            "ac3": false,
+            "audio_langs": [
+              "en"
+            ],
+            "abre_ms": 771,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.08478,
+              "block": 2.499,
+              "blur": 5.836,
+              "motion_blur": 3.4,
+              "score": 83.2
+            },
+            "calidad": {
+              "dias": [
+                76.2
+              ],
+              "puntaje": 76.2,
+              "hasta": "2026-12-29"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                92,
+                92
+              ],
+              "puntaje": 46,
+              "cortes": 1,
+              "errores": 0
+            }
+          }
+        }
+      ]
+    },
     "PublicDirect.650a768cd537cb17d491e369": {
       "display_name": "Stingray iConcerts",
       "list": "Lista 1",
@@ -64313,57 +64383,56 @@
       "verified": "2026-12-28: principal de Lista 2; sin copias en backups.json. Se agrega al medidor de calidad del selector.",
       "backups": []
     },
-    "IPTVOrg.PlutoTVShowsporStingray.us-BR": {
-      "display_name": "Pluto TV Shows por Stingray",
+    "IPTVOrg.ZenLIFEbyStingray.ca-HD": {
+      "display_name": "ZenLIFE by Stingray",
       "list": "Lista 2",
       "number": 127,
-      "group": "Música",
-      "source_name": "Pluto TV Shows por Stingray (720p)",
+      "group": "Relajación",
+      "source_name": "ZenLIFE by Stingray (1080p)",
       "guide": {
-        "source": "pluto",
-        "source_id": "604b91e0692f770007d9f33f"
+        "source": "samsung",
+        "source_id": "CA600002VE"
       },
       "verified": "2026-12-28: principal de Lista 2; sin copias en backups.json. Se agrega al medidor de calidad del selector.",
       "backups": [],
       "principal_quality": {
-        "height": 720,
-        "width": 1280,
-        "fps": 30.0,
-        "kbps": 2344,
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 3936,
         "ok": true,
         "interlaced": false,
         "audio": "aac",
         "ac3": false,
         "audio_langs": [
-          "en"
+          "eng"
         ],
-        "abre_ms": 771,
+        "abre_ms": 436,
         "audio_channels": 2,
         "audio_51": false,
         "visual": {
-          "bpp": 0.08478,
-          "block": 2.499,
-          "blur": 5.836,
-          "motion_blur": 3.4,
-          "score": 83.2
+          "bpp": 0.06333,
+          "block": 1.348,
+          "blur": 4.543,
+          "score": 80.6
         },
         "calidad": {
           "dias": [
-            76.2
+            81.7
           ],
-          "puntaje": 76.2,
+          "puntaje": 81.7,
           "hasta": "2026-12-29"
         },
         "estabilidad": {
           "v": 2,
           "dias": [
-            0,
-            0,
-            92,
-            92
+            83,
+            75,
+            83,
+            75
           ],
-          "puntaje": 46,
-          "cortes": 1,
+          "puntaje": 79,
+          "cortes": 3,
           "errores": 0
         }
       }
@@ -64944,60 +65013,6 @@
           }
         }
       ]
-    },
-    "IPTVOrg.ZenLIFEbyStingray.ca-HD": {
-      "display_name": "ZenLIFE by Stingray",
-      "list": "Lista 2",
-      "number": 128,
-      "group": "Relajación",
-      "source_name": "ZenLIFE by Stingray (1080p)",
-      "guide": {
-        "source": "samsung",
-        "source_id": "CA600002VE"
-      },
-      "verified": "2026-12-28: principal de Lista 2; sin copias en backups.json. Se agrega al medidor de calidad del selector.",
-      "backups": [],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.97,
-        "kbps": 3936,
-        "ok": true,
-        "interlaced": false,
-        "audio": "aac",
-        "ac3": false,
-        "audio_langs": [
-          "eng"
-        ],
-        "abre_ms": 436,
-        "audio_channels": 2,
-        "audio_51": false,
-        "visual": {
-          "bpp": 0.06333,
-          "block": 1.348,
-          "blur": 4.543,
-          "score": 80.6
-        },
-        "calidad": {
-          "dias": [
-            81.7
-          ],
-          "puntaje": 81.7,
-          "hasta": "2026-12-29"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            83,
-            75,
-            83,
-            75
-          ],
-          "puntaje": 79,
-          "cortes": 3,
-          "errores": 0
-        }
-      }
     },
     "PublicDirect.d48635571a0af3b28d47db03": {
       "display_name": "Universal Crime",

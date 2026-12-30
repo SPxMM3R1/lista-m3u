@@ -1,0 +1,24 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«Los cambios de canales como stingray clone y xite no los publicaste?»",
+  "canal": "XITE Hits",
+  "tvg_id": "XITEHits.nl@Germany",
+  "url_anterior": "https://amg01243-xitenetworksint-hitsuk-samsunguk-mvovq.amagi.tv/playlist/amg01243-xitenetworksint-hitsuk-samsunguk/playlist.m3u8",
+  "url_nueva": "https://xite-samsung-de-tsv2-g31rd.amagi.tv/playlist/xiteaaaaa-xite-samsung-de/playlist.m3u8",
+  "motivo": "El feed Samsung UK devolvía 403. El monitor marcaba el canal como temporalmente no disponible, con 33 fallos seguidos y último ok el 2026-12-20.",
+  "origen_del_feed": "Lista pública de Samsung TV Plus Alemania; la entrada está rotulada como XITE Hits (Samsung TV Plus Alemania). El fotograma muestra el logo XITE y un video musical.",
+  "verificacion": {
+    "http": "200 en la playlist maestra; 302 en segmentos con redirecciones publicitarias",
+    "video": "variantes 640x360, 848x480 y 1280x720; audio AAC estéreo; subtítulos WebVTT en inglés",
+    "monitor": "update_m3u.check_hls_first_segment: True, «segmento multimedia valido»; update_m3u.check_channel: OK, «playlist HLS valida; segmento multimedia valido»",
+    "ffmpeg": "lee y decodifica con -extension_picky 0; sin esa opción falla por las extensiones de los segmentos publicitarios",
+    "fecha": "2026-12-30"
+  },
+  "cambios": [
+    "stream-overrides.json: URL nueva y motivo del reemplazo",
+    "update_m3u.py: KNOWN_STREAM_FALLBACKS[XITE Hits Germany] apunta al feed alemán",
+    "1.m3u y m3u.m3u regenerados con targeted_update.py --mode stream --channel-ids XITEHits.nl@Germany",
+    "tests/test_xite_stingray_20261230.py"
+  ],
+  "pendiente": "Confirmar la reproducción en VibeM3U; el feed usa redirecciones publicitarias que el monitor del repo acepta."
+}

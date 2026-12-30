@@ -2806,7 +2806,7 @@ KNOWN_STREAM_FALLBACKS = {
     "RedBull TV World": [RED_BULL_WORLD_URL],
     "RedBull TV Español": [RED_BULL_CHILE_URL],
     "XITE Hits Germany": [
-        "https://amg01243-xitenetworksint-hitsuk-samsunguk-mvovq.amagi.tv/playlist/amg01243-xitenetworksint-hitsuk-samsunguk/playlist.m3u8"
+        "https://xite-samsung-de-tsv2-g31rd.amagi.tv/playlist/xiteaaaaa-xite-samsung-de/playlist.m3u8"
     ],
     "XITE 80s Flashback": [
         "https://xite-rakuten.amagi.tv/playlist.m3u8"
