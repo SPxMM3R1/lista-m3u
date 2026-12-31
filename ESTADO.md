@@ -15,7 +15,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - **Lista 2**: ZenLIFE (guía <18 h), 6 adultos ocultos y Pluto TV Shows, respaldo de Qello.
 - Bajo 720p a papelera (contrato 20261226).
 - **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).
-- Respaldos que no son canales: CHV HD (91.206 y 83.69) y Adult Swim IXP.
+- Respaldos sin canal: CHV HD (91.206 y 83.69) y Adult Swim IXP.
 - **Mejor versión**: puntaje 50/50 con calidad reciente y evidencia (incertidumbre de muestras; copia ≥60; revisión si está cerca; sin margen fijo ni «estable primero»): AC3, 5.1, motion blur, apertura, progresivo y fps, audio español; 3 mediciones/día; TV cifrada; 90 s a la principal, 5 copias cercanas y 2 nuevas prometedoras; manifiesto de URLs y auditoría (`verify_backup_principals.py`) antes/después de publicar. Papelera: 7 días sin abrir o ESPN no 720p60; «quitado en la app» y «feed no Chile» no vuelven solos. Ver `docs/respaldos.md`.
 - **Por feed** (REGLAS, `docs/respaldos.md`): ESPN, ESPN 2–5, AXN, HBO, TNT, Space, Warner,
   History, USA, Discovery y Premiere.
@@ -24,12 +24,12 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública
   retirada); Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL`. La app
   resuelve Highfly al abrir (Premium se pega en cada TV); F1 no está en Highfly: mapear por nombre y cae a TvVoo.
-- Nombres de feed: 34 confirmados; ESPN 2/4/5 Norte y Love Nature sin ficha en LyngSat.
-- La app lee `data/app-layout.json`; el layout completo (~16.000 filas, casi todas borradas) tiene `order` 1..N sin repetir.
+- Feeds: 34 confirmados; ESPN 2/4/5 Norte y Love Nature sin ficha en LyngSat.
+- La app lee `data/app-layout.json`; el layout (~16.000 filas, casi todas borradas) tiene `order` 1..N sin repetir.
 
 ## Guía (EPG)
 
-- Lista 1: todos los no-trial con EPG; 29 con una sola fuente (issue `epg-fuentes-caidas`). EPG dirigida: solo los canales pedidos.
+- Lista 1: todos los no-trial con EPG; 29 con una sola fuente (issue `epg-fuentes-caidas`). EPG dirigida: solo los canales pedidos. Títulos: «Xxx Xxx Xxx».
 - Red Bull TV Español y World: guía de 16–24 h, exigencia 12 h; World usa el feed 1723.
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
 - Atrescine, Space, Cinecanal, Golden y HBO Xtreme: mi.tv con títulos originales.

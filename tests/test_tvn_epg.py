@@ -101,7 +101,10 @@ class TvnEpgTests(unittest.TestCase):
         published = ET.fromstring(output)
         programmes = published.findall("programme")
         self.assertEqual(2, len(programmes))
-        self.assertEqual([pair[2] for pair in slots], [p.findtext("sub-title") for p in programmes])
+        self.assertEqual(
+            [update_m3u.normalize_epg_title(pair[2]) for pair in slots],
+            [p.findtext("sub-title") for p in programmes],
+        )
         self.assertTrue(all(p.get("channel") == target for p in programmes))
         self.assertTrue(all(p.findtext("title") == "UEFA Nations League" for p in programmes))
         for programme, (start, stop, _) in zip(programmes, slots):
@@ -170,7 +173,7 @@ class TvnEpgTests(unittest.TestCase):
             for element in root.findall("programme/title")
             if element.text
         ]
-        self.assertIn("Batalla oficial 0", programme_titles)
+        self.assertIn("Batalla Oficial 0", programme_titles)
         self.assertEqual(
             "red-bull-es-oficial-page",
             status["guide_sources"][update_m3u.RED_BULL_CHILE_ID],
@@ -408,7 +411,7 @@ class TvnEpgTests(unittest.TestCase):
     def test_synopsis_is_donated_when_time_and_title_match(self) -> None:
         programmes = self._donation_epg("El Auto Fantástico (estreno)", "El auto fantástico")
         self.assertIn(
-            ("El Auto Fantástico (estreno)", "Michael Knight y KITT luchan contra el crimen."),
+            ("El Auto Fantástico (Estreno)", "Michael Knight y KITT luchan contra el crimen."),
             programmes,
         )
 
@@ -803,7 +806,7 @@ class TvnEpgTests(unittest.TestCase):
             programme.findtext("title")
             for programme in root.findall("./programme[@channel='0104']")
         ]
-        self.assertIn("Programa oficial", titles)
+        self.assertIn("Programa Oficial", titles)
         self.assertIn("Parrilla TecnoCentro", titles)
         self.assertNotIn("0104", status["pending_channels"])
         entry = root.find("./channel[@id='0104']")
@@ -854,7 +857,7 @@ class TvnEpgTests(unittest.TestCase):
         titles = [programme.findtext("title") for programme in programmes]
         # El respaldo solo aporta lo que queda después de la parrilla oficial,
         # recortado a su fin: sin solape y sin hueco.
-        self.assertEqual(titles, ["Programa oficial", "Bloque repetido"])
+        self.assertEqual(titles, ["Programa Oficial", "Bloque Repetido"])
         self.assertEqual(programmes[0].get("stop"), programmes[1].get("start"))
         self.assertEqual(
             update_m3u.xmltv_datetime(programmes[1].get("start")),
@@ -1023,7 +1026,7 @@ class TvnEpgTests(unittest.TestCase):
         self.assertEqual(
             [(round((a - now).total_seconds() / 3600), round((b - now).total_seconds() / 3600), t)
              for a, b, t in programmes],
-            [(-2, -1, "Publicado"), (-1, 3, "Oficial nuevo"), (3, 10, "Publicado"), (10, 24, "Publicado 2")],
+            [(-2, -1, "Publicado"), (-1, 3, "Oficial Nuevo"), (3, 10, "Publicado"), (10, 24, "Publicado 2")],
         )
 
     def test_la_red_never_uses_forbidden_sources(self) -> None:
@@ -1266,7 +1269,7 @@ class TvnEpgTests(unittest.TestCase):
         programmes = root.findall("./programme[@channel='13Kids.cl']")
         self.assertGreater(len(programmes), 1)
         self.assertEqual(
-            {item.findtext("title") for item in programmes}, {"Diego y Glot"}
+            {item.findtext("title") for item in programmes}, {"Diego Y Glot"}
         )
         self.assertFalse(any(item.find("sub-title") is not None for item in programmes))
         self.assertEqual(status["programmes"], len(root.findall("programme")))
@@ -1335,7 +1338,7 @@ class TvnEpgTests(unittest.TestCase):
 
         root = ET.fromstring(output)
         programme = root.find("./programme[@channel='0102']")
-        self.assertEqual(programme.findtext("title"), "La Red oficial")
+        self.assertEqual(programme.findtext("title"), "La Red Oficial")
         la_red_epg = root.find("./channel[@id='0102']")
         self.assertEqual(
             la_red_epg.get("data-guide-source"),
@@ -1403,7 +1406,7 @@ class TvnEpgTests(unittest.TestCase):
         root = ET.fromstring(output)
         titles = [item.findtext("title", "") for item in root.findall("programme")]
         self.assertFalse(any("no autorizada" in title for title in titles))
-        self.assertIn("Programa real", titles)
+        self.assertIn("Programa Real", titles)
         la_red_epg = root.find("./channel[@id='0102']")
         self.assertEqual(la_red_epg.get("data-guide-source"), "pendiente")
         self.assertEqual(status["programmes"], 1)
@@ -1470,7 +1473,7 @@ class TvnEpgTests(unittest.TestCase):
             item.findtext("title")
             for item in root.findall("./programme[@channel='0102']")
         ]
-        self.assertEqual(titles, ["La Red publicada"])
+        self.assertEqual(titles, ["La Red Publicada"])
         la_red_epg = root.find("./channel[@id='0102']")
         self.assertEqual(
             la_red_epg.get("data-guide-source"),
@@ -1580,7 +1583,7 @@ class TvnEpgTests(unittest.TestCase):
 
         titles = [item.findtext("title") for item in published.findall("programme")
                   if item.get("channel") == active.tvg_id]
-        self.assertIn("Programa publicado", titles)
+        self.assertIn("Programa Publicado", titles)
 
     def test_main_playlist_epg_gate_requires_every_principal_channel(self) -> None:
         now = datetime(2026, 8, 29, 12, microsecond=914576, tzinfo=timezone.utc)

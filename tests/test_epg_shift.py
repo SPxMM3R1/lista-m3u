@@ -58,8 +58,8 @@ class EpgShiftTest(unittest.TestCase):
         return spans(output)
 
     def test_shift_moves_every_programme(self):
-        self.assertEqual([("El juego del crimen", 0, 120), ("Sing", 120, 245)], self.build(0))
-        self.assertEqual([("El juego del crimen", 10, 130), ("Sing", 130, 255)], self.build(10))
+        self.assertEqual([("El Juego Del Crimen", 0, 120), ("Sing", 120, 245)], self.build(0))
+        self.assertEqual([("El Juego Del Crimen", 10, 130), ("Sing", 130, 255)], self.build(10))
 
     def test_published_fallback_is_not_shifted_twice(self):
         previous = guide(TARGET, [(10, 130, "El juego del crimen")])
@@ -67,7 +67,7 @@ class EpgShiftTest(unittest.TestCase):
                 patch.dict(update_m3u.EPG_SHIFT_BY_TARGET, {TARGET: timedelta(minutes=10)}, clear=True):
             output, _status = update_m3u.build_epg(
                 {update_m3u.PUBLISHED_EPG_FALLBACK_SOURCE: previous}, [channel()], {}, now=NOW)
-        self.assertEqual([("El juego del crimen", 10, 130)], spans(output))
+        self.assertEqual([("El Juego Del Crimen", 10, 130)], spans(output))
 
     def test_override_reads_and_validates_shift_minutes(self):
         with tempfile.TemporaryDirectory() as folder:

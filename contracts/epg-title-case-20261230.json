@@ -1,0 +1,74 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«Haz que la guia siempre se escriba asi Xxx Xxx Xxx»",
+  "aclaracion": "«Siglas como CSI ADN FBI A3D o cosas por el estilo, deben ir XXX»",
+  "alcance": "Todos los <title> y <sub-title> de epg.xml y epg-2.xml, en todos los canales y proveedores. No se cambian fuentes, horarios, parrilla, layout ni listas.",
+  "regla": {
+    "formato": "Cada palabra con inicial mayúscula, también conectores, artículos, preposiciones y «vs.»/«v»: «La Ley Y El Orden», «Alajuelense Vs. Cartaginés», «Partido 20:30 En Vivo», «Noticias: La Final».",
+    "se_conservan": [
+      "Siglas de EPG_TITLE_ACRONYMS en mayúscula total (CSI, ADN, FBI, A3D, ESPN, NBA, UEFA, NCAAF…).",
+      "Códigos y números: F1, F360, F90, P1, T13, Moto2, Moto3, 3x3, 5min, 70th, 20:30, porcentajes.",
+      "Números romanos en sagas: II, III, IV, VI… (Rocky II, Parque Jurásico III).",
+      "Abreviaturas con punto: A.C., P.P., EE. UU., U.S.A.",
+      "Marcas y grafías propias, con mayúscula interna o inicial estilizada: TyC, MotoGP, SportsCenter, McCartney's, O'Connor, 2Cellos, iTunes, iPhone, iPad, eSports, eSkootr, iConcerts.",
+      "Siglas cortas en mayúsculas no listadas dentro de títulos mixtos (PL, LP, WDC, RCDE, BYU, SC…)."
+    ],
+    "se_corrige": [
+      "Palabras normales que venían en minúscula o mayúscula de estilo: «Ella usa el auto» → «Ella Usa El Auto»; «Fútbol 4K EN VIVO» → «Fútbol 4K En Vivo»; «ANYTIME» → «Anytime».",
+      "Conectores y abreviaturas de partido: «La ley y el orden» → «La Ley Y El Orden»; «Alajuelense vs. Cartaginés» → «Alajuelense Vs. Cartaginés»; «Aston Villa v Liverpool» → «Aston Villa V Liverpool».",
+      "Palabras en mayúsculas de un título todo en mayúsculas que no sean sigla, código, romano ni abreviatura: «I AM LEGEND» → «I Am Legend»; «DON'T STOP» → «Don't Stop»; «O'CONNOR Y COMPAÑÍA» → «O'Connor Y Compañía».",
+      "Siglas conocidas escritas en forma mixta: «Csi» → «CSI»; «Adn Mecánico» → «ADN Mecánico»; «A3d» → «A3D».",
+      "Grafía de marcas cuando llega todo en mayúsculas o todo en minúsculas: «ITUNES»/«itunes» → «iTunes»; «IPHONE» → «iPhone»."
+    ],
+    "idempotencia": "normalize_epg_title(normalize_epg_title(x)) = normalize_epg_title(x); una segunda pasada de normalize_styled_caps_in_epg sobre la guía completa no cambia nada."
+  },
+  "implementacion": {
+    "update_m3u.py": [
+      "normalize_epg_title aplica formato de título a todos los títulos, no solo a los que venían enteros en mayúsculas; conserva siglas, códigos, romanos, abreviaturas con punto y marcas.",
+      "EPG_TITLE_ACRONYMS: 89 siglas (45 antes; 44 añadidas: 3D, 4K, 8K, A3D, ABC, ADN, AFL, AFLW, AMC, ARN, CBS, CGTN, DNI, EFL, F1H2O, F360, F90, FIH, FIM, FMI, GP, ITSF, IVA, M1000, NBC, NCAAF, ODI, OMS, ONU, OPS, OTAN, OVNI, P1, PBS, PIB, PSG, RTVE, RUT, SIDA, TCM, UCL, UNESCO, UNICEF, WRC).",
+      "EPG_TITLE_ALLCAPS_KEEP: códigos que solo se preservan cuando el título viene entero en mayúsculas (US, UK, AC, DC, EE, UU, ITA, RUS, CZE, WDC, BYU…), para no convertir «us» o «am» en siglas en títulos mixtos.",
+      "EPG_TITLE_CAPS_WORDS: palabras normales que a veces llegan en mayúsculas dentro de un título mixto («EN VIVO», «NOW»); pasan a «En Vivo», «Now».",
+      "EPG_TITLE_BRANDS: grafía canónica de marcas (iPhone, iPad, iTunes, iMessage, iCloud, eSports, eSkootr, eBay, iConcerts…).",
+      "normalize_caps_in_epg_root llama a normalize_epg_title en title y sub-title antes de normalize_caps_words/normalize_styled_caps. Como normalize_styled_caps_in_epg se ejecuta al unir fragmentos, la guía publicada queda en «Xxx Xxx Xxx» sin reconstruir cada canal.",
+      "EPG_CAPS_KEEP_ACRONYMS suma HYROX y WHOOP."
+    ],
+    "pruebas": "tests/test_epg_title_caps.py amplía los casos de siglas, conectores, marcas, apóstrofes, abreviaturas con punto, horas, romanos, idempotencia y normalización al ensamblar títulos y subtítulos. Se actualizaron expectativas de otros tests que fijaban el texto antiguo (test_epg_shift, test_espn2_epg, test_targeted_update, test_tvn_epg)."
+  },
+  "analisis_guia_publicada": {
+    "referencia": "epg.xml del release datos generado el 2026-12-31T00:33:29.567885+00:00",
+    "bloques": 9870,
+    "titulos_unicos": 2846,
+    "titulos_unicos_cambiados": 1342,
+    "bloques_con_titulo_cambiado": 3333,
+    "subtitulos_unicos": 1325,
+    "subtitulos_unicos_cambiados": 783,
+    "bloques_con_subtitulo_cambiado": 1225,
+    "titulos_todo_mayuscula_antes": ["A3CINE", "A3D", "CSI", "ESPN F360", "ESPN F90", "F9", "FBI", "NFL", "T34", "X"],
+    "titulos_todo_mayuscula_despues": ["A3CINE", "A3D", "CSI", "ESPN F360", "ESPN F90", "F9", "FBI", "NFL", "OVNI", "T34", "X"],
+    "residuos_en_minuscula": "Solo quedan marcas (iConcerts, iTunes, eSkootr, eSports) y fragmentos tras apóstrofo (don't, ma'am, I'm, we're, L'pool). Ninguna palabra común queda con inicial minúscula.",
+    "idempotencia": true
+  },
+  "ejemplos_reales": [
+    {"antes": "Adn Mecánico", "despues": "ADN Mecánico", "bloques": 16},
+    {"antes": "El juego del crimen", "despues": "El Juego Del Crimen", "bloques": 2},
+    {"antes": "Alajuelense vs. Cartaginés", "despues": "Alajuelense Vs. Cartaginés", "bloques": 1},
+    {"antes": "Cine en La Red: Una navidad con vestido de cola", "despues": "Cine En La Red: Una Navidad Con Vestido De Cola", "bloques": 1},
+    {"antes": "Problemas y Soluciones", "despues": "Problemas Y Soluciones"},
+    {"antes": "Mundial F1 - GP de Barcelona. Catalunya: Carrera", "despues": "Mundial F1 - GP De Barcelona. Catalunya: Carrera"},
+    {"antes": "Campeonato mundial de MotoGP", "despues": "Campeonato Mundial De MotoGP"},
+    {"antes": "Lenny Kravitz - Live at The Itunes Festival", "despues": "Lenny Kravitz - Live At The iTunes Festival"},
+    {"antes": "24 horas al día", "despues": "24 Horas Al Día"}
+  ],
+  "pruebas": {
+    "enfocadas": "tests.test_epg_title_caps: 17 pruebas OK; además test_epg_shift, test_espn2_epg, test_targeted_update, test_tvn_epg, test_split_epg y test_docs_size: 117 pruebas OK (1 omitida).",
+    "python": "python -m unittest discover -s tests -p \"test_*.py\": 742 pruebas, 0 fallos, 0 errores, 9 omitidas.",
+    "node": "node --test tests/*.mjs: 73 pruebas, 0 fallos."
+  },
+  "publicacion": "Después del merge hay que ejecutar la unión de EPG (update-epg.yml; si no hay fuentes vencidas, el job update corre --assemble-epg) y verificar el release datos: epg.xml y epg-2.xml nuevos, data-generated-at posterior, una segunda pasada de normalize_styled_caps_in_epg sin cambios, y muestras como «ADN Mecánico», «Mundial F1 - GP De Barcelona…», «El Juego Del Crimen» y «FBI: Most Wanted». No hace falta reconstruir canales ni cambiar fuentes.",
+  "referencias": [
+    "update_m3u.py",
+    "tests/test_epg_title_caps.py",
+    "docs/epg.md",
+    "ESTADO.md"
+  ]
+}

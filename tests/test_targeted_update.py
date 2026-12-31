@@ -748,7 +748,7 @@ class TargetedEpgRefreshTest(unittest.TestCase):
         self.assertEqual(3, len(calls))
         self.assertEqual(["one"], [item.get("id") for item in result.findall("channel")])
         self.assertEqual(
-            ["Programa nuevo"],
+            ["Programa Nuevo"],
             [item.findtext("title") for item in result.findall("programme")],
         )
         self.assertTrue(status["updated"])

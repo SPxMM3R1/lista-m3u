@@ -5922,19 +5922,60 @@ def xmltv_format_chile(value: datetime) -> str:
 
 EPG_TITLE_ACRONYMS = frozenset(
     {
+        "A3D",
+        "ABC",
+        "ADN",
+        "AFL",
+        "AFLW",
+        "AMC",
+        "ARN",
         "BBC",
+        "CBS",
+        "CGTN",
         "CHV",
         "CNN",
+        "DNI",
         "DW",
+        "EFL",
         "ESPN",
         "F1",
+        "F1H2O",
+        "F360",
+        "F90",
+        "FIH",
+        "FIM",
+        "FMI",
+        "GP",
         "HD",
+        "ITSF",
+        "IVA",
+        "M1000",
         "MTV",
+        "NBC",
         "NHK",
         "NTV",
+        "NCAAF",
+        "ODI",
+        "OMS",
+        "ONU",
+        "OPS",
+        "OTAN",
+        "OVNI",
+        "P1",
+        "PBS",
+        "PIB",
+        "PSG",
+        "RTVE",
+        "RUT",
+        "SIDA",
+        "TCM",
         "T13",
         "TVN",
         "UHD",
+        "UCL",
+        "UNESCO",
+        "UNICEF",
+        "WRC",
         "XITE",
         "ATP",
         "WTA",
@@ -5967,6 +6008,9 @@ EPG_TITLE_ACRONYMS = frozenset(
         "TYC",
         "USA",
         "EE.UU.",
+        "3D",
+        "4K",
+        "8K",
     }
 )
 # Siglas en títulos con mayúsculas y minúsculas (2026-10-28): «Csi: Miami» → «CSI: Miami».
@@ -6005,6 +6049,154 @@ def _capitalize_after_colon(title: str) -> str:
     )
 
 
+# Números romanos frecuentes en sagas («Rocky II», «Rambo III»). En títulos ya en
+# mayúsculas se conservan; en texto mixto no se fuerzan formas que también son palabras
+# («Vi», «Mi», «Di», «Li»).
+EPG_TITLE_ROMAN = frozenset({
+    "II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII", "XIII", "XIV", "XV",
+    "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXX",
+    "XL", "LX", "LXX", "LXXX", "XC", "CC", "CD", "DC", "DCCC", "CM", "MM", "MMM",
+})
+EPG_TITLE_ROMAN_MIXED = EPG_TITLE_ROMAN - {"VI", "MI", "DI", "LI"}
+# Abreviaturas con punto («A.C.», «P.P.», «EE.UU.») se tratan como una sola pieza y
+# se conservan en mayúsculas; no confundir con «Mr.» o «etc.» (un solo grupo).
+EPG_TITLE_DOTTED_ABBR = r"(?<![^\W\d_])(?:[^\W\d_]{1,2}\.){1,}[^\W\d_]{1,2}\.?(?![^\W\d_])"
+EPG_TITLE_TOKEN = re.compile(rf"{EPG_TITLE_DOTTED_ABBR}|[^\W_]+(?:['’][^\W_]+)*")
+# Códigos que conviene mantener solo cuando el título original viene entero en
+# mayúsculas. No entran en EPG_TITLE_ACRONYMS para no convertir «us» o «am» en
+# títulos con minúsculas («The Last of Us», «I am»).
+EPG_TITLE_ALLCAPS_KEEP = frozenset({
+    "AC", "AV", "BBL", "BBQ", "BF", "BFF", "BWV", "BYU", "CC", "CS", "CZE",
+    "DC", "EE", "ESC", "FC", "GFC", "IWL", "LPF", "MTB", "NHRL", "NWLA", "NYE",
+    "NZ", "PD", "PREM", "RB", "RCDE", "RFA", "ROX", "RUS", "SC", "SG", "TD", "UIM",
+    "UK", "USC", "UU", "WC", "WDC", "YETI", "ZZ", "ITA", "EU",
+})
+# Marcas con grafía propia (minúscula inicial o mayúscula interna) que no se
+# reescriben aunque el resto del título pase a «Xxx».
+EPG_TITLE_BRANDS = {
+    "IPHONE": "iPhone",
+    "IPAD": "iPad",
+    "IPOD": "iPod",
+    "ITUNES": "iTunes",
+    "IMAC": "iMac",
+    "IMESSAGE": "iMessage",
+    "ICLOUD": "iCloud",
+    "IMOVIE": "iMovie",
+    "IBOOKS": "iBooks",
+    "IOS": "iOS",
+    "ICONCERTS": "iConcerts",
+    "ESPORTS": "eSports",
+    "ESKOOTR": "eSkootr",
+    "EBAY": "eBay",
+}
+EPG_TITLE_LOWERCASE_BRANDS = frozenset({"pH", "mRNA"})
+# Palabras normales que a veces llegan en mayúsculas dentro de un título mixto
+# («Fútbol 4K EN VIVO», «Miami America NOW»). Las siglas cortas y los códigos quedan fuera.
+EPG_TITLE_CAPS_WORDS = frozenset({
+    "A", "AL", "ALL", "AN", "AND", "ARE", "AS", "BE", "BEST", "BY", "CASA", "CITY", "CLUB",
+    "CON", "CUP", "DE", "DEL", "DIA", "DÍA", "DIOS", "DOÑA", "DON", "E", "EL", "EN", "ERA",
+    "ES", "ESA", "ESE", "ESO", "ESTA", "ESTE", "FUE", "FIN", "FOR", "FROM", "GOLD", "GRAN",
+    "HAY", "HORA", "IN", "IS", "IT", "LA", "LAS", "LE", "LIFE", "LIVE", "LO", "LOS", "LOVE",
+    "MAN", "MAS", "MÁS", "MI", "MUY", "NEW", "NO", "NOS", "NOW", "O", "OF", "ON", "ONLY",
+    "OPEN", "OR", "PARA", "PERO", "POR", "QUE", "RED", "REY", "SAN", "SE", "SHOW", "SI", "SÍ",
+    "SIN", "SON", "SU", "SUS", "TE", "THE", "TI", "TO", "TODA", "TODO", "TOP", "TU", "UN",
+    "UNA", "UNAS", "UNOS", "VIVA", "VIVO", "VIDA", "WITH", "Y", "YA", "YO", "AÑO", "AÑOS",
+    "AMOR", "VEZ", "SOLO",
+    "SOLA", "WOMAN", "WOMEN", "BOY", "GIRL", "KID", "KIDS", "GAME", "FILM", "MOVIE", "WEEK",
+    "DAY", "TIME", "TOUR", "RACE", "HOME", "BACK", "STORY", "STAR",
+})
+
+
+def _title_case_mixed_token(word: str) -> str:
+    """Aplica «Xxx» a una palabra de un título que ya tiene minúsculas.
+
+    Respeta siglas conocidas, códigos con números (sin partir «F1» ni «Moto2»), números
+    romanos y marcas con mayúsculas internas («TyC», «iPhone», «MotoGP», «McCartney's»).
+    """
+    if "." in word:
+        return word.upper()
+    upper = word.upper()
+    brand = EPG_TITLE_BRANDS.get(upper)
+    if brand:
+        return brand
+    if any(character.isdigit() for character in word):
+        if upper in EPG_TITLE_ACRONYMS or upper in EPG_TITLE_ROMAN:
+            return upper
+        if any(character.isupper() for character in word):
+            return word
+        # «ep22» → «Ep22», «t13» → «T13»; se conservan sufijos como «5min» o «3x3».
+        match = re.fullmatch(r"([^\W\d_]+)(\d+)", word)
+        if match:
+            stem = match.group(1)
+            return stem[:1].upper() + stem[1:].lower() + match.group(2)
+        return word
+    if upper in EPG_TITLE_MIXED_ACRONYMS and (
+        word.islower() or word[1:].islower() or upper == "XXX"
+    ):
+        return upper
+    if word.isupper():
+        if (upper in EPG_TITLE_ACRONYMS or upper in EPG_CAPS_KEEP_ACRONYMS
+                or upper in EPG_STYLED_CAPS_KEEP or upper in EPG_TITLE_ROMAN):
+            return word
+        if "'" in word or "’" in word:
+            return _title_case_all_caps_word(word)
+        if upper in EPG_TITLE_CAPS_WORDS:
+            return word[:1].upper() + word[1:].lower()
+        # Siglas cortas no listadas («SC», «PD», «BWV»); una palabra larga en mayúsculas
+        # («ANYTIME») sí pasa a «Anytime».
+        if len(word) <= 4:
+            return word
+        return word.capitalize()
+    if (any(character.isupper() for character in word[1:])
+            and any(character.islower() for character in word)):
+        if (word[0].isupper() or word in EPG_TITLE_LOWERCASE_BRANDS
+                or (len(word) > 1 and word[0] in "ie" and word[1].isupper())):
+            return word
+        # «puntasII» o «mcDonald's»: la palabra debe empezar en mayúscula; se
+        # conserva la mayúscula interna en vez de destruirla.
+        return word[:1].upper() + word[1:]
+    if upper in EPG_TITLE_ROMAN_MIXED:
+        return upper
+    return word[:1].upper() + word[1:].lower()
+
+
+def _title_case_mixed(title: str) -> str:
+    return EPG_TITLE_TOKEN.sub(lambda match: _title_case_mixed_token(match.group(0)), title)
+
+
+def _title_case_all_caps_word(word: str) -> str:
+    """Pasa una palabra de un título todo en mayúsculas a «Xxx» (o sigla conocida)."""
+    upper = word.upper()
+    brand = EPG_TITLE_BRANDS.get(upper)
+    if brand:
+        return brand
+    if any(character.isdigit() for character in word):
+        if (upper in EPG_TITLE_ACRONYMS or upper in EPG_CAPS_KEEP_ACRONYMS
+                or upper in EPG_TITLE_ROMAN or _is_short_code(word)):
+            return upper
+        return word.casefold().capitalize()
+    if (upper in EPG_TITLE_ACRONYMS or upper in EPG_CAPS_KEEP_ACRONYMS
+            or upper in EPG_STYLED_CAPS_KEEP or upper in EPG_TITLE_ROMAN
+            or upper in EPG_TITLE_ALLCAPS_KEEP):
+        return upper
+    if "'" in word or "’" in word:
+        parts = word.replace("’", "'").split("'")
+        if len(parts) == 2 and parts[1].upper() in {"S", "T", "RE", "VE", "LL", "D", "M"}:
+            return parts[0].capitalize() + "'" + parts[1].lower()
+        return "'".join(part.capitalize() for part in parts)
+    return word[:1].upper() + word[1:].lower()
+
+
+def _title_case_all_caps(title: str) -> str:
+    return EPG_TITLE_TOKEN.sub(
+        lambda match: (
+            match.group(0).upper() if "." in match.group(0)
+            else _title_case_all_caps_word(match.group(0))
+        ),
+        title,
+    )
+
+
 # Prefijos que sobran en los títulos (2026-10-31, pedido del usuario: «que diga
 # directamente» el partido). Deporte o liga antes de un partido, el deporte solo como
 # prefijo y «Live» delante. Los subtítulos de películas y series («Maze Runner: La cura
@@ -6033,35 +6225,24 @@ def strip_epg_title_prefixes(title: str) -> str:
 
 
 def normalize_epg_title(value: object) -> str:
-    """Make all-uppercase source titles readable without changing normal text."""
+    """Escribe los títulos en formato «Xxx Xxx Xxx» (pedido del usuario, 2026-12-30).
+
+    Todas las palabras llevan inicial mayúscula, incluidos los conectores («De», «La», «Y»,
+    «Vs.»). Se conservan las siglas en mayúscula total (``EPG_TITLE_ACRONYMS``, como CSI,
+    ADN, FBI o A3D), los códigos y números, y las marcas con mayúsculas internas (TyC,
+    iPhone, MotoGP, McCartney's). También convierte los títulos que ya venían en mayúsculas
+    completas y es idempotente.
+    """
     title = html.unescape(re.sub(r"\s+", " ", str(value or ""))).strip()
     title = strip_epg_title_prefixes(title)
     letters = [character for character in title if character.isalpha()]
-    if not title or not letters or not all(character.isupper() for character in letters):
-        return _capitalize_after_colon(_uppercase_known_acronyms(title))
-
-    normalized_parts: list[str] = []
-    for part in re.split(r"(\s+)", title):
-        if not part or part.isspace():
-            normalized_parts.append(part)
-            continue
-        match = re.match(r"^(?P<prefix>[^\wÀ-ÿ]*)(?P<core>[\wÀ-ÿ]+)(?P<suffix>[^\wÀ-ÿ]*)$", part)
-        if not match:
-            normalized_parts.append(part.casefold().capitalize())
-            continue
-        prefix = match.group("prefix")
-        core = match.group("core")
-        suffix = match.group("suffix")
-        if core.upper() in EPG_TITLE_ACRONYMS or _is_short_code(core):
-            display_core = core.upper()
-        else:
-            display_core = core.casefold().capitalize()
-        normalized_parts.append(prefix + display_core + suffix)
-    normalized = "".join(normalized_parts)
-    # A title made only of acronyms (for example "F1") is intentionally kept
-    # as the channel/program brand. Multiword all-uppercase text is always
-    # converted to a readable sentence/title form above.
-    return _capitalize_after_colon(normalized)
+    if not title or not letters:
+        return title
+    if not all(character.isupper() for character in letters):
+        return _capitalize_after_colon(_title_case_mixed(_uppercase_known_acronyms(title)))
+    # Un título hecho solo de siglas o códigos («F1», «CSI») queda como está; el
+    # texto en mayúsculas de varias palabras se pasa a formato de título.
+    return _capitalize_after_colon(_title_case_all_caps(title))
 
 
 EPG_DESCRIPTION_METADATA_PATTERNS = (
@@ -6109,7 +6290,8 @@ EPG_CAPS_WORD = re.compile(r"[A-Za-zÀ-ÿ]+")
 
 EPG_CAPS_MIN_PLAIN_USES = 3
 EPG_CAPS_KEEP_ACRONYMS = frozenset({"NWSL", "MILF", "GILF", "DILF", "CONCACAF", "CONMEBOL", "LALIGA",
-                                    "FIBA", "KNVB", "CMLL", "COVID", "BRICS", "CDMX", "LASK"})
+                                    "FIBA", "KNVB", "CMLL", "COVID", "BRICS", "CDMX", "LASK",
+                                    "HYROX", "WHOOP"})
 
 
 def epg_plain_vocabulary(root: ET.Element) -> set[str]:
@@ -6150,11 +6332,13 @@ def normalize_caps_words(value: str, vocabulary: set[str]) -> str:
 
 
 def normalize_caps_in_epg_root(root: ET.Element) -> int:
-    """Corrige las mayúsculas de estilo en títulos y subtítulos; devuelve cuántos cambió.
+    """Normaliza títulos y subtítulos en el XML ya armado; devuelve cuántos cambió.
 
-    Pedido del usuario (2026-11-22): «mayúsculas en la epg, como NEWS… haz que no vuelva a
-    pasar». Vale para todos los canales (vocabulario de la propia guía) y, en
-    ``EPG_STYLED_CAPS_CHANNELS``, además para marcas como «BOSAI» o «DOSUKOI».
+    Aplica el formato «Xxx Xxx Xxx» a todos los canales (``normalize_epg_title``) y corrige
+    además las mayúsculas de estilo con el vocabulario de la propia guía. Pedido del usuario
+    (2026-12-30): «Haz que la guía siempre se escriba así Xxx Xxx Xxx»; las siglas como CSI,
+    ADN, FBI o A3D van en mayúsculas. Al llamarse también al unir fragmentos
+    (``normalize_styled_caps_in_epg``), corrige la guía publicada sin reconstruir canales.
     """
     vocabulary = epg_plain_vocabulary(root)
     changed = 0
@@ -6164,7 +6348,8 @@ def normalize_caps_in_epg_root(root: ET.Element) -> int:
             element = programme.find(element_name)
             if element is None or not element.text:
                 continue
-            fixed = normalize_caps_words(element.text, vocabulary)
+            fixed = normalize_epg_title(element.text)
+            fixed = normalize_caps_words(fixed, vocabulary)
             if styled:
                 fixed = normalize_styled_caps(fixed)
             if fixed != element.text:
