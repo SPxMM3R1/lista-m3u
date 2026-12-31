@@ -11,6 +11,10 @@ otra vía (un script o un agente); no deben estorbar las decisiones del usuario.
 - Sello «chat»: un agente aplicó un cambio que el usuario pidió explícitamente en el chat
   (el commit lo cita). Mismo efecto que el editor; nunca para silenciar una prueba.
 - Layout sin sello o con un sello que no coincide (alguien lo editó por fuera): corren.
+
+Toda prueba que compare el layout, las listas o la presentación publicados con números,
+estados o contenidos fijos debe llevar ``@live_catalog``: así una baja o edición desde la
+app/editor no la deja obsoleta ni frena el flujo corto de publicación.
 """
 import hashlib
 import json

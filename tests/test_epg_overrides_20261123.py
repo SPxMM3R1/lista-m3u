@@ -12,6 +12,7 @@ from pathlib import Path
 import unittest
 
 import update_m3u
+from tests.catalog_approval import live_catalog
 
 
 class EpgOverrides20261123Test(unittest.TestCase):
@@ -46,6 +47,7 @@ class EpgOverrides20261123Test(unittest.TestCase):
         self.assertEqual(("claro-guia", "claro:argentina:888160"),
                          (entry["source"], entry["source_id"]))
 
+    @live_catalog
     def test_trial_channels_with_country_guide_enter_epg_scope(self):
         scope = {channel.tvg_id for channel in update_m3u.main_playlist_channels()}
         self.assertIn("PublicDirect.9cd6da14085f95bfe651ca1e", scope)

@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 import update_m3u
-from tests.catalog_approval import approved_by_user, layout_approval_digest
+from tests.catalog_approval import approved_by_user, layout_approval_digest, live_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 SONY = "PublicDirect.9c28a0d10a09856e98930cdc"
@@ -28,6 +28,7 @@ class SonyChannelFusionTest(unittest.TestCase):
             (ROOT / "presentation-overrides.json").read_text(encoding="utf-8")
         )
 
+    @live_catalog
     def test_principal_has_clean_name_and_absorbed_row_is_deleted(self):
         row = self.rows[SONY]
         absorbed = self.rows[CENTRO]
@@ -67,6 +68,7 @@ class SonyChannelFusionTest(unittest.TestCase):
         )
         self.assertEqual(SONY, protected["respaldos"][CENTRO])
 
+    @live_catalog
     def test_lists_only_publish_the_clean_sony_channel(self):
         self.assertEqual((ROOT / "1.m3u").read_bytes(), (ROOT / "m3u.m3u").read_bytes())
         for name in ("1.m3u", "m3u.m3u"):
