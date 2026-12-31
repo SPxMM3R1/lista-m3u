@@ -32,9 +32,10 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Lista 1: todos los no-trial con EPG; 29 con una sola fuente (issue `epg-fuentes-caidas`). EPG dirigida: solo los canales pedidos. Títulos: «Xxx Xxx Xxx».
 - Red Bull TV Español y World: guía de 16–24 h, exigencia 12 h; World usa el feed 1723.
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
-- Atrescine, Space, Cinecanal, Golden y HBO Xtreme: mi.tv con títulos originales.
+- Atrescine, Space, Cinecanal, Golden y HBO Xtreme: mi.tv con título original.
 - DHE: Claro Colombia `claro:colombia:778928`, EPGShare de respaldo.
-- TNT: cine (SV1/AR1) y series (PA1); ver `docs/decisiones-por-canal.md`.
+- TNT: cine (SV1/AR1), series (PA1).
+- HBO Family: Claro Colombia 792165 (CO1/UY1 respaldo).
 - RT en Español: Claro Colombia `claro:colombia:1393998` (principal); la oficial de RT, de respaldo.
 - **TVN3**: Zapping `nowplaying` (~2–5 h); sin Claro Chile, EPGShare ni GatoTV. La grabación
   nocturna + OCR (`tvn3-parrilla.yml`) quedó solo a mano: la parrilla de madrugada era de NTV.
