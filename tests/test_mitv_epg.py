@@ -16,6 +16,9 @@ from epg_sources.mitv import fetch_mitv_epg, mitv_programmes
 
 ATRESCINE = "PublicDirect.94621245112ef9180accfb2f"
 SPACE = "PublicDirect.7af273823473ac60f6ed4a64"
+CINECANAL = "PublicDirect.fd80dec5e49afad511890000"
+GOLDEN = "PublicDirect.2f668b9b183e85d1f177f70d"
+HBO_XTREME = "PublicDirect.e1bd14954343adc40818b7c7"
 
 
 def _item(time: str, title: str, synopsis: str = "") -> str:
@@ -88,6 +91,16 @@ class MitvProgrammesTest(unittest.TestCase):
         self.assertEqual(["Total Recall", "Hollywood One on One"],
                          [title for _, title, _ in original])
 
+    def test_movie_without_original_subtitle_keeps_localized_title(self):
+        page = (
+            '<ul><li><a href="/ar/programas/x" class="program-link"><div class="content">'
+            '<span class="time">08:45</span><h2><img class="peli" src="/i.png">\t'
+            'El juego de la Oca\t</h2><span class="sub-title">Comedia / 1966</span>'
+            '<p class="synopsis">\nUna comedia española.\n</p></div></a></li></ul>'
+        )
+        items = mitv_programmes(page, date(2026, 12, 30), prefer_original=True)
+        self.assertEqual(["El juego de la Oca"], [title for _, title, _ in items])
+
     def test_fetch_joins_days_and_ends_each_programme_at_the_next_start(self):
         pages = {"2026-12-20": PAGE_20, "2026-12-21": PAGE_21}
 
@@ -145,10 +158,17 @@ class MitvProgrammesTest(unittest.TestCase):
 class AtrescineOverrideTest(unittest.TestCase):
     def test_atrescine_uses_mitv_with_gatotv_backup(self):
         with patch.dict(update_m3u.MITV_CHANNELS), patch.dict(update_m3u.GATOTV_CHANNELS), \
+                patch.dict(update_m3u.CLARO_GUIDE_CHANNELS), \
+                patch.dict(update_m3u.CLARO_GUIDE_BACKUP_CHANNELS), \
                 patch.dict(update_m3u.EPG_PROGRAMME_SOURCES), \
-                patch.dict(update_m3u.EPGSHARE_BACKUP_CHANNELS):
+                patch.dict(update_m3u.EPGSHARE_BACKUP_CHANNELS), \
+                patch.dict(update_m3u.EPG_EXTRA_BACKUP_CHANNELS), \
+                patch.dict(update_m3u.EPG_SHIFT_BY_TARGET), \
+                patch.object(update_m3u, "EPG_OVERRIDE_PRIMARY_IDS",
+                             set(update_m3u.EPG_OVERRIDE_PRIMARY_IDS)):
             update_m3u.apply_epg_overrides()
             self.assertEqual("ar/a3cine", update_m3u.MITV_CHANNELS[ATRESCINE])
+            self.assertIn("ar/a3cine", update_m3u.MITV_ORIGINAL_TITLE_KEYS)
             self.assertEqual("a3cine", update_m3u.GATOTV_CHANNELS[ATRESCINE])
             chain = update_m3u.epg_source_chain(ATRESCINE)
             self.assertEqual(("mitv", "mitv:ar/a3cine"), chain[0])
@@ -158,7 +178,7 @@ class AtrescineOverrideTest(unittest.TestCase):
 
 
 class SpaceMitvOverrideTest(unittest.TestCase):
-    def test_space_uses_mitv_with_original_titles_and_two_backups(self):
+    def test_movie_channels_use_mitv_with_original_titles_and_backups(self):
         with patch.dict(update_m3u.MITV_CHANNELS), patch.dict(update_m3u.GATOTV_CHANNELS), \
                 patch.dict(update_m3u.CLARO_GUIDE_CHANNELS), \
                 patch.dict(update_m3u.CLARO_GUIDE_BACKUP_CHANNELS), \
@@ -170,12 +190,28 @@ class SpaceMitvOverrideTest(unittest.TestCase):
                              set(update_m3u.EPG_OVERRIDE_PRIMARY_IDS)):
             update_m3u.apply_epg_overrides()
             self.assertEqual("cl/space-hd", update_m3u.MITV_CHANNELS[SPACE])
-            self.assertIn("cl/space-hd", update_m3u.MITV_ORIGINAL_TITLE_KEYS)
-            self.assertNotIn("ar/a3cine", update_m3u.MITV_ORIGINAL_TITLE_KEYS)
-            chain = update_m3u.epg_source_chain(SPACE)
-            self.assertEqual(("mitv", "mitv:cl/space-hd"), chain[0])
-            self.assertEqual(("co1", "Space.co"), chain[1])
-            self.assertEqual(("epg-publicada-conservada", SPACE), chain[-1])
+            self.assertEqual("cl/cinecanal", update_m3u.MITV_CHANNELS[CINECANAL])
+            self.assertEqual("cl/golden", update_m3u.MITV_CHANNELS[GOLDEN])
+            self.assertEqual("cl/max-prime", update_m3u.MITV_CHANNELS[HBO_XTREME])
+            for key in ("cl/space-hd", "ar/a3cine", "cl/cinecanal", "cl/golden", "cl/max-prime"):
+                self.assertIn(key, update_m3u.MITV_ORIGINAL_TITLE_KEYS)
+            for key in ("cl/hbo", "cl/fox", "cl/fx", "cl/max-up", "cl/dhe", "cl/tnt"):
+                self.assertNotIn(key, update_m3u.MITV_ORIGINAL_TITLE_KEYS)
+            space_chain = update_m3u.epg_source_chain(SPACE)
+            self.assertEqual(("mitv", "mitv:cl/space-hd"), space_chain[0])
+            self.assertEqual(("co1", "Space.co"), space_chain[1])
+            self.assertEqual(("epg-publicada-conservada", SPACE), space_chain[-1])
+            self.assertEqual(("mitv", "mitv:cl/cinecanal"),
+                             update_m3u.epg_source_chain(CINECANAL)[0])
+            self.assertIn(("co1", "Cinecanal.co"), update_m3u.epg_source_chain(CINECANAL))
+            golden_chain = update_m3u.epg_source_chain(GOLDEN)
+            self.assertEqual(("mitv", "mitv:cl/golden"), golden_chain[0])
+            self.assertIn(("claro-guia", "claro:paraguay:952481"), golden_chain)
+            self.assertIn(("co1", "GOLDEN.HD.co"), golden_chain)
+            hbo_chain = update_m3u.epg_source_chain(HBO_XTREME)
+            self.assertEqual(("mitv", "mitv:cl/max-prime"), hbo_chain[0])
+            self.assertIn(("claro-guia", "claro:colombia:820471"), hbo_chain)
+            self.assertIn(("co1", "HBO.XTREME.co"), hbo_chain)
             self.assertIn("mitv", update_m3u.epg_part_names())
 
 

@@ -429,5 +429,16 @@
 
 - Pedido del usuario: «Para space puedes usar esa? Pero usar el nombre original? por ejemplo donde dice vengador del futuro = Total Recall», con `https://mi.tv/cl/canales/space-hd`.
 - `PublicDirect.7af273823473ac60f6ed4a64` (Space, n.º 69) usa mi.tv `cl/space-hd` (`mitv`). La parrilla de mi.tv coincide con la señal y con CO1 `Space.co`: los 26 tramos del 30-12 04:53 al 01-01 05:30 son los mismos, y a las 23:22 UTC la señal daba la película de 1990 con el bug Space, que mi.tv lista 22:29–00:32. CO1 `Space.co` queda de respaldo (es la guía que tenía hasta ahora).
-- Se usa el título original que mi.tv trae en el primer `<span class="sub-title">` de las películas: `El vengador del futuro` → `Total Recall`; `El conjuro` → `The Conjuring`. No se aplica a series: «Hollywood One on One» con «Episodio 45» conserva el nombre del programa. Solo las claves de `MITV_ORIGINAL_TITLE_KEYS` (hoy `cl/space-hd`) usan ese título; Atrescine sigue con el título localizado.
+- Se usa el título original que mi.tv trae en el primer `<span class="sub-title">` de las películas: `El vengador del futuro` → `Total Recall`; `El conjuro` → `The Conjuring`. No se aplica a series: «Hollywood One on One» con «Episodio 45» conserva el nombre del programa. Solo las claves de `MITV_ORIGINAL_TITLE_KEYS` usan ese título; ver la sección siguiente.
 - Registro: `contracts/space-mitv-20261230.json`; pruebas: `tests/test_mitv_epg.py`.
+
+## Cinecanal, Golden y HBO Xtreme: mi.tv con título original (2026-12-30)
+
+- Pedido del usuario: «Trata de usar esta misma lógica con lo que sea posible».
+- Se revisaron los canales activos no-trial de Lista 1 con ficha en mi.tv (sitemaps de Chile, Argentina, México, Colombia y Perú). Se aceptan solo canales de películas donde mi.tv coincide con la guía publicada en todo su horizonte y no cambia series a un nombre localizado.
+- Cinecanal `PublicDirect.fd80dec5e49afad511890000`: mi.tv `cl/cinecanal`; CO1 `Cinecanal.co` de respaldo. 21/21 inicios del horizonte publicado; 14 títulos exactos, 4 aproximados y 3 con otro nombre localizado para la misma película; 43 películas y 1 especial en 4 días. Captura 00:16 UTC: rótulo «Estás viendo El viaje más largo», que mi.tv da como El viaje más largo → The Longest Ride.
+- Golden `PublicDirect.2f668b9b183e85d1f177f70d`: mi.tv `cl/golden`; se conserva Claro Paraguay `952481` y se suma CO1 `GOLDEN.HD.co`. 44/44 inicios; cl y ar idénticos (67/67); captura 00:16 UTC con The Northman = «El hombre del norte». 54 películas y 2 especiales.
+- HBO Xtreme `PublicDirect.e1bd14954343adc40818b7c7`: mi.tv `cl/max-prime`; se conserva Claro Colombia `820471` y se suma CO1 `HBO.XTREME.co`. 25/25 programas reales (20 exactos, 4 aproximados, 1 con otro nombre para Pitch Black); los 7 bloques de relleno «HBO Xtreme» pasan a películas; cl y ar idénticos (62/62).
+- Atrescine `PublicDirect.94621245112ef9180accfb2f`: ya usaba mi.tv `ar/a3cine`; se activa el título original de las películas (p. ej. Desafinado → Off Key). 22/22 inicios y títulos.
+- Quedan fuera Star Channel, Universal TV, TNT Series, AXN y Sony Channel (mi.tv localiza series que la guía actual da en su nombre original); FX, DHE y HBO Pop (divergen pasadas 24 h); HBO Latinoamérica (mi.tv parte Harry Potter en episodios); y HBO 2, HBO Plus, TNT América Latina, AMC, TCM, Europa Europa, Warner Channel Panregional y Golden Premiere (parrilla o contenido distinto, o sin datos).
+- Registro: `contracts/mitv-titulos-originales-20261230.json`; pruebas: `tests/test_mitv_epg.py`, `tests/test_claro_synopsis.py`.
