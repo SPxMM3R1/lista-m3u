@@ -18,6 +18,7 @@ ATRESCINE = "PublicDirect.94621245112ef9180accfb2f"
 SPACE = "PublicDirect.7af273823473ac60f6ed4a64"
 CINECANAL = "PublicDirect.fd80dec5e49afad511890000"
 GOLDEN = "PublicDirect.2f668b9b183e85d1f177f70d"
+GOLDEN_EDGE = "PublicDirect.d232b1eca5d8562c42007165"
 HBO_XTREME = "PublicDirect.e1bd14954343adc40818b7c7"
 
 
@@ -192,8 +193,10 @@ class SpaceMitvOverrideTest(unittest.TestCase):
             self.assertEqual("cl/space-hd", update_m3u.MITV_CHANNELS[SPACE])
             self.assertEqual("cl/cinecanal", update_m3u.MITV_CHANNELS[CINECANAL])
             self.assertEqual("cl/golden", update_m3u.MITV_CHANNELS[GOLDEN])
+            self.assertEqual("cl/golden-edge", update_m3u.MITV_CHANNELS[GOLDEN_EDGE])
             self.assertEqual("cl/max-prime", update_m3u.MITV_CHANNELS[HBO_XTREME])
-            for key in ("cl/space-hd", "ar/a3cine", "cl/cinecanal", "cl/golden", "cl/max-prime"):
+            for key in ("cl/space-hd", "ar/a3cine", "cl/cinecanal", "cl/golden",
+                        "cl/golden-edge", "cl/max-prime"):
                 self.assertIn(key, update_m3u.MITV_ORIGINAL_TITLE_KEYS)
             for key in ("cl/hbo", "cl/fox", "cl/fx", "cl/max-up", "cl/dhe", "cl/tnt"):
                 self.assertNotIn(key, update_m3u.MITV_ORIGINAL_TITLE_KEYS)
@@ -208,6 +211,10 @@ class SpaceMitvOverrideTest(unittest.TestCase):
             self.assertEqual(("mitv", "mitv:cl/golden"), golden_chain[0])
             self.assertIn(("claro-guia", "claro:paraguay:952481"), golden_chain)
             self.assertIn(("co1", "GOLDEN.HD.co"), golden_chain)
+            golden_edge_chain = update_m3u.epg_source_chain(GOLDEN_EDGE)
+            self.assertEqual(("mitv", "mitv:cl/golden-edge"), golden_edge_chain[0])
+            self.assertEqual(("claro-guia", "claro:colombia:1068913"),
+                             golden_edge_chain[1])
             hbo_chain = update_m3u.epg_source_chain(HBO_XTREME)
             self.assertEqual(("mitv", "mitv:cl/max-prime"), hbo_chain[0])
             self.assertIn(("claro-guia", "claro:colombia:820471"), hbo_chain)

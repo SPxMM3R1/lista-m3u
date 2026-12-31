@@ -1,16 +1,34 @@
 name: EPG TVN3 por Zapping (cada hora)
 
-# Runner propio de TVN3 (tvg-id 1437): corre cada hora, descarga solo las partes de su
-# cadena (Zapping + Claro sinopsis) y publica solo el cambio de TVN3 en el release `datos`.
-# No ejecuta la EPG completa, el mantenimiento de canales ni una reconstrucción general:
-# reutiliza el modo EPG dirigido (refresh_epg_targets). TVN3 solo recibe el nowplaying de
-# Zapping (~2–5 h) desde GitHub; el modo dirigido acepta esa cobertura corta con al menos
-# 1 h real por delante (ver targeted_update.py).
+# Runner propio de TVN3 (tvg-id 1437): descarga solo las partes de su cadena (Zapping + Claro
+# sinopsis) y publica solo el cambio de TVN3 en el release `datos`. No ejecuta la EPG completa,
+# el mantenimiento de canales ni una reconstrucción general: reutiliza el modo EPG dirigido
+# (refresh_epg_targets). TVN3 solo recibe el nowplaying de Zapping (~2–5 h) desde GitHub; el modo
+# dirigido acepta esa cobertura corta con al menos 1 h real por delante (ver targeted_update.py).
+# El cron de GitHub no es fiable (retrasa u omite varios disparos `schedule`: puede no correr en
+# horas), así que como respaldo se repite el mismo flujo al terminar los flujos que sí corren a
+# diario. Ninguno de ellos escucha a este workflow: no hay bucle.
 on:
   schedule:
     # Cada hora, en un minuto desplazado para no competir con los cron de :00.
     - cron: "17 * * * *"
   workflow_dispatch:
+  # Respaldo del cron (eventos workflow_run, no cron). Un flujo que falla o se cancela no lanza
+  # otro intento de TVN3 (ver el `if` del job).
+  workflow_run:
+    workflows:
+      - Actualizar EPG
+      - Actualizar canales M3U
+      - Actualizar enlaces Highfly
+      - Medir calidad de respaldos
+      - Catalogo liviano de la app
+      - Publicar cambios dirigidos
+      - Pedidos de la app
+      - Restaurar canales recuperables
+    types:
+      - completed
+    branches:
+      - main
 
 env:
   DATOS_RELEASE: datos
@@ -25,6 +43,8 @@ concurrency:
 
 jobs:
   tvn3:
+    # Un flujo que falla o se cancela no tiene por qué lanzar otro intento de TVN3.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

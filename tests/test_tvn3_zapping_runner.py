@@ -127,7 +127,37 @@ class Tvn3WorkflowTest(unittest.TestCase):
         self.assertRegex(self.text, r"(?m)^on:\s*$")
         self.assertRegex(self.text, r"(?m)^  schedule:\s*$")
         self.assertRegex(self.text, r"(?m)^  workflow_dispatch:\s*$")
-        self.assertNotRegex(self.text, r"(?m)^  (push|workflow_run|pull_request):")
+        self.assertNotRegex(self.text, r"(?m)^  (push|pull_request):")
+
+    def test_workflow_run_triggers_are_a_backup_for_the_unreliable_cron(self) -> None:
+        block = re.search(r"(?ms)^  workflow_run:\n(.*?)(?=^\S|\Z)", self.text)
+        self.assertIsNotNone(block, "falta el respaldo workflow_run del cron")
+        body = block.group(1)
+        names = re.findall(r"(?m)^      - (.+)$", body.split("    types:")[0])
+        self.assertGreaterEqual(len(names), 5)
+        self.assertIn("Actualizar EPG", names)
+        self.assertIn("Actualizar canales M3U", names)
+        self.assertIn("Catalogo liviano de la app", names)
+        self.assertRegex(body, r"(?m)^    types:\n      - completed$")
+        self.assertRegex(body, r"(?m)^    branches:\n      - main$")
+        # Cada nombre debe existir y ninguno de esos flujos puede escuchar a TVN3: sin bucles.
+        by_name: dict[str, tuple[Path, str]] = {}
+        for path in (ROOT / ".github" / "workflows").glob("*.yml"):
+            text = path.read_text(encoding="utf-8")
+            match = re.search(r"(?m)^name:\s*(.+?)\s*$", text)
+            if match:
+                by_name[match.group(1)] = (path, text)
+        for name in names:
+            self.assertIn(name, by_name, f"workflow_run a un flujo inexistente: {name}")
+            path, text = by_name[name]
+            self.assertNotIn(
+                "EPG TVN3 por Zapping", text, f"{path.name} no debe escuchar a TVN3"
+            )
+        self.assertIn(
+            "if: github.event_name != 'workflow_run' || "
+            "github.event.workflow_run.conclusion == 'success'",
+            self.text,
+        )
 
     def test_workflow_is_only_for_tvn3_in_targeted_epg_mode(self) -> None:
         commands = [

@@ -149,3 +149,32 @@ class ClaroFamilyGuideTest(unittest.TestCase):
         self.assertEqual(("paraguay", "952481"), update_m3u.CLARO_GUIDE_BACKUP_CHANNELS[golden])
         self.assertEqual(("claro-guia", "claro:paraguay:952481"), update_m3u.EPGSHARE_BACKUP_CHANNELS[golden])
         self.assertEqual([("co1", "GOLDEN.HD.co")], update_m3u.EPG_EXTRA_BACKUP_CHANNELS[golden])
+
+    def test_golden_edge_uses_mitv_with_claro_colombia_backup(self) -> None:
+        import update_m3u
+
+        golden_edge = "PublicDirect.d232b1eca5d8562c42007165"
+        applied = update_m3u.apply_epg_overrides()
+        # 2026-12-31: la señal daba Dante's Peak hasta las 18:57 y desde entonces Guerra Mundial Z;
+        # UY1 GOLDEN.EDGE.HD.uy decía El Justiciero 2 y CL1/MX1/PA1/[GOLDEDG]/GatoTV iban ~1 h
+        # atrasados. mi.tv cl/golden-edge coincide con Claro Colombia 1068913 y con la señal; se usa
+        # el título original de las películas y Claro Colombia queda de respaldo.
+        self.assertEqual(("mitv", "mitv:cl/golden-edge"), applied[golden_edge])
+        self.assertEqual(("claro-guia", "claro:colombia:1068913"),
+                         update_m3u.EPGSHARE_BACKUP_CHANNELS[golden_edge])
+        self.assertEqual(("colombia", "1068913"),
+                         update_m3u.CLARO_GUIDE_BACKUP_CHANNELS[golden_edge])
+        self.assertIn("cl/golden-edge", update_m3u.MITV_ORIGINAL_TITLE_KEYS)
+        self.assertEqual("cl/golden-edge", update_m3u.MITV_CHANNELS[golden_edge])
+        self.assertEqual([], update_m3u.EPG_EXTRA_BACKUP_CHANNELS.get(golden_edge, []))
+        self.assertNotIn(golden_edge, update_m3u.GATOTV_CHANNELS)
+        chain = update_m3u.epg_source_chain(golden_edge)
+        self.assertEqual(
+            [("mitv", "mitv:cl/golden-edge"),
+             ("claro-guia", "claro:colombia:1068913"),
+             (update_m3u.PUBLISHED_EPG_FALLBACK_SOURCE, golden_edge)],
+            chain,
+        )
+        for stale in (("uy1", "GOLDEN.EDGE.HD.uy"), ("cl", "Canal.Golden.Edge.cl"),
+                      ("gatotv", "gatotv:golden_edge")):
+            self.assertNotIn(stale, chain)

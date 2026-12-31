@@ -33,12 +33,12 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - Red Bull TV Español y World: guía de 16–24 h, exigencia 12 h; World usa el feed 1723.
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
 - Atrescine, Space, Cinecanal, Golden y HBO Xtreme: mi.tv con título original.
-- DHE: Claro Colombia `claro:colombia:778928`, EPGShare de respaldo.
+- DHE: Claro Colombia `claro:colombia:778928`, EPGShare respaldo.
+- Golden Edge: mi.tv original.
 - TNT: cine (SV1/AR1), series (PA1).
 - HBO Family: Claro Colombia 792165 (CO1/UY1 respaldo).
 - RT en Español: Claro Colombia `claro:colombia:1393998` (principal); la oficial de RT, de respaldo.
-- **TVN3**: runner propio cada hora (`tvn3-zapping.yml`, minuto 17) con Zapping + Claro sinopsis;
-  publica solo su guía, que sigue corta (~2–5 h, `guia-corta`); `tvn3-parrilla` solo a mano.
+- **TVN3**: runner (`tvn3-zapping.yml`, min 17) con Zapping + Claro; el cron falla y además corre por `workflow_run`; guía corta (~2–5 h, `guia-corta`); `tvn3-parrilla` a mano.
 - `epg-alertas.yml` (01:00 y 13:00 UTC) abre «Fuentes EPG caídas» con feeds caídos, canales
   <6 h y los de una sola fuente.
 

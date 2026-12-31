@@ -1,0 +1,145 @@
+{
+  "fecha": "2026-12-31",
+  "pedido": "«Golden edge dice justicier 2 pero dan Dantes Peak»; antes: «Vee que otros canales podemos dejar con titulos originales o una solucion».",
+  "canal": {
+    "nombre": "Golden Edge",
+    "tvg_id": "PublicDirect.d232b1eca5d8562c42007165",
+    "fila_m3u": 154,
+    "senal": "ALCATEL GOLDEN EDGE MD2 [IP 177.234.218.66] (play/a07x), principal de Lista 1",
+    "guia_anterior": "uy1 / GOLDEN.EDGE.HD.uy (respaldo claro:colombia:1068913)"
+  },
+  "causa_raiz": "La fuente UY1 GOLDEN.EDGE.HD.uy no corresponde a la señal: el 31-12 publicaba «El Justiciero 2» 18:01–20:10 CL mientras la señal emitía Dante's Peak (terminó ~18:57) y a las 18:57 pasó a «Guerra Mundial Z». Claro Colombia 1068913 y mi.tv cl/golden-edge coinciden con la señal y entre sí: Dante's Peak 17:05–18:57, Guerra Mundial Z 18:57–20:58, Terremoto 20:58–23:00 y 2012 23:00–01:50. EPGShare CL1/MX1/PA1 `Canal.Golden.Edge.*`, UY1 `[GOLDEDG].Golden.Edge.uy` y GatoTV `golden_edge` traen entre sí la misma parrilla, pero ~1 h atrasada (Dante 18:07–20:03 y Guerra 20:03–22:08); no sirven para esta señal.",
+  "evidencia": {
+    "fotogramas_senal": [
+      {
+        "hora_chile": "2026-12-31 18:19:23",
+        "observacion": "interior de taller/laboratorio con instrumental; mosca EDGE",
+        "archivo": "contracts/evidencia-golden-edge-20261231/golden-edge-1819.jpg"
+      },
+      {
+        "hora_chile": "2026-12-31 18:21:35",
+        "observacion": "interior oscuro con una figura; mosca EDGE"
+      },
+      {
+        "hora_chile": "2026-12-31 18:22:31",
+        "observacion": "resplandor naranja entre árboles; mosca EDGE",
+        "archivo": "contracts/evidencia-golden-edge-20261231/golden-edge-1822.jpg"
+      },
+      {
+        "hora_chile": "2026-12-31 18:23:27",
+        "observacion": "interior oscuro de una casa; mosca EDGE"
+      },
+      {
+        "hora_chile": "2026-12-31 18:31:06",
+        "observacion": "Pierce Brosnan con camisa verde, a ~86 min de la película (Dante's Peak); mosca EDGE",
+        "archivo": "contracts/evidencia-golden-edge-20261231/golden-edge-1831-brosnan.jpg"
+      },
+      {
+        "hora_chile": "2026-12-31 18:58:27",
+        "observacion": "pantalla en negro con mosca EDGE (fin de Dante's Peak)"
+      },
+      {
+        "hora_chile": "2026-12-31 19:00:14",
+        "observacion": "créditos iniciales de World War Z: «SCREENPLAY BY MATTHEW MICHAEL CARNAHAN AND DREW GODDARD & DAMON LINDELOF» sobre hormigas; mosca EDGE",
+        "archivo": "contracts/evidencia-golden-edge-20261231/golden-edge-1900-world-war-z.jpg"
+      },
+      {
+        "hora_chile": "2026-12-31 19:03:48",
+        "observacion": "escena de World War Z (personaje en auto); mosca EDGE",
+        "archivo": "contracts/evidencia-golden-edge-20261231/golden-edge-1903-world-war-z.jpg"
+      }
+    ],
+    "frontera_18_57": "A las 18:58:27 la señal está en negro y a las 19:00:14 y 19:03:48 ya emite World War Z. Confirma que Dante's Peak terminó ~18:57 y que Guerra Mundial Z comenzó ahí, como marcan Claro Colombia 1068913 y mi.tv cl/golden-edge. Descarta CL1/MX1/PA1, UY1 [GOLDEDG] y GatoTV golden_edge (ellos dan Guerra Mundial Z desde las 20:03) y UY1 GOLDEN.EDGE.HD.uy (Gladiador 20:10). Esta prueba de frontera se hizo primero con la hipótesis CL1 y la desmintió; el cambio se rehízo antes de publicar.",
+    "parrilla_31_12": {
+      "senal": "Dante's Peak 17:05–18:57; Guerra Mundial Z 18:57–20:58",
+      "claro_colombia_1068913_y_mitv_cl_golden_edge": "Dante's Peak (mi.tv: La furia de la montaña) 17:05–18:57; Guerra Mundial Z 18:57–20:58; Terremoto/San Andreas 20:58–23:00; 2012 23:00–01:50; 07:19 01:50–03:31",
+      "uy1_GOLDEN.EDGE.HD.uy": "El Justiciero 2 18:01–20:10; Gladiador 20:10–23:00",
+      "cl1_mx1_pa1_uy1_GOLDEDG_gatotv": "Dante 18:07–20:03; Guerra Mundial Z 20:03–22:08; Terremoto 22:08–00:10; 2012 00:10–03:00"
+    },
+    "comparacion_inicios": {
+      "ventana": "2026-12-30 12:00 UTC a 2027-01-02 06:00 UTC; 33 programas de mi.tv cl/golden-edge como referencia",
+      "mi.tv cl/golden-edge": "referencia (cl/ar/mx/pe idénticos)",
+      "Claro colombia 1068913": "10/13 inicios ±3 min y 9 títulos idénticos; los 3 restantes son bloques de relleno «Golden Edge» de Claro (01-01 08:00, 14:00 y 20:00). Hasta ese relleno coinciden 10/10 programas reales; «El Pico De Dante» es «La furia de la montaña» (Dante's Peak).",
+      "EPGShare CL1/MX1/PA1": "1/31 inicios ±3 min; 0 títulos; ~1 h atrasados",
+      "UY1 [GOLDEDG].Golden.Edge.uy": "1/30 inicios ±3 min; 0 títulos; ~1 h atrasado",
+      "GatoTV golden_edge": "misma parrilla que CL1 (44/44 inicios y títulos con CL1 en 4 días); ~1 h atrasado",
+      "UY1 GOLDEN.EDGE.HD.uy": "9/28 coincidencias de reloj; 7 títulos; en el tramo reportado da El Justiciero 2 y no corresponde a la señal"
+    },
+    "zapping": "No publica ficha de Golden Edge: guia.zappingtv.com/golden-edge/ y variantes devuelven la página de error; no está en ZAPPING_EPG_CHANNELS."
+  },
+  "fuente_elegida": {
+    "principal": "mitv / mitv:cl/golden-edge (título original de películas)",
+    "respaldo": "claro-guia / claro:colombia:1068913 (10/10 programas reales coincidentes mientras Claro publica parrilla; luego rellena bloques)",
+    "descartados": [
+      "uy1 / GOLDEN.EDGE.HD.uy",
+      "cl / Canal.Golden.Edge.cl",
+      "mx1 / Canal.Golden.Edge.mx",
+      "pa1 / Canal.Golden.Edge.pa",
+      "uy1 / [GOLDEDG].Golden.Edge.uy",
+      "gatotv / golden_edge"
+    ],
+    "nota": "mi.tv aporta los títulos originales: «La furia de la montaña» → Dante's Peak, «Guerra mundial Z» → World War Z. El respaldo Claro Colombia mantiene la guía publicada si mi.tv falla; su relleno de 6 h se reemplaza en cuanto mi.tv tenga el día."
+  },
+  "cambios": {
+    "epg-overrides.json": "Golden Edge activo y clones en papelera Golden Edge B (PublicDirect.6bd78da2d3dbc61fbd3aa141) y Golden Edge ZX (PublicDirect.876e0605afb2c221254832b4) pasan a mitv:cl/golden-edge con respaldo Claro Colombia 1068913. Se retiran UY1 GOLDEN.EDGE.HD.uy, CL1/MX1/PA1, [GOLDEDG] y GatoTV.",
+    "update_m3u.py": "MITV_ORIGINAL_TITLE_KEYS suma cl/golden-edge.",
+    "tests/test_claro_synopsis.py": "test_golden_edge_uses_mitv_with_claro_colombia_backup: source, respaldo, clave de título original, cadena sin UY1/CL1/GatoTV.",
+    "tests/test_mitv_epg.py": "Golden Edge en MITV_CHANNELS/MITV_ORIGINAL_TITLE_KEYS y cadena mi.tv + Claro Colombia.",
+    "docs/epg.md, docs/decisiones-por-canal.md y ESTADO.md": "Registran la causa, el cambio y el descarte de las fuentes atrasadas.",
+    "evidencia": "contracts/evidencia-golden-edge-20261231/ con cinco fotogramas (señal de Dante's Peak y de World War Z)."
+  },
+  "verificacion_local": {
+    "metodo": "refresh_epg_targets([Golden Edge], output_path=<copia temporal de epg.xml>, main_target_ids={tvg_id}) con las fuentes reales; no se publicó nada.",
+    "resultado": "42,1 s; partes: claro-guia + mitv + zapping-claro-sinopsis; fuentes ['claro-guia','mitv','epg-publicada-conservada']; sin errores. La guía temporal resultante trae: I Am Legend 15:23–17:05, Dante's Peak 17:05–18:57, World War Z 18:57–20:58, San Andreas 20:58–23:00, 2012 23:00–01:50 (hora chilena).",
+    "frontera": "18:58:27 negro; 19:00:14 créditos de World War Z; 19:03:48 escena de World War Z. Coincide con mi.tv y Claro Colombia; descarta CL1/GatoTV/UY1."
+  },
+  "publicacion": "Pendiente, coordinada con el lead; no se publicó al release datos. Tras merge, lanzar `gh workflow run targeted-changes.yml -f mode=epg -f channel_ids=PublicDirect.d232b1eca5d8562c42007165` (o dejar que lo dispare el push a epg-overrides.json) y verificar el asset epg.xml del canal para Dante's Peak 17:05–18:57 y World War Z 18:57–20:58 del 31-12.",
+  "otros_canales_titulos_originales": {
+    "conclusion": "No hay un canal adicional claramente seguro para activar hoy en mi.tv con título original. Se revisaron los 28 canales de Cine y 6 de Series de Lista 1 contra las páginas de mi.tv (sitemaps de cl/ar/mx/co/pe) y la guía publicada del 31-12; se sumaron fotogramas propios.",
+    "prioridad": [
+      {
+        "canal": "HBO Family (PublicDirect.c9a179f36540c93c7e6a67b6)",
+        "estado": "No activar todavía; único candidato cercano",
+        "datos": "mi.tv cl/hbo-family: 50/50 inicios ±3 min con la guía publicada (Claro Colombia 792165), 45 títulos equivalentes y 7 entradas no-película en 4 días. Dos bloques de «Harry Potter y la piedra filosofal» (01-01 19:52/20:56, 01-02 16:05/17:08, 01-03 15:08/16:13) pasan a episodios de serie «Harry Potter» T1E1/E2 y «Cómo se crea la magia» T1E2; «El pez pucheros» perdería «The Pout-Pout Fish». La regla de título original solo cubre películas.",
+        "solucion": "Requiere mezcla por programa: tomar de mi.tv solo las películas (class=\"peli\") y conservar la guía actual para episodios/especiales. No se implementa ahora."
+      },
+      {
+        "canal": "HBO Plus (PublicDirect.74b1d039a89a6947afe30ac0, mi.tv cl/hbo-plus-este)",
+        "estado": "Descartado para activar",
+        "datos": "mi.tv cl/hbo-plus-este: 50 programas en 4 días, todos películas, 25/26 inicios ±3 min y 26/26 contenidos equivalentes a la guía GatoTV actual; una sola diferencia de 5 min (01-02: guía 11:10 Never Let Go, mi.tv 11:15 Nunca te sueltes). Pero los fotogramas de la señal a las 18:47:52, 18:48:27 y 18:49:45 CL muestran escenas de instituto que no son «Immaculate» (17:25–19:00 CL), que es lo que dan tanto GatoTV como mi.tv. La parrilla de mi.tv coincide con la guía publicada, no con la señal.",
+        "solucion": "Primero identificar el feed/región real de la señal (u otra fuente); no usar mi.tv para este canal todavía."
+      },
+      {
+        "canal": "TCM (PublicDirect.a52c913a30233f55dc54d10c)",
+        "estado": "Descartado",
+        "datos": "mi.tv cl/tcm: 59/62 inicios ±3 min, pero 26 entradas no-película y cruces de contenido: 22:00 mi.tv No Mercy/Eonni contra guía El Fondo Del Mar; 01-01 07:18 mi.tv El legado de Ip Man contra TNT Buzz; además 3 programas de mi.tv sin inicio en la guía y 4 de la guía sin inicio en mi.tv.",
+        "solucion": "Mantener UY1 TCM.uy."
+      },
+      {
+        "canal": "AMC, HBO Pop, FX, DHE, HBO 2, HBO Chile, HBO Latinoamérica, Warner, TNT América Latina, Europa Europa, Golden Premiere",
+        "estado": "Descartados",
+        "datos": "AMC 52/63 inicios y 40 entradas no-película; HBO Pop 38/46 y 9 no-película (p. ej. mi.tv Wicked: Por siempre contra guía Petite Maman); FX 9/44; DHE 10/44; HBO 2 0/29; HBO Chile 13/25; HBO Latinoamérica 2/31 y Harry Potter en episodios; Warner 12/74; TNT América Latina 1/14. Europa Europa solo 2–3 programas; Golden Premiere solo tiene página co con horas de 12 h (`5:28am`) que el parser de mi.tv no lee.",
+        "solucion": "Sin cambio; se mantienen sus fuentes actuales."
+      },
+      {
+        "canal": "AXN, Sony Channel, Universal TV, TNT Series, Star Channel, TNT Argentina",
+        "estado": "No son beneficio; las series ya van en título original en su fuente actual",
+        "datos": "AXN (CO1) emite Criminal Minds; Universal TV (PA1) Chicago PD; TNT Series (PA1) CSI; Star Channel (CO1) da The Simpsons / X-Men: The Last Stand y mi.tv los localizaría (Los Simpson, X-Men: La batalla final); Sony (CO1) ya da Grey's Anatomy y mi.tv Anatomía según Grey; TNT Argentina (AR1) ya da Jurassic World: Fallen Kingdom y mi.tv Jurassic World - El reino caído.",
+        "solucion": "Mantener las fuentes actuales; mi.tv solo serviría para películas, no para estas series. En Star cabría la misma mezcla híbrida de HBO Family, pero no se implementa."
+      },
+      {
+        "canal": "Universal Cinema, Universal Premiere, Universal Premiere +3, Sony Movies, USA Network, Adult Swim",
+        "estado": "Sin página útil en mi.tv",
+        "datos": "No se encontró slug en los sitemaps de cl/ar/mx/co/pe revisados.",
+        "solucion": "No hay candidato."
+      }
+    ],
+    "ya_activos": "Space (cl/space-hd), Atrescine (ar/a3cine), Cinecanal (cl/cinecanal), Golden (cl/golden), Golden Edge (cl/golden-edge) y HBO Xtreme (cl/max-prime) usan mi.tv con título original; no se tocaron los ya existentes."
+  },
+  "pruebas": {
+    "enfocadas": "28 pruebas OK: tests.test_claro_synopsis, tests.test_mitv_epg, tests.test_epg_second_source y tests.test_docs_size.",
+    "suite_python": "767 pruebas OK, 26 omitidas (python -m unittest discover -s tests -p test_*.py).",
+    "suite_node": "73 pruebas OK (node --test tests/*.mjs).",
+    "docs": "ESTADO.md en 5991 bytes (límite 6000), test_docs_size OK."
+  }
+}

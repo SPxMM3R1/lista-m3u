@@ -34,5 +34,24 @@
     "pasos": "Bajó solo zapping-guia-publica y claro-sinopsis, ejecutó la EPG dirigida de 1437 y publicó epg.xml + epg-estado.tar.gz; la verificación publicada dio 10915 programas y contenido exacto.",
     "alcance": "Los 122 canales siguen presentes y los otros 121 no cambiaron sus programas; solo cambió 1437. A las 05:27 UTC TVN3 conservó 10 programas y cobertura hasta 2026-12-31T08:00Z (2,5 h por delante), con data-guide-source=zapping-guia-publica y lastStop actualizado en el índice."
   },
-  "publicacion": "Verificada en Actions: run 52908473055."
+  "publicacion": "Verificada en Actions: run 52908473055.",
+  "respaldo_cron": {
+    "motivo": "GitHub retrasa u omite disparos schedule: el runner no corre cada hora (tras la corrida de 14:39Z no se crearon las de 15:17-20:17Z).",
+    "evento": "workflow_run",
+    "tipos": ["completed"],
+    "rama": "main",
+    "flujos": [
+      "Actualizar EPG",
+      "Actualizar canales M3U",
+      "Actualizar enlaces Highfly",
+      "Medir calidad de respaldos",
+      "Catalogo liviano de la app",
+      "Publicar cambios dirigidos",
+      "Pedidos de la app",
+      "Restaurar canales recuperables"
+    ],
+    "sin_bucle": "Ninguno de esos flujos escucha a EPG TVN3 por Zapping; un flujo que falla o se cancela no lanza otro intento.",
+    "dispatcher_externo": "No disponible."
+  },
+  "corrida_manual_20261231": "Dispatch 53037820001 (21:02Z) success; epg.xml 4.677.811 B actualizado 21:03:10Z y verificado con 9445 programas. Solo se podó un programa pasado de 1437: Zapping aún no publicaba el bloque siguiente, así que la cobertura siguió hasta 23:00 de Chile."
 }
