@@ -827,3 +827,31 @@ class TargetedEpgRefreshTest(unittest.TestCase):
         self.assertEqual({"one"}, calls["main"])
         self.assertEqual(set(), calls["optional"])
         self.assertTrue(write_split.called)
+
+    def test_apply_epg_validates_existing_guide_when_refresh_is_preserved(self):
+        plan = change_plan.ChangePlan(
+            change_plan.ChangeKind.EPG,
+            channel_ids=("one",),
+            changed_files=("epg-overrides.json",),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "channel-catalog.m3u").write_text(
+                '#EXTM3U\n#EXTINF:-1 tvg-id="one" group-title="Cine",One\n'
+                "https://example.test/one.m3u8\n",
+                encoding="utf-8",
+            )
+            epg_path = root / "epg.xml"
+            epg_path.write_bytes(xml())
+            with patch.object(targeted_update, "PROJECT_ROOT", root), \
+                    patch.object(targeted_update, "EPG_PATH", epg_path), \
+                    patch.object(targeted_update, "_epg_target_scope",
+                                 return_value=({"one"}, set())), \
+                    patch.object(targeted_update, "_validate_targeted_epg") as validate, \
+                    patch.object(update_m3u, "read_combined_epg", return_value=xml()), \
+                    patch.object(update_m3u, "write_split_epg") as write_split, \
+                    patch.object(update_m3u, "refresh_epg_targets",
+                                 return_value={"updated": False, "preserved": True}):
+                targeted_update.apply_epg(plan, {})
+        validate.assert_called_once_with(xml(), {"one"}, {"one"}, set())
+        self.assertFalse(write_split.called)

@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-31",
+  "pedido": "«Programa un runner especifico para tvn3 x zapping que corra cada hora y prepara el flujo rapido para que se actualize solo tvn3 y no tenga que correr todo»",
+  "canal": {
+    "tvg_id": "1437",
+    "nombre": "TVN3",
+    "cadena": "zapping-guia-publica + claro-sinopsis",
+    "cobertura_actual": "corta (~2–5 h desde GitHub; Claro Chile vacío)"
+  },
+  "runner": {
+    "workflow": ".github/workflows/tvn3-zapping.yml",
+    "cron": "17 * * * *",
+    "manual": "gh workflow run tvn3-zapping.yml",
+    "comando": "python targeted_update.py --mode epg --channel-ids 1437",
+    "publica": "solo epg.xml y epg-estado.tar.gz en el release datos"
+  },
+  "flujo": [
+    "refresh_epg_targets descarga solo las partes de la cadena de TVN3 (Zapping y Claro sinopsis) y construye solo el canal 1437; no corre la EPG completa ni el mantenimiento de canales.",
+    "La validación dirigida acepta 1 h real por delante solo para 1437 (TVN3_MINIMUM_FUTURE); el resto de Lista 1 conserva el mínimo de 12 h.",
+    "Si Zapping/Claro no traen parrilla nueva se conserva la guía publicada y se valida su cobertura; si la guía existente ya no cubre el mínimo, la corrida falla.",
+    "Si la actualización solo quitó programas terminados, keep_published_guide_if_prune_only() evita republicar.",
+    "apply_epg mezcla solo 1437 en epg.xml, conserva los metadatos globales de la raíz y actualiza su entrada en epg/indice.json, su fragmento y, si cambió, los archivos del release.",
+    "update-epg.yml sigue incluyendo a TVN3 en el barrido completo; el runner horario es adicional y dirigido."
+  ],
+  "pruebas": [
+    "tests/test_tvn3_zapping_runner.py (13 pruebas)",
+    "tests/test_targeted_update.py (nueva prueba de validación al conservar guía)",
+    "suite completa Python y Node antes de publicar"
+  ],
+  "ensayo_aislado": "23,6 s sobre un snapshot del release datos; solo Zapping + Claro sinopsis; TVN3 pasó de 10 a 41 programas; los otros 121 canales quedaron intactos; fragmento e índice actualizados.",
+  "publicacion": "Tras el merge, lanzar tvn3-zapping.yml a mano y verificar el run, el log y la guía de TVN3 en el release datos."
+}

@@ -15,7 +15,7 @@ Estado de hoy y pendientes: `ESTADO.md`.
 - **Sin diario**: la historia la cuentan los commits. Se reemplaza lo que dejó de ser cierto; no
   se agregan fechas ni mediciones que no sean una regla. Excepción: `docs/bitacora/AAAA-MM.md`
   registra en pocas líneas los hitos operativos que un commit no cuenta (cortes de señal,
-  renovaciones fuera de Actions, verificaciones pedidas en el chat); nada más entra ahí. Lo de
+  renovaciones fuera de Actions, verificaciones pedidas en el chat). Lo de
   `docs/decisiones-por-canal.md`; lo de EPG a `docs/epg.md`; respaldos a `docs/respaldos.md`;
   TvVoo a `docs/tvvoo.md`. `tests/test_docs_size.py` falla si estos archivos pasan su tope.
 - `CLAUDE.md`, `GEMINI.md` y `.github/copilot-instructions.md` solo apuntan aquí; `opencode.json`
@@ -33,9 +33,8 @@ Estado de hoy y pendientes: `ESTADO.md`.
 - Runner: `update_m3u.py` (canales, resolutores y EPG: `EPG_SOURCES`, `OFFICIAL_EPG_SOURCES`,
   `EPG_EXTRA_BACKUP_CHANNELS`), `epg_sources/` (adaptadores), `epg_fragments.py`,
   `epg_dispatch.py`, `publish_epg.py`, `targeted_update.py`, `change_plan.py`, `highfly_live.py`,
-  `tvvoo_variants.py`, `scripts/` y `tools/`. `run_m3u_6h.py` (lo corre `update-channels.yml`) y
-  `run_epg_6h.py`. En la raíz solo queda un `.ps1`: `run_epg_local.ps1` (Zapping local, ver
-  `docs/bitacora/2026-12.md`).
+  `tvvoo_variants.py`, `scripts/` y `tools/`. `run_m3u_6h.py` (lo corre `update-channels.yml`),
+  `run_epg_6h.py`. En la raíz solo queda `run_epg_local.ps1` (Zapping local).
 - Editor: lógica pura en `site/editor-core.mjs` y `site/provider-catalog.mjs` (tests en
   `tests/*.mjs`); se sirve con el auxiliar `VibeM3U/local-catalog` (`LOCAL_CATALOG_EDITOR.md`).
 - `outputs/` está en `.gitignore`: lo que deba quedar va a `contracts/` o `docs/`.
@@ -79,7 +78,7 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   `1.m3u`/`2.m3u` idénticos a `m3u.m3u`/`m3u-externa.m3u`; puede faltar una fila activa, nunca sobrar
   una borrada ni cambiar el orden (`tests/derived-drift.test.mjs`). Las filas TvVoo van con la clave
   del layout, no con el id `…@TvVoo`.
-- **Respaldos protegidos** (2026-12-14): una fila de la papelera que es respaldo en `backups.json` no se activa como canal suelto al pasar filas a una lista; `tests/test_respaldos_protegidos.py` falla si un respaldo de `contracts/respaldos-protegidos.json` deja de serlo sin estar en `salidas_aprobadas` (con el pedido del usuario). Respaldo nuevo: `python tests/test_respaldos_protegidos.py --sumar`.
+- **Respaldos protegidos**: una fila de la papelera que es respaldo en `backups.json` no se activa como canal suelto al pasar filas a una lista; `tests/test_respaldos_protegidos.py` falla si un respaldo de `contracts/respaldos-protegidos.json` deja de serlo sin estar en `salidas_aprobadas` (con el pedido del usuario). Respaldo nuevo: `python tests/test_respaldos_protegidos.py --sumar`.
 - Clones internos de Lista 2: en `backups.json`; principal con fila activa en el layout.
 - **Mover un canal entre listas**: publicar con `targeted_update.py --mode presentation` (el
   mantenimiento programado solo reescribe Lista 1). Corregir el `group-title` de su línea guardada
@@ -89,7 +88,7 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   Un merge que toca docs además difiere la publicación dirigida («Cambio amplio diferido»): lanzar
   `targeted-changes.yml` a mano (`mode=stream` + `channel_ids`, o `mode=presentation` sin ids para
   Lista 2) y verificar con `git show origin/main:2.m3u`.
-- **Señal del bloque de nuevas a Lista 1** (PR #108): las `Nuevo.…` no sirven de id. Ficha nueva
+- **Señal del bloque de nuevas a Lista 1**: las `Nuevo.…` no sirven de id. Ficha nueva
   `PublicDirect.<sha1(url)[:24]>` subida antes al `channel-catalog.m3u` del release `datos` (workflow
   temporal en la rama, `concurrency: m3u-publisher`, borrado antes del merge); luego fila `trial`
   re-sellada (chat), id en `orders["channel-catalog.m3u"]`, `info_lines`, `epg-overrides`, fuera de
@@ -148,7 +147,8 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
 
 - `update-channels.yml` (un job por proveedor: `direct`, `tvn`, `meganoticias`, `highfly`, `tvvoo`;
   `python update_m3u.py --fetch-channel-part <proveedor>`), `update-epg.yml` (despachador cada
-  30 min), `update-highfly.yml`, `targeted-changes.yml`, `app-layout.yml`, `app-requests.yml`,
+  30 min), `update-highfly.yml`, `tvn3-zapping.yml` (TVN3 cada hora, minuto 17),
+  `targeted-changes.yml`, `app-layout.yml`, `app-requests.yml`,
   `backup-quality.yml`, `backup-numbers.yml`, `epg-alertas.yml` (issue «Fuentes
   EPG caídas»), `deploy-site.yml` (editor en GitHub Pages), `restaurar-recuperables.yml` (diaria),
   `revisar-papelera.yml` (papelera semanal), `revisar-servidores.yml` (servidores semanal).
@@ -156,7 +156,8 @@ Secuencias paso a paso de estas tareas: `docs/recetas.md`.
   selección (`sync_files`) y renueva el sello con el mismo origen; un editor abierto de antes puede
   republicar el id viejo y la corrida siguiente lo corrige. `data/highfly-live.json` renueva
   `generatedAt` cada 3 h (la app lo descarta con más de 24 h).
-- A mano: `gh workflow run update-channels.yml -f force_run=true`, `gh workflow run update-epg.yml`.
+- A mano: `gh workflow run update-channels.yml -f force_run=true`, `gh workflow run update-epg.yml`,
+  `gh workflow run tvn3-zapping.yml`.
 - Pedidos de la app (`data/app-requests/*.json`, solo los escribe VibeM3U: `trash`,
   `promote-backup`) los aplica `app-requests.yml` con `scripts/apply_app_requests.mjs` (usa
   editor-core). `promote-backup` fija la URL del respaldo en `stream-overrides.json` sin cambiar el
