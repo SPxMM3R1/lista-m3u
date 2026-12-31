@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 import update_m3u as runner
+from tests.catalog_approval import live_catalog
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,6 +76,7 @@ class ExplicitDirectBackupLinksTest(unittest.TestCase):
                     self.assertNotIn(backup_id, main_ids)
 
 
+@live_catalog
 class EspnChilePlacementTest(unittest.TestCase):
     TARGET_ID = "ESPN.co@Direct181"
 
@@ -152,6 +154,7 @@ class EspnChilePlacementTest(unittest.TestCase):
             self.assertEqual("ESPN Chile", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
+@live_catalog
 class Espn2PlacementTest(unittest.TestCase):
     # 2026-11-07 (pedido del usuario «intercambiar el espn2 que está en lista 1 con el 094… con backups y todo»):
     # la señal 45.173.231.22 (antes Lista 2 #97) ocupa el 35 con su respaldo; la 181.224.200.5 pasó al 97 de Lista 2.
@@ -234,6 +237,7 @@ class Espn2PlacementTest(unittest.TestCase):
             self.assertEqual("ESPN 2 Chile", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
+@live_catalog
 class Espn4PlacementTest(unittest.TestCase):
     TARGET_ID = "ESPN4.co@Direct181"
     ESPN3_ID = "WinSports.co@Direct181"
@@ -287,6 +291,7 @@ class Espn4PlacementTest(unittest.TestCase):
             self.assertEqual("ESPN 4 América Latina", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
+@live_catalog
 class EspnSurDeletedRowsTest(unittest.TestCase):
     """2026-12-30: la app manda a papelera ESPN 2 Sur y ESPN 3 Sur 2, y luego ESPN 2–5
     Norte y ESPN Premium Argentina.

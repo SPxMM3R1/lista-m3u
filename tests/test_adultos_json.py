@@ -88,7 +88,11 @@ class AdultosJsonTest(unittest.TestCase):
         ]
         self.assertEqual([], leftovers)
         brazzers = next(row for row in layout["channels"] if row.get("tvgId") == "PublicDirect.611041b791c77e57b0831623")
-        self.assertEqual(("active", "1.m3u", "Adultos"), (brazzers["state"], brazzers["sourceList"], brazzers["group"]))
+        if brazzers.get("state") != "deleted":
+            # Una baja desde la app deja la fila en papelera; mientras siga activa conserva su
+            # nombre de canal principal de adultos.
+            self.assertEqual(("active", "1.m3u", "Adultos"),
+                             (brazzers["state"], brazzers["sourceList"], brazzers["group"]))
 
 if __name__ == "__main__":
     unittest.main()

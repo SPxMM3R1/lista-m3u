@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 import update_m3u
-from tests.catalog_approval import approved_by_user, layout_approval_digest
+from tests.catalog_approval import approved_by_user, layout_approval_digest, live_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 UNIVERSAL = "PublicDirect.bf407e29eec656d628dfa2d7"
@@ -29,6 +29,7 @@ class UniversalTvFusionTest(unittest.TestCase):
             (ROOT / "presentation-overrides.json").read_text(encoding="utf-8")
         )
 
+    @live_catalog
     def test_principal_has_clean_name_and_absorbed_row_is_deleted(self):
         row = self.rows[UNIVERSAL]
         absorbed = self.rows[ESTE]
@@ -84,6 +85,7 @@ class UniversalTvFusionTest(unittest.TestCase):
         )
         self.assertEqual(UNIVERSAL, protected["respaldos"][ESTE])
 
+    @live_catalog
     def test_lists_only_publish_the_clean_universal_tv(self):
         self.assertEqual((ROOT / "1.m3u").read_bytes(), (ROOT / "m3u.m3u").read_bytes())
         for name in ("1.m3u", "m3u.m3u"):

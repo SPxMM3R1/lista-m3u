@@ -16,7 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import update_m3u  # noqa: E402
-from tests.catalog_approval import approved_by_user, layout_approval_digest  # noqa: E402
+from tests.catalog_approval import approved_by_user, layout_approval_digest, live_catalog  # noqa: E402
 
 XITE_ID = "XITEHits.nl@Germany"
 XITE_URL = (
@@ -35,6 +35,7 @@ class XiteHitsSamsungDeTest(unittest.TestCase):
         self.assertEqual([XITE_URL], update_m3u.KNOWN_STREAM_FALLBACKS["XITE Hits Germany"])
         self.assertNotIn("samsunguk", json.dumps(overrides, ensure_ascii=False))
 
+    @live_catalog
     def test_published_list_one_uses_the_new_feed(self):
         for name in ("1.m3u", "m3u.m3u"):
             text = (ROOT / name).read_text(encoding="utf-8")
@@ -44,6 +45,7 @@ class XiteHitsSamsungDeTest(unittest.TestCase):
         self.assertEqual((ROOT / "1.m3u").read_bytes(), (ROOT / "m3u.m3u").read_bytes())
 
 
+@live_catalog
 class QelloPlutoBackupTest(unittest.TestCase):
     def setUp(self):
         self.layout = json.loads(

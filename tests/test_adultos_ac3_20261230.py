@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 import update_m3u
+from tests.catalog_approval import live_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 ZENLIFE = "IPTVOrg.ZenLIFEbyStingray.ca-HD"
@@ -63,6 +64,7 @@ ESPERADOS = [
 IDS = [item["tvg_id"] for item in ESPERADOS]
 
 
+@live_catalog
 class AdultosAc3Lista2Test(unittest.TestCase):
     def setUp(self):
         self.layout = json.loads(
