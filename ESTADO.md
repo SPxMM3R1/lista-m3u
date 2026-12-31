@@ -8,7 +8,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git; `datos-generados.yml` sube el snapshot.
-- **Lista 1**: 124 canales sin huecos (5 TvVoo, clave en `orders`). Grupos en orden:
+- **Lista 1**: 122 canales sin huecos (5 TvVoo, clave en `orders`). Grupos en orden:
   Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música, Adultos; español. Protegidos por
   `contracts/respaldos-protegidos.json` (893).
@@ -29,7 +29,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 ## Guía (EPG)
 
-- Lista 1: todos los no-trial con programación; 29 canales tienen una sola fuente (`epg_single_source_channels`; detalle en la issue `epg-fuentes-caidas`).
+- Lista 1: todos los no-trial con EPG; 29 con una sola fuente (issue `epg-fuentes-caidas`). EPG dirigida: solo los canales pedidos.
 - Red Bull TV Español y World: guía de 16–24 h, exigencia 12 h; World usa el feed 1723.
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
 - Atrescine y Space: mi.tv; Space con título original (respaldo CO1).

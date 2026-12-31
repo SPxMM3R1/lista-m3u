@@ -7312,7 +7312,7 @@ def fetch_epgshare_part(channels: list[Channel], expected_ids: set[str]) -> EpgP
     )
     skipped = sorted(set(EPG_SOURCES) - required)
     if skipped:
-        print("Fuentes EPGShare no requeridas por Lista 1: " + ", ".join(skipped))
+        print("Fuentes EPGShare no requeridas: " + ", ".join(skipped))
     for source_name, source_url in EPG_SOURCES.items():
         if source_name not in required:
             continue
@@ -7477,14 +7477,20 @@ def collect_epg_parts(
     *,
     parts_dir: Path | None = None,
     parts_only: bool = False,
+    only: set[str] | None = None,
 ) -> dict[str, EpgPart]:
     """Todas las partes de la guía: descargadas aquí o leídas de ``parts_dir``.
 
     Con ``parts_only`` (corrida de una sola fuente) las partes ausentes no son
-    errores: sus canales conservan la guía publicada.
+    errores: sus canales conservan la guía publicada. Con ``only`` solo se
+    procesan esas partes (EPG dirigida, 2026-12-30).
     """
     parts: dict[str, EpgPart] = {}
-    for name in epg_part_names():
+    names = epg_part_names()
+    if only is not None:
+        wanted = set(only)
+        names = [name for name in names if name in wanted]
+    for name in names:
         if parts_dir is None:
             parts[name] = fetch_epg_part(name, channels, expected_ids, now)
             continue
@@ -9044,6 +9050,101 @@ def refresh_epg(
         }
     )
     return epg_status
+
+
+def refresh_epg_targets(
+    channels: list[Channel],
+    *,
+    output_path: Path,
+    main_target_ids: set[str] | None = None,
+    optional_target_ids: set[str] | None = None,
+) -> dict:
+    """Refresca solo los canales de una EPG dirigida (2026-12-30).
+
+    Antes el modo dirigido llamaba a ``refresh_epg``, que ignoraba la lista de
+    canales y descargaba todas las partes para reconstruir los 122 canales de
+    Lista 1; una publicación de un solo canal tardaba ~7 min. Aquí se descargan
+    solo las partes de la cadena de esos canales (más los donantes de sinopsis
+    Zapping y Claro) y se construyen solo esos canales. El resto de la guía
+    publicada no se toca: ``targeted_update.apply_epg`` mezcla el resultado.
+    """
+    apply_epg_overrides()
+    if not channels or any(not channel.tvg_id for channel in channels):
+        raise ValueError("EPG dirigida: canales vacios")
+    target_ids = {channel.tvg_id for channel in channels}
+    if len(target_ids) != len(channels):
+        raise ValueError("EPG dirigida: canales repetidos")
+    main_ids = set(main_target_ids or ()) & target_ids
+    optional_ids = (
+        set(optional_target_ids or ()) | (target_ids - main_ids)
+    ) & target_ids
+    output_path = output_path or EPG_PATH
+    if not output_path.exists():
+        raise RuntimeError("no existe la EPG de trabajo para la actualizacion parcial")
+    now = datetime.now(timezone.utc)
+    existing_filtered, _ = filter_epg_to_channel_ids(
+        output_path.read_bytes(), target_ids
+    )
+    needed_parts: set[str] = {ZAPPING_EPG_SOURCE, CLARO_SYNOPSIS_PART}
+    for channel_id in target_ids:
+        needed_parts.update(epg_channel_parts(channel_id))
+    part_names = [name for name in epg_part_names() if name in needed_parts]
+    print(
+        f"EPG dirigida: {len(target_ids)} canal(es), {len(part_names)} parte(s): "
+        + ", ".join(part_names)
+    )
+    parts = collect_epg_parts(
+        channels,
+        target_ids,
+        now,
+        only=needed_parts,
+    )
+    source_documents: dict[str, bytes] = {}
+    source_errors: dict[str, str] = {}
+    red_bull_schedules: dict[str, list[dict]] = {}
+    red_bull_source_names: list[str] = []
+    for part in parts.values():
+        source_documents.update(part.documents)
+        source_errors.update(part.errors)
+        red_bull_schedules.update(part.red_bull_schedules)
+        red_bull_source_names.extend(part.red_bull_source_names)
+    if EPGSHARE_PART in parts and parts[EPGSHARE_PART].errors:
+        # Misma regla que la corrida completa: si falla EPGShare, se conserva la
+        # guía anterior de los canales pedidos en vez de publicar una incompleta.
+        output_path.write_bytes(existing_filtered)
+        return {
+            "updated": False,
+            "preserved": True,
+            "source_errors": source_errors,
+        }
+    source_documents[PUBLISHED_EPG_FALLBACK_SOURCE] = strip_epg_filler_programmes(
+        existing_filtered
+    )
+    previous_failover = dict(EPG_FAILOVER_FAILURES)
+    try:
+        refresh_epg_failover_state()
+        output, status = build_epg(
+            source_documents,
+            channels,
+            red_bull_schedules,
+            now=now,
+            coverage_required_ids=main_ids,
+            optional_empty_ids=optional_ids,
+        )
+    finally:
+        EPG_FAILOVER_FAILURES.clear()
+        EPG_FAILOVER_FAILURES.update(previous_failover)
+    output = add_app_epg_aliases(output)
+    output_path.write_bytes(output)
+    result = dict(status or {})
+    result.update(
+        {
+            "updated": True,
+            "sources": list(source_documents) + sorted(red_bull_source_names),
+            "source_errors": source_errors,
+        }
+    )
+    return result
 
 
 EPG_FILLER_TITLES = frozenset({EPG_MAIN_FALLBACK_TITLE.casefold(), "pendiente de guia"})
