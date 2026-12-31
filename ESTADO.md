@@ -56,7 +56,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - **Meganoticias**: app 0.7.18; verificar en TV.
 - **F1**: Sky no lo lista (3835 = SkySp Darts); TvVoo dio verde en VibeTV; ver si se oculta.
 - **EPG según fuente**: La Red de madrugada puede figurar con «hueco»; iConcerts sin +60, falta medir deriva fina.
-- **RWND**: `/senal/m3u/playlist.m3u8` (ver docs); falta confirmarla en la TV.
+- **RWND**: vivo verificado en emulador (OSD); falta la TV; publicado sigue `Live`.
 - **Logos**: manda `logoPath` (app ≥0.6.84). Lista 1: 95 SVG para 101 filas, 31/37 revisados;
   faltan Sky ×4, Real Wild y RedBull; H2 aproximado; PNG sin re-sello ni release
   (`docs/lista1-vectorial-candidatos.md`). HBO, ESPN y Golden al píxel
