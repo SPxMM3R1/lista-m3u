@@ -68,7 +68,7 @@ class Espn2EpgTest(unittest.TestCase):
             programmes = root.findall(f"programme[@channel='{target}']")
             self.assertEqual(2, len(programmes))
             for p, (start, stop, title, description) in zip(programmes, SLOTS):
-                self.assertEqual(title, p.findtext("title"))
+                self.assertEqual(update_m3u.normalize_epg_title(title), p.findtext("title"))
                 self.assertEqual(description, p.findtext("desc"))
                 self.assertEqual(update_m3u.xmltv_datetime(start), update_m3u.xmltv_datetime(p.get("start")))
                 self.assertEqual(update_m3u.xmltv_datetime(stop), update_m3u.xmltv_datetime(p.get("stop")))
