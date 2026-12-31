@@ -37,8 +37,8 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - TNT: cine (SV1/AR1), series (PA1).
 - HBO Family: Claro Colombia 792165 (CO1/UY1 respaldo).
 - RT en Español: Claro Colombia `claro:colombia:1393998` (principal); la oficial de RT, de respaldo.
-- **TVN3**: Zapping `nowplaying` (~2–5 h); sin Claro Chile, EPGShare ni GatoTV. La grabación
-  nocturna + OCR (`tvn3-parrilla.yml`) quedó solo a mano: la parrilla de madrugada era de NTV.
+- **TVN3**: runner propio cada hora (`tvn3-zapping.yml`, minuto 17) con Zapping + Claro sinopsis;
+  publica solo su guía, que sigue corta (~2–5 h, `guia-corta`); `tvn3-parrilla` solo a mano.
 - `epg-alertas.yml` (01:00 y 13:00 UTC) abre «Fuentes EPG caídas» con feeds caídos, canales
   <6 h y los de una sola fuente.
 

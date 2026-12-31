@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 import copy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -35,6 +35,13 @@ EPG_PATH = PROJECT_ROOT / "epg.xml"
 PRESENTATION_OVERRIDES_PATH = PROJECT_ROOT / "presentation-overrides.json"
 STREAM_OVERRIDES_PATH = PROJECT_ROOT / "stream-overrides.json"
 EPG_MANUAL_OVERRIDES_PATH = PROJECT_ROOT / "epg-manual-overrides.xml"
+# TVN3 (tvg-id 1437) solo recibe de Zapping el ``nowplaying`` (~2–5 h) desde GitHub: la
+# página completa rebota por país y Claro Chile no entrega parrilla. Su corrida dirigida
+# no puede exigir el mínimo general de 12 h o nunca publicaría; se pide al menos 1 h real
+# por delante y se mantiene el resto de los controles (sin inventar datos, fragmento y
+# publicación en el release).
+TVN3_CHANNEL_ID = "1437"
+TVN3_MINIMUM_FUTURE = timedelta(hours=1)
 
 
 def _decode_utf8_text(data: bytes) -> str | None:
@@ -738,13 +745,13 @@ def merge_epg_xml(
         if element.get("channel", "") in targets:
             existing_root.remove(element)
 
-    # Keep global generation metadata from the fresh targeted build.
+    # Un build dirigido solo conoce a los canales pedidos: no debe pisar los metadatos
+    # globales de la guía publicada (recuentos de descripciones, próximo refresco,
+    # alcance...). Se renueva la hora de generación y se agregan atributos nuevos; el
+    # plazo global ya calculado (``data-next-refresh-at``) se conserva como antes.
     for key, value in replacement_root.attrib.items():
-        if key == "data-next-refresh-at" and existing_root.get(key):
-            # A partial build cannot calculate the next global refresh from
-            # only the selected channels; preserve the catalog-wide deadline.
-            continue
-        existing_root.set(key, value)
+        if key == "data-generated-at" or key not in existing_root.attrib:
+            existing_root.set(key, value)
 
     insertion_index = next(
         (
@@ -803,6 +810,83 @@ def _epg_subset(document: bytes, target_ids: set[str]) -> bytes:
     return ET.tostring(subset, encoding="utf-8", xml_declaration=True) + b"\n"
 
 
+def _epg_target_last_stop(root: ET.Element, channel_id: str) -> datetime | None:
+    latest: datetime | None = None
+    for programme in root.findall("programme"):
+        if programme.get("channel", "") != channel_id:
+            continue
+        try:
+            stop = update_m3u.xmltv_datetime(programme.get("stop", ""))
+        except ValueError:
+            continue
+        if latest is None or stop > latest:
+            latest = stop
+    return latest
+
+
+def refresh_epg_index_targets(document: bytes, target_ids: set[str]) -> bool:
+    """Actualiza en ``epg/indice.json`` solo las entradas de los canales dirigidos.
+
+    El índice que usan el editor y el despachador sale del release ``datos``; una
+    publicación dirigida cambia el fragmento (y el tar del estado) sin unir toda la guía,
+    así que aquí se refresca solo la entrada de cada canal tocado. Si no hay índice o no
+    existe la entrada, no se inventa: la próxima unión completa lo arma.
+    """
+    index_path = PROJECT_ROOT / "epg" / "indice.json"
+    if not index_path.is_file():
+        return False
+    try:
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if not isinstance(index, dict) or not isinstance(index.get("channels"), list):
+        return False
+    root = ET.fromstring(document)
+    elements = {
+        element.get("id", ""): element for element in root.findall("channel")
+    }
+    changed = False
+    for entry in index["channels"]:
+        if not isinstance(entry, dict):
+            continue
+        channel_id = str(entry.get("id", ""))
+        if channel_id not in target_ids:
+            continue
+        element = elements.get(channel_id)
+        last_stop = _epg_target_last_stop(root, channel_id)
+        values = {
+            "guideSource": (
+                element.get("data-guide-source", "") if element is not None else ""
+            ),
+            "manual": bool(
+                element is not None and element.get("data-manual") == "true"
+            ),
+            "lastStop": (
+                last_stop.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+                if last_stop is not None
+                else None
+            ),
+        }
+        for key, value in values.items():
+            if entry.get(key) != value:
+                entry[key] = value
+                changed = True
+    if not changed:
+        return False
+    index["generatedAt"] = (
+        datetime.now(timezone.utc)
+        .replace(microsecond=0)
+        .isoformat()
+        .replace("+00:00", "Z")
+    )
+    index_path.write_text(
+        json.dumps(index, indent=1, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    return True
+
+
 def _persist_epg_manual_overrides(replacement: bytes, target_ids: set[str]) -> None:
     if EPG_MANUAL_OVERRIDES_PATH.exists():
         existing = EPG_MANUAL_OVERRIDES_PATH.read_bytes()
@@ -847,7 +931,13 @@ def _validate_targeted_epg(
         minimum_future=update_m3u.EPG_NON_MAIN_MINIMUM_FUTURE,
         allow_empty_ids=update_m3u.EPG_ALLOWED_EMPTY_IDS | optional_target_ids,
         minimum_future_by_channel={
-            channel_id: update_m3u.EPG_MAIN_MINIMUM_FUTURE
+            # TVN3 solo tiene el nowplaying de Zapping (~2–5 h) desde GitHub; se le exige
+            # una hora real por delante en vez del mínimo general de 12 h.
+            channel_id: (
+                TVN3_MINIMUM_FUTURE
+                if channel_id == TVN3_CHANNEL_ID
+                else update_m3u.EPG_MAIN_MINIMUM_FUTURE
+            )
             for channel_id in main_target_ids
         },
     )
@@ -871,6 +961,7 @@ def apply_epg(
         raise RuntimeError("EPG dirigida: faltan canales: " + ", ".join(missing))
     # epg.xml + epg-2.xml juntos: un canal de Lista 2 vive en epg-2.xml (2026-10-21).
     existing = update_m3u.read_combined_epg()
+    status: dict | None = None
     if "epg.xml" in plan.changed_files and "epg.xml" in after:
         replacement = _epg_subset(
             after["epg.xml"].encode("utf-8"),
@@ -882,7 +973,7 @@ def apply_epg(
         temporary = EPG_PATH.with_name(".epg-targeted.xml")
         temporary.write_bytes(existing)
         try:
-            update_m3u.refresh_epg_targets(
+            status = update_m3u.refresh_epg_targets(
                 selected,
                 output_path=temporary,
                 main_target_ids=main_target_ids,
@@ -892,6 +983,35 @@ def apply_epg(
         finally:
             temporary.unlink(missing_ok=True)
             temporary.with_suffix(".xml.tmp").unlink(missing_ok=True)
+        if isinstance(status, dict) and status.get("preserved"):
+            # Conservar la guía publicada no exime de comprobar que siga cubriendo el
+            # horizonte exigido: si ya está vencida, la corrida debe avisar igual.
+            _validate_targeted_epg(
+                existing, target_ids, main_target_ids, optional_target_ids
+            )
+            print(
+                "EPG dirigida: se conserva la guia publicada por fallo de fuente: "
+                + ", ".join(sorted(target_ids))
+            )
+            return
+        if target_ids == {TVN3_CHANNEL_ID} and isinstance(status, dict):
+            source = (status.get("guide_sources") or {}).get(TVN3_CHANNEL_ID)
+            if source in {
+                None,
+                "",
+                "pendiente",
+                update_m3u.PUBLISHED_EPG_FALLBACK_SOURCE,
+            }:
+                # Sin Zapping ni Claro no se republica la guía vieja como si fuera nueva;
+                # si ya no cubre el mínimo, la validación falla para que el runner avise.
+                _validate_targeted_epg(
+                    existing, target_ids, main_target_ids, optional_target_ids
+                )
+                print(
+                    "TVN3: Zapping/Claro no aportaron parrilla nueva; "
+                    "se conserva la guia publicada."
+                )
+                return
     merged = merge_epg_xml(existing, replacement, target_ids)
     _validate_targeted_epg(
         merged,
@@ -908,6 +1028,10 @@ def apply_epg(
             update_m3u.epg_fragments.write_fragment(
                 update_m3u.EPG_FRAGMENTS_DIR, channel_id, fragments[channel_id]
             )
+    try:
+        refresh_epg_index_targets(merged, target_ids)
+    except Exception as error:  # noqa: BLE001 (el indice no bloquea la guia)
+        print(f"AVISO: no se pudo actualizar epg/indice.json: {error}", file=sys.stderr)
     print(
         "EPG dirigida publicada sin reconstruir otros canales: "
         + ", ".join(sorted(target_ids))

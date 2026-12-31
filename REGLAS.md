@@ -128,8 +128,8 @@ commits y en `docs/archivo/REGLAS-hasta-2026-11-29.md`). El estado de hoy va en 
 - Excepciones fijas: **RWND** (`RewindTV.cl@SD`) solo continuidad `Live` en bloques de hasta 6 h
   a la hora en punto, sin fuente, sinopsis ni metadatos, nunca la Rewind TV de EE. UU. **La Red**:
   solo `lared.cl` (pestañas lun..dom = próximos 7 días desde hoy); si falla, se conserva su última
-  parrilla real. **TVN3**: Zapping aunque a veces no calce (decisión del usuario); la guía completa de Zapping
-  (hoy + mañana) responde desde GitHub. **France 24 English**: quitar
+  parrilla real. **TVN3**: Zapping aunque a veces no calce; su runner horario (`tvn3-zapping.yml`)
+  acepta ≥1 h real y publica solo su guía. **France 24 English**: quitar
   `(EN)` de los campos visibles solo en esa identidad. **FreeEPG Guatemala** solo para los cinco
   IDs GUA de `epg-overrides.json`.
 - Fuente nueva = adaptador en `epg_sources/` (u `OFFICIAL_EPG_SOURCES` / entrada XMLTV en
