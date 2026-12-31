@@ -28,5 +28,11 @@
     "suite completa Python y Node antes de publicar"
   ],
   "ensayo_aislado": "23,6 s sobre un snapshot del release datos; solo Zapping + Claro sinopsis; TVN3 pasó de 10 a 41 programas; los otros 121 canales quedaron intactos; fragmento e índice actualizados.",
-  "publicacion": "Tras el merge, lanzar tvn3-zapping.yml a mano y verificar el run, el log y la guía de TVN3 en el release datos."
+  "corrida_actions": {
+    "run": 52908473055,
+    "resultado": "success en 47 s",
+    "pasos": "Bajó solo zapping-guia-publica y claro-sinopsis, ejecutó la EPG dirigida de 1437 y publicó epg.xml + epg-estado.tar.gz; la verificación publicada dio 10915 programas y contenido exacto.",
+    "alcance": "Los 122 canales siguen presentes y los otros 121 no cambiaron sus programas; solo cambió 1437. A las 05:27 UTC TVN3 conservó 10 programas y cobertura hasta 2026-12-31T08:00Z (2,5 h por delante), con data-guide-source=zapping-guia-publica y lastStop actualizado en el índice."
+  },
+  "publicacion": "Verificada en Actions: run 52908473055."
 }
