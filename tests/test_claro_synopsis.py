@@ -139,13 +139,13 @@ class ClaroFamilyGuideTest(unittest.TestCase):
             [("paraguay", {"claro:paraguay:952481": "952481"}), ("peru", {"claro:peru:816041": "816041"})],
             calls)
 
-    def test_golden_lista1_uses_claro_paraguay_with_claro_peru_backup(self) -> None:
+    def test_golden_lista1_uses_mitv_with_claro_paraguay_and_co1_backups(self) -> None:
         import update_m3u
 
         golden = "PublicDirect.2f668b9b183e85d1f177f70d"
         applied = update_m3u.apply_epg_overrides()
-        # 2026-11-01: EPGShare CO1 (misma parrilla) primero; Claro Paraguay de respaldo.
-        self.assertEqual(("co1", "GOLDEN.HD.co"), applied[golden])
+        # 2026-12-30: mi.tv (misma parrilla, con título original); Claro Paraguay y CO1 de respaldo.
+        self.assertEqual(("mitv", "mitv:cl/golden"), applied[golden])
         self.assertEqual(("paraguay", "952481"), update_m3u.CLARO_GUIDE_BACKUP_CHANNELS[golden])
         self.assertEqual(("claro-guia", "claro:paraguay:952481"), update_m3u.EPGSHARE_BACKUP_CHANNELS[golden])
-
+        self.assertEqual([("co1", "GOLDEN.HD.co")], update_m3u.EPG_EXTRA_BACKUP_CHANNELS[golden])

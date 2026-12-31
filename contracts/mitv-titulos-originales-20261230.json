@@ -1,0 +1,86 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«Trata de usar esta misma lógica con lo que sea posible», tras activar mi.tv y los títulos originales en Space.",
+  "alcance": "Canales activos no-trial de Lista 1 con ficha en mi.tv (sitemaps de cl, ar, mx, co y pe), priorizando canales de películas. Capturas de señal del 2026-12-31 a las 00:16 UTC (30-12 21:16 Chile).",
+  "metodo": [
+    "Se cruzaron los nombres de los canales activos contra los sitemaps de mi.tv de Chile, Argentina, México, Colombia y Perú.",
+    "Para cada candidato se descargaron las páginas de mi.tv del 30-12 al 03-01 y se compararon los inicios y títulos contra la guía publicada en todo su horizonte (no solo 24 h), con tolerancia de 3 min.",
+    "Se revisó si el canal es de películas o mezcla series: no se activa en canales con series que mi.tv localiza, porque la regla de título original solo cubre películas.",
+    "Se comprobaron páginas regionales de mi.tv entre sí y se capturaron fotogramas de los canales que cambian de fuente."
+  ],
+  "aceptados": {
+    "Cinecanal": {
+      "tvg_id": "PublicDirect.fd80dec5e49afad511890000",
+      "fuente": "mitv cl/cinecanal (antes CO1 Cinecanal.co)",
+      "respaldo": "CO1 Cinecanal.co",
+      "parrilla": "21/21 inicios del horizonte publicado; 14 títulos exactos, 4 aproximados y 3 con otro nombre localizado para la misma película (Clemency/Clemencia, Cheaper by the Dozen/Más barato por docena, Operación Red Sparrow/Gorrión rojo). En 4 días: 43 películas y 1 especial, sin series.",
+      "captura": "00:16:53 UTC: bug Cinecanal y rótulo «Estás viendo El viaje más largo»; la guía publicada 00:11–02:59 dice El viaje más largo y mi.tv lo da como El viaje más largo → The Longest Ride.",
+      "titulos": ["The Longest Ride", "The High Note", "Clemency", "Huracan", "10 Things I Hate About You", "Mr. Popper's Penguins"]
+    },
+    "Golden": {
+      "tvg_id": "PublicDirect.2f668b9b183e85d1f177f70d",
+      "fuente": "mitv cl/golden (antes CO1 GOLDEN.HD.co)",
+      "respaldo": "Claro Paraguay 952481 (se conserva) y CO1 GOLDEN.HD.co (nuevo respaldo adicional)",
+      "parrilla": "44/44 inicios del horizonte publicado; 36 títulos exactos, 8 aproximados y 0 películas distintas. Las páginas cl y ar de mi.tv son idénticas (67/67). En 4 días: 54 películas y 2 especiales, sin series.",
+      "captura": "00:16:53 UTC: bug Golden y escena de The Northman; la guía publicada 23:30–02:00 dice El hombre del norte y mi.tv lo da como El hombre del norte → The Northman.",
+      "titulos": ["The Northman", "The Lord of the Rings: The Two Towers", "Looking Glass", "Identity Thief", "The Bounty Hunter"]
+    },
+    "HBO Xtreme": {
+      "tvg_id": "PublicDirect.e1bd14954343adc40818b7c7",
+      "fuente": "mitv cl/max-prime (antes CO1 HBO.XTREME.co)",
+      "respaldo": "Claro Colombia 820471 (se conserva) y CO1 HBO.XTREME.co (nuevo respaldo adicional)",
+      "parrilla": "25/25 programas reales del horizonte publicado: 20 títulos exactos, 4 aproximados y 1 con otro nombre localizado para la misma película (Criaturas de la noche / Oscuridad total → Pitch Black). Las páginas cl y ar son idénticas (62/62). Los 7 bloques de relleno «HBO Xtreme» de 6 h del 2 y 3 de enero (5 sin inicio coincidente y 2 con inicio coincidente) pasan a películas con horario de mi.tv. Sin series en 4 días.",
+      "captura": "00:16:53 UTC: bug HBO Xtreme; la guía publicada 23:12–01:27 dice El justiciero, que mi.tv da como El justiciero → The Equalizer. El fotograma es oscuro y no permite identificar la película por sí solo.",
+      "titulos": ["The Equalizer", "Nobody 2", "Furiosa: A Mad Max Saga", "Meg 2: The Trench", "Fear Below"]
+    },
+    "Atrescine": {
+      "tvg_id": "PublicDirect.94621245112ef9180accfb2f",
+      "fuente": "mitv ar/a3cine (sin cambio de fuente)",
+      "respaldo": "GatoTV a3cine",
+      "parrilla": "22/22 inicios y títulos idénticos a la guía publicada. Se activa el título original de las películas cuando mi.tv lo trae; las que no tienen subtítulo original conservan el título localizado.",
+      "titulos": ["Desafinado → Off Key", "Un millón en la basura (se conserva)", "Aunque tú no lo sepas (se conserva)"]
+    }
+  },
+  "descartados": {
+    "FX": "Coincidía 13/14 en 24 h, pero en ~60 h solo 21/47; hay películas distintas en el mismo horario (p. ej. Volcano contra Alien: Covenant). Sigue con Claro Colombia.",
+    "DHE": "Coincidía 14/15 en 24 h, pero en ~60 h solo 23/48 y aparecen películas distintas (Red Social contra Al final del Tour). Sigue con Claro Colombia.",
+    "HBO Pop": "Coincidía 14/15 en 24 h, pero en ~60 h solo 37/46. Sigue con GatoTV.",
+    "HBO Latinoamérica": "mi.tv lista Harry Potter como episodios de serie («Harry Potter», Temporada 1 Ep. 1/2), mientras la guía actual da el título completo de cada película; cambiar perdería detalle.",
+    "Star Channel": "La guía actual usa The Simpsons; mi.tv lo localiza como Los Simpson. La regla de título original no cubre series; se conserva CO1.",
+    "Universal TV": "La guía actual usa Chicago PD; mi.tv lo localiza como Policías de Chicago. Canal de series; se conserva PA1.",
+    "TNT Series y AXN Andina": "Canales de series: mi.tv no aporta títulos originales de películas y localizaría nombres que la guía actual da en inglés. AXN pe/axn coincide 56/56, pero tiene 0 películas.",
+    "Sony Channel": "pe/sony coincide 80/80, pero es de series y mi.tv localiza nombres que la guía actual da en inglés (The Nanny → La niñera).",
+    "HBO 2, HBO Plus, TNT América Latina, AMC, TCM, Europa Europa y Warner Channel Panregional": "La parrilla de mi.tv no coincide en todo el horizonte o hay contenido distinto en el mismo horario (p. ej. HBO Plus: El Avispón Verde contra ¡Huye!; Europa Europa: Confesión bajo juramento contra En tierra de ciegos).",
+    "HBO Family, Golden Edge y Golden Premiere": "Sin coincidencia de parrilla o sin página utilizable en mi.tv.",
+    "Canales en prueba": "No se incluyen en esta extensión; la lógica se aplicó a canales activos no-trial."
+  },
+  "cambios": {
+    "update_m3u.py": "MITV_ORIGINAL_TITLE_KEYS = {cl/space-hd, ar/a3cine, cl/cinecanal, cl/golden, cl/max-prime}.",
+    "epg-overrides.json": "Cinecanal, Golden y HBO Xtreme pasan a mi.tv; Golden y HBO Xtreme conservan su respaldo Claro y suman CO1 como respaldo adicional. Atrescine mantiene su fuente y respaldo.",
+    "tests/test_mitv_epg.py": "Cubre el título original en los canales nuevos, que una película sin subtítulo original conserve el título localizado, y las cadenas de fuentes con sus respaldos.",
+    "tests/test_claro_synopsis.py": "Actualiza la expectativa de Golden a mi.tv con Claro Paraguay y CO1 de respaldos.",
+    "docs/epg.md y docs/decisiones-por-canal.md": "Registran el criterio y los canales descartados."
+  },
+  "pruebas": {
+    "enfocadas": "33 pruebas OK: test_mitv_epg, test_claro_synopsis, test_epg_second_source, test_epg_overrides_20261123 y test_docs_size.",
+    "suites": "Python: 738 pruebas, 0 fallos, 0 errores, 9 omitidas. Node: 73 pruebas, 0 fallos."
+  },
+  "evidencia": [
+    "contracts/evidencia-mitv-titulos-20261230.jpg (capturas de Golden, Cinecanal y HBO Xtreme a las 00:16 UTC del 31-12; 21:16 Chile del 30-12)",
+    "Comparación de parrillas con las páginas de mi.tv del 30-12 al 03-01 y relación de canales descartados en este contrato."
+  ],
+  "limitaciones": [
+    "La regla de título original de mi.tv solo se aplica a películas; en canales con series que mi.tv localiza no se activó para no cambiar nombres originales de series.",
+    "El título «original» es el que mi.tv publica en su primer sub-title; pueden aparecer variantes localizadas, abreviaturas o transliteraciones (p. ej. Huracan sin tilde, Sisu 2).",
+    "HBO Xtreme tenía 7 bloques de relleno «HBO Xtreme» en la guía publicada; con mi.tv pasan a tener películas. La captura de las 00:16 UTC no permite identificar la película por imagen, aunque el horario coincide con mi.tv y con CO1 en los 25 programas reales.",
+    "Quedan fuera los canales donde mi.tv localiza series o donde la parrilla diverge; se pueden revisar más adelante con capturas propias."
+  ],
+  "publicacion": "Tras el merge: targeted-changes.yml mode=epg para Cinecanal, Golden, HBO Xtreme y Atrescine; verificar data-guide-source=mitv y los títulos originales en el epg.xml del release datos.",
+  "referencias": [
+    "contratos: contracts/space-mitv-20261230.json",
+    "tests/test_mitv_epg.py",
+    "tests/test_claro_synopsis.py",
+    "docs/epg.md",
+    "docs/decisiones-por-canal.md"
+  ]
+}

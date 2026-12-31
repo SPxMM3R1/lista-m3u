@@ -1124,10 +1124,18 @@ GATOTV_CHANNELS: dict[str, str] = {}
 MITV_PART = "mitv"
 MITV_ID_PREFIX = "mitv:"
 MITV_CHANNELS: dict[str, str] = {}
-# Título original de mi.tv (2026-12-30, Space): en las películas, el primer
+# Título original de mi.tv (2026-12-30): en las películas, el primer
 # <span class="sub-title"> trae el título original («El vengador del futuro» →
-# «Total Recall»); solo se usa en las claves listadas.
-MITV_ORIGINAL_TITLE_KEYS: set[str] = {"cl/space-hd"}
+# «Total Recall»). Solo se usa en las claves listadas: Space, Atrescine,
+# Cinecanal, Golden y HBO Xtreme. Los canales con series que mi.tv localiza
+# (Star Channel, Universal TV, TNT Series, AXN) quedan fuera.
+MITV_ORIGINAL_TITLE_KEYS: set[str] = {
+    "cl/space-hd",
+    "ar/a3cine",
+    "cl/cinecanal",
+    "cl/golden",
+    "cl/max-prime",
+}
 CLARO_GUIDE_ID_PREFIX = "claro:"
 
 

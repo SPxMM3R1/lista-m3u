@@ -256,13 +256,19 @@
       }
     },
     "PublicDirect.2f668b9b183e85d1f177f70d": {
-      "source": "co1",
-      "source_id": "GOLDEN.HD.co",
-      "verified": "2026-11-01: pedido del usuario («¿Podrías cambiar todas las de Claro a EPG Share? Porque parece que todas están igual», tras HBO y Adult Swim); EPGShare CO1 GOLDEN.HD.co tiene la misma parrilla que Claro (12 de 12 programas con el mismo título y hora ±3 min); Claro queda de respaldo. Antes: 2026-10-29: el usuario vio Jumanji; fotograma de las 21:16 con la mosca GOLDEN muestra Jumanji (1995) a unos 11 min de empezar. Claro Paraguay y Claro Perú (GOLDEN) lo dan de 21:05 a 23:00. Claro Colombia «GOLDEN HD» trae la parrilla de Golden Plus (El Defensor), EPGShare Golden (México) lo da a las 21:37 y Golden Multiplex a las 23:37. Respaldo: el usuario pidió Claro Perú GOLDEN (816041), pero la API de Claro devuelve response nulo para Perú desde GitHub Actions; Claro Guatemala GOLDEN (889155) trae la misma parrilla y horarios que Perú",
+      "source": "mitv",
+      "source_id": "mitv:cl/golden",
+      "verified": "2026-12-30: pedido del usuario «Trata de usar esta misma lógica con lo que sea posible». mi.tv cl/golden coincide con CO1 en los 44 inicios del horizonte publicado; cl y ar son idénticas (67/67); captura 00:16 UTC con The Northman = «El hombre del norte» en la guía. Se usa el título original del primer sub-title. Se conserva Claro Paraguay de respaldo y se suma CO1 como respaldo adicional. Antes: CO1 GOLDEN.HD.co (2026-11-01, con fotograma de Jumanji del 29-10), Claro Paraguay de respaldo.",
       "backup": {
         "source": "claro-guia",
         "source_id": "claro:paraguay:952481"
-      }
+      },
+      "backups": [
+        {
+          "source": "co1",
+          "source_id": "GOLDEN.HD.co"
+        }
+      ]
     },
     "PublicDirect.d232b1eca5d8562c42007165": {
       "source": "uy1",
@@ -749,13 +755,19 @@
       "verified": "2026-11-15: fotogramas a las 20:05 UTC con arrecife y a las 20:11 UTC con cría en mantas. Plex1 pasa de Into the Blue a Baby Animals a las 20:09 UTC; CO1 mantiene arrecifes hasta 22:15 UTC y PL indica osos. Coincidencia de programación, sin inferir país."
     },
     "PublicDirect.e1bd14954343adc40818b7c7": {
-      "source": "co1",
-      "source_id": "HBO.XTREME.co",
-      "verified": "2026-11-15: recupera el mapa del mismo ID documentado en contracts/epg-claro-a-epgshare-20261101.json. CO1 y Claro Colombia coinciden en 20 de 21 programas.",
+      "source": "mitv",
+      "source_id": "mitv:cl/max-prime",
+      "verified": "2026-12-30: pedido del usuario «Trata de usar esta misma lógica con lo que sea posible». mi.tv cl/max-prime coincide con CO1 en los 25 programas reales del horizonte publicado; cl y ar son idénticas (62/62). Los 7 bloques de relleno «HBO Xtreme» del 2 y 3 de enero pasan a películas con horario de mi.tv. Se usa el título original del primer sub-title. Se conserva Claro Colombia de respaldo y se suma CO1 como respaldo adicional. Antes: CO1 HBO.XTREME.co (2026-11-15), Claro Colombia de respaldo.",
       "backup": {
         "source": "claro-guia",
         "source_id": "claro:colombia:820471"
-      }
+      },
+      "backups": [
+        {
+          "source": "co1",
+          "source_id": "HBO.XTREME.co"
+        }
+      ]
     },
     "PublicDirect.a60aeeeb2381bd9d9f00b8cb": {
       "source": "gatotv",
@@ -992,10 +1004,13 @@
       }
     },
     "PublicDirect.fd80dec5e49afad511890000": {
-      "source": "co1",
-      "source_id": "Cinecanal.co",
-      "confidence": "fotograma-20261107",
-      "verified": "2026-11-22: pasa a Lista 1 (pedido del usuario «Pasa a todos los canales de la lista 2 a la lista 1»). Conserva su guía de Lista 2 (fotograma-20261107)."
+      "source": "mitv",
+      "source_id": "mitv:cl/cinecanal",
+      "verified": "2026-12-30: pedido del usuario «Trata de usar esta misma lógica con lo que sea posible». mi.tv cl/cinecanal coincide con la guía CO1 en los 21 inicios del horizonte publicado (43 películas); los 3 títulos distintos son la misma película con otro nombre localizado (Clemency/Clemencia, Cheaper by the Dozen/Más barato por docena, Operación Red Sparrow/Gorrión rojo). Captura 00:16 UTC con «Estás viendo El viaje más largo» = mi.tv El viaje más largo → The Longest Ride. Se usa el título original del primer sub-title; CO1 queda de respaldo. Antes: CO1 Cinecanal.co (fotograma 2026-11-07).",
+      "backup": {
+        "source": "co1",
+        "source_id": "Cinecanal.co"
+      }
     },
     "PublicDirect.4d0e0db3fdae2beb2450408b": {
       "source": "claro-guia",
@@ -2169,7 +2184,7 @@
     "PublicDirect.94621245112ef9180accfb2f": {
       "source": "mitv",
       "source_id": "mitv:ar/a3cine",
-      "verified": "2026-12-20: pedido del usuario («https://mi.tv/ar/canales/a3cine Usa esa»). mi.tv a3cine y GatoTV a3cine traen la misma parrilla (mismos títulos y horas del día, p. ej. Finisterre 20:30 UTC y El penalti más largo del mundo 22:00 UTC); fotogramas 20:41–20:56 UTC con el sello A3CINE y un drama de época. Antes: sin guía.",
+      "verified": "2026-12-20: pedido del usuario («https://mi.tv/ar/canales/a3cine Usa esa»). mi.tv a3cine y GatoTV a3cine traen la misma parrilla (mismos títulos y horas del día, p. ej. Finisterre 20:30 UTC y El penalti más largo del mundo 22:00 UTC); fotogramas 20:41–20:56 UTC con el sello A3CINE y un drama de época. Antes: sin guía. 2026-12-30: se activa el título original de las películas cuando mi.tv lo trae (p. ej. Desafinado → Off Key); GatoTV sigue de respaldo.",
       "backup": {
         "source": "gatotv",
         "source_id": "gatotv:a3cine"
