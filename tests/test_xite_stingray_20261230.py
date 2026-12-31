@@ -3,7 +3,7 @@
 Pedido del usuario: «y el 125 es clon del 122» y «Los cambios de canales como stingray
 clone y xite no los publicaste?». El 2026-12-30 Pluto TV Shows por Stingray quedó como
 respaldo de Qello Concerts y la app lo mandó a papelera; el bloque de adultos ocupa
-124–129.
+119–124.
 """
 
 import json
@@ -59,8 +59,9 @@ class QelloPlutoBackupTest(unittest.TestCase):
         self.assertNotIn(PLUTO_ID, self.backups)
         qello = self.backups[QELLO_ID]
         # 2026-12-30: al fusionar Sony Channel y Universal TV, Qello pasa de 122 a 120; las
-        # bajas de ESPN 2 Sur y ESPN 3 Sur 2 desde la app lo corren dos más, hasta 118.
-        self.assertEqual(("Qello Concerts by Stingray", "Lista 1", 118),
+        # bajas de ESPN 2 Sur, ESPN 3 Sur 2, ESPN 2–5 Norte y ESPN Premium Argentina lo
+        # corren cinco más, hasta 113.
+        self.assertEqual(("Qello Concerts by Stingray", "Lista 1", 113),
                          (qello["display_name"], qello["list"], qello["number"]))
         copy = next(item for item in qello["backups"] if item["tvg_id"] == PLUTO_ID)
         self.assertEqual(("Lista 2", 127, "https://jmp2.uk/plu-604b91e0692f770007d9f33f.m3u8"),
@@ -73,9 +74,9 @@ class QelloPlutoBackupTest(unittest.TestCase):
         self.assertEqual("deleted", pluto["state"])
         self.assertEqual("2.m3u", pluto["sourceList"])
         active = [row for row in self.layout["channels"] if row.get("state") == "active"]
-        self.assertEqual(129, len(active))
-        self.assertEqual(list(range(1, 130)), sorted(row["number"] for row in active))
-        self.assertEqual(123, self.rows[ZENLIFE_ID]["number"])
+        self.assertEqual(124, len(active))
+        self.assertEqual(list(range(1, 125)), sorted(row["number"] for row in active))
+        self.assertEqual(118, self.rows[ZENLIFE_ID]["number"])
         self.assertTrue(approved_by_user(self.layout))
         self.assertEqual(self.layout["approval"]["sha256"],
                          layout_approval_digest(self.layout))

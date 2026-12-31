@@ -49,7 +49,8 @@ class EpgOverrides20261123Test(unittest.TestCase):
     def test_trial_channels_with_country_guide_enter_epg_scope(self):
         scope = {channel.tvg_id for channel in update_m3u.main_playlist_channels()}
         self.assertIn("PublicDirect.9cd6da14085f95bfe651ca1e", scope)
-        self.assertIn("IPTVOrg.ESPNPremium.ar-HD", scope)
+        # 2026-12-30: la app manda ESPN Premium Argentina a papelera; ya no entra al alcance.
+        self.assertNotIn("IPTVOrg.ESPNPremium.ar-HD", scope)
         # 2026-12-01: ESPN 8 The Ocho entra a Lista 1 (sin guía todavía).
         # 2026-12-02: Sky Sports Main Event UHD Reino Unido salió de Lista 1 por papelera desde la app.
         # 2026-12-07: 5 clones pasan a respaldo (PR #62), entran 4 bases Z (PR #63) y salen 5 XITE

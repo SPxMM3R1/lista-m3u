@@ -124,7 +124,8 @@ class EspnChilePlacementTest(unittest.TestCase):
         # 2026-12-28: entra ESPN 2 Sur (canal por feed) en 31: TNT Sports 4 en 52.
         # 2026-12-28: entra ESPN 3 Sur 2 (canal aparte en prueba) en 33: TNT Sports 4 en 53.
         # 2026-12-30: la app manda a papelera ESPN 2 Sur y ESPN 3 Sur 2: TNT Sports 4 en 51.
-        self.assertEqual(51, tnt4["number"])
+        # 2026-12-30 (más tarde): salen ESPN 2–5 Norte y ESPN Premium Argentina: TNT Sports 4 en 46.
+        self.assertEqual(46, tnt4["number"])
         # 2026-12-05: Lista 1 sin coletilla de feed; desde 2026-12-24 los ESPN con más de un feed lo llevan.
         self.assertEqual("ESPN Chile", target["displayName"])
         self.assertEqual("Star TVE", ordered[ordered.index(target) - 1].get("displayName"))
@@ -269,32 +270,38 @@ class Espn4PlacementTest(unittest.TestCase):
         # 2026-12-28: entra ESPN 3 Sur 2 (canal aparte en prueba) en 33: ESPN 4 América Latina en 35.
         # 2026-12-30: la app manda a papelera ESPN 2 Sur y ESPN 3 Sur 2: ESPN 3 Sur queda en 31,
         # ESPN 3 Norte en 32 y ESPN 4 América Latina en 33.
-        self.assertEqual(33, target["number"])
-        self.assertEqual(31, espn3["number"])
+        # 2026-12-30 (más tarde): la app manda a papelera ESPN 2–5 Norte y ESPN Premium
+        # Argentina: ESPN 3 Sur queda en 30 y ESPN 4 América Latina en 31, consecutivos.
+        self.assertEqual(31, target["number"])
+        self.assertEqual(30, espn3["number"])
         self.assertEqual("ESPN 4 América Latina", target["displayName"])
-        self.assertEqual("ESPN 3 Norte", ordered[ordered.index(espn3) + 1]["displayName"])
-        self.assertEqual(target, ordered[ordered.index(espn3) + 2])
+        self.assertEqual(target, ordered[ordered.index(espn3) + 1])
         self.assertEqual(len(rows), len({row["number"] for row in rows}))
 
         presentation = json.loads((ROOT / "presentation-overrides.json").read_text(encoding="utf-8"))
         for playlist_name in ("1.m3u", "m3u.m3u"):
             order = presentation["orders"][playlist_name]
             target_index = order.index(self.TARGET_ID)
-            self.assertEqual(self.ESPN3_ID, order[target_index - 2])
-            self.assertEqual("PublicDirect.d6233fd95453dbb92a04ac58", order[target_index - 1])
+            self.assertEqual(self.ESPN3_ID, order[target_index - 1])
             channels = runner.parse_channels((ROOT / playlist_name).read_text(encoding="utf-8").splitlines())
             self.assertEqual("ESPN 4 América Latina", next(channel.name for channel in channels if channel.tvg_id == self.TARGET_ID))
 
 
 class EspnSurDeletedRowsTest(unittest.TestCase):
-    """2026-12-30: la app manda a papelera ESPN 2 Sur y ESPN 3 Sur 2.
+    """2026-12-30: la app manda a papelera ESPN 2 Sur y ESPN 3 Sur 2, y luego ESPN 2–5
+    Norte y ESPN Premium Argentina.
 
-    Las altas del 2026-12-28 (ESPN 2 Sur y ESPN 3 Sur 2 en prueba) quedan sin efecto:
-    Lista 1 baja a 122 canales y el total activo a 129 (7 en Lista 2). Las filas
+    Las altas del 2026-12-28 (ESPN 2 Sur y ESPN 3 Sur 2 en prueba) y los feeds Norte quedan
+    sin efecto: Lista 1 baja a 117 canales y el total activo a 124 (7 en Lista 2). Las filas
     permanecen en el layout como «deleted» y fuera de las listas publicadas.
     """
 
     DELETED = {
+        "PublicDirect.0582fb453d77a1c7253c2c25": "ESPN 2 Norte",
+        "PublicDirect.d6233fd95453dbb92a04ac58": "ESPN 3 Norte",
+        "PublicDirect.8d018ed794cb9fa37c64175b": "ESPN 4 Norte",
+        "PublicDirect.5ce4d3efe4fb7bf54c123b39": "ESPN 5 Norte",
+        "IPTVOrg.ESPNPremium.ar-HD": "ESPN Premium Argentina",
         "PublicDirect.2f94f68563ee3b5cf130751e": "ESPN 2 Sur",
         "IPTVOrg.ESPN3LatinAmerica.us-South": "ESPN 3 Sur 2",
     }
@@ -309,7 +316,7 @@ class EspnSurDeletedRowsTest(unittest.TestCase):
         )
         active = [row for row in layout["channels"] if row.get("state") == "active"]
         self.assertEqual(
-            (129, 122, 7),
+            (124, 117, 7),
             (
                 len(active),
                 sum(1 for row in active if row.get("sourceList") == "1.m3u"),
@@ -329,7 +336,7 @@ class EspnSurDeletedRowsTest(unittest.TestCase):
                 (ROOT / "data/app-layout.json").read_text(encoding="utf-8")
             )["channels"]
         }
-        self.assertEqual(122, len(published))
+        self.assertEqual(117, len(published))
         for channel_id, name in self.DELETED.items():
             with self.subTest(channel=channel_id):
                 row = rows[channel_id]
