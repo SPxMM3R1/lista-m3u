@@ -8757,7 +8757,6 @@ EPG_TRIAL_GUIDE_IDS = frozenset({
     "PublicDirect.ffc0253de60974af959e3220",  # ESPN 2 Colombia (CO1)
     "PublicDirect.0582fb453d77a1c7253c2c25",  # ESPN 2 Norte (PA1 + GatoTV)
     "PublicDirect.5ce4d3efe4fb7bf54c123b39",  # ESPN 5 Norte (MX1)
-    "PublicDirect.5a22443a3f672adf92312ddb",  # AXN Centroamérica (CO1 + GatoTV)
     "PublicDirect.48bd55e4e8ad726ad69d4bd0",  # Warner Venezuela (SV1)
     "PublicDirect.fba307b139358706f62fcd0b",  # Warner Sur (CL)
     "PublicDirect.fc8be859ae831e5b7622997d",  # Space Chile (CL)
