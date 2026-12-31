@@ -15,16 +15,13 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - **Lista 2**: 6 adultos ocultos; Pluto TV Shows es respaldo de Qello.
 - Bajo 720p a papelera (contrato 20261226).
 - **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).
-- Respaldos sin canal: CHV HD (91.206 y 83.69) y Adult Swim IXP.
+- **Temporal AC3-first (31-12, pedido del usuario):** versiones AC3 que abren primero; `backup-quality.yml` deshabilitado. No reactivar ni ordenar por calidad hasta que el usuario pida revertir (`contracts/ac3-priority-temporal-20261231.json`).
 - **Mejor versión**: puntaje 50/50 con calidad reciente y evidencia (incertidumbre de muestras; copia ≥60; revisión si está cerca; sin margen fijo ni «estable primero»): AC3, 5.1, motion blur, apertura, progresivo y fps, audio español; 3 mediciones/día; TV cifrada; 90 s a la principal, 5 copias cercanas y 2 nuevas prometedoras; manifiesto de URLs y auditoría (`verify_backup_principals.py`) antes/después de publicar. Papelera: 7 días sin abrir o ESPN no 720p60; «quitado en la app» y «feed no Chile» no vuelven solos. Ver `docs/respaldos.md`.
-- **Por feed** (REGLAS, `docs/respaldos.md`): ESPN, ESPN 2–5, HBO, TNT, Space, Warner,
-  History, USA, Discovery y Premiere.
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; XITE Hits sigue en Lista 1
   con feed Samsung Alemania. Rock x Metal en papelera (app).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública
   retirada); Highfly con el código gratuito del usuario en `HIGHFLY_MANIFEST_URL`. La app
   resuelve Highfly al abrir (Premium se pega en cada TV); F1 no está en Highfly: mapear por nombre y cae a TvVoo.
-- Feeds: 34 confirmados; ESPN 2/4/5 Norte y Love Nature sin ficha en LyngSat.
 - La app lee `data/app-layout.json`; el layout (~16.000 filas, casi todas borradas) tiene `order` 1..N sin repetir.
 
 ## Guía (EPG)
