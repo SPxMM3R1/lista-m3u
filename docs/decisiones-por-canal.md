@@ -194,7 +194,11 @@
   CO1 `ESPN.7.HD.co`, Claro Paraguay de respaldo. Claro Chile no sirve para ESPN (horarios corridos).
 - ESPN Premium (dos, en prueba): Chile GatoTV `espn_premium_chile`; Argentina Claro `888160`.
 - HBO 2 `PublicDirect.0812ad5e7a912f09fdebd000`: MX1 `Canal.HBO.2.Latinoamérica.mx`, UY1 de
-  respaldo. Los demás HBO siguen con GatoTV (GatoTV solo trae sinopsis de algunas películas).
+  respaldo. HBO Family `PublicDirect.c9a179f36540c93c7e6a67b6`: Claro Colombia `792165`
+  (variante Este: «Cómo entrenar a tu dragón 3» 22:01–23:49 CL el 30-12; fotogramas 22:52 CL),
+  CO1 `HBO.Family.co` y UY1 `[HBOFAME].HBO.Family.uy` de respaldo; GatoTV/AR1/CL1/MX1 traen
+  la variante Latinoamérica/Oeste («Dolittle» 22:00–23:44) y no coinciden. Los demás HBO
+  (Latinoamérica, Plus y Pop) siguen con GatoTV (GatoTV solo trae sinopsis de algunas películas).
 - Universal TV `PublicDirect.bf407e29eec656d628dfa2d7`: EPGShare PA1 `Canal.Universal.TV.(Panamá).pa`,
   GatoTV panregional de respaldo (2026-12-24; CO1 `Universal.TV.co` solo traía «Será anunciado»).
 - Discovery Turbo `PublicDirect.7e4fe7ff47c91a001130c27b`: Claro Colombia 790838, MX1 de respaldo.

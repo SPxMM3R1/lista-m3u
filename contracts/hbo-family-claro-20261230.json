@@ -1,0 +1,72 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«HBO family dice Doolittle pero dan algun como entrenar a tu dragon»",
+  "canal": {
+    "nombre": "HBO Family",
+    "numero": 56,
+    "tvg_id": "PublicDirect.c9a179f36540c93c7e6a67b6",
+    "source_name": "HBO FAMILY-IXP [IP 138.59.177.78]",
+    "url": "http://138.59.177.78:9999/play/a097/index.m3u8"
+  },
+  "problema": {
+    "guia_anterior": "gatotv:hbo_family_latinoamerica, con AR1 Canal.HBO.Family.Latinoamérica.ar de respaldo; publicada con data-guide-source=gatotv.",
+    "horario_publicado": "30-12 22:00–23:44 CL «Dolittle»; 23:44–01:34 CL «Arthur»; 01:34–03:34 CL «Volver Al Futuro III»; 03:34 en adelante «Barbie».",
+    "senal": "Capturas de las 22:52:05 y 22:52:14 CL (01:52 UTC del 31-12) en la señal de HBO Family: bug HBO family y escena animada de la película de dragón, coincidente con «Cómo entrenar a tu dragón 3».",
+    "diagnostico": "El canal emite la variante Este de HBO Family; GatoTV y AR1/MX1/CL1 publican la variante Latinoamérica/Oeste, que a esa hora da «Dolittle»."
+  },
+  "comparacion": {
+    "ventana": "Próximas 36 h desde el 2026-12-30 22:53 CL, contra Claro Colombia 792165.",
+    "claro_colombia_792165": "23/23 inicios ±3 min; 21/23 títulos exactos. Diferencias: «Cómo Se Crea La Magia» / «Making Magic» (traducción) en dos bloques.",
+    "co1_hbo_family_co": "23/23 inicios; 21/23 títulos exactos; mismas diferencias de traducción. «HBO.FAMILY.ESTE.co» es idéntico.",
+    "co1_hbo_family_este_co": "Idéntico a HBO.Family.co en esta ventana (23/23 inicios, 21/23 títulos).",
+    "uy1_hbofame": "23/23 inicios; 8/23 títulos exactos porque publica títulos en inglés («How to Train Your Dragon: The Hidden World», «Making Magic»).",
+    "gatoTV_AR1_MX1_CL1": "Solo 1/23 títulos y 5/23 inicios coinciden: Dolittle, Arthur, Volver Al Futuro III, Barbie.",
+    "uy1_hbo_family_hd": "Descartado: 6/23 inicios y 2/23 títulos; horario distinto (Pokémon hasta 04:15, El Grinch, Hotel Transylvania 2)."
+  },
+  "cambio": {
+    "principal": {
+      "source": "claro-guia",
+      "source_id": "claro:colombia:792165"
+    },
+    "respaldo": {
+      "source": "co1",
+      "source_id": "HBO.Family.co"
+    },
+    "segundo_respaldo": {
+      "source": "uy1",
+      "source_id": "[HBOFAME].HBO.Family.uy"
+    },
+    "cadena": [
+      ["claro-guia", "claro:colombia:792165"],
+      ["co1", "HBO.Family.co"],
+      ["uy1", "[HBOFAME].HBO.Family.uy"],
+      ["epg-publicada-conservada", "PublicDirect.c9a179f36540c93c7e6a67b6"]
+    ],
+    "archivos": {
+      "epg-overrides.json": "HBO Family pasa a Claro Colombia 792165 con CO1 HBO.Family.co y UY1 [HBOFAME].HBO.Family.uy; se retira GatoTV/AR1 de su cadena.",
+      "epg-l2-map.json": "Se quita la entrada de HBO Family (ya es Lista 1); count 695→694, claro-guia 521→520, generatedAt 2026-12-30.",
+      "backups.json": "12 referencias de guía de HBO Family (principal, 10 respaldos y 1 en papelera) pasan de gatotv:hbo_family_latinoamerica a claro:colombia:792165.",
+      "tests/test_hbo_family_20261230.py": "Cubre la cadena nueva, la ausencia de GatoTV/AR1 y que backups.json use la guía Claro."
+    },
+    "nota": "No se cambia la URL ni el nombre del canal; solo la guía. El respaldo UY1 publica títulos en inglés y solo se usaría si fallan Claro y CO1; su horario coincide 23/23."
+  },
+  "verificacion": {
+    "simulacion_dirigida": "refresh_epg_targets real para HBO Family (55,0 s): updated=True, fuentes uy1, co1, claro-guia y epg-publicada-conservada; data-guide-source=claro-guia; 68 programas; «Cómo Entrenar A Tu Dragón 3» 22:01–23:49 CL; idempotente.",
+    "programacion_siguiente": "23:49–01:34 Pokémon Detective Pikachu; 01:34–02:53 Cómo Se Crea La Magia; 02:53–04:51 Wonka; 04:51–06:49 E.T. El Extraterrestre; 06:49–09:00 Blue Beetle.",
+    "evidencia": "contracts/evidencia-hbo-family-20261230.jpg (dos fotogramas de la señal a las 22:52:05 y 22:52:14 CL con el bug HBO family)."
+  },
+  "pruebas": {
+    "enfocadas": "40 pruebas OK: test_hbo_family_20261230, test_epg_l2_map, test_epg_second_source, test_epg_dhe, test_backups_json y test_epg_title_caps.",
+    "suite_completa": "745 pruebas Python: las 40 enfocadas pasan; quedan 18 fallos previos de layout, respaldos, listas y alcance de trials EPG (main ya venía con ellos antes de este cambio; ninguno en HBO Family ni en el mapeo/parrilla de EPG). Node: 73 pruebas OK."
+  },
+  "publicacion": "Tras el merge, ejecutar targeted-changes.yml mode=epg para PublicDirect.c9a179f36540c93c7e6a67b6; verificar data-guide-source=claro-guia, que el programa vigente coincida con Claro Colombia 792165 y que no vuelva «Dolittle» de GatoTV/AR1.",
+  "referencias": [
+    "epg-overrides.json",
+    "epg-l2-map.json",
+    "backups.json",
+    "tests/test_hbo_family_20261230.py",
+    "docs/epg.md",
+    "docs/decisiones-por-canal.md",
+    "docs/bitacora/2026-12.md"
+  ]
+}

@@ -709,13 +709,19 @@
       }
     },
     "PublicDirect.c9a179f36540c93c7e6a67b6": {
-      "source": "gatotv",
-      "source_id": "gatotv:hbo_family_latinoamerica",
-      "verified": "2026-11-02: pedido del usuario («Para HBOs saca de GatoTV»). Fotograma de HBO #64 a las 19:12: Barbie con Gloria y Sasha en Barbieland, lo que calza con GatoTV hbo_latinoamerica (Barbie 18:06) y no con EPGShare MX1 (Barbie 17:06, una hora antes). Feed GatoTV hbo_family_latinoamerica elegido por títulos (13/21 programas). Antes: ar1 Canal.HBO.Family.Latinoamérica.ar.",
+      "source": "claro-guia",
+      "source_id": "claro:colombia:792165",
+      "verified": "2026-12-30 22:53 CL (01:53 UTC): pedido del usuario («HBO family dice Doolittle pero dan algun como entrenar a tu dragon»). La señal emitía «Cómo entrenar a tu dragón 3» (22:01–23:49 CL; dos fotogramas de la película). Claro Colombia 792165 («HBO FAMILY CHANNEL») coincide en 23/23 inicios y 21/23 títulos con CO1 HBO.Family.co en las próximas 36 h; las 2 diferencias son de traducción («Cómo Se Crea La Magia» / «Making Magic»). UY1 [HBOFAME].HBO.Family.uy coincide en los 23 inicios con títulos en inglés. GatoTV hbo_family_latinoamerica y AR1 Canal.HBO.Family.Latinoamérica.ar traen la variante Oeste/Latinoamérica: Dolittle 22:00–23:44, Arthur, Volver Al Futuro III; solo 1/23 títulos coinciden. Antes: GatoTV + AR1 (2026-11-02).",
       "backup": {
-        "source": "ar1",
-        "source_id": "Canal.HBO.Family.Latinoamérica.ar"
-      }
+        "source": "co1",
+        "source_id": "HBO.Family.co"
+      },
+      "backups": [
+        {
+          "source": "uy1",
+          "source_id": "[HBOFAME].HBO.Family.uy"
+        }
+      ]
     },
     "PublicDirect.1102eb11b008a30834083357": {
       "source": "gatotv",
