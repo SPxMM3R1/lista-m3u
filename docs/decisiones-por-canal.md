@@ -446,3 +446,11 @@
 - Atrescine `PublicDirect.94621245112ef9180accfb2f`: ya usaba mi.tv `ar/a3cine`; se activa el título original de las películas (p. ej. Desafinado → Off Key). 22/22 inicios y títulos.
 - Quedan fuera Star Channel, Universal TV, TNT Series, AXN y Sony Channel (mi.tv localiza series que la guía actual da en su nombre original); FX, DHE y HBO Pop (divergen pasadas 24 h); HBO Latinoamérica (mi.tv parte Harry Potter en episodios); y HBO 2, HBO Plus, TNT América Latina, AMC, TCM, Europa Europa, Warner Channel Panregional y Golden Premiere (parrilla o contenido distinto, o sin datos).
 - Registro: `contracts/mitv-titulos-originales-20261230.json`; pruebas: `tests/test_mitv_epg.py`, `tests/test_claro_synopsis.py`.
+
+## AXN: un solo canal (2026-12-31)
+
+- Pedido del usuario: «Fusiona Los AXN (el con menos clones al con mas) Y sacale la coletilla del feed».
+- AXN Centro tenía menos clones (6 respaldos) que AXN Andina (17 respaldos y 3 en papelera): se absorbe en AXN Andina. `PublicDirect.a247897d9a490d19fa633661` (n.º 80) sigue como principal y pasa a llamarse **AXN**; conserva su señal (`http://177.234.218.66:8084/play/a07m/index.m3u8`) y su guía (CO1 `AXN.co`, GatoTV `axn_andes` de respaldo).
+- `PublicDirect.5a22443a3f672adf92312ddb` (AXN Centro, n.º 81, `trial`) pasa a respaldo con su URL, su guía CO1 y su última medición (puntaje 83,9), y sus 6 copias se trasladan también a `backups[]` de AXN con el nombre visible «AXN». Su fila queda `deleted`, sin `trial`, y sale de Lista 1, que queda con **116 canales**. Todas las copias y la papelera de AXN quedan como «AXN».
+- Se sella el layout con origen `chat`, se regeneran presentación, `data/app-layout.json`, listas y números de `backups.json`; se remapean las copias protegidas de AXN Centro a AXN en `contracts/respaldos-protegidos.json` (893). Se quita el absorbido de `EPG_TRIAL_GUIDE_IDS` y de `epg-l2-map.json` (693 entradas).
+- Registro: `contracts/axn-fusion-20261231.json`. Pruebas: `tests/test_axn_fusion_20261231.py`, `tests/test_alcatel_lista1.py`, `tests/test_backups_json.py`, `tests/test_respaldos_protegidos.py` y `tests/test_epg_l2_map.py`.

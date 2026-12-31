@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ALCATEL_LISTA1 = {
     "PublicDirect.a247897d9a490d19fa633661": {
         # 2026-12-24: un canal por feed («con nombre del feed»): «AXN Chile» y «AXN Centroamérica»; 2026-12-28, nombres FTA reales «AXN Andina» y «AXN Centro».
-        "name": "AXN Andina",
+        # 2026-12-31: el usuario fusiona los dos AXN (el de menos clones en el de más) y queda «AXN».
+        "name": "AXN",
         "logo": "logos/catalogue/axnlatinamerica-us.png",
         "trial": False,
     },

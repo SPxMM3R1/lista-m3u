@@ -1,0 +1,54 @@
+{
+  "fecha": "2026-12-31",
+  "pedido": "«Fusiona Los AXN (el con menos clones al con mas) Y sacale la coletilla del feed»",
+  "principal": {
+    "tvg_id": "PublicDirect.a247897d9a490d19fa633661",
+    "nombre_anterior": "AXN Andina",
+    "nombre_nuevo": "AXN",
+    "numero": 80,
+    "url": "http://177.234.218.66:8084/play/a07m/index.m3u8",
+    "respaldos_antes": 17,
+    "papelera_antes": 3,
+    "respaldos_despues": 24,
+    "guia": "CO1 AXN.co con GatoTV axn_andes de respaldo (sin cambio)"
+  },
+  "absorbido": {
+    "tvg_id": "PublicDirect.5a22443a3f672adf92312ddb",
+    "nombre_anterior": "AXN Centro",
+    "nombre_nuevo": "AXN",
+    "numero": 81,
+    "url": "http://138.59.177.78:9999/play/a085/index.m3u8",
+    "respaldos": 6,
+    "trial": true,
+    "guia": "CO1 AXN.co (se conserva en la copia; su override queda para el respaldo)"
+  },
+  "criterio": "AXN Centro tenía menos clones (6 respaldos) que AXN Andina (17 respaldos y 3 en papelera): el de menos clones se absorbe en el de más clones.",
+  "cambios": [
+    "AXN Andina queda activo como «AXN»; AXN Centro pasa a «AXN» en estado deleted, sale de Lista 1, pierde trial y deja de estar excluido/incluido en órdenes o trial_m3u según corresponda.",
+    "La señal de AXN Centro se suma como respaldo de AXN con su URL, su guía CO1 y su última medición (puntuación 83,9; entra en el orden de respaldo).",
+    "Las 6 copias que colgaban de AXN Centro pasan a backups[] de AXN, con el nombre visible «AXN»; todas las copias y la papelera de AXN quedan con el nombre «AXN».",
+    "Se actualizan los números de los principales activos en backups.json (122 activos; Lista 1 pasa de 117 a 116 canales), se regeneran presentation-overrides, app-layout y listas, y se sella el layout con origen chat.",
+    "Se quita el absorbido de EPG_TRIAL_GUIDE_IDS y de epg-l2-map.json (count 694→693; claro-guia 520→519). La guía del principal no cambia.",
+    "Se remapean en contracts/respaldos-protegidos.json las 3 copias que apuntaban a AXN Centro para que apunten a AXN; el total protegido sigue en 893."
+  ],
+  "resultado": {
+    "lista_1": 116,
+    "lista_2": 6,
+    "activos": 122,
+    "app_layout": 122,
+    "respaldos_axn": 24,
+    "papelera_axn": 3,
+    "respaldos_protegidos": 893,
+    "epg_l2_count": 693,
+    "principal": "PublicDirect.a247897d9a490d19fa633661",
+    "respaldo_nuevo": "PublicDirect.5a22443a3f672adf92312ddb"
+  },
+  "pruebas": [
+    "tests/test_axn_fusion_20261231.py",
+    "tests/test_alcatel_lista1.py",
+    "tests/test_backups_json.py",
+    "tests/test_respaldos_protegidos.py",
+    "tests/test_epg_l2_map.py"
+  ],
+  "publicacion": "Tras el merge: publicar presentación (targeted-changes.yml mode=presentation) y una unión de EPG para retirar a AXN Centro del XMLTV; verificar m3u.m3u/1.m3u, app-layout y backups."
+}
