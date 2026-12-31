@@ -1,0 +1,52 @@
+{
+  "fecha": "2026-12-30",
+  "pedido": "«Puedes hacer que los flujos de publicacion sean mas rapidos?»",
+  "diagnostico": [
+    "targeted_update.apply_epg en modo epg llamaba a update_m3u.refresh_epg, que ignora la lista de canales recibida: arma todos los canales de Lista 1, selección gestionada y Lista 2, descarga las 11 partes de collect_epg_parts y reconstruye la guía completa aunque el plan pida un solo canal.",
+    "En las corridas dirigidas de ESPN (52862001918) y Space (52863908951) el paso «Aplicar cambio dirigido manual» tardó ~6 min 40 s. La corrida de Space, de 23:40:37 a 23:48:59 UTC, tardó 8 min 22 s.",
+    "El push que modifica lógica (update_m3u.py, epg_sources/**, etc.) se difiere por diseño a la ventana completa; el modo dirigido se lanza a mano. Ese paso manual vuelve a ejecutar la suite offline (~90 s)."
+  ],
+  "cambios": {
+    "update_m3u.py": "collect_epg_parts acepta only para procesar un subconjunto de partes. Nueva refresh_epg_targets: descarga solo las partes de la cadena de los canales pedidos más los donantes de sinopsis Zapping y Claro, construye solo esos canales y conserva la guía anterior de los canales pedidos si falla EPGShare. El resto de la guía no se descarga ni se recalcula.",
+    "targeted_update.py": "apply_epg (modo epg) usa refresh_epg_targets en lugar de refresh_epg.",
+    "tests/test_targeted_update.py": "Tres pruebas: el refresco dirigido solo pide las partes necesarias y construye solo el canal pedido; un fallo de EPGShare conserva la guía anterior; apply_epg llama al refresco dirigido y no al completo."
+  },
+  "medicion": {
+    "antes": {
+      "workflow": "targeted-changes.yml, workflow_dispatch",
+      "pasoAplicar": "~6 min 40 s",
+      "corridaSpace": "52863908951: 23:40:37 a 23:48:59 UTC (8 min 22 s)",
+      "partesDescargadas": "todas las de epg_part_names(): epgshare, fast, oficiales, red-bull, zapping, tecnocentro, ucraniana, claro-sinopsis, claro-guia, gatotv y mitv",
+      "canalesConstruidos": "122 de Lista 1 + selección gestionada + Lista 2"
+    },
+    "localDespues": {
+      "contexto": "refresh_epg_targets con la guía publicada de Space y sus fuentes reales (2026-12-30 23:51 UTC)",
+      "partes": ["epgshare", "zapping-guia-publica", "claro-sinopsis", "mitv"],
+      "canales": 1,
+      "programasSpace": 46,
+      "segundos": 6.48,
+      "detalle": "epgshare 1,69 s; mitv 1,17 s; donantes 0,00 s; el resto es construcción y fusión",
+      "resultado": "mismos títulos originales (Total Recall, Terminator 2: Judgement Day, John Wick: Chapter 2…)"
+    }
+  },
+  "pruebas": {
+    "enfocadas": "114 pruebas OK (test_targeted_update, test_change_plan, test_epg_backup_only_run, test_epg_hardening y test_tvn_epg; 1 omitida).",
+    "suites": "Python: 737 pruebas, 0 fallos, 0 errores, 9 omitidas. Node: 73 pruebas, 0 fallos."
+  },
+  "seguridad": [
+    "El refresco dirigido sigue descargando fuentes frescas para los canales pedidos y sus respaldos; no reutiliza la guía vieja salvo como fallback.",
+    "Si la parte EPGShare trae errores, se conserva la guía anterior de los canales pedidos, igual que la corrida completa.",
+    "Se mantienen los donantes de sinopsis Zapping y Claro; solo se piden los canales objetivo.",
+    "Las pruebas offline completas siguen ejecutándose antes de publicar; no se quitó ninguna validación."
+  ],
+  "limitaciones": [
+    "El push que cambia lógica sigue difiriendo la publicación automática a la ventana completa por seguridad; el modo dirigido manual ahora tarda segundos en el paso de EPG, pero el flujo completo conserva el tiempo de las pruebas (~90 s).",
+    "En la corrida dirigida de Space, el paso de publicación no generó commit nuevo (changed=false): el EPG se publicó en el release datos y el workflow subió los assets. Es el comportamiento normal de ese modo."
+  ],
+  "referencias": [
+    "targeted_update.py",
+    "update_m3u.py",
+    "tests/test_targeted_update.py",
+    "docs/epg.md"
+  ]
+}

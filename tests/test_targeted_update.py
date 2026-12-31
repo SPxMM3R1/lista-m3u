@@ -3,6 +3,8 @@ import io
 import json
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from subprocess import CompletedProcess
 from unittest.mock import patch
@@ -671,3 +673,157 @@ class Lista2NewBlockTest(unittest.TestCase):
             text = external.read_text(encoding="utf-8")
             self.assertIn("http://example.invalid/nueva.m3u8", text)
             self.assertNotIn("http://example.invalid/vieja.m3u8", text)
+
+class TargetedEpgRefreshTest(unittest.TestCase):
+    TARGET = update_m3u.Channel(
+        name="One",
+        tvg_id="one",
+        group="Cine",
+        url="http://example.test/one.m3u8",
+        url_line=1,
+    )
+
+    def _times(self):
+        now = datetime.now(timezone.utc)
+        return now - timedelta(hours=1), now + timedelta(hours=30)
+
+    def _guides(self, start, stop, *, source_title: str):
+        source = (
+            '<?xml version="1.0" encoding="utf-8"?>'
+            '<tv><channel id="One.co"><display-name>One</display-name></channel>'
+            f'<programme channel="One.co" start="{update_m3u.xmltv_format_chile(start)}" '
+            f'stop="{update_m3u.xmltv_format_chile(stop)}"><title>{source_title}</title></programme>'
+            '</tv>'
+        ).encode("utf-8")
+        existing = (
+            '<?xml version="1.0" encoding="utf-8"?>'
+            '<tv data-generated-at="2026-12-30T23:00:00+00:00">'
+            '<channel id="one"><display-name>One</display-name></channel>'
+            '<channel id="two"><display-name>Two</display-name></channel>'
+            f'<programme channel="one" start="{update_m3u.xmltv_format_chile(start)}" '
+            f'stop="{update_m3u.xmltv_format_chile(stop)}"><title>Programa viejo</title></programme>'
+            f'<programme channel="two" start="{update_m3u.xmltv_format_chile(start)}" '
+            f'stop="{update_m3u.xmltv_format_chile(stop)}"><title>Ajeno</title></programme>'
+            '</tv>'
+        ).encode("utf-8")
+        return source, existing
+
+    def test_refresh_targets_fetches_only_needed_parts_and_builds_only_targets(self):
+        start, stop = self._times()
+        source, existing = self._guides(start, stop, source_title="Programa nuevo")
+        calls = []
+
+        def fake_fetch(name, channels, expected_ids, now):
+            calls.append(name)
+            if name == update_m3u.EPGSHARE_PART:
+                return update_m3u.EpgPart(documents={"co1": source})
+            if name in {update_m3u.ZAPPING_EPG_SOURCE, update_m3u.CLARO_SYNOPSIS_PART}:
+                return update_m3u.EpgPart()
+            raise AssertionError(f"parte no esperada: {name}")
+
+        chain = [("co1", "One.co"), (update_m3u.PUBLISHED_EPG_FALLBACK_SOURCE, "one")]
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "epg.xml"
+            output.write_bytes(existing)
+            with patch.object(update_m3u, "apply_epg_overrides", return_value={}), \
+                    patch.object(update_m3u, "epg_source_chain", return_value=chain), \
+                    patch.object(update_m3u, "refresh_epg_failover_state", return_value={}), \
+                    patch.object(update_m3u, "apply_epg_manual_overrides",
+                                 side_effect=lambda data, **_: data), \
+                    patch.object(update_m3u, "add_app_epg_aliases",
+                                 side_effect=lambda data: data), \
+                    patch.object(update_m3u, "fetch_epg_part", side_effect=fake_fetch):
+                status = update_m3u.refresh_epg_targets(
+                    [self.TARGET],
+                    output_path=output,
+                    main_target_ids={"one"},
+                    optional_target_ids=set(),
+                )
+            result = ET.fromstring(output.read_bytes())
+        self.assertEqual(
+            {update_m3u.EPGSHARE_PART, update_m3u.ZAPPING_EPG_SOURCE,
+             update_m3u.CLARO_SYNOPSIS_PART},
+            set(calls),
+        )
+        self.assertEqual(3, len(calls))
+        self.assertEqual(["one"], [item.get("id") for item in result.findall("channel")])
+        self.assertEqual(
+            ["Programa nuevo"],
+            [item.findtext("title") for item in result.findall("programme")],
+        )
+        self.assertTrue(status["updated"])
+
+    def test_refresh_targets_preserves_existing_guide_when_epgshare_fails(self):
+        start, stop = self._times()
+        _, existing = self._guides(start, stop, source_title="Programa nuevo")
+
+        def fake_fetch(name, channels, expected_ids, now):
+            if name == update_m3u.EPGSHARE_PART:
+                return update_m3u.EpgPart(errors={"co1": "HTTP 500"})
+            return update_m3u.EpgPart()
+
+        chain = [("co1", "One.co"), (update_m3u.PUBLISHED_EPG_FALLBACK_SOURCE, "one")]
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "epg.xml"
+            output.write_bytes(existing)
+            with patch.object(update_m3u, "apply_epg_overrides", return_value={}), \
+                    patch.object(update_m3u, "epg_source_chain", return_value=chain), \
+                    patch.object(update_m3u, "refresh_epg_failover_state", return_value={}), \
+                    patch.object(update_m3u, "fetch_epg_part", side_effect=fake_fetch):
+                status = update_m3u.refresh_epg_targets(
+                    [self.TARGET],
+                    output_path=output,
+                    main_target_ids={"one"},
+                    optional_target_ids=set(),
+                )
+            result = ET.fromstring(output.read_bytes())
+        self.assertTrue(status.get("preserved"))
+        self.assertEqual(["one"], [item.get("id") for item in result.findall("channel")])
+        self.assertEqual(
+            ["Programa viejo"],
+            [item.findtext("title") for item in result.findall("programme")],
+        )
+
+    def test_apply_epg_uses_targeted_refresh(self):
+        plan = change_plan.ChangePlan(
+            change_plan.ChangeKind.EPG,
+            channel_ids=("one",),
+            changed_files=("epg-overrides.json",),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "channel-catalog.m3u").write_text(
+                '#EXTM3U\n#EXTINF:-1 tvg-id="one" group-title="Cine",One\n'
+                "https://example.test/one.m3u8\n",
+                encoding="utf-8",
+            )
+            epg_path = root / "epg.xml"
+            epg_path.write_bytes(xml())
+            calls = {}
+
+            def fake_targeted(channels, *, output_path, main_target_ids=None,
+                              optional_target_ids=None):
+                calls["ids"] = [channel.tvg_id for channel in channels]
+                calls["main"] = main_target_ids
+                calls["optional"] = optional_target_ids
+                Path(output_path).write_bytes(xml(
+                    '<programme channel="one" start="20261014000000 +0000" '
+                    'stop="20261014130000 +0000"><title>Nuevo</title></programme>'
+                ))
+                return {"updated": True}
+
+            with patch.object(targeted_update, "PROJECT_ROOT", root), \
+                    patch.object(targeted_update, "EPG_PATH", epg_path), \
+                    patch.object(targeted_update, "_epg_target_scope",
+                                 return_value=({"one"}, set())), \
+                    patch.object(targeted_update, "_validate_targeted_epg"), \
+                    patch.object(update_m3u, "read_combined_epg", return_value=xml()), \
+                    patch.object(update_m3u, "write_split_epg") as write_split, \
+                    patch.object(update_m3u.epg_fragments, "split_epg", return_value={}), \
+                    patch.object(update_m3u, "refresh_epg_targets",
+                                 side_effect=fake_targeted):
+                targeted_update.apply_epg(plan, {})
+        self.assertEqual(["one"], calls["ids"])
+        self.assertEqual({"one"}, calls["main"])
+        self.assertEqual(set(), calls["optional"])
+        self.assertTrue(write_split.called)

@@ -882,7 +882,12 @@ def apply_epg(
         temporary = EPG_PATH.with_name(".epg-targeted.xml")
         temporary.write_bytes(existing)
         try:
-            update_m3u.refresh_epg(selected, force=True, output_path=temporary)
+            update_m3u.refresh_epg_targets(
+                selected,
+                output_path=temporary,
+                main_target_ids=main_target_ids,
+                optional_target_ids=optional_target_ids,
+            )
             replacement = temporary.read_bytes()
         finally:
             temporary.unlink(missing_ok=True)
