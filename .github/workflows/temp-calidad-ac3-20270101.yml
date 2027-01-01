@@ -33,7 +33,7 @@ jobs:
       - name: Pruebas de puntaje antes de revertir
         run: python -m unittest tests.test_visual_quality tests.test_backup_ranking tests.test_measure_backup_quality
       - name: Revertir prioridad AC3 temporal
-        run: python outputs/ac3-priority-temp-20261231/revert.py
+        run: python .github/tmp/revert.py
       - name: Pruebas completas
         run: |
           python -m unittest discover -s tests -p "test_*.py"
@@ -49,3 +49,4 @@ jobs:
             git commit -m "fix(respaldos): revierte prioridad AC3 temporal [skip ci]"
             git push origin HEAD:work/calidad-ac3-20270101
           fi
+
