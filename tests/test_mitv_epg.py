@@ -19,6 +19,7 @@ SPACE = "PublicDirect.7af273823473ac60f6ed4a64"
 CINECANAL = "PublicDirect.fd80dec5e49afad511890000"
 GOLDEN = "PublicDirect.2f668b9b183e85d1f177f70d"
 GOLDEN_EDGE = "PublicDirect.d232b1eca5d8562c42007165"
+GOLDEN_PREMIERE = "PublicDirect.2abd3aff445429e27097a124"
 HBO_XTREME = "PublicDirect.e1bd14954343adc40818b7c7"
 
 
@@ -73,6 +74,33 @@ class MitvProgrammesTest(unittest.TestCase):
         self.assertEqual("Finisterre", items[1][1])
         self.assertIn("hermanos gallegos", items[1][2])
         self.assertEqual("", items[0][2])
+
+    def test_twelve_hour_times_convert_and_wrap_midnight(self):
+        page = "<ul>" + "".join([
+            _item("11:28am", "Poon Raider"),
+            _item("12:22pm", "Big Bang: la explosión creadora"),
+            _item("11:00pm", "Educando a mamá"),
+            _item("12:35am", "Amor a primera visa"),
+            _item("5:37am", "The Audition"),
+        ]) + "</ul>"
+        items = mitv_programmes(page, date(2027, 1, 1))
+        self.assertEqual(
+            [datetime(2027, 1, 1, 11, 28, tzinfo=timezone.utc),
+             datetime(2027, 1, 1, 12, 22, tzinfo=timezone.utc),
+             datetime(2027, 1, 1, 23, 0, tzinfo=timezone.utc),
+             datetime(2027, 1, 2, 0, 35, tzinfo=timezone.utc),
+             datetime(2027, 1, 2, 5, 37, tzinfo=timezone.utc)],
+            [start for start, _, _ in items])
+
+    def test_twelve_hour_movie_uses_original_title_when_requested(self):
+        page = "<ul>" + _movie_item(
+            "5:28am", "Poon Raider", "Poon Rider", "Erótica / 2020",
+            "Un grupo de chicas se entrega al placer y al goce con hombres que las complacen.",
+        ) + "</ul>"
+        local = mitv_programmes(page, date(2027, 1, 1))
+        original = mitv_programmes(page, date(2027, 1, 1), prefer_original=True)
+        self.assertEqual(["Poon Raider"], [title for _, title, _ in local])
+        self.assertEqual(["Poon Rider"], [title for _, title, _ in original])
 
     def test_movie_original_title_is_used_only_when_requested(self):
         page = "<ul>" + "".join([
@@ -220,6 +248,27 @@ class SpaceMitvOverrideTest(unittest.TestCase):
             self.assertIn(("claro-guia", "claro:colombia:820471"), hbo_chain)
             self.assertIn(("co1", "HBO.XTREME.co"), hbo_chain)
             self.assertIn("mitv", update_m3u.epg_part_names())
+
+
+class GoldenPremiereMitvOverrideTest(unittest.TestCase):
+    def test_golden_premiere_uses_mitv_12h_with_mx1_backup(self):
+        with patch.dict(update_m3u.MITV_CHANNELS), patch.dict(update_m3u.GATOTV_CHANNELS), \
+                patch.dict(update_m3u.CLARO_GUIDE_CHANNELS), \
+                patch.dict(update_m3u.CLARO_GUIDE_BACKUP_CHANNELS), \
+                patch.dict(update_m3u.EPG_PROGRAMME_SOURCES), \
+                patch.dict(update_m3u.EPGSHARE_BACKUP_CHANNELS), \
+                patch.dict(update_m3u.EPG_EXTRA_BACKUP_CHANNELS), \
+                patch.dict(update_m3u.EPG_SHIFT_BY_TARGET), \
+                patch.object(update_m3u, "EPG_OVERRIDE_PRIMARY_IDS",
+                             set(update_m3u.EPG_OVERRIDE_PRIMARY_IDS)):
+            update_m3u.apply_epg_overrides()
+            self.assertEqual("co/golden-premier-hd", update_m3u.MITV_CHANNELS[GOLDEN_PREMIERE])
+            self.assertIn("co/golden-premier-hd", update_m3u.MITV_ORIGINAL_TITLE_KEYS)
+            chain = update_m3u.epg_source_chain(GOLDEN_PREMIERE)
+            self.assertEqual(("mitv", "mitv:co/golden-premier-hd"), chain[0])
+            self.assertIn(("mx1", "Canal.Golden.Premier.mx"), chain)
+            self.assertEqual((update_m3u.PUBLISHED_EPG_FALLBACK_SOURCE, GOLDEN_PREMIERE), chain[-1])
+            self.assertEqual({"mitv", "epgshare"}, update_m3u.epg_channel_parts(GOLDEN_PREMIERE))
 
 
 if __name__ == "__main__":

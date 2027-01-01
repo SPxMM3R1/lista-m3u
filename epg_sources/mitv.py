@@ -39,8 +39,10 @@ MITV_URL = "https://mi.tv/{country}/async/channel/{slug}/{day:%Y-%m-%d}/0"
 MITV_DAYS = 4
 # Un programa no dura más que esto: si el siguiente no llega, el último del tramo se descarta.
 MITV_MAX_PROGRAMME = timedelta(hours=6)
+# Las fichas de mi.tv pueden traer horas de 24 h («14:46») o de 12 h («5:28am»).
 _ITEM = re.compile(
-    r'<span class="time">\s*(\d\d):(\d\d)\s*</span>\s*<h2>(.*?)</h2>(.*?)(?=<li\b|\Z)', re.S)
+    r'<span class="time">\s*(\d{1,2}):(\d\d)\s*(am|pm|AM|PM)?\s*</span>\s*<h2>(.*?)</h2>'
+    r'(.*?)(?=<li\b|\Z)', re.S)
 _SYNOPSIS = re.compile(r'<p class="synopsis">(.*?)</p>', re.S)
 _SUBTITLE = re.compile(r'<span class="sub-title">(.*?)</span>', re.S)
 _MOVIE_MARK = 'class="peli"'
@@ -55,13 +57,14 @@ def mitv_programmes(
 ) -> list[tuple[datetime, str, str]]:
     """Inicios de una página de mi.tv pedida con desfase 0: (inicio UTC, título, sinopsis).
 
+    Acepta horas de 24 h y de 12 h (``5:28am``), como la ficha ``co/golden-premier-hd``.
     Con ``prefer_original`` se usa el título original de las películas (primer subtítulo);
     las series conservan el nombre del programa y no toman «Episodio NN» como título.
     """
     result: list[tuple[datetime, str, str]] = []
     current = day
     previous: datetime | None = None
-    for hour, minute, raw_title, rest in _ITEM.findall(page):
+    for hour_text, minute_text, meridiem, raw_title, rest in _ITEM.findall(page):
         title = _clean(raw_title)
         if not title:
             continue
@@ -69,7 +72,10 @@ def mitv_programmes(
             subtitles = [_clean(item) for item in _SUBTITLE.findall(rest)]
             if len(subtitles) >= 2 and subtitles[0]:
                 title = subtitles[0]
-        start = datetime(current.year, current.month, current.day, int(hour), int(minute),
+        hour = int(hour_text)
+        if meridiem:
+            hour = hour % 12 + (12 if meridiem.lower() == "pm" else 0)
+        start = datetime(current.year, current.month, current.day, hour, int(minute_text),
                          tzinfo=timezone.utc)
         if previous is not None and start < previous:
             current += timedelta(days=1)  # cruza la medianoche UTC
