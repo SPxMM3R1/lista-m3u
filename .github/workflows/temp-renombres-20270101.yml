@@ -32,8 +32,11 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-      - name: Descargar catalogo publicado
-        run: gh release download datos --pattern channel-catalog.m3u --output channel-catalog.m3u --clobber
+      - name: Descargar catalogo y guias publicadas
+        run: |
+          gh release download datos --pattern channel-catalog.m3u --dir . --clobber
+          gh release download datos --pattern epg.xml --dir . --clobber
+          gh release download datos --pattern epg-2.xml --dir . --clobber
       - name: Renombrar feeds unicos
         run: node .github/tmp/renombrar-feeds.mjs
       - name: Renombrar metadatos de respaldos
@@ -57,3 +60,4 @@ jobs:
             git commit -m "feat(catalogo): quita coletilla de feeds unicos [skip ci]"
             git push origin HEAD:work/renombres-feeds-20270101
           fi
+
