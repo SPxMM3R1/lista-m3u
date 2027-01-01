@@ -8,15 +8,14 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 - Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
   (`datos_release.py`), no en git; `datos-generados.yml` sube el snapshot.
-- **Lista 1**: 116 canales sin huecos (5 TvVoo, clave en `orders`). Grupos en orden:
+- **Lista 1**: 110 canales sin huecos (5 TvVoo, clave en `orders`). Grupos en orden:
   Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
   Series, Documentales, Infantil, Música, Adultos; español. Protegidos por
   `contracts/respaldos-protegidos.json` (893).
 - **Lista 2**: 6 adultos ocultos; Pluto TV Shows es respaldo de Qello.
 - Bajo 720p a papelera (contrato 20261226).
 - **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).
-- **Temporal AC3-first (31-12, pedido del usuario):** versiones AC3 que abren primero; `backup-quality.yml` deshabilitado. No reactivar ni ordenar por calidad hasta que el usuario pida revertir (`contracts/ac3-priority-temporal-20261231.json`).
-- **Mejor versión**: puntaje 50/50 con calidad reciente y evidencia (incertidumbre de muestras; copia ≥60; revisión si está cerca; sin margen fijo ni «estable primero»): AC3, 5.1, motion blur, apertura, progresivo y fps, audio español; 3 mediciones/día; TV cifrada; 90 s a la principal, 5 copias cercanas y 2 nuevas prometedoras; manifiesto de URLs y auditoría (`verify_backup_principals.py`) antes/después de publicar. Papelera: 7 días sin abrir o ESPN no 720p60; «quitado en la app» y «feed no Chile» no vuelven solos. Ver `docs/respaldos.md`.
+- **Mejor versión**: puntaje 50/50 con calidad reciente y evidencia (incertidumbre de muestras; copia ≥60; revisión si está cerca; sin margen fijo ni «estable primero»): AC3, 5.1, motion blur, apertura, progresivo y fps, audio español; HEVC/H.265 multiplica la calidad por 1,05 (tope 100) y el blur pesa más (`BLUR_STEP` 12; motion blur hasta 25); `backup-quality.yml` reactivado y prioridad AC3 temporal revertida; 3 mediciones/día; TV cifrada; 90 s a la principal, 5 copias cercanas y 2 nuevas prometedoras; manifiesto de URLs y auditoría (`verify_backup_principals.py`) antes/después de publicar. Papelera: 7 días sin abrir o ESPN no 720p60; «quitado en la app» y «feed no Chile» no vuelven solos. Ver `docs/respaldos.md`.
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; XITE Hits sigue en Lista 1
   con feed Samsung Alemania. Rock x Metal en papelera (app).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública

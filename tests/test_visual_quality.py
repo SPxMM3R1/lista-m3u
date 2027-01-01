@@ -33,6 +33,15 @@ class VisualQualityTest(unittest.TestCase):
         self.assertAlmostEqual(base - visual.MOTION_BLUR_MAX_PENALTY * 0.8, penalized, places=1)
         self.assertGreater(base, penalized)
 
+    def test_blur_and_motion_blur_penalties_are_stronger(self):
+        base = visual.visual_score(block=1.5, blur=4.0, bpp=0.08)
+        blurry = visual.visual_score(block=1.5, blur=8.0, bpp=0.08)
+        self.assertAlmostEqual(base - 0.25 * 4.0 * visual.BLUR_STEP, blurry, places=1)
+        self.assertGreaterEqual(base - blurry, 12.0)
+        moving = visual.visual_score(block=1.5, blur=4.0, bpp=0.08, motion_blur=100.0)
+        self.assertAlmostEqual(base - visual.MOTION_BLUR_MAX_PENALTY, moving, places=1)
+        self.assertGreaterEqual(base - moving, 25.0)
+
     def test_parse_motion_blur_pairs_blur_and_motion_by_frame(self):
         # Cuadro 0: blur 10 (exceso (10-4)/6=1) y motion 8 (tope 1) → 1.
         # Cuadro 1: blur 4 (sin exceso) con motion 8 → 0. Promedio 50.

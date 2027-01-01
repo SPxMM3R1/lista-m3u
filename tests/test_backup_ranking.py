@@ -140,6 +140,33 @@ class RankKeyTest(unittest.TestCase):
         self.assertGreater(ranking.score(high), ranking.score(low))
         self.assertEqual(ranking.quality_points(high), 0.25 * 80 + 0.25 * 95.175 + 0.5 * 90)
 
+    def test_hevc_quality_gets_a_multiplier(self):
+        # 2027-01-01: HEVC/H.265 multiplica el puntaje de calidad por 1,05 (tope 100).
+        h264 = q(1080, kbps=3000, stable=100, video_codec="h264")
+        hevc = q(1080, kbps=3000, stable=100, video_codec="HEVC")
+        h265 = q(1080, kbps=3000, stable=100, video_codec="h.265")
+        self.assertEqual(70.0, ranking.quality_points(h264))
+        self.assertEqual(73.5, ranking.quality_points(hevc))
+        self.assertEqual(73.5, ranking.quality_points(h265))
+        self.assertTrue(ranking.is_hevc(hevc))
+        self.assertFalse(ranking.is_hevc(h264))
+        self.assertFalse(ranking.is_hevc(q(1080)))
+        self.assertGreater(ranking.score(hevc), ranking.score(h264))
+        self.assertEqual(round((100 + 73.5) / 2, 1), ranking.score(hevc))
+        perfect = q(1080, kbps=6000, stable=100, visual={"score": 100}, video_codec="hevc")
+        self.assertEqual(100.0, ranking.quality_points(perfect))
+
+    def test_hevc_multiplier_survives_history_and_failure(self):
+        measured = q(1080, kbps=3000, stable=100, video_codec="hevc")
+        carried = ranking.carry_quality(None, measured, "2027-01-01 09:15 UTC")
+        self.assertEqual("hevc", carried["video_codec"])
+        self.assertEqual(73.5, ranking.quality_points(carried))
+        failed = ranking.carry_failures(carried, q(ok=False, height=0, stable=None))
+        self.assertEqual("hevc", ranking.effective(failed)["video_codec"])
+        self.assertEqual(73.5, ranking.quality_points(failed))
+        # Sin audio confirmado el total sigue siendo cero, aunque sea H.265.
+        self.assertEqual(0.0, ranking.score(q(1080, audio="", video_codec="hevc")))
+
     def test_unmeasured_stability_counts_as_regular(self):
         # 2026-12-13: sin medir vale 65 (antes 75) y una sola muestra se acerca de a poco.
         self.assertEqual(ranking.rank_key(q(1080, stable=None)), ranking.rank_key(q(1080, stable=65)))
