@@ -12,12 +12,16 @@ jobs:
   revert-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Descargar codigo
         uses: actions/checkout@v6
         with:
           ref: work/calidad-ac3-20270101
           fetch-depth: 0
+      - name: Descargar catalogo publicado
+        run: gh release download datos --pattern channel-catalog.m3u --output channel-catalog.m3u --clobber
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
@@ -49,4 +53,5 @@ jobs:
             git commit -m "fix(respaldos): revierte prioridad AC3 temporal [skip ci]"
             git push origin HEAD:work/calidad-ac3-20270101
           fi
+
 
