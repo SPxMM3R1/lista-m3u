@@ -29222,7 +29222,7 @@
     "PublicDirect.7af273823473ac60f6ed4a64": {
       "display_name": "Space Colombia",
       "list": "Lista 1",
-      "number": 64,
+      "number": 63,
       "group": "Cine",
       "source_name": "SPACE [IP 177.234.218.66]",
       "guide": {
@@ -30524,316 +30524,10 @@
         }
       ]
     },
-    "PublicDirect.48bd55e4e8ad726ad69d4bd0": {
-      "display_name": "Warner Venezuela",
-      "list": "Lista 1",
-      "number": 65,
-      "group": "Cine",
-      "source_name": "Warner Channel HD [IP 190.108.91.206]",
-      "guide": {
-        "source": "sv1",
-        "source_id": "Canal.Warner.TV.(Chile).sv"
-      },
-      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: aviso «Publicidad válida para la República Bolivariana de Venezuela» a las 03:09 UTC. «Virgen a los 40» empezó cerca de las 01:59 y The Big Bang Theory a las 04:13; EPGShare SV1 las da a las 02:01 y 04:16, y la guía de Chile una hora antes (01:00 y 03:11).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): Warner TV HD [IP 200.7.99.59] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.932/0.925, audio 1.0/0.995).",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.f8dfa6821b9fc2c7482d0661",
-          "display_name": "Warner Venezuela",
-          "source_name": "Warner Channel [IP 190.108.83.69]",
-          "from_list": "Lista 2",
-          "from_number": 190,
-          "group": "Cine",
-          "logo": "logos/catalogue/warnerchannel-us-blanco.png",
-          "url": "http://190.108.83.69:8000/play/a04b/index.m3u8",
-          "guide": {
-            "source": "sv1",
-            "source_id": "Canal.Warner.TV.(Chile).sv"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1862,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": true,
-            "audio_langs": [
-              "spa",
-              "eng"
-            ],
-            "abre_ms": 1630,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.02996,
-              "block": 1.331,
-              "blur": 6.82,
-              "motion_blur": 19.4,
-              "score": 56.4
-            },
-            "calidad": {
-              "dias": [
-                64.6,
-                55.8,
-                58.6,
-                58.0
-              ],
-              "puntaje": 59.2,
-              "hasta": "2026-12-31"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                33,
-                100,
-                100,
-                100,
-                33,
-                100,
-                42,
-                45,
-                100,
-                63,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 86,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "Nuevo.435dfb7bf7b8be4e",
-          "display_name": "Warner Venezuela",
-          "source_name": "Warner TV HD [IP 200.7.99.59]",
-          "from_list": "Lista 2",
-          "from_number": 544,
-          "group": "Cine",
-          "logo": "logos/lista2/b3ed65890466.png",
-          "url": "http://200.7.99.59:8000/play/a0pd/index.m3u8",
-          "guide": {
-            "source": "sv1",
-            "source_id": "Canal.Warner.TV.(Chile).sv"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1738,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": true,
-            "audio_langs": [
-              "spa",
-              "eng"
-            ],
-            "abre_ms": 4444,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.02797,
-              "block": 2.019,
-              "blur": 7.094,
-              "motion_blur": 4.1,
-              "score": 54.6
-            },
-            "calidad": {
-              "dias": [
-                55.1,
-                59.2,
-                57.2,
-                56.5
-              ],
-              "puntaje": 57.0,
-              "hasta": "2026-12-31"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                50,
-                100,
-                0,
-                100,
-                75,
-                100,
-                75,
-                100,
-                100,
-                92,
-                92,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                92,
-                100,
-                100
-              ],
-              "puntaje": 89,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.cd03eb82c7517704df13b079",
-          "display_name": "Warner Venezuela",
-          "source_name": "Warner Channel [IP 181.224.200.5]",
-          "from_list": "Lista 2",
-          "from_number": 213,
-          "group": "Cine",
-          "logo": "logos/lista2/b3ed65890466.png",
-          "url": "http://181.224.200.5:2277/play/a01g/index.m3u8",
-          "guide": {
-            "source": "sv1",
-            "source_id": "Canal.Warner.TV.(Chile).sv"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1590,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 1647,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.02558,
-              "block": 1.499,
-              "blur": 9.121,
-              "motion_blur": 14.9,
-              "score": 50.3
-            },
-            "calidad": {
-              "dias": [
-                58.1,
-                57.5,
-                57.4,
-                53.8
-              ],
-              "puntaje": 56.7,
-              "hasta": "2026-12-31"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                0,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 95,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.97,
-        "kbps": 1876,
-        "ok": true,
-        "interlaced": true,
-        "audio": "mp2",
-        "ac3": true,
-        "audio_langs": [
-          "spa",
-          "eng"
-        ],
-        "abre_ms": 1547,
-        "audio_channels": 2,
-        "audio_51": false,
-        "visual": {
-          "bpp": 0.03019,
-          "block": 1.482,
-          "blur": 7.581,
-          "motion_blur": 8.9,
-          "score": 56.6
-        },
-        "calidad": {
-          "dias": [
-            59.3,
-            59.4,
-            57.8,
-            58.1
-          ],
-          "puntaje": 58.7,
-          "hasta": "2026-12-31"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            73,
-            100,
-            100,
-            100,
-            0,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100
-          ],
-          "puntaje": 94,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
-    },
     "PublicDirect.de3e91d7c885d797352686e1": {
       "display_name": "Warner Centroamérica",
       "list": "Lista 1",
-      "number": 65,
+      "number": 64,
       "group": "Cine",
       "source_name": "WARNER [IP 177.234.218.66]",
       "guide": {
@@ -31821,10 +31515,316 @@
         }
       ]
     },
+    "PublicDirect.48bd55e4e8ad726ad69d4bd0": {
+      "display_name": "Warner Venezuela",
+      "list": "Lista 1",
+      "number": 65,
+      "group": "Cine",
+      "source_name": "Warner Channel HD [IP 190.108.91.206]",
+      "guide": {
+        "source": "sv1",
+        "source_id": "Canal.Warner.TV.(Chile).sv"
+      },
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: aviso «Publicidad válida para la República Bolivariana de Venezuela» a las 03:09 UTC. «Virgen a los 40» empezó cerca de las 01:59 y The Big Bang Theory a las 04:13; EPGShare SV1 las da a las 02:01 y 04:16, y la guía de Chile una hora antes (01:00 y 03:11).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): Warner TV HD [IP 200.7.99.59] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.932/0.925, audio 1.0/0.995).",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.f8dfa6821b9fc2c7482d0661",
+          "display_name": "Warner Venezuela",
+          "source_name": "Warner Channel [IP 190.108.83.69]",
+          "from_list": "Lista 2",
+          "from_number": 190,
+          "group": "Cine",
+          "logo": "logos/catalogue/warnerchannel-us-blanco.png",
+          "url": "http://190.108.83.69:8000/play/a04b/index.m3u8",
+          "guide": {
+            "source": "sv1",
+            "source_id": "Canal.Warner.TV.(Chile).sv"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 1862,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": true,
+            "audio_langs": [
+              "spa",
+              "eng"
+            ],
+            "abre_ms": 1630,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.02996,
+              "block": 1.331,
+              "blur": 6.82,
+              "motion_blur": 19.4,
+              "score": 56.4
+            },
+            "calidad": {
+              "dias": [
+                64.6,
+                55.8,
+                58.6,
+                58.0
+              ],
+              "puntaje": 59.2,
+              "hasta": "2026-12-31"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                33,
+                100,
+                100,
+                100,
+                33,
+                100,
+                42,
+                45,
+                100,
+                63,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 86,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "Nuevo.435dfb7bf7b8be4e",
+          "display_name": "Warner Venezuela",
+          "source_name": "Warner TV HD [IP 200.7.99.59]",
+          "from_list": "Lista 2",
+          "from_number": 544,
+          "group": "Cine",
+          "logo": "logos/lista2/b3ed65890466.png",
+          "url": "http://200.7.99.59:8000/play/a0pd/index.m3u8",
+          "guide": {
+            "source": "sv1",
+            "source_id": "Canal.Warner.TV.(Chile).sv"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 1738,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": true,
+            "audio_langs": [
+              "spa",
+              "eng"
+            ],
+            "abre_ms": 4444,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.02797,
+              "block": 2.019,
+              "blur": 7.094,
+              "motion_blur": 4.1,
+              "score": 54.6
+            },
+            "calidad": {
+              "dias": [
+                55.1,
+                59.2,
+                57.2,
+                56.5
+              ],
+              "puntaje": 57.0,
+              "hasta": "2026-12-31"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                50,
+                100,
+                0,
+                100,
+                75,
+                100,
+                75,
+                100,
+                100,
+                92,
+                92,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                92,
+                100,
+                100
+              ],
+              "puntaje": 89,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.cd03eb82c7517704df13b079",
+          "display_name": "Warner Venezuela",
+          "source_name": "Warner Channel [IP 181.224.200.5]",
+          "from_list": "Lista 2",
+          "from_number": 213,
+          "group": "Cine",
+          "logo": "logos/lista2/b3ed65890466.png",
+          "url": "http://181.224.200.5:2277/play/a01g/index.m3u8",
+          "guide": {
+            "source": "sv1",
+            "source_id": "Canal.Warner.TV.(Chile).sv"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 1590,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 1647,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.02558,
+              "block": 1.499,
+              "blur": 9.121,
+              "motion_blur": 14.9,
+              "score": 50.3
+            },
+            "calidad": {
+              "dias": [
+                58.1,
+                57.5,
+                57.4,
+                53.8
+              ],
+              "puntaje": 56.7,
+              "hasta": "2026-12-31"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                0,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 95,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ],
+      "principal_quality": {
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 1876,
+        "ok": true,
+        "interlaced": true,
+        "audio": "mp2",
+        "ac3": true,
+        "audio_langs": [
+          "spa",
+          "eng"
+        ],
+        "abre_ms": 1547,
+        "audio_channels": 2,
+        "audio_51": false,
+        "visual": {
+          "bpp": 0.03019,
+          "block": 1.482,
+          "blur": 7.581,
+          "motion_blur": 8.9,
+          "score": 56.6
+        },
+        "calidad": {
+          "dias": [
+            59.3,
+            59.4,
+            57.8,
+            58.1
+          ],
+          "puntaje": 58.7,
+          "hasta": "2026-12-31"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            73,
+            100,
+            100,
+            100,
+            0,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "puntaje": 94,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
+    },
     "PublicDirect.376c74e4d0452f743fd2c811": {
       "display_name": "Sony Movies",
       "list": "Lista 1",
-      "number": 66,
+      "number": 65,
       "group": "Cine",
       "source_name": "ALCATEL SONY MOVIE MD1 [IP 177.234.218.66]",
       "guide": {
@@ -33439,154 +33439,10 @@
         }
       ]
     },
-    "PublicDirect.56d2612adc49c532525bb686": {
-      "display_name": "Warner Colombia",
-      "list": "Lista 1",
-      "number": 67,
-      "group": "Cine",
-      "source_name": "WARNER [IP 181.78.8.199]",
-      "guide": {
-        "source": "co1",
-        "source_id": "Warner.Channel.co"
-      },
-      "verified": "2026-12-26 (pedido del usuario «porque no ves si son clones y si no los pasa como nuevos feed?»): 1080 líneas. Two and a Half Men empezó a las 18:48 UTC, como CO1 Warner.Channel.co (Panamá y México, 18:57). Warner Venezuela daba Shrek. Las 2 copias dan la misma imagen con segundos de diferencia.",
-      "backups": [
-        {
-          "tvg_id": "Nuevo.f66129b6da183e9f",
-          "display_name": "Warner Colombia",
-          "source_name": "warner [IP 181.78.8.199]",
-          "from_list": "Lista 2",
-          "from_number": 0,
-          "group": "Cine",
-          "logo": "logos/lista2/b3ed65890466.png",
-          "url": "http://181.78.8.199:8000/play/a0cb/index.m3u8",
-          "guide": {
-            "source": "co1",
-            "source_id": "Warner.Channel.co"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 2569,
-            "ok": true,
-            "interlaced": false,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 2251,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.04134,
-              "block": 2.631,
-              "blur": 9.104,
-              "motion_blur": 70.9,
-              "score": 44.2
-            },
-            "calidad": {
-              "dias": [
-                62.5,
-                66.0,
-                69.0,
-                57.8
-              ],
-              "puntaje": 63.8,
-              "hasta": "2026-12-31"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                73,
-                100,
-                60,
-                43,
-                92,
-                100,
-                67,
-                63,
-                100,
-                70,
-                100,
-                100,
-                100,
-                87
-              ],
-              "puntaje": 86,
-              "cortes": 1,
-              "errores": 3
-            }
-          }
-        }
-      ],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 30.0,
-        "kbps": 3567,
-        "ok": true,
-        "interlaced": false,
-        "audio": "aac",
-        "ac3": false,
-        "audio_langs": [
-          "spa"
-        ],
-        "abre_ms": 2705,
-        "audio_channels": 2,
-        "audio_51": false,
-        "visual": {
-          "bpp": 0.05734,
-          "block": 1.816,
-          "blur": 7.731,
-          "motion_blur": 3.4,
-          "score": 69.1
-        },
-        "calidad": {
-          "dias": [
-            78.1,
-            74.8,
-            74.6,
-            74.4
-          ],
-          "puntaje": 75.5,
-          "hasta": "2026-12-31"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            90,
-            92,
-            100,
-            100,
-            100,
-            65,
-            25,
-            92,
-            100,
-            17,
-            82,
-            100,
-            60,
-            100,
-            100,
-            100,
-            100
-          ],
-          "puntaje": 84,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
-    },
     "PublicDirect.b8d68bcc53d0374118476dfc": {
       "display_name": "AMC",
       "list": "Lista 1",
-      "number": 67,
+      "number": 66,
       "group": "Cine",
       "source_name": "AMC HD [IP 138.59.177.78]",
       "guide": {
@@ -34713,65 +34569,62 @@
         }
       ]
     },
-    "PublicDirect.fc8be859ae831e5b7622997d": {
-      "display_name": "Space Chile",
+    "PublicDirect.56d2612adc49c532525bb686": {
+      "display_name": "Warner Colombia",
       "list": "Lista 1",
-      "number": 68,
+      "number": 67,
       "group": "Cine",
-      "source_name": "Space [IP 158.172.217.18]",
+      "source_name": "WARNER [IP 181.78.8.199]",
       "guide": {
-        "source": "cl",
-        "source_id": "Canal.Space.(Chile).cl"
+        "source": "co1",
+        "source_id": "Warner.Channel.co"
       },
-      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: Rambo empezó cerca de las 02:00 UTC, como dice la guía de Chile (Argentina anuncia lo mismo).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): Space [IP 200.7.99.59] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.854/0.99, audio 0.747/0.992).",
-      "backups": [],
-      "papelera": [
+      "verified": "2026-12-26 (pedido del usuario «porque no ves si son clones y si no los pasa como nuevos feed?»): 1080 líneas. Two and a Half Men empezó a las 18:48 UTC, como CO1 Warner.Channel.co (Panamá y México, 18:57). Warner Venezuela daba Shrek. Las 2 copias dan la misma imagen con segundos de diferencia.",
+      "backups": [
         {
-          "tvg_id": "PublicDirect.83533b4a7ff7ed5c9301fa60",
-          "display_name": "Space Chile",
-          "source_name": "Space [IP 181.78.211.244]",
+          "tvg_id": "Nuevo.f66129b6da183e9f",
+          "display_name": "Warner Colombia",
+          "source_name": "warner [IP 181.78.8.199]",
           "from_list": "Lista 2",
-          "from_number": 3186,
+          "from_number": 0,
           "group": "Cine",
-          "logo": "",
-          "url": "http://181.78.211.244:8000/play/a07w/index.m3u8",
+          "logo": "logos/lista2/b3ed65890466.png",
+          "url": "http://181.78.8.199:8000/play/a0cb/index.m3u8",
           "guide": {
-            "source": "cl",
-            "source_id": "Canal.Space.(Chile).cl"
+            "source": "co1",
+            "source_id": "Warner.Channel.co"
           },
           "quality": {
-            "height": 480,
-            "width": 720,
+            "height": 1080,
+            "width": 1920,
             "fps": 29.97,
-            "kbps": 2237,
+            "kbps": 2569,
             "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
+            "interlaced": false,
+            "audio": "aac",
             "ac3": false,
             "audio_langs": [
-              "spa",
-              "eng"
+              "spa"
             ],
-            "abre_ms": 1487,
+            "abre_ms": 2251,
             "audio_channels": 2,
             "audio_51": false,
             "visual": {
-              "bpp": 0.21598,
-              "block": 2.314,
-              "blur": 5.487,
-              "motion_blur": 5.2,
-              "score": 92.2
+              "bpp": 0.04134,
+              "block": 2.631,
+              "blur": 9.104,
+              "motion_blur": 70.9,
+              "score": 44.2
             },
             "calidad": {
               "dias": [
-                65.4,
-                72.6,
-                63.1,
-                79.5
+                62.5,
+                66.0,
+                69.0,
+                57.8
               ],
-              "puntaje": 70.1,
-              "hasta": "2026-12-31",
-              "v": 2
+              "puntaje": 63.8,
+              "hasta": "2026-12-31"
             },
             "estabilidad": {
               "v": 2,
@@ -34779,118 +34632,91 @@
                 100,
                 100,
                 100,
+                73,
+                100,
+                60,
+                43,
+                92,
+                100,
+                67,
+                63,
+                100,
+                70,
                 100,
                 100,
                 100,
-                25,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
+                87
               ],
-              "puntaje": 96,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "papelera_desde": "2026-12-26",
-          "papelera_motivo": "bajo 720p"
-        },
-        {
-          "tvg_id": "Nuevo.1f26a6331c2b4ee1",
-          "display_name": "Space Chile",
-          "source_name": "Space [IP 200.7.99.59]",
-          "from_list": "Lista 2",
-          "from_number": 417,
-          "group": "Cine",
-          "logo": "logos/lista2/4d1aa64874b5.png",
-          "url": "http://200.7.99.59:8000/play/a0po/index.m3u8",
-          "guide": {
-            "source": "cl",
-            "source_id": "Canal.Space.(Chile).cl"
-          },
-          "papelera_desde": "2026-12-26",
-          "papelera_motivo": "bajo 720p",
-          "quality": {
-            "height": 480,
-            "width": 720,
-            "fps": 29.97,
-            "kbps": 2028,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa",
-              "eng"
-            ],
-            "abre_ms": 1389,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.1958,
-              "block": 2.326,
-              "blur": 5.394,
-              "motion_blur": 4.1,
-              "score": 92.5
-            },
-            "calidad": {
-              "dias": [
-                63.3,
-                71.9,
-                71.0,
-                77.5
-              ],
-              "puntaje": 70.9,
-              "hasta": "2026-12-31",
-              "v": 2
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                25,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 96,
-              "cortes": 0,
-              "errores": 0
+              "puntaje": 86,
+              "cortes": 1,
+              "errores": 3
             }
           }
         }
-      ]
+      ],
+      "principal_quality": {
+        "height": 1080,
+        "width": 1920,
+        "fps": 30.0,
+        "kbps": 3567,
+        "ok": true,
+        "interlaced": false,
+        "audio": "aac",
+        "ac3": false,
+        "audio_langs": [
+          "spa"
+        ],
+        "abre_ms": 2705,
+        "audio_channels": 2,
+        "audio_51": false,
+        "visual": {
+          "bpp": 0.05734,
+          "block": 1.816,
+          "blur": 7.731,
+          "motion_blur": 3.4,
+          "score": 69.1
+        },
+        "calidad": {
+          "dias": [
+            78.1,
+            74.8,
+            74.6,
+            74.4
+          ],
+          "puntaje": 75.5,
+          "hasta": "2026-12-31"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            90,
+            92,
+            100,
+            100,
+            100,
+            65,
+            25,
+            92,
+            100,
+            17,
+            82,
+            100,
+            60,
+            100,
+            100,
+            100,
+            100
+          ],
+          "puntaje": 84,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
     },
     "PublicDirect.2f668b9b183e85d1f177f70d": {
       "display_name": "Golden",
       "list": "Lista 1",
-      "number": 68,
+      "number": 67,
       "group": "Cine",
       "source_name": "ALCATEL GOLDEN [IP 177.234.218.66]",
       "guide": {
@@ -36117,23 +35943,184 @@
         }
       ]
     },
-    "PublicDirect.7725e3c80f88ed0e6f4d1fd5": {
+    "PublicDirect.fc8be859ae831e5b7622997d": {
       "display_name": "Space Chile",
       "list": "Lista 1",
-      "number": 69,
+      "number": 68,
       "group": "Cine",
-      "source_name": "Space HD [IP 190.108.83.69]",
+      "source_name": "Space [IP 158.172.217.18]",
       "guide": {
         "source": "cl",
         "source_id": "Canal.Space.(Chile).cl"
       },
-      "verified": "2026-12-26 (pedido del usuario «porque no ves si son clones y si no los pasa como nuevos feed?»): 1080 líneas. Avisos con teléfono y web de Chile; 18:49 UTC anuncia «A continuación: Red de corrupción», que CL1 pone después de Los Duros. Space Colombia daba otra película.",
-      "backups": []
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: Rambo empezó cerca de las 02:00 UTC, como dice la guía de Chile (Argentina anuncia lo mismo).; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): Space [IP 200.7.99.59] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 0.854/0.99, audio 0.747/0.992).",
+      "backups": [],
+      "papelera": [
+        {
+          "tvg_id": "PublicDirect.83533b4a7ff7ed5c9301fa60",
+          "display_name": "Space Chile",
+          "source_name": "Space [IP 181.78.211.244]",
+          "from_list": "Lista 2",
+          "from_number": 3186,
+          "group": "Cine",
+          "logo": "",
+          "url": "http://181.78.211.244:8000/play/a07w/index.m3u8",
+          "guide": {
+            "source": "cl",
+            "source_id": "Canal.Space.(Chile).cl"
+          },
+          "quality": {
+            "height": 480,
+            "width": 720,
+            "fps": 29.97,
+            "kbps": 2237,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "audio_langs": [
+              "spa",
+              "eng"
+            ],
+            "abre_ms": 1487,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.21598,
+              "block": 2.314,
+              "blur": 5.487,
+              "motion_blur": 5.2,
+              "score": 92.2
+            },
+            "calidad": {
+              "dias": [
+                65.4,
+                72.6,
+                63.1,
+                79.5
+              ],
+              "puntaje": 70.1,
+              "hasta": "2026-12-31",
+              "v": 2
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                25,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 96,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "papelera_desde": "2026-12-26",
+          "papelera_motivo": "bajo 720p"
+        },
+        {
+          "tvg_id": "Nuevo.1f26a6331c2b4ee1",
+          "display_name": "Space Chile",
+          "source_name": "Space [IP 200.7.99.59]",
+          "from_list": "Lista 2",
+          "from_number": 417,
+          "group": "Cine",
+          "logo": "logos/lista2/4d1aa64874b5.png",
+          "url": "http://200.7.99.59:8000/play/a0po/index.m3u8",
+          "guide": {
+            "source": "cl",
+            "source_id": "Canal.Space.(Chile).cl"
+          },
+          "papelera_desde": "2026-12-26",
+          "papelera_motivo": "bajo 720p",
+          "quality": {
+            "height": 480,
+            "width": 720,
+            "fps": 29.97,
+            "kbps": 2028,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "audio_langs": [
+              "spa",
+              "eng"
+            ],
+            "abre_ms": 1389,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.1958,
+              "block": 2.326,
+              "blur": 5.394,
+              "motion_blur": 4.1,
+              "score": 92.5
+            },
+            "calidad": {
+              "dias": [
+                63.3,
+                71.9,
+                71.0,
+                77.5
+              ],
+              "puntaje": 70.9,
+              "hasta": "2026-12-31",
+              "v": 2
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                25,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 96,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ]
     },
     "PublicDirect.d232b1eca5d8562c42007165": {
       "display_name": "Golden Edge",
       "list": "Lista 1",
-      "number": 69,
+      "number": 68,
       "group": "Cine",
       "source_name": "ALCATEL GOLDEN EDGE MD2 [IP 177.234.218.66]",
       "guide": {
@@ -36934,10 +36921,23 @@
         }
       }
     },
+    "PublicDirect.7725e3c80f88ed0e6f4d1fd5": {
+      "display_name": "Space Chile",
+      "list": "Lista 1",
+      "number": 69,
+      "group": "Cine",
+      "source_name": "Space HD [IP 190.108.83.69]",
+      "guide": {
+        "source": "cl",
+        "source_id": "Canal.Space.(Chile).cl"
+      },
+      "verified": "2026-12-26 (pedido del usuario «porque no ves si son clones y si no los pasa como nuevos feed?»): 1080 líneas. Avisos con teléfono y web de Chile; 18:49 UTC anuncia «A continuación: Red de corrupción», que CL1 pone después de Los Duros. Space Colombia daba otra película.",
+      "backups": []
+    },
     "PublicDirect.2abd3aff445429e27097a124": {
       "display_name": "Golden Premiere",
       "list": "Lista 2",
-      "number": 70,
+      "number": 69,
       "group": "Deportes",
       "source_name": "GOLDEN PREMIER-IXP [IP 138.59.177.78]",
       "guide": {
@@ -37440,7 +37440,7 @@
     "PublicDirect.4d0e0db3fdae2beb2450408b": {
       "display_name": "DHE",
       "list": "Lista 2",
-      "number": 71,
+      "number": 70,
       "group": "Películas",
       "source_name": "DHE HD [IP 190.60.46.228]",
       "guide": {
@@ -38945,7 +38945,7 @@
     "PublicDirect.549107ff20f3eafa0f8c9580": {
       "display_name": "Europa Europa (1080p)",
       "list": "Lista 2",
-      "number": 72,
+      "number": 71,
       "group": "Series",
       "source_name": "Europa Europa [IP iptv.bitred.cl]",
       "guide": {
@@ -39694,7 +39694,7 @@
     "PublicDirect.3baff060c4b46b169d34e62e": {
       "display_name": "Universal Premiere Sur",
       "list": "Lista 1",
-      "number": 75,
+      "number": 74,
       "group": "Cine",
       "source_name": "UNIVERSAL PREMIERE HD [IP 138.59.177.78]",
       "guide": {
@@ -40333,7 +40333,7 @@
     "PublicDirect.a52c913a30233f55dc54d10c": {
       "display_name": "TCM",
       "list": "Lista 2",
-      "number": 76,
+      "number": 75,
       "group": "Películas",
       "source_name": "Z TCM [IP 177.234.218.66]",
       "guide": {
@@ -40717,316 +40717,10 @@
         }
       ]
     },
-    "PublicDirect.8beecfb8677a1fe62c1ead6e": {
-      "display_name": "Universal Premiere México",
-      "list": "Lista 1",
-      "number": 77,
-      "group": "Cine",
-      "source_name": "Universal Premiere [IP 138.59.177.78]",
-      "guide": {
-        "source": "claro-guia",
-        "source_id": "claro:guatemala:889255"
-      },
-      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: SurrealEstate 05:15 UTC, Kill Jackie ~18:41 (guía 18:40) y el siguiente ~19:31 (19:30), como Claro Guatemala 889255 y EPGShare MX1.; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): UNIVERSAL PREMIERE O HD [IP 187.245.231.226] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 1.0/0.864, audio 1.0/0.987).",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.fe8012537d4b52a34d2778bd",
-          "display_name": "Universal Premiere México",
-          "source_name": "UNIVERSAL PREMIERE O HD [IP 45.171.64.30]",
-          "from_list": "Lista 2",
-          "from_number": 757,
-          "group": "Películas",
-          "logo": "logos/catalogue/universalpremiere-us.png",
-          "url": "http://45.171.64.30:6060/play/a03q/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:guatemala:889255"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 2451,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "eng",
-              "spa"
-            ],
-            "abre_ms": 985,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.03944,
-              "block": 2.573,
-              "blur": 7.266,
-              "motion_blur": 7.3,
-              "score": 56.7
-            },
-            "calidad": {
-              "dias": [
-                60.8,
-                59.7,
-                62.1,
-                60.6
-              ],
-              "puntaje": 60.8,
-              "hasta": "2026-12-31"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                50,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                0,
-                42,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 90,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.407d28ccdc7135cd084b9242",
-          "display_name": "Universal Premiere México",
-          "source_name": "UNIVERSAL PREMIERE O HD [IP 138.59.177.78]",
-          "from_list": "Lista 2",
-          "from_number": 245,
-          "group": "Deportes",
-          "logo": "logos/lista2/4c3990d18377.png",
-          "url": "http://138.59.177.78:9999/play/a0nr/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:guatemala:889255"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 2369,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "eng",
-              "spa"
-            ],
-            "abre_ms": 988,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.03812,
-              "block": 1.96,
-              "blur": 6.099,
-              "motion_blur": 0.7,
-              "score": 62.5
-            },
-            "calidad": {
-              "dias": [
-                61.6,
-                58.4,
-                54.2,
-                63.1
-              ],
-              "puntaje": 59.3,
-              "hasta": "2026-12-31"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                0,
-                100,
-                100,
-                100,
-                0,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 90,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "Nuevo.5fc700b1e85794c8",
-          "display_name": "Universal Premiere México",
-          "source_name": "UNIVERSAL PREMIERE O HD [IP 187.245.231.226]",
-          "from_list": "Lista 2",
-          "from_number": 522,
-          "group": "Cine",
-          "logo": "logos/lista2/4c3990d18377.png",
-          "url": "http://187.245.231.226:8000/play/a0or/index.m3u8",
-          "guide": {
-            "source": "claro-guia",
-            "source_id": "claro:guatemala:889255"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 2451,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "eng",
-              "spa"
-            ],
-            "abre_ms": 910,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.03944,
-              "block": 1.482,
-              "blur": 6.861,
-              "motion_blur": 31.0,
-              "score": 59.3
-            },
-            "calidad": {
-              "dias": [
-                58.6,
-                66.2,
-                58.6,
-                61.9
-              ],
-              "puntaje": 61.3,
-              "hasta": "2026-12-31"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                50,
-                100,
-                100,
-                100,
-                100,
-                100,
-                50,
-                100,
-                100,
-                100,
-                0,
-                100,
-                100,
-                0,
-                100,
-                100,
-                100,
-                0,
-                100,
-                100
-              ],
-              "puntaje": 80,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.97,
-        "kbps": 2451,
-        "ok": true,
-        "interlaced": true,
-        "audio": "aac",
-        "ac3": false,
-        "audio_langs": [
-          "eng",
-          "spa"
-        ],
-        "abre_ms": 1988,
-        "audio_channels": 2,
-        "audio_51": false,
-        "visual": {
-          "bpp": 0.03944,
-          "block": 2.408,
-          "blur": 7.451,
-          "motion_blur": 2.3,
-          "score": 57.9
-        },
-        "calidad": {
-          "dias": [
-            61.9,
-            50.5,
-            58.1,
-            61.2
-          ],
-          "puntaje": 57.9,
-          "hasta": "2026-12-31"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            97,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100
-          ],
-          "puntaje": 100,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
-    },
     "PublicDirect.a247897d9a490d19fa633661": {
       "display_name": "AXN",
       "list": "Lista 1",
-      "number": 77,
+      "number": 76,
       "group": "Series",
       "source_name": "ALCATEL AXN MD2 [IP 177.234.218.66]",
       "guide": {
@@ -43093,23 +42787,316 @@
         }
       ]
     },
-    "PublicDirect.37de16a37ee2bfc0c73d77ef": {
-      "display_name": "Golden Premiere 2",
+    "PublicDirect.8beecfb8677a1fe62c1ead6e": {
+      "display_name": "Universal Premiere México",
       "list": "Lista 1",
-      "number": 78,
+      "number": 77,
       "group": "Cine",
-      "source_name": "Golden Premiere 2 HD [IP 45.5.118.152]",
+      "source_name": "Universal Premiere [IP 138.59.177.78]",
       "guide": {
-        "source": "mx1",
-        "source_id": "Canal.Golden.Premier.2.mx"
+        "source": "claro-guia",
+        "source_id": "claro:guatemala:889255"
       },
-      "verified": "2026-12-26 (pedido del usuario «Los que no son clones pasalos como algun feed vee cual»): logo «Premier 2» en pantalla; a las 19:02 y 19:06 UTC daba una película animada de cavernícolas, como MX1 Canal.Golden.Premier.2.mx (Gungo y los juegos cavernícolas, 18:07–19:45). Golden Premiere daba otra.",
-      "backups": []
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: SurrealEstate 05:15 UTC, Kill Jackie ~18:41 (guía 18:40) y el siguiente ~19:31 (19:30), como Claro Guatemala 889255 y EPGShare MX1.; 2026-12-25 (pedido del usuario «Si, pasa los clones» (2026-12-25)): UNIVERSAL PREMIERE O HD [IP 187.245.231.226] misma señal en 3 mediciones desde GitHub (imagen y audio con el mismo retraso) (imagen 1.0/0.864, audio 1.0/0.987).",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.fe8012537d4b52a34d2778bd",
+          "display_name": "Universal Premiere México",
+          "source_name": "UNIVERSAL PREMIERE O HD [IP 45.171.64.30]",
+          "from_list": "Lista 2",
+          "from_number": 757,
+          "group": "Películas",
+          "logo": "logos/catalogue/universalpremiere-us.png",
+          "url": "http://45.171.64.30:6060/play/a03q/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:guatemala:889255"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 2451,
+            "ok": true,
+            "interlaced": true,
+            "audio": "aac",
+            "ac3": false,
+            "audio_langs": [
+              "eng",
+              "spa"
+            ],
+            "abre_ms": 985,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.03944,
+              "block": 2.573,
+              "blur": 7.266,
+              "motion_blur": 7.3,
+              "score": 56.7
+            },
+            "calidad": {
+              "dias": [
+                60.8,
+                59.7,
+                62.1,
+                60.6
+              ],
+              "puntaje": 60.8,
+              "hasta": "2026-12-31"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                50,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                0,
+                42,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 90,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.407d28ccdc7135cd084b9242",
+          "display_name": "Universal Premiere México",
+          "source_name": "UNIVERSAL PREMIERE O HD [IP 138.59.177.78]",
+          "from_list": "Lista 2",
+          "from_number": 245,
+          "group": "Deportes",
+          "logo": "logos/lista2/4c3990d18377.png",
+          "url": "http://138.59.177.78:9999/play/a0nr/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:guatemala:889255"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 2369,
+            "ok": true,
+            "interlaced": true,
+            "audio": "aac",
+            "ac3": false,
+            "audio_langs": [
+              "eng",
+              "spa"
+            ],
+            "abre_ms": 988,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.03812,
+              "block": 1.96,
+              "blur": 6.099,
+              "motion_blur": 0.7,
+              "score": 62.5
+            },
+            "calidad": {
+              "dias": [
+                61.6,
+                58.4,
+                54.2,
+                63.1
+              ],
+              "puntaje": 59.3,
+              "hasta": "2026-12-31"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                0,
+                100,
+                100,
+                100,
+                0,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 90,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "Nuevo.5fc700b1e85794c8",
+          "display_name": "Universal Premiere México",
+          "source_name": "UNIVERSAL PREMIERE O HD [IP 187.245.231.226]",
+          "from_list": "Lista 2",
+          "from_number": 522,
+          "group": "Cine",
+          "logo": "logos/lista2/4c3990d18377.png",
+          "url": "http://187.245.231.226:8000/play/a0or/index.m3u8",
+          "guide": {
+            "source": "claro-guia",
+            "source_id": "claro:guatemala:889255"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 2451,
+            "ok": true,
+            "interlaced": true,
+            "audio": "aac",
+            "ac3": false,
+            "audio_langs": [
+              "eng",
+              "spa"
+            ],
+            "abre_ms": 910,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.03944,
+              "block": 1.482,
+              "blur": 6.861,
+              "motion_blur": 31.0,
+              "score": 59.3
+            },
+            "calidad": {
+              "dias": [
+                58.6,
+                66.2,
+                58.6,
+                61.9
+              ],
+              "puntaje": 61.3,
+              "hasta": "2026-12-31"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                50,
+                100,
+                100,
+                100,
+                100,
+                100,
+                50,
+                100,
+                100,
+                100,
+                0,
+                100,
+                100,
+                0,
+                100,
+                100,
+                100,
+                0,
+                100,
+                100
+              ],
+              "puntaje": 80,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ],
+      "principal_quality": {
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 2451,
+        "ok": true,
+        "interlaced": true,
+        "audio": "aac",
+        "ac3": false,
+        "audio_langs": [
+          "eng",
+          "spa"
+        ],
+        "abre_ms": 1988,
+        "audio_channels": 2,
+        "audio_51": false,
+        "visual": {
+          "bpp": 0.03944,
+          "block": 2.408,
+          "blur": 7.451,
+          "motion_blur": 2.3,
+          "score": 57.9
+        },
+        "calidad": {
+          "dias": [
+            61.9,
+            50.5,
+            58.1,
+            61.2
+          ],
+          "puntaje": 57.9,
+          "hasta": "2026-12-31"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            97,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "puntaje": 100,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
     },
     "PublicDirect.9c28a0d10a09856e98930cdc": {
       "display_name": "Sony Channel",
       "list": "Lista 1",
-      "number": 78,
+      "number": 77,
       "group": "Series",
       "source_name": "ALCATEL SONY CHANNEL MD1 [IP 177.234.218.66]",
       "guide": {
@@ -45041,10 +45028,23 @@
         }
       ]
     },
+    "PublicDirect.37de16a37ee2bfc0c73d77ef": {
+      "display_name": "Golden Premiere 2",
+      "list": "Lista 1",
+      "number": 78,
+      "group": "Cine",
+      "source_name": "Golden Premiere 2 HD [IP 45.5.118.152]",
+      "guide": {
+        "source": "mx1",
+        "source_id": "Canal.Golden.Premier.2.mx"
+      },
+      "verified": "2026-12-26 (pedido del usuario «Los que no son clones pasalos como algun feed vee cual»): logo «Premier 2» en pantalla; a las 19:02 y 19:06 UTC daba una película animada de cavernícolas, como MX1 Canal.Golden.Premier.2.mx (Gungo y los juegos cavernícolas, 18:07–19:45). Golden Premiere daba otra.",
+      "backups": []
+    },
     "PublicDirect.bf407e29eec656d628dfa2d7": {
       "display_name": "Universal TV",
       "list": "Lista 1",
-      "number": 79,
+      "number": 78,
       "group": "Series",
       "source_name": "ALCATEL UNIVERSAL [IP 177.234.218.66]",
       "guide": {
@@ -46089,7 +46089,7 @@
     "PublicDirect.1701b6c4abbcc431fb481536": {
       "display_name": "USA Network",
       "list": "Lista 1",
-      "number": 80,
+      "number": 79,
       "group": "Series",
       "source_name": "ALCATEL USA [IP 177.234.218.66]",
       "guide": {
@@ -46769,7 +46769,7 @@
     "PublicDirect.1e188ecfa187cff642af518c": {
       "display_name": "TNT Series",
       "list": "Lista 1",
-      "number": 81,
+      "number": 80,
       "group": "Series",
       "source_name": "Z TNT SERIES [IP 177.234.218.66]",
       "guide": {
@@ -48196,7 +48196,7 @@
     "PublicDirect.5dcc9d45e7f72f13df740d70": {
       "display_name": "Adult Swim",
       "list": "Lista 1",
-      "number": 82,
+      "number": 81,
       "group": "Series",
       "source_name": "Z ADULT SWIM [IP 177.234.218.66]",
       "guide": {
@@ -48723,7 +48723,7 @@
     "PublicDirect.e8011d31755f4f2f3f8bb82c": {
       "display_name": "Discovery Chile",
       "list": "Lista 1",
-      "number": 83,
+      "number": 82,
       "group": "Documentales",
       "source_name": "Discovery Channel [IP 190.108.83.69]",
       "guide": {
@@ -49314,7 +49314,7 @@
     "PublicDirect.76f85d8e18ca914171dde970": {
       "display_name": "Discovery Colombia",
       "list": "Lista 1",
-      "number": 84,
+      "number": 83,
       "group": "Documentales",
       "source_name": "Z DISCOVERY CHANNEL [IP 177.234.218.66]",
       "guide": {
@@ -50487,7 +50487,7 @@
     "PublicDirect.c4712375281c919db4593df8": {
       "display_name": "Discovery World",
       "list": "Lista 2",
-      "number": 85,
+      "number": 84,
       "group": "Misceláneos",
       "source_name": "Discovery World HD [IP 190.60.46.228]",
       "guide": {
@@ -51865,7 +51865,7 @@
     "PublicDirect.375a0c2e7f0b6d3d1fb8c5c4": {
       "display_name": "Discovery Science",
       "list": "Lista 2",
-      "number": 86,
+      "number": 85,
       "group": "Misceláneos",
       "source_name": "Z DISCOVERY SCIENCE [IP 177.234.218.66]",
       "guide": {
@@ -52178,7 +52178,7 @@
     "PublicDirect.7e4fe7ff47c91a001130c27b": {
       "display_name": "Discovery Turbo",
       "list": "Lista 2",
-      "number": 87,
+      "number": 86,
       "group": "Misceláneos",
       "source_name": "Z DISCOVERY TURBO [IP 177.234.218.66]",
       "guide": {
@@ -52724,82 +52724,10 @@
         }
       ]
     },
-    "PublicDirect.d0ee5354a75d4bf0fe91c9c0": {
-      "display_name": "ALCATEL BITME MD1",
-      "list": "Lista 2",
-      "number": 88,
-      "group": "Misceláneos",
-      "source_name": "ALCATEL BITME MD1 [IP 177.234.218.66]",
-      "guide": {
-        "source": "",
-        "source_id": ""
-      },
-      "verified": "2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.752c78c1625e51b3999ab40f",
-          "display_name": "Bitme",
-          "source_name": "BITME [IP 167.249.23.102]",
-          "from_list": "Lista 2",
-          "from_number": 132,
-          "group": "Misceláneos",
-          "logo": "",
-          "url": "http://167.249.23.102:8000/play/a0ii/index.m3u8",
-          "guide": {
-            "source": "",
-            "source_id": ""
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 318,
-            "audio_51": false,
-            "fails": 81,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "audio_corr": 0.727
-        }
-      ]
-    },
     "PublicDirect.d56376275161ef53614ac137": {
       "display_name": "Investigation Discovery",
       "list": "Lista 1",
-      "number": 88,
+      "number": 87,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "Z DISCOVERY INVESTIGATION [IP 177.234.218.66]",
       "guide": {
@@ -54695,10 +54623,82 @@
         }
       ]
     },
+    "PublicDirect.d0ee5354a75d4bf0fe91c9c0": {
+      "display_name": "ALCATEL BITME MD1",
+      "list": "Lista 2",
+      "number": 88,
+      "group": "Misceláneos",
+      "source_name": "ALCATEL BITME MD1 [IP 177.234.218.66]",
+      "guide": {
+        "source": "",
+        "source_id": ""
+      },
+      "verified": "2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.752c78c1625e51b3999ab40f",
+          "display_name": "Bitme",
+          "source_name": "BITME [IP 167.249.23.102]",
+          "from_list": "Lista 2",
+          "from_number": 132,
+          "group": "Misceláneos",
+          "logo": "",
+          "url": "http://167.249.23.102:8000/play/a0ii/index.m3u8",
+          "guide": {
+            "source": "",
+            "source_id": ""
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 318,
+            "audio_51": false,
+            "fails": 81,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "audio_corr": 0.727
+        }
+      ]
+    },
     "PublicDirect.5fa93eee31589e2105958c0e": {
       "display_name": "National Geographic",
       "list": "Lista 2",
-      "number": 89,
+      "number": 88,
       "group": "Misceláneos",
       "source_name": "Nat Geo HD [IP 190.60.46.228]",
       "guide": {
@@ -56509,633 +56509,10 @@
         }
       ]
     },
-    "PublicDirect.db838279440b440794d1e2a3": {
-      "display_name": "History Chile",
-      "list": "Lista 1",
-      "number": 90,
-      "group": "Documentales, cultura, historia y naturaleza",
-      "source_name": "History Channel HD [IP 190.60.46.228]",
-      "guide": {
-        "source": "cl",
-        "source_id": "Canal.History.(Chile).cl"
-      },
-      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: Grandes misterios y Nikola Tesla (inicio 01:45–01:59 UTC, guía de Chile 01:49), con aviso de teléfonos de Chile y Argentina; sin los 19 min de atraso de la otra señal.",
-      "backups": [
-        {
-          "tvg_id": "PublicDirect.b5c10ae93889080ac26771f2",
-          "display_name": "History Chile",
-          "source_name": "History [IP 190.108.83.69]",
-          "from_list": "Lista 2",
-          "from_number": 106,
-          "group": "Documentales, cultura, historia y naturaleza",
-          "logo": "logos/lista2/e46c7431505e.png",
-          "url": "http://190.108.83.69:8000/play/a045/index.m3u8",
-          "guide": {
-            "source": "cl",
-            "source_id": "Canal.History.(Chile).cl"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1339,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa",
-              "eng"
-            ],
-            "abre_ms": 2089,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.02155,
-              "block": 1.317,
-              "blur": 6.487,
-              "motion_blur": 26.7,
-              "score": 51.8
-            },
-            "calidad": {
-              "dias": [
-                55.9,
-                58.6,
-                62.9,
-                53.5
-              ],
-              "puntaje": 57.7,
-              "hasta": "2026-12-31"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                25,
-                100,
-                100,
-                100,
-                100,
-                100,
-                0,
-                75,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 90,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.70c522a063969c9759068c62",
-          "display_name": "History Chile",
-          "source_name": "History Channel HD [IP 181.224.200.5]",
-          "from_list": "Lista 2",
-          "from_number": 375,
-          "group": "Documentales, cultura, historia y naturaleza",
-          "logo": "logos/lista2/e46c7431505e.png",
-          "url": "http://181.224.200.5:2277/play/a02b/index.m3u8",
-          "guide": {
-            "source": "cl",
-            "source_id": "Canal.History.(Chile).cl"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1442,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 1735,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.0232,
-              "block": 1.882,
-              "blur": 15.248,
-              "motion_blur": 13.8,
-              "score": 35.1
-            },
-            "calidad": {
-              "dias": [
-                52.5,
-                59.0,
-                55.2,
-                45.6
-              ],
-              "puntaje": 53.1,
-              "hasta": "2026-12-31"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                0,
-                100,
-                100,
-                100,
-                100,
-                75,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 94,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.5301c25c15ff692e95f9a6d1",
-          "display_name": "History Chile",
-          "source_name": "History Channel HD [IP 181.78.211.244]",
-          "from_list": "Lista 2",
-          "from_number": 237,
-          "group": "Documentales, cultura, historia y naturaleza",
-          "logo": "logos/lista2/e46c7431505e.png",
-          "url": "http://181.78.211.244:8000/play/a0c5/index.m3u8",
-          "guide": {
-            "source": "cl",
-            "source_id": "Canal.History.(Chile).cl"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1339,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa",
-              "eng"
-            ],
-            "abre_ms": 1860,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.02155,
-              "block": 1.825,
-              "blur": 8.513,
-              "motion_blur": 14.9,
-              "score": 47.9
-            },
-            "calidad": {
-              "dias": [
-                50.3,
-                57.0,
-                54.8,
-                51.5
-              ],
-              "puntaje": 53.4,
-              "hasta": "2026-12-31"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                42,
-                100,
-                100,
-                42,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                0,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 90,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.9b830a93efe53ca73518dd99",
-          "display_name": "History Chile",
-          "source_name": "History Channel HD [IP 190.108.91.206]",
-          "from_list": "Lista 2",
-          "from_number": 262,
-          "group": "Documentales, cultura, historia y naturaleza",
-          "logo": "logos/lista2/e46c7431505e.png",
-          "url": "http://190.108.91.206:9050/play/a045/index.m3u8",
-          "guide": {
-            "source": "cl",
-            "source_id": "Canal.History.(Chile).cl"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1410,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa",
-              "eng"
-            ],
-            "abre_ms": 1668,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.02269,
-              "block": 1.673,
-              "blur": 7.793,
-              "motion_blur": 37.7,
-              "score": 47.2
-            },
-            "calidad": {
-              "dias": [
-                53.7,
-                53.5,
-                51.5,
-                51.5
-              ],
-              "puntaje": 52.5,
-              "hasta": "2026-12-31"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                0,
-                100,
-                100,
-                100,
-                100,
-                0,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 90,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ],
-      "principal_quality": {
-        "height": 1080,
-        "width": 1920,
-        "fps": 29.97,
-        "kbps": 1561,
-        "ok": true,
-        "interlaced": true,
-        "audio": "mp2",
-        "ac3": false,
-        "audio_langs": [
-          "spa",
-          "eng"
-        ],
-        "abre_ms": 1688,
-        "audio_channels": 2,
-        "audio_51": false,
-        "visual": {
-          "bpp": 0.02512,
-          "block": 1.942,
-          "blur": 7.256,
-          "motion_blur": 16.4,
-          "score": 51.4
-        },
-        "calidad": {
-          "dias": [
-            48.9,
-            54.6,
-            61.3,
-            54.2
-          ],
-          "puntaje": 54.8,
-          "hasta": "2026-12-31"
-        },
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100,
-            100
-          ],
-          "puntaje": 100,
-          "cortes": 0,
-          "errores": 0
-        }
-      },
-      "papelera": [
-        {
-          "tvg_id": "PublicDirect.d761385ed19138c161e050ae",
-          "display_name": "History Chile",
-          "source_name": "History [IP 200.7.99.59]",
-          "from_list": "Lista 2",
-          "from_number": 591,
-          "group": "Documentales, cultura, historia y naturaleza",
-          "logo": "logos/lista2/e46c7431505e.png",
-          "url": "http://200.7.99.59:8000/play/a0n9/index.m3u8",
-          "guide": {
-            "source": "cl",
-            "source_id": "Canal.History.(Chile).cl"
-          },
-          "quality": {
-            "height": 480,
-            "width": 720,
-            "fps": 29.97,
-            "kbps": 616,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 1755,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.05947,
-              "block": 1.92,
-              "blur": 5.971,
-              "motion_blur": 25.9,
-              "score": 69.8
-            },
-            "calidad": {
-              "dias": [
-                61.2,
-                70.3,
-                74.0,
-                52.1
-              ],
-              "puntaje": 64.4,
-              "hasta": "2026-12-31",
-              "v": 2
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "papelera_desde": "2026-12-26",
-          "papelera_motivo": "bajo 720p"
-        },
-        {
-          "tvg_id": "PublicDirect.c64ef93917d61732c3205aa6",
-          "display_name": "History Chile",
-          "source_name": "History Channel [IP 190.60.46.228]",
-          "from_list": "Lista 2",
-          "from_number": 860,
-          "group": "Documentales, cultura, historia y naturaleza",
-          "logo": "",
-          "url": "http://190.60.46.228:8888/play/a01b/index.m3u8",
-          "guide": {
-            "source": "cl",
-            "source_id": "Canal.History.(Chile).cl"
-          },
-          "quality": {
-            "height": 480,
-            "width": 720,
-            "fps": 29.97,
-            "kbps": 1077,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 1517,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.10398,
-              "block": 2.261,
-              "blur": 6.289,
-              "motion_blur": 5.2,
-              "score": 90.8
-            },
-            "calidad": {
-              "dias": [
-                79.2,
-                71.3,
-                73.8,
-                67.2
-              ],
-              "puntaje": 72.9,
-              "hasta": "2026-12-31",
-              "v": 2
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 100,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "papelera_desde": "2026-12-26",
-          "papelera_motivo": "bajo 720p"
-        },
-        {
-          "tvg_id": "PublicDirect.20f447037c95c602807b3583",
-          "display_name": "History Chile",
-          "source_name": "History Channel [IP 158.172.217.18]",
-          "from_list": "Lista 2",
-          "from_number": 859,
-          "group": "Documentales, cultura, historia y naturaleza",
-          "logo": "",
-          "url": "http://158.172.217.18:8000/play/a0ng/index.m3u8",
-          "guide": {
-            "source": "cl",
-            "source_id": "Canal.History.(Chile).cl"
-          },
-          "quality": {
-            "height": 480,
-            "width": 720,
-            "fps": 29.97,
-            "kbps": 1036,
-            "ok": true,
-            "interlaced": true,
-            "audio": "mp2",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 2053,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.10002,
-              "block": 2.976,
-              "blur": 5.883,
-              "motion_blur": 6.2,
-              "score": 87.9
-            },
-            "calidad": {
-              "dias": [
-                72.3,
-                77.7,
-                70.6,
-                65.3
-              ],
-              "puntaje": 71.5,
-              "hasta": "2026-12-31",
-              "v": 2
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                37,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                0,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 92,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "papelera_desde": "2026-12-26",
-          "papelera_motivo": "bajo 720p"
-        }
-      ]
-    },
     "PublicDirect.8da65ba545fa9fd2512f9901": {
       "display_name": "History Centroamérica",
       "list": "Lista 1",
-      "number": 90,
+      "number": 89,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "ALCATEL HISTORY MD1 [IP 177.234.218.66]",
       "guide": {
@@ -58795,10 +58172,633 @@
         }
       ]
     },
+    "PublicDirect.db838279440b440794d1e2a3": {
+      "display_name": "History Chile",
+      "list": "Lista 1",
+      "number": 90,
+      "group": "Documentales, cultura, historia y naturaleza",
+      "source_name": "History Channel HD [IP 190.60.46.228]",
+      "guide": {
+        "source": "cl",
+        "source_id": "Canal.History.(Chile).cl"
+      },
+      "verified": "2026-12-25 (pedido del usuario «Haz lo mismo con todos los canales que encuentres otros feed»), medido desde su PC: Grandes misterios y Nikola Tesla (inicio 01:45–01:59 UTC, guía de Chile 01:49), con aviso de teléfonos de Chile y Argentina; sin los 19 min de atraso de la otra señal.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.b5c10ae93889080ac26771f2",
+          "display_name": "History Chile",
+          "source_name": "History [IP 190.108.83.69]",
+          "from_list": "Lista 2",
+          "from_number": 106,
+          "group": "Documentales, cultura, historia y naturaleza",
+          "logo": "logos/lista2/e46c7431505e.png",
+          "url": "http://190.108.83.69:8000/play/a045/index.m3u8",
+          "guide": {
+            "source": "cl",
+            "source_id": "Canal.History.(Chile).cl"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 1339,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "audio_langs": [
+              "spa",
+              "eng"
+            ],
+            "abre_ms": 2089,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.02155,
+              "block": 1.317,
+              "blur": 6.487,
+              "motion_blur": 26.7,
+              "score": 51.8
+            },
+            "calidad": {
+              "dias": [
+                55.9,
+                58.6,
+                62.9,
+                53.5
+              ],
+              "puntaje": 57.7,
+              "hasta": "2026-12-31"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                25,
+                100,
+                100,
+                100,
+                100,
+                100,
+                0,
+                75,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 90,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.70c522a063969c9759068c62",
+          "display_name": "History Chile",
+          "source_name": "History Channel HD [IP 181.224.200.5]",
+          "from_list": "Lista 2",
+          "from_number": 375,
+          "group": "Documentales, cultura, historia y naturaleza",
+          "logo": "logos/lista2/e46c7431505e.png",
+          "url": "http://181.224.200.5:2277/play/a02b/index.m3u8",
+          "guide": {
+            "source": "cl",
+            "source_id": "Canal.History.(Chile).cl"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 1442,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 1735,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.0232,
+              "block": 1.882,
+              "blur": 15.248,
+              "motion_blur": 13.8,
+              "score": 35.1
+            },
+            "calidad": {
+              "dias": [
+                52.5,
+                59.0,
+                55.2,
+                45.6
+              ],
+              "puntaje": 53.1,
+              "hasta": "2026-12-31"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                0,
+                100,
+                100,
+                100,
+                100,
+                75,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 94,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.5301c25c15ff692e95f9a6d1",
+          "display_name": "History Chile",
+          "source_name": "History Channel HD [IP 181.78.211.244]",
+          "from_list": "Lista 2",
+          "from_number": 237,
+          "group": "Documentales, cultura, historia y naturaleza",
+          "logo": "logos/lista2/e46c7431505e.png",
+          "url": "http://181.78.211.244:8000/play/a0c5/index.m3u8",
+          "guide": {
+            "source": "cl",
+            "source_id": "Canal.History.(Chile).cl"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 1339,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "audio_langs": [
+              "spa",
+              "eng"
+            ],
+            "abre_ms": 1860,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.02155,
+              "block": 1.825,
+              "blur": 8.513,
+              "motion_blur": 14.9,
+              "score": 47.9
+            },
+            "calidad": {
+              "dias": [
+                50.3,
+                57.0,
+                54.8,
+                51.5
+              ],
+              "puntaje": 53.4,
+              "hasta": "2026-12-31"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                42,
+                100,
+                100,
+                42,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                0,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 90,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.9b830a93efe53ca73518dd99",
+          "display_name": "History Chile",
+          "source_name": "History Channel HD [IP 190.108.91.206]",
+          "from_list": "Lista 2",
+          "from_number": 262,
+          "group": "Documentales, cultura, historia y naturaleza",
+          "logo": "logos/lista2/e46c7431505e.png",
+          "url": "http://190.108.91.206:9050/play/a045/index.m3u8",
+          "guide": {
+            "source": "cl",
+            "source_id": "Canal.History.(Chile).cl"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 1410,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "audio_langs": [
+              "spa",
+              "eng"
+            ],
+            "abre_ms": 1668,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.02269,
+              "block": 1.673,
+              "blur": 7.793,
+              "motion_blur": 37.7,
+              "score": 47.2
+            },
+            "calidad": {
+              "dias": [
+                53.7,
+                53.5,
+                51.5,
+                51.5
+              ],
+              "puntaje": 52.5,
+              "hasta": "2026-12-31"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                0,
+                100,
+                100,
+                100,
+                100,
+                0,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 90,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        }
+      ],
+      "principal_quality": {
+        "height": 1080,
+        "width": 1920,
+        "fps": 29.97,
+        "kbps": 1561,
+        "ok": true,
+        "interlaced": true,
+        "audio": "mp2",
+        "ac3": false,
+        "audio_langs": [
+          "spa",
+          "eng"
+        ],
+        "abre_ms": 1688,
+        "audio_channels": 2,
+        "audio_51": false,
+        "visual": {
+          "bpp": 0.02512,
+          "block": 1.942,
+          "blur": 7.256,
+          "motion_blur": 16.4,
+          "score": 51.4
+        },
+        "calidad": {
+          "dias": [
+            48.9,
+            54.6,
+            61.3,
+            54.2
+          ],
+          "puntaje": 54.8,
+          "hasta": "2026-12-31"
+        },
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "puntaje": 100,
+          "cortes": 0,
+          "errores": 0
+        }
+      },
+      "papelera": [
+        {
+          "tvg_id": "PublicDirect.d761385ed19138c161e050ae",
+          "display_name": "History Chile",
+          "source_name": "History [IP 200.7.99.59]",
+          "from_list": "Lista 2",
+          "from_number": 591,
+          "group": "Documentales, cultura, historia y naturaleza",
+          "logo": "logos/lista2/e46c7431505e.png",
+          "url": "http://200.7.99.59:8000/play/a0n9/index.m3u8",
+          "guide": {
+            "source": "cl",
+            "source_id": "Canal.History.(Chile).cl"
+          },
+          "quality": {
+            "height": 480,
+            "width": 720,
+            "fps": 29.97,
+            "kbps": 616,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 1755,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.05947,
+              "block": 1.92,
+              "blur": 5.971,
+              "motion_blur": 25.9,
+              "score": 69.8
+            },
+            "calidad": {
+              "dias": [
+                61.2,
+                70.3,
+                74.0,
+                52.1
+              ],
+              "puntaje": 64.4,
+              "hasta": "2026-12-31",
+              "v": 2
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "papelera_desde": "2026-12-26",
+          "papelera_motivo": "bajo 720p"
+        },
+        {
+          "tvg_id": "PublicDirect.c64ef93917d61732c3205aa6",
+          "display_name": "History Chile",
+          "source_name": "History Channel [IP 190.60.46.228]",
+          "from_list": "Lista 2",
+          "from_number": 860,
+          "group": "Documentales, cultura, historia y naturaleza",
+          "logo": "",
+          "url": "http://190.60.46.228:8888/play/a01b/index.m3u8",
+          "guide": {
+            "source": "cl",
+            "source_id": "Canal.History.(Chile).cl"
+          },
+          "quality": {
+            "height": 480,
+            "width": 720,
+            "fps": 29.97,
+            "kbps": 1077,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 1517,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.10398,
+              "block": 2.261,
+              "blur": 6.289,
+              "motion_blur": 5.2,
+              "score": 90.8
+            },
+            "calidad": {
+              "dias": [
+                79.2,
+                71.3,
+                73.8,
+                67.2
+              ],
+              "puntaje": 72.9,
+              "hasta": "2026-12-31",
+              "v": 2
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 100,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "papelera_desde": "2026-12-26",
+          "papelera_motivo": "bajo 720p"
+        },
+        {
+          "tvg_id": "PublicDirect.20f447037c95c602807b3583",
+          "display_name": "History Chile",
+          "source_name": "History Channel [IP 158.172.217.18]",
+          "from_list": "Lista 2",
+          "from_number": 859,
+          "group": "Documentales, cultura, historia y naturaleza",
+          "logo": "",
+          "url": "http://158.172.217.18:8000/play/a0ng/index.m3u8",
+          "guide": {
+            "source": "cl",
+            "source_id": "Canal.History.(Chile).cl"
+          },
+          "quality": {
+            "height": 480,
+            "width": 720,
+            "fps": 29.97,
+            "kbps": 1036,
+            "ok": true,
+            "interlaced": true,
+            "audio": "mp2",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 2053,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.10002,
+              "block": 2.976,
+              "blur": 5.883,
+              "motion_blur": 6.2,
+              "score": 87.9
+            },
+            "calidad": {
+              "dias": [
+                72.3,
+                77.7,
+                70.6,
+                65.3
+              ],
+              "puntaje": 71.5,
+              "hasta": "2026-12-31",
+              "v": 2
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                37,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                0,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 92,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "papelera_desde": "2026-12-26",
+          "papelera_motivo": "bajo 720p"
+        }
+      ]
+    },
     "PublicDirect.39057ce89326a34e33998e2e": {
       "display_name": "History Channel 2",
       "list": "Lista 1",
-      "number": 91,
+      "number": 90,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "ALCATEL HISTORY 2 [IP 177.234.218.66]",
       "guide": {
@@ -59637,7 +59637,7 @@
     "IPTVOrg.LoveNature.ca-4K": {
       "display_name": "Love Nature 4K (2160p) [Geo-blocked]",
       "list": "Lista 1",
-      "number": 94,
+      "number": 93,
       "group": "Documentales, cultura, historia y naturaleza",
       "source_name": "Love Nature HD (1080p)",
       "guide": {
@@ -59985,7 +59985,7 @@
     "PublicDirect.5914629f04aa0a50b078495a": {
       "display_name": "Animal Planet",
       "list": "Lista 1",
-      "number": 97,
+      "number": 96,
       "group": "Documentales",
       "source_name": "Animal Planet [IP 177.234.218.66]",
       "guide": {
@@ -60538,7 +60538,7 @@
     "PublicDirect.11e2d6f2d20ea8500bc4a261": {
       "display_name": "Cartoon Network",
       "list": "Lista 1",
-      "number": 98,
+      "number": 97,
       "group": "Infantil y familiar",
       "source_name": "Z CARTOON NETWORK [IP 177.234.218.66]",
       "guide": {
@@ -62018,115 +62018,10 @@
         }
       ]
     },
-    "PublicDirect.ea6278a3b9f88ecd64a19d76": {
-      "display_name": "Discovery Home & Health",
-      "list": "Lista 1",
-      "number": 102,
-      "group": "Documentales",
-      "source_name": "Discovery Home & Health [IP 177.234.218.66]",
-      "guide": {
-        "source": "co1",
-        "source_id": "Discovery.H&H.co"
-      },
-      "verified": "2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - DISCOVERY H&H [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,79; tramos 0,996-1,0).",
-      "backups": [
-        {
-          "tvg_id": "Nuevo.6f2f492171886bf4",
-          "display_name": "Discovery Home & Health",
-          "source_name": "@DIG - DISCOVERY H&H [IP 181.78.14.26]",
-          "from_list": "Lista 2",
-          "from_number": 65,
-          "group": "Documentales",
-          "logo": "logos/lista2/6b09d2171545.png",
-          "url": "http://181.78.14.26:4000/play/a02u/index.m3u8",
-          "guide": {
-            "source": "co1",
-            "source_id": "Discovery.H&H.co"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 764,
-            "audio_51": false,
-            "fails": 1,
-            "last_ok": {
-              "height": 720,
-              "width": 1280,
-              "fps": 29.97,
-              "kbps": 4532,
-              "ok": true,
-              "interlaced": true,
-              "audio": "mp2",
-              "ac3": false,
-              "audio_langs": [
-                "spa"
-              ],
-              "abre_ms": 2150,
-              "audio_channels": 2,
-              "audio_51": false,
-              "visual": {
-                "bpp": 0.16408,
-                "block": 1.29,
-                "blur": 8.595,
-                "motion_blur": 92.1,
-                "score": 77.0
-              },
-              "calidad": {
-                "dias": [
-                  85.9,
-                  89.5,
-                  70.8,
-                  81.1
-                ],
-                "puntaje": 81.8,
-                "hasta": "2026-12-31",
-                "v": 2
-              }
-            },
-            "sin_senal_desde": "2026-12-31",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                25,
-                92,
-                0,
-                0,
-                100,
-                33,
-                25,
-                47,
-                0,
-                0,
-                25,
-                25,
-                0,
-                0,
-                33,
-                0,
-                0,
-                0,
-                33,
-                0
-              ],
-              "puntaje": 21,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        }
-      ]
-    },
     "PublicDirect.12addda8ba8591c579cdebfa": {
       "display_name": "Telehit",
       "list": "Lista 1",
-      "number": 102,
+      "number": 101,
       "group": "Música",
       "source_name": "ALCATEL TELEHIT MD 2 [IP 177.234.218.66]",
       "guide": {
@@ -62522,106 +62417,30 @@
         }
       }
     },
-    "PublicDirect.4e3f8c2900998331dd82ca81": {
-      "display_name": "Golden Premiere 2",
-      "list": "Lista 2",
-      "number": 103,
-      "group": "Deportes",
-      "source_name": "Golden Premiere 2 HD [IP 181.78.197.59]",
+    "PublicDirect.ea6278a3b9f88ecd64a19d76": {
+      "display_name": "Discovery Home & Health",
+      "list": "Lista 1",
+      "number": 102,
+      "group": "Documentales",
+      "source_name": "Discovery Home & Health [IP 177.234.218.66]",
       "guide": {
-        "source": "gatotv",
-        "source_id": "gatotv:golden_premier_2"
+        "source": "co1",
+        "source_id": "Discovery.H&H.co"
       },
-      "verified": "2026-11-03 (tercera ronda, «Da otra pasada de búsqueda de clones»; regla: «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261103c); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
+      "verified": "2026-12-13 (pedido del usuario «Si» (comparar desde su PC en Chile)): @DIG - DISCOVERY H&H [IP 181.78.14.26] misma señal por audio en español medido desde Chile (audio 0,79; tramos 0,996-1,0).",
       "backups": [
         {
-          "tvg_id": "PublicDirect.43f1bf2421f463af02673a7c",
-          "display_name": "Golden Premiere 2",
-          "source_name": "Golden Premiere 2 HD [IP 138.59.177.78]",
+          "tvg_id": "Nuevo.6f2f492171886bf4",
+          "display_name": "Discovery Home & Health",
+          "source_name": "@DIG - DISCOVERY H&H [IP 181.78.14.26]",
           "from_list": "Lista 2",
-          "from_number": 151,
-          "group": "Deportes",
-          "logo": "logos/lista2/brand_golden_premier.png",
-          "url": "http://138.59.177.78:9999/play/a0l7/index.m3u8",
+          "from_number": 65,
+          "group": "Documentales",
+          "logo": "logos/lista2/6b09d2171545.png",
+          "url": "http://181.78.14.26:4000/play/a02u/index.m3u8",
           "guide": {
-            "source": "gatotv",
-            "source_id": "gatotv:golden_premier_2"
-          },
-          "quality": {
-            "height": 1080,
-            "width": 1920,
-            "fps": 29.97,
-            "kbps": 1501,
-            "ok": true,
-            "interlaced": true,
-            "audio": "aac",
-            "ac3": false,
-            "audio_langs": [
-              "spa"
-            ],
-            "abre_ms": 1362,
-            "audio_channels": 2,
-            "audio_51": false,
-            "visual": {
-              "bpp": 0.02415,
-              "block": 2.124,
-              "blur": 8.945,
-              "motion_blur": 73.9,
-              "score": 38.0
-            },
-            "calidad": {
-              "dias": [
-                45.1,
-                55.7,
-                53.5,
-                47.3
-              ],
-              "puntaje": 50.4,
-              "hasta": "2026-12-31"
-            },
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                100,
-                100,
-                100,
-                100,
-                0,
-                100,
-                100,
-                100,
-                0,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "puntaje": 90,
-              "cortes": 0,
-              "errores": 0
-            }
-          }
-        },
-        {
-          "tvg_id": "PublicDirect.d84df79781f515426d6c7a05",
-          "display_name": "Golden Premiere 2",
-          "source_name": "Golden Premiere 2 HD [IP 167.249.23.102]",
-          "from_list": "Lista 2",
-          "from_number": 149,
-          "group": "Deportes",
-          "logo": "logos/lista2/brand_golden_premier.png",
-          "url": "http://167.249.23.102:8000/play/GoldenPremiere2HD/index.m3u8",
-          "guide": {
-            "source": "gatotv",
-            "source_id": "gatotv:golden_premier_2"
+            "source": "co1",
+            "source_id": "Discovery.H&H.co"
           },
           "quality": {
             "height": 0,
@@ -62632,105 +62451,81 @@
             "interlaced": false,
             "audio": "",
             "ac3": false,
-            "abre_ms": 324,
+            "abre_ms": 764,
             "audio_51": false,
-            "fails": 81,
-            "sin_senal_desde": "2026-12-08",
+            "fails": 1,
+            "last_ok": {
+              "height": 720,
+              "width": 1280,
+              "fps": 29.97,
+              "kbps": 4532,
+              "ok": true,
+              "interlaced": true,
+              "audio": "mp2",
+              "ac3": false,
+              "audio_langs": [
+                "spa"
+              ],
+              "abre_ms": 2150,
+              "audio_channels": 2,
+              "audio_51": false,
+              "visual": {
+                "bpp": 0.16408,
+                "block": 1.29,
+                "blur": 8.595,
+                "motion_blur": 92.1,
+                "score": 77.0
+              },
+              "calidad": {
+                "dias": [
+                  85.9,
+                  89.5,
+                  70.8,
+                  81.1
+                ],
+                "puntaje": 81.8,
+                "hasta": "2026-12-31",
+                "v": 2
+              }
+            },
+            "sin_senal_desde": "2026-12-31",
             "estabilidad": {
               "v": 2,
               "dias": [
                 0,
+                25,
+                92,
+                0,
+                0,
+                100,
+                33,
+                25,
+                47,
+                0,
+                0,
+                25,
+                25,
+                0,
+                0,
+                33,
                 0,
                 0,
                 0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
+                33,
                 0
               ],
-              "puntaje": 0,
+              "puntaje": 21,
               "cortes": 0,
               "errores": 0
             }
           }
-        },
-        {
-          "tvg_id": "PublicDirect.45bc0296091e21b03e74dee2",
-          "display_name": "Golden Premiere 2",
-          "source_name": "Golden Premiere 2 HD [IP 72.1.184.5]",
-          "from_list": "Lista 2",
-          "from_number": 196,
-          "group": "Deportes",
-          "logo": "logos/lista2/brand_golden_premier.png",
-          "url": "http://72.1.184.5:8089/play/a07e/index.m3u8",
-          "guide": {
-            "source": "gatotv",
-            "source_id": "gatotv:golden_premier_2"
-          },
-          "quality": {
-            "height": 0,
-            "width": 0,
-            "fps": 0.0,
-            "kbps": 0,
-            "ok": false,
-            "interlaced": false,
-            "audio": "",
-            "ac3": false,
-            "abre_ms": 170,
-            "audio_51": false,
-            "fails": 81,
-            "sin_senal_desde": "2026-12-08",
-            "estabilidad": {
-              "v": 2,
-              "dias": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              "puntaje": 0,
-              "cortes": 0,
-              "errores": 0
-            }
-          },
-          "audio_corr": 0.86
         }
       ]
     },
     "TelehitMusica.mx@SD": {
       "display_name": "Telehit Música",
       "list": "Lista 1",
-      "number": 103,
+      "number": 102,
       "group": "Música",
       "source_name": "Telehit Música",
       "guide": {
@@ -63007,6 +62802,211 @@
         }
       }
     },
+    "PublicDirect.4e3f8c2900998331dd82ca81": {
+      "display_name": "Golden Premiere 2",
+      "list": "Lista 2",
+      "number": 103,
+      "group": "Deportes",
+      "source_name": "Golden Premiere 2 HD [IP 181.78.197.59]",
+      "guide": {
+        "source": "gatotv",
+        "source_id": "gatotv:golden_premier_2"
+      },
+      "verified": "2026-11-03 (tercera ronda, «Da otra pasada de búsqueda de clones»; regla: «todo lo que sea clon entre ellos, agrúpalo en la misma lista 2, pero con la lógica de la lista 1»): clones por fotogramas tomados al mismo tiempo (correlación ≥ 0,85, outputs/clones-20261103c); principal = mejor resolución, bitrate y fps; respaldos en ese orden.; 2026-11-07 (pedido «Haz nuevas pruebas de clones lista 2, también identifica cada canal de la lista 2, dale logo y epg»): clones por audio de a pares (130 s, pista en español, envolvente, desfase ±90 s) en dos pasadas; clon = ≥ 0,6 en una pasada (ESPN: en las dos). outputs/lista2-revision-20261107.",
+      "backups": [
+        {
+          "tvg_id": "PublicDirect.43f1bf2421f463af02673a7c",
+          "display_name": "Golden Premiere 2",
+          "source_name": "Golden Premiere 2 HD [IP 138.59.177.78]",
+          "from_list": "Lista 2",
+          "from_number": 151,
+          "group": "Deportes",
+          "logo": "logos/lista2/brand_golden_premier.png",
+          "url": "http://138.59.177.78:9999/play/a0l7/index.m3u8",
+          "guide": {
+            "source": "gatotv",
+            "source_id": "gatotv:golden_premier_2"
+          },
+          "quality": {
+            "height": 1080,
+            "width": 1920,
+            "fps": 29.97,
+            "kbps": 1501,
+            "ok": true,
+            "interlaced": true,
+            "audio": "aac",
+            "ac3": false,
+            "audio_langs": [
+              "spa"
+            ],
+            "abre_ms": 1362,
+            "audio_channels": 2,
+            "audio_51": false,
+            "visual": {
+              "bpp": 0.02415,
+              "block": 2.124,
+              "blur": 8.945,
+              "motion_blur": 73.9,
+              "score": 38.0
+            },
+            "calidad": {
+              "dias": [
+                45.1,
+                55.7,
+                53.5,
+                47.3
+              ],
+              "puntaje": 50.4,
+              "hasta": "2026-12-31"
+            },
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                100,
+                100,
+                100,
+                100,
+                0,
+                100,
+                100,
+                100,
+                0,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+              ],
+              "puntaje": 90,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.d84df79781f515426d6c7a05",
+          "display_name": "Golden Premiere 2",
+          "source_name": "Golden Premiere 2 HD [IP 167.249.23.102]",
+          "from_list": "Lista 2",
+          "from_number": 149,
+          "group": "Deportes",
+          "logo": "logos/lista2/brand_golden_premier.png",
+          "url": "http://167.249.23.102:8000/play/GoldenPremiere2HD/index.m3u8",
+          "guide": {
+            "source": "gatotv",
+            "source_id": "gatotv:golden_premier_2"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 324,
+            "audio_51": false,
+            "fails": 81,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          }
+        },
+        {
+          "tvg_id": "PublicDirect.45bc0296091e21b03e74dee2",
+          "display_name": "Golden Premiere 2",
+          "source_name": "Golden Premiere 2 HD [IP 72.1.184.5]",
+          "from_list": "Lista 2",
+          "from_number": 196,
+          "group": "Deportes",
+          "logo": "logos/lista2/brand_golden_premier.png",
+          "url": "http://72.1.184.5:8089/play/a07e/index.m3u8",
+          "guide": {
+            "source": "gatotv",
+            "source_id": "gatotv:golden_premier_2"
+          },
+          "quality": {
+            "height": 0,
+            "width": 0,
+            "fps": 0.0,
+            "kbps": 0,
+            "ok": false,
+            "interlaced": false,
+            "audio": "",
+            "ac3": false,
+            "abre_ms": 170,
+            "audio_51": false,
+            "fails": 81,
+            "sin_senal_desde": "2026-12-08",
+            "estabilidad": {
+              "v": 2,
+              "dias": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "puntaje": 0,
+              "cortes": 0,
+              "errores": 0
+            }
+          },
+          "audio_corr": 0.86
+        }
+      ]
+    },
     "PublicDirect.b5c10ae93889080ac26771f2": {
       "display_name": "History",
       "list": "Lista 2",
@@ -63192,7 +63192,7 @@
     "QelloConcertsbyStingray.ca": {
       "display_name": "Qello Concerts by Stingray",
       "list": "Lista 1",
-      "number": 107,
+      "number": 106,
       "group": "Música",
       "source_name": "Qello Concerts by Stingray",
       "guide": {
@@ -63459,7 +63459,7 @@
     "PublicDirect.650a768cd537cb17d491e369": {
       "display_name": "Stingray iConcerts",
       "list": "Lista 1",
-      "number": 109,
+      "number": 108,
       "group": "Música",
       "source_name": "Stingray iConcerts HD [IP dash4.antik.sk]",
       "guide": {
@@ -63821,7 +63821,7 @@
     "PublicDirect.a4e711feeaae6c78b06460eb": {
       "display_name": "Playboy",
       "list": "Lista 1",
-      "number": 110,
+      "number": 109,
       "group": "Adultos",
       "source_name": "Playboy HD [IP 190.108.83.69]",
       "guide": {
@@ -64317,6 +64317,41 @@
         }
       ]
     },
+    "Nuevo.79a391565ad5b1b3": {
+      "display_name": "Playboy",
+      "list": "Lista 2",
+      "number": 111,
+      "group": "Adultos",
+      "source_name": "Playboy [IP 181.78.106.127]",
+      "guide": {},
+      "verified": "2026-12-28: abría con audio AAC estéreo (sin 5.1) en el escaneo AC3/5.1 de los cinco servidores. 2026-12-30 (pedido del usuario «Esas se incluyeron? si no ponlas en lista 2, con la etiqueta correcta para que queden ocultos a menos que la app las desbloquee»): se agrega a Lista 2 en el bloque de nuevas, con fila activa, grupo Adultos y entrada en adultos.json.",
+      "backups": [],
+      "principal_quality": {
+        "height": 0,
+        "width": 0,
+        "fps": 0.0,
+        "kbps": 0,
+        "ok": false,
+        "interlaced": false,
+        "audio": "",
+        "ac3": false,
+        "abre_ms": 30059,
+        "audio_51": false,
+        "fails": 3,
+        "sin_senal_desde": "2026-12-31",
+        "estabilidad": {
+          "v": 2,
+          "dias": [
+            0,
+            0,
+            0
+          ],
+          "puntaje": 0,
+          "cortes": 0,
+          "errores": 0
+        }
+      }
+    },
     "PublicDirect.792c9413cb2a98e7c3d972f6": {
       "display_name": "la liga",
       "list": "Lista 2",
@@ -64404,14 +64439,14 @@
         }
       ]
     },
-    "Nuevo.79a391565ad5b1b3": {
+    "Nuevo.62093e8d093825b5": {
       "display_name": "Playboy",
       "list": "Lista 2",
       "number": 112,
       "group": "Adultos",
-      "source_name": "Playboy [IP 181.78.106.127]",
+      "source_name": "Playboy [IP 138.59.177.78]",
       "guide": {},
-      "verified": "2026-12-28: abría con audio AAC estéreo (sin 5.1) en el escaneo AC3/5.1 de los cinco servidores. 2026-12-30 (pedido del usuario «Esas se incluyeron? si no ponlas en lista 2, con la etiqueta correcta para que queden ocultos a menos que la app las desbloquee»): se agrega a Lista 2 en el bloque de nuevas, con fila activa, grupo Adultos y entrada en adultos.json.",
+      "verified": "2026-12-28: daba 404 en el escaneo AC3/5.1 de los cinco servidores. 2026-12-30 (pedido del usuario «Esas se incluyeron? si no ponlas en lista 2, con la etiqueta correcta para que queden ocultos a menos que la app las desbloquee»): se agrega a Lista 2 en el bloque de nuevas, con fila activa, grupo Adultos y entrada en adultos.json.",
       "backups": [],
       "principal_quality": {
         "height": 0,
@@ -64422,7 +64457,7 @@
         "interlaced": false,
         "audio": "",
         "ac3": false,
-        "abre_ms": 30059,
+        "abre_ms": 311,
         "audio_51": false,
         "fails": 3,
         "sin_senal_desde": "2026-12-31",
@@ -64439,12 +64474,12 @@
         }
       }
     },
-    "Nuevo.62093e8d093825b5": {
-      "display_name": "Playboy",
+    "Nuevo.2a20506aaa2c92c9": {
+      "display_name": "PlayBoy Latino",
       "list": "Lista 2",
       "number": 113,
       "group": "Adultos",
-      "source_name": "Playboy [IP 138.59.177.78]",
+      "source_name": "PlayBoy Latino [IP 138.59.177.78]",
       "guide": {},
       "verified": "2026-12-28: daba 404 en el escaneo AC3/5.1 de los cinco servidores. 2026-12-30 (pedido del usuario «Esas se incluyeron? si no ponlas en lista 2, con la etiqueta correcta para que queden ocultos a menos que la app las desbloquee»): se agrega a Lista 2 en el bloque de nuevas, con fila activa, grupo Adultos y entrada en adultos.json.",
       "backups": [],
@@ -64457,7 +64492,7 @@
         "interlaced": false,
         "audio": "",
         "ac3": false,
-        "abre_ms": 311,
+        "abre_ms": 301,
         "audio_51": false,
         "fails": 3,
         "sin_senal_desde": "2026-12-31",
@@ -64564,12 +64599,12 @@
         }
       ]
     },
-    "Nuevo.2a20506aaa2c92c9": {
-      "display_name": "PlayBoy Latino",
+    "Nuevo.c058f11415ba4acc": {
+      "display_name": "SexTream",
       "list": "Lista 2",
       "number": 114,
       "group": "Adultos",
-      "source_name": "PlayBoy Latino [IP 138.59.177.78]",
+      "source_name": "SexTream [IP 138.59.177.78]",
       "guide": {},
       "verified": "2026-12-28: daba 404 en el escaneo AC3/5.1 de los cinco servidores. 2026-12-30 (pedido del usuario «Esas se incluyeron? si no ponlas en lista 2, con la etiqueta correcta para que queden ocultos a menos que la app las desbloquee»): se agrega a Lista 2 en el bloque de nuevas, con fila activa, grupo Adultos y entrada en adultos.json.",
       "backups": [],
@@ -64582,7 +64617,7 @@
         "interlaced": false,
         "audio": "",
         "ac3": false,
-        "abre_ms": 301,
+        "abre_ms": 299,
         "audio_51": false,
         "fails": 3,
         "sin_senal_desde": "2026-12-31",
@@ -64790,14 +64825,14 @@
         }
       ]
     },
-    "Nuevo.c058f11415ba4acc": {
-      "display_name": "SexTream",
+    "Nuevo.af751bd93099949f": {
+      "display_name": "VENUS",
       "list": "Lista 2",
       "number": 115,
       "group": "Adultos",
-      "source_name": "SexTream [IP 138.59.177.78]",
+      "source_name": "VENUS [IP 181.78.106.127]",
       "guide": {},
-      "verified": "2026-12-28: daba 404 en el escaneo AC3/5.1 de los cinco servidores. 2026-12-30 (pedido del usuario «Esas se incluyeron? si no ponlas en lista 2, con la etiqueta correcta para que queden ocultos a menos que la app las desbloquee»): se agrega a Lista 2 en el bloque de nuevas, con fila activa, grupo Adultos y entrada en adultos.json.",
+      "verified": "2026-12-28: abría con audio AAC estéreo (sin 5.1) en el escaneo AC3/5.1 de los cinco servidores. 2026-12-30 (pedido del usuario «Esas se incluyeron? si no ponlas en lista 2, con la etiqueta correcta para que queden ocultos a menos que la app las desbloquee»): se agrega a Lista 2 en el bloque de nuevas, con fila activa, grupo Adultos y entrada en adultos.json.",
       "backups": [],
       "principal_quality": {
         "height": 0,
@@ -64808,7 +64843,7 @@
         "interlaced": false,
         "audio": "",
         "ac3": false,
-        "abre_ms": 299,
+        "abre_ms": 30064,
         "audio_51": false,
         "fails": 3,
         "sin_senal_desde": "2026-12-31",
@@ -64953,45 +64988,10 @@
         }
       ]
     },
-    "Nuevo.af751bd93099949f": {
-      "display_name": "VENUS",
-      "list": "Lista 2",
-      "number": 116,
-      "group": "Adultos",
-      "source_name": "VENUS [IP 181.78.106.127]",
-      "guide": {},
-      "verified": "2026-12-28: abría con audio AAC estéreo (sin 5.1) en el escaneo AC3/5.1 de los cinco servidores. 2026-12-30 (pedido del usuario «Esas se incluyeron? si no ponlas en lista 2, con la etiqueta correcta para que queden ocultos a menos que la app las desbloquee»): se agrega a Lista 2 en el bloque de nuevas, con fila activa, grupo Adultos y entrada en adultos.json.",
-      "backups": [],
-      "principal_quality": {
-        "height": 0,
-        "width": 0,
-        "fps": 0.0,
-        "kbps": 0,
-        "ok": false,
-        "interlaced": false,
-        "audio": "",
-        "ac3": false,
-        "abre_ms": 30064,
-        "audio_51": false,
-        "fails": 3,
-        "sin_senal_desde": "2026-12-31",
-        "estabilidad": {
-          "v": 2,
-          "dias": [
-            0,
-            0,
-            0
-          ],
-          "puntaje": 0,
-          "cortes": 0,
-          "errores": 0
-        }
-      }
-    },
     "Nuevo.e1fd31b92ecbad0c": {
       "display_name": "VENUS",
       "list": "Lista 2",
-      "number": 117,
+      "number": 116,
       "group": "Adultos",
       "source_name": "VENUS [IP 138.59.177.78]",
       "guide": {},
