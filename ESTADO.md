@@ -1,12 +1,12 @@
 # ESTADO.md — Lista M3U hoy
 
 Qué hay **ahora** y qué falta; al cambiar algo se reemplaza lo que dejó de ser cierto (historia:
-commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. App hermana:
-`SPxMM3R1/vibem3u` (su `ESTADO.md`).
+commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`; reglas: `REGLAS.md`. App hermana:
+`SPxMM3R1/vibem3u` (`ESTADO.md`).
 
 ## Listas publicadas
 
-- Guía (`epg.xml`, `epg-2.xml`), catálogo y estado de guía viven en el release `datos`
+- Guía (`epg.xml`, `epg-2.xml`), catálogo y estado viven en el release `datos`
   (`datos_release.py`), no en git; `datos-generados.yml` sube el snapshot.
 - **Lista 1**: 110 canales sin huecos (5 TvVoo, clave en `orders`). Feeds únicos sin coletilla: TNT, Warner Channel, Universal Premiere e History. Grupos en orden:
   Nacionales, Noticias nacionales, Noticias internacionales, Internacional, Deportes, Cine,
@@ -15,7 +15,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - **Lista 2**: 6 adultos ocultos; Pluto TV Shows es respaldo de Qello.
 - Bajo 720p a papelera (contrato 20261226).
 - **Papelera por entidad**: `scripts/papelera_entidades.py list|restore` agrupa clones y devuelve todos juntos (ver `docs/respaldos.md`).
-- **Mejor versión**: puntaje 50/50 con calidad reciente y evidencia (incertidumbre de muestras; copia ≥60; revisión si está cerca; sin margen fijo ni «estable primero»): AC3, 5.1, motion blur, apertura, progresivo y fps, audio español; HEVC/H.265 multiplica la calidad por 1,05 (tope 100) y el blur pesa más (`BLUR_STEP` 12; motion blur hasta 25); `backup-quality.yml` reactivado y prioridad AC3 temporal revertida; 3 mediciones/día; TV cifrada; 90 s a la principal, 5 copias cercanas y 2 nuevas prometedoras; manifiesto de URLs y auditoría (`verify_backup_principals.py`) antes/después de publicar. Papelera: 7 días sin abrir o ESPN no 720p60; «quitado en la app» y «feed no Chile» no vuelven solos. Ver `docs/respaldos.md`.
+- **Mejor versión**: puntaje 50/50 con calidad reciente y evidencia (incertidumbre de muestras; copia ≥60; revisión si está cerca; sin margen fijo ni «estable primero»): AC3, 5.1, motion blur, apertura, progresivo y fps, audio español; HEVC/H.265 multiplica la calidad por 1,05 (tope 100) y el blur pesa más (`BLUR_STEP` 12; motion blur hasta 25); `backup-quality.yml` reactivado y prioridad AC3 temporal revertida; 3 mediciones/día; TV cifrada; 90 s a la principal, 5 copias cercanas y 2 nuevas; manifiesto de URLs y auditoría (`verify_backup_principals.py`) antes/después. Papelera: 7 días sin abrir o ESPN no 720p60; «quitado en la app» y «feed no Chile» no vuelven solos. Ver `docs/respaldos.md`.
 - **Recuperables**: 5 XITE + M1/M2 en `data/canales-recuperables.json`; XITE Hits sigue en Lista 1
   con feed Samsung Alemania. Rock x Metal en papelera (app).
 - Proveedores: TvVoo por ruta directa (`tvvoo://`, VibeM3U 0.6.59+; instancia pública
@@ -25,7 +25,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 
 ## Guía (EPG)
 
-- Lista 1: todos los no-trial con EPG; 29 con una sola fuente (issue `epg-fuentes-caidas`). EPG dirigida: solo los canales pedidos. Títulos: «Xxx Xxx Xxx»; películas con original.
+- Lista 1: todos los no-trial con EPG; 29 con una sola fuente (issue `epg-fuentes-caidas`). EPG dirigida: solo canales pedidos. Títulos «Xxx Xxx Xxx»; original solo Cine/Series; Sportscenter, nunca SportsCenter.
 - Red Bull TV Español y World: guía de 16–24 h, exigencia 12 h; World usa el feed 1723.
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
 - Atrescine, Space, Cinecanal, Golden, Golden Edge, Golden Premiere y HBO Xtreme: mi.tv con original.
@@ -34,8 +34,7 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`. Reglas: `REGLAS.md`. Ap
 - HBO Family: Claro Colombia 792165 (CO1/UY1 respaldo).
 - RT en Español: Claro Colombia `claro:colombia:1393998` (principal); la oficial de RT, de respaldo.
 - **TVN3**: runner (`tvn3-zapping.yml`, min 17) con Zapping + Claro; el cron falla y además corre por `workflow_run`; guía corta (~2–5 h, `guia-corta`); `tvn3-parrilla` a mano.
-- `epg-alertas.yml` (01:00 y 13:00 UTC) abre «Fuentes EPG caídas» con feeds caídos, canales
-  <6 h y los de una sola fuente.
+- `epg-alertas.yml` (01:00/13:00 UTC) abre «Fuentes EPG caídas» con feeds caídos, canales <6 h y de una sola fuente.
 
 ## Robots (Actions)
 
