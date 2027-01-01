@@ -21,7 +21,7 @@ ALCATEL_LISTA1 = {
         "trial": False,
     },
     "PublicDirect.8da65ba545fa9fd2512f9901": {
-        "name": "History Latinoamérica",
+        "name": "History",
         "logo": "logos/catalogue/history-channel-lam.png",
         "trial": False,
     },

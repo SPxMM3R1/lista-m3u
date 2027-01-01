@@ -461,3 +461,13 @@
 - Comparación de fuentes: Claro Colombia `claro:colombia:1068913` y mi.tv `cl/golden-edge` (idéntico en cl/ar/mx/pe) coinciden con la señal: «La furia de la montaña» → Dante's Peak 17:05–18:57, «Guerra mundial Z» 18:57–20:58, «Terremoto» 20:58–23:00, «2012» 23:00–01:50 y «07:19» 01:50–03:31. EPGShare CL1 `Canal.Golden.Edge.cl`, MX1 `Canal.Golden.Edge.mx`, PA1 `Canal.Golden.Edge.pa`, la otra variante UY1 `[GOLDEDG].Golden.Edge.uy` y GatoTV `golden_edge` marcan Dante 18:07–20:03 y Guerra 20:03–22:08: van ~1 h atrasados (GatoTV 44/44 con CL1) y no se usan. La comprobación de frontera descartó la hipótesis inicial de CL1: a las 18:58 ya había terminado Dante's Peak.
 - Cambio: `PublicDirect.d232b1eca5d8562c42007165` pasa a `mitv / mitv:cl/golden-edge`, con `cl/golden-edge` en `MITV_ORIGINAL_TITLE_KEYS` (título original de las películas) y respaldo Claro Colombia `claro:colombia:1068913`. Se retiran UY1 `GOLDEN.EDGE.HD.uy`, CL1/MX1/PA1 y GatoTV. Las filas en papelera «Golden Edge B» (`PublicDirect.6bd78da2d3dbc61fbd3aa141`) y «Golden Edge ZX» (`PublicDirect.876e0605afb2c221254832b4`) llevan la misma guía.
 - Registro: `contracts/golden-edge-epg-20261231.json`; pruebas: `tests/test_claro_synopsis.py` y `tests/test_mitv_epg.py`.
+
+## Feeds únicos sin coletilla (2027-01-01)
+
+- Pedido del usuario: «Revisa los canales, ahora debería haber solo una señal por feed (más sus clones) sácales el nombre del feed. excepto ESPN, esos siguen con más de un feed».
+- La app mandó a papelera TNT Argentina, Warner Channel Atlántico Sur, Warner Channel, Universal Premiere, History Atlántico Sur y Love Nature en Español; quedan `deleted` con sus propios respaldos en `backups.json`, sin absorberse.
+- Quedan con un solo feed y se renombran: `PublicDirect.ef0023b214fe77f7918ee36f` #62 TNT América Latina → **TNT**; `PublicDirect.de3e91d7c885d797352686e1` #64 Warner Channel Panregional → **Warner Channel**; `PublicDirect.3baff060c4b46b169d34e62e` #74 Universal Premiere +3 → **Universal Premiere**; `PublicDirect.8da65ba545fa9fd2512f9901` #89 History Latinoamérica → **History**.
+- No cambian `tvg-id`, número, señal ni guía. Se actualizan `display_name`, número y lista de cada entrada y el `display_name` de todas sus copias y papelera en `backups.json`; se re-sella el layout con `chat` y se regeneran presentación, `data/app-layout.json`, `1.m3u` y `m3u.m3u`.
+- Siguen con más de un feed activo HBO (Latinoamérica/Chile), Discovery Channel (Latinoamérica/Chile) y Love Nature (base/4K): conservan la coletilla. ESPN mantiene todos sus feeds por la excepción explícita del usuario.
+- Registro: `contracts/renombres-feeds-20270101.json`. Pruebas: `tests/test_renombres_feeds_20270101.py` y `tests/test_alcatel_lista1.py`.
+

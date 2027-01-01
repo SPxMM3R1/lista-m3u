@@ -1,0 +1,59 @@
+name: Tarea temporal renombres de feed
+
+on:
+  push:
+    branches:
+      - work/renombres-feeds-20270101
+
+permissions:
+  contents: write
+
+jobs:
+  rename-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v6
+        with:
+          ref: work/renombres-feeds-20270101
+          fetch-depth: 0
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Instalar ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Descargar catalogo publicado
+        run: gh release download datos --pattern channel-catalog.m3u --output channel-catalog.m3u --clobber
+      - name: Renombrar feeds unicos
+        run: node .github/tmp/renombrar-feeds.mjs
+      - name: Renombrar metadatos de respaldos
+        run: python .github/tmp/renombrar-feeds-backups.py
+      - name: Regenerar catalogo liviano
+        run: python scripts/build_app_layout.py
+      - name: Regenerar presentacion y listas
+        run: python targeted_update.py --mode presentation
+      - name: Pruebas
+        run: |
+          python -m unittest discover -s tests -p "test_*.py"
+          node --test tests/*.mjs
+      - name: Publicar cambios en la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "feat(catalogo): quita coletilla de feeds unicos [skip ci]"
+            git push origin HEAD:work/renombres-feeds-20270101
+          fi

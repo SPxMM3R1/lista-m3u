@@ -1,0 +1,86 @@
+{
+  "fecha": "2027-01-01",
+  "pedido": "Revisa los canales, ahora debería haber solo una señal por feed (más sus clones) sácales el nombre del feed; excepto ESPN, esos siguen con más de un feed.",
+  "bajas_app": [
+    {
+      "numero": 63,
+      "nombre": "TNT Argentina",
+      "tvg_id": "PublicDirect.458bdf6e3fd3491c8bea5f6b"
+    },
+    {
+      "numero": 65,
+      "nombre": "Warner Channel Atlántico Sur",
+      "tvg_id": "PublicDirect.48bd55e4e8ad726ad69d4bd0"
+    },
+    {
+      "numero": 67,
+      "nombre": "Warner Channel",
+      "tvg_id": "PublicDirect.56d2612adc49c532525bb686"
+    },
+    {
+      "numero": 77,
+      "nombre": "Universal Premiere",
+      "tvg_id": "PublicDirect.8beecfb8677a1fe62c1ead6e"
+    },
+    {
+      "numero": 93,
+      "nombre": "History Atlántico Sur",
+      "tvg_id": "PublicDirect.db838279440b440794d1e2a3"
+    },
+    {
+      "numero": 98,
+      "nombre": "Love Nature en Español",
+      "tvg_id": "PublicDirect.bd18d55255a7773b5d6a78ca"
+    }
+  ],
+  "renombres": [
+    {
+      "numero": 89,
+      "tvg_id": "PublicDirect.8da65ba545fa9fd2512f9901",
+      "anterior": "History Latinoamérica",
+      "nuevo": "History",
+      "trial": false
+    },
+    {
+      "numero": 74,
+      "tvg_id": "PublicDirect.3baff060c4b46b169d34e62e",
+      "anterior": "Universal Premiere +3",
+      "nuevo": "Universal Premiere",
+      "trial": true
+    },
+    {
+      "numero": 62,
+      "tvg_id": "PublicDirect.ef0023b214fe77f7918ee36f",
+      "anterior": "TNT América Latina",
+      "nuevo": "TNT",
+      "trial": false
+    },
+    {
+      "numero": 64,
+      "tvg_id": "PublicDirect.de3e91d7c885d797352686e1",
+      "anterior": "Warner Channel Panregional",
+      "nuevo": "Warner Channel",
+      "trial": false
+    }
+  ],
+  "se_mantienen": {
+    "HBO": [
+      "HBO Latinoamérica",
+      "HBO Chile"
+    ],
+    "Discovery Channel": [
+      "Discovery Channel Latinoamérica",
+      "Discovery Channel Chile"
+    ],
+    "Love Nature": [
+      "Love Nature",
+      "Love Nature 4K"
+    ],
+    "ESPN": "todos sus feeds; excepción explícita del usuario"
+  },
+  "alcance": "Solo renombres: no se absorben las filas borradas por la app ni se fusionan feeds activos. Se actualizan display_name de cada entrada y de todas sus copias/papelera en backups.json; se regeneran layout sellado chat, presentación, app-layout y listas.",
+  "pruebas": [
+    "tests/test_renombres_feeds_20270101.py",
+    "tests/test_alcatel_lista1.py"
+  ]
+}
