@@ -472,13 +472,14 @@
 - Registro: `contracts/renombres-feeds-20270101.json`. Pruebas: `tests/test_renombres_feeds_20270101.py` y `tests/test_alcatel_lista1.py`.
 
 
-## Títulos originales de películas en toda la EPG (2027-01-01)
+## Títulos originales ampliados, solo en Cine y Series; Sportscenter (2027-01-01)
 
-- Pedido del usuario: «Quiero que si canal X da parque jurasico, diga Jurrasic Park».
-- Se agrega `data/titulos-originales.json` y tanto `build_epg` como la unión de fragmentos (`normalize_styled_caps_in_epg`) lo aplican al `<title>` final de cualquier canal, después de `normalize_epg_title`. La clave normalizada es `epg_title_key`; no se tocan `<sub-title>` ni `<desc>`.
-- Carga inicial: variantes localizadas de la saga Jurassic Park y pares ya verificados por mi.tv (`El vengador del futuro` → Total Recall, `El conjuro` → The Conjuring, `El viaje más largo` → The Longest Ride, `El hombre del norte` → The Northman, `La furia de la montaña` → Dante's Peak, `Guerra mundial Z` → World War Z).
-- No es un traductor general: los títulos fuera del mapa conservan el texto de su fuente. Para cubrir cualquier película hay que poblar el mapa desde una base de títulos originales (TMDB o mi.tv) y revisar ambigüedades.
-- Registro: `contracts/titulos-originales-20270101.json`; prueba: `tests/test_titulos_originales.py`.
+- Pedido del usuario: «Amplia el mapa a toda la parrilla», «Solo en los de películas y series si» y «haz que Sportscenter nunca diga SportsCenter».
+- `data/titulos-originales.json` crece de 22 a 327 entradas (326 claves normalizadas; dos variantes de «Jurassic World» comparten valor). Se armaron con los datasets públicos de IMDb `title.akas.tsv.gz`, `title.basics.tsv.gz` y `title.ratings.tsv.gz` (descargados en Actions) cruzados contra los títulos distintos de los 30 canales activos de Cine y Series (24 Cine, 6 Series; 1.829 bloques, 724 títulos distintos, 717 cruzados con IMDb), con revisión manual de sinopsis, remakes y colisiones. Se conservan las 22 entradas previas verificadas.
+- Alcance: `apply_original_movie_titles` cambia solo el `<title>` de canales con grupo Cine o Series en `data/channel-editor-layout.json` (y sus alias `data-app-alias-of`), después de `normalize_epg_title`; el valor del mapa también se muestra en «Xxx Xxx Xxx» («The End of Oak Street» → «The End Of Oak Street»). No toca subtítulos, sinopsis, horas ni canales de otros grupos.
+- Quedaron sin mapa 39 títulos con candidato principal distinto y 55 sin candidato de IMDb. Se excluyeron por original en español o identidad no resuelta, entre otros, `Frontera`, `Rojo`, `Vecinos`, `Infelices Para Siempre`, `Corazón De León`, `La Gran Apuesta` (TCM; thriller chino, no `The Big Short`), `El Protector`, `El Libro Del Amor`, `La Piscina`, `Pasión`, `Golpe De Suerte` y `El Derecho A La Felicidad`. Se corrigieron falsos positivos del candidato principal: `La Secta` → `A Sacrifice` (no `Red State`), `Sin Rastro` → `Leave No Trace`, `Los Locos Addams 2` → `The Addams Family 2`, `Destino Final 2` → `Final Destination 2`; `Papá A Cargo` → `The Breadwinner` (2026) se confirmó con su sinopsis.
+- `Sportscenter`: `normalize_sportscenter_text` reemplaza «SportsCenter» (cualquier mayúscula) por «Sportscenter» en títulos, subtítulos y sinopsis de toda la EPG; se aplica al construir (`normalize_epg_title`, `normalize_epg_description`, `normalize_caps_in_epg_root`) y al unir fragmentos (`normalize_styled_caps_in_epg`). No cambia nombres de canales, horas ni parrilla.
+- Registro: `contracts/titulos-originales-ampliados-20270101.json`; pruebas: `tests/test_titulos_originales.py` y `tests/test_epg_title_caps.py`. El contrato inicial `contracts/titulos-originales-20270101.json` queda como histórico.
 
 ## Golden Premiere: mi.tv co/golden-premier-hd con horas de 12 h (2027-01-01)
 

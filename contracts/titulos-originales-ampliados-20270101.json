@@ -1,0 +1,82 @@
+{
+  "fecha": "2027-01-01",
+  "pedidos": [
+    "«Amplia el mapa a toda la parrilla»",
+    "«Solo en los de películas y series si»",
+    "«haz que Sportscenter nunca diga SportsCenter»"
+  ],
+  "alcance": {
+    "mapa": "Títulos originales de películas y series solo en canales con grupo Cine o Series en data/channel-editor-layout.json y sus alias data-app-alias-of. Se cambia únicamente el <title>; no se tocan <sub-title>, sinopsis, horas ni canales de otros grupos.",
+    "valores": "El valor del mapa se muestra con normalize_epg_title («Xxx Xxx Xxx»), igual que cualquier otro título: «The End of Oak Street» → «The End Of Oak Street».",
+    "sportscenter": "En toda la EPG, «SportsCenter» (cualquier combinación de mayúsculas) se muestra «Sportscenter» en <title>, <sub-title> y <desc>. No se cambian nombres de canales, horas ni parrilla."
+  },
+  "mapa": {
+    "archivo": "data/titulos-originales.json",
+    "entradas": 327,
+    "claves_normalizadas": 326,
+    "entradas_antes": 22,
+    "duplicados_permitidos": "Dos variantes de Jurassic World comparten la misma clave normalizada y el mismo valor; el cargador admite duplicados solo si el valor coincide.",
+    "fuente": "Datasets públicos de IMDb descargados en GitHub Actions el 2027-01-01: title.akas.tsv.gz (61.258.685 filas), title.basics.tsv.gz y title.ratings.tsv.gz. Cruce de alias en español/inglés con los títulos de Cine y Series, ordenado por votos; revisión manual de sinopsis, remakes, colisiones y falsos positivos. Se conservan las 22 entradas previas verificadas.",
+    "epg_analizada": {
+      "canales_activos_cine_series": 30,
+      "canales_cine": 24,
+      "canales_series": 6,
+      "bloques": 1829,
+      "titulos_distintos": 724,
+      "titulos_cruzados_imdb": 717,
+      "con_candidato": 620,
+      "sin_candidato": 97,
+      "candidato_principal_distinto": 302
+    },
+    "aplicacion_en_epg_analizada": {
+      "titulos_distintos_con_entrada": 308,
+      "bloques_con_entrada": 455,
+      "canales_con_entrada": 22,
+      "entradas_usadas": 305
+    }
+  },
+  "mecanismo": {
+    "update_m3u.py": [
+      "ORIGINAL_TITLE_GROUPS = {Cine, Series, Películas, Peliculas}; original_title_channel_ids() lee los tvg-id de esos grupos desde data/channel-editor-layout.json.",
+      "apply_original_movie_titles(root, allowed_channels=None) solo cambia el <title> de programas de canales permitidos (también reconoce el alias data-app-alias-of) y pasa el valor por normalize_epg_title.",
+      "normalize_sportscenter_text() reemplaza «SportsCenter» por «Sportscenter»; normalize_epg_title y normalize_epg_description la usan, y normalize_caps_in_epg_root recorre <title>, <sub-title> y <desc>.",
+      "build_epg y normalize_styled_caps_in_epg (unión de fragmentos) aplican el mapa con alcance y la regla de Sportscenter."
+    ]
+  },
+  "decisiones": {
+    "sin_mapa": [
+      "39 títulos con candidato principal distinto quedaron fuera del mapa; 55 de los 97 sin candidato IMDb tampoco se mapearon.",
+      "Frontera (2014), Rojo (2018, argentina), Vecinos, Infelices Para Siempre y Corazón De León son originales en español o no tienen equivalencia fiable.",
+      "La Gran Apuesta (TCM) es un thriller chino de construcción/mafia, no The Big Short; El Protector (Sony) no coincide con los candidatos; El Libro Del Amor podía ser The Devil and the Deep Blue Sea o Book of Love; La Piscina, Pasión, Golpe De Suerte, El Derecho A La Felicidad, La Dama De La Mafia y Amor A Primera Visa quedaron fuera por ambigüedad.",
+      "Batman, House, Jack, Jumanji, CSI, The Huntsman y varios animes ya estaban en inglés o eran ambiguos; los títulos ya originales no necesitan entrada."
+    ],
+    "correcciones_manuales": [
+      "La Secta → A Sacrifice (la sinopsis de Ben Monroe confirma; el candidato por votos era Red State).",
+      "Sin Rastro → Leave No Trace (la sinopsis confirma; no Breakdown).",
+      "Los Locos Addams 2 → The Addams Family 2 (no Addams Family Values).",
+      "Destino Final 2 → Final Destination 2; se conservaron las entradas previas verificadas.",
+      "Papá A Cargo → The Breadwinner (2026): se confirmó con la sinopsis de The Breadwinner (supermamá, contrato laboral y tres hijas)."
+    ]
+  },
+  "pruebas": {
+    "archivos": [
+      "tests/test_titulos_originales.py",
+      "tests/test_epg_title_caps.py"
+    ],
+    "acciones": "Suite completa de Python y Node en GitHub Actions con workflow temporal on: push, borrado antes del merge (ver PR)."
+  },
+  "publicacion": "Tras el merge se ejecuta update-epg.yml; el job update arma epg.xml/epg-2.xml. Se verifica en el release datos: títulos originales solo en Cine/Series, ausencia de SportsCenter en title/sub-title/desc y data-generated-at nuevo.",
+  "archivos": [
+    "data/titulos-originales.json",
+    "update_m3u.py",
+    "tests/test_titulos_originales.py",
+    "tests/test_epg_title_caps.py",
+    "docs/epg.md",
+    "docs/decisiones-por-canal.md",
+    "docs/bitacora/2027-01.md",
+    "contracts/titulos-originales-ampliados-20270101.json",
+    "contracts/titulos-originales-20270101.json",
+    "contracts/epg-title-case-20261230.json",
+    "ESTADO.md"
+  ]
+}

@@ -1,0 +1,85 @@
+﻿name: Tarea temporal titulos originales
+
+on:
+  push:
+    branches:
+      - work/titulos-originales-ampliados-20270101
+
+permissions:
+  contents: write
+
+concurrency:
+  group: m3u-publisher
+  cancel-in-progress: false
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONTZPATH: ""
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar datos de zona horaria
+        run: python -m pip install --disable-pip-version-check --no-input tzdata
+      - name: Descargar datos generados
+        run: |
+          python datos_release.py pull
+          test -s epg.xml
+          test -s epg-2.xml
+          test -s channel-catalog.m3u
+      - name: Normalizar EPG descargada con el codigo de la rama
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import update_m3u
+
+          for name in ("epg.xml", "epg-2.xml"):
+              path = Path(name)
+              if path.is_file():
+                  path.write_bytes(update_m3u.normalize_styled_caps_in_epg(path.read_bytes()))
+                  print(name, "normalizado")
+          PY
+      - name: Pruebas focalizadas
+        run: |
+          python -m unittest discover -s tests -p "test_titulos_originales.py" -v
+          python -m unittest discover -s tests -p "test_epg_title_caps.py" -v
+      - name: Pruebas Python
+        run: python -m unittest discover -s tests -p "test_*.py"
+      - name: Pruebas Node
+        run: node --test tests/*.mjs
+
+  publicar:
+    needs: pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONTZPATH: ""
+      DATOS_RELEASE: datos
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar datos de zona horaria
+        run: python -m pip install --disable-pip-version-check --no-input tzdata
+      - name: Descargar datos generados
+        run: |
+          python datos_release.py pull
+          test -s epg.xml
+          test -s epg-2.xml
+      - name: Unir EPG con titulos originales y Sportscenter
+        run: python update_m3u.py --assemble-epg
+      - name: Publicar EPG
+        run: python publish_epg.py
+      - name: Verificar EPG publicada en el release
+        run: python update_m3u.py --verify-epg-published "https://github.com/${{ github.repository }}/releases/download/datos/epg.xml"

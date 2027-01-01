@@ -3,6 +3,8 @@ import xml.etree.ElementTree as ET
 
 import update_m3u
 
+CINE_CHANNEL = "PublicDirect.ef0023b214fe77f7918ee36f"  # TNT (Cine)
+
 
 class EpgTitleCapsTest(unittest.TestCase):
     """2026-12-30, pedido del usuario: «Haz que la guía siempre se escriba así Xxx Xxx Xxx»;
@@ -81,7 +83,7 @@ class EpgTitleCapsTest(unittest.TestCase):
             "Don't stop": "Don't Stop",
             "2Cellos - Live in London 2011": "2Cellos - Live In London 2011",
             "AC/DC: live": "AC/DC: Live",
-            "SportsCenter: lo mejor": "SportsCenter: Lo Mejor",
+            "SportsCenter: lo mejor": "Sportscenter: Lo Mejor",
             "The Beatles: let it be": "The Beatles: Let It Be",
             "O'CONNOR Y COMPAÑÍA": "O'Connor Y Compañía",
             "DON'T STOP": "Don't Stop",
@@ -91,6 +93,35 @@ class EpgTitleCapsTest(unittest.TestCase):
         for source, expected in cases.items():
             with self.subTest(source=source):
                 self.assertEqual(expected, update_m3u.normalize_epg_title(source))
+
+    def test_sportscenter_siempre_es_sportscenter(self) -> None:
+        cases = {
+            "SportsCenter: lo mejor": "Sportscenter: Lo Mejor",
+            "SPORTSCENTER": "Sportscenter",
+            "sportscenter": "Sportscenter",
+            "ESPN SportsCenter": "ESPN Sportscenter",
+            "SportsCenter Anuario Not Top Ten": "Sportscenter Anuario Not Top Ten",
+        }
+        for source, expected in cases.items():
+            with self.subTest(source=source):
+                self.assertEqual(expected, update_m3u.normalize_epg_title(source))
+
+    def test_sportscenter_en_subtitulos_y_sinopsis(self) -> None:
+        data = (
+            "<?xml version='1.0' encoding='utf-8'?>"
+            "<tv><programme channel='ESPNChile.cl'><title>SportsCenter</title>"
+            "<sub-title>SPORTSCENTER: lo mejor</sub-title>"
+            "<desc>SportsCenter es un noticiero; sportscenter muestra jugadas.</desc>"
+            "</programme></tv>"
+        ).encode("utf-8")
+        root = ET.fromstring(update_m3u.normalize_styled_caps_in_epg(data))
+        programme = root.find("programme")
+        self.assertEqual("Sportscenter", programme.findtext("title"))
+        self.assertEqual("Sportscenter: Lo Mejor", programme.findtext("sub-title"))
+        self.assertEqual(
+            "Sportscenter es un noticiero; Sportscenter muestra jugadas.",
+            programme.findtext("desc"),
+        )
 
     def test_numbers_codes_and_roman_numerals(self) -> None:
         cases = {
@@ -188,8 +219,8 @@ class EpgRootNormalizationTest(unittest.TestCase):
     def test_fragment_assembly_normalizer_rewrites_old_mixed_titles(self) -> None:
         data = (
             "<?xml version='1.0' encoding='utf-8'?>"
-            "<tv><programme channel='x'><title>el vengador del futuro</title></programme>"
-            "<programme channel='x'><title>Adn Mecánico</title></programme></tv>"
+            f"<tv><programme channel='{CINE_CHANNEL}'><title>el vengador del futuro</title></programme>"
+            f"<programme channel='{CINE_CHANNEL}'><title>Adn Mecánico</title></programme></tv>"
         ).encode("utf-8")
         output = update_m3u.normalize_styled_caps_in_epg(data)
         root = ET.fromstring(output)

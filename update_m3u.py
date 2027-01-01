@@ -6228,6 +6228,14 @@ def strip_epg_title_prefixes(title: str) -> str:
     return re.sub(r"\s+:\s+", ": ", title).strip()
 
 
+_SPORTSCENTER_WORD = re.compile(r"\bsportscenter\b", re.IGNORECASE)
+
+
+def normalize_sportscenter_text(value: str) -> str:
+    """Escribe «Sportscenter» siempre, nunca «SportsCenter» (pedido del usuario, 2027-01-01)."""
+    return _SPORTSCENTER_WORD.sub("Sportscenter", value)
+
+
 def normalize_epg_title(value: object) -> str:
     """Escribe los títulos en formato «Xxx Xxx Xxx» (pedido del usuario, 2026-12-30).
 
@@ -6238,6 +6246,7 @@ def normalize_epg_title(value: object) -> str:
     completas y es idempotente.
     """
     title = html.unescape(re.sub(r"\s+", " ", str(value or ""))).strip()
+    title = normalize_sportscenter_text(title)
     title = strip_epg_title_prefixes(title)
     letters = [character for character in title if character.isalpha()]
     if not title or not letters:
@@ -6336,13 +6345,14 @@ def normalize_caps_words(value: str, vocabulary: set[str]) -> str:
 
 
 def normalize_caps_in_epg_root(root: ET.Element) -> int:
-    """Normaliza títulos y subtítulos en el XML ya armado; devuelve cuántos cambió.
+    """Normaliza títulos, subtítulos y «SportsCenter» en el XML ya armado; cuántos cambió.
 
     Aplica el formato «Xxx Xxx Xxx» a todos los canales (``normalize_epg_title``) y corrige
     además las mayúsculas de estilo con el vocabulario de la propia guía. Pedido del usuario
     (2026-12-30): «Haz que la guía siempre se escriba así Xxx Xxx Xxx»; las siglas como CSI,
     ADN, FBI o A3D van en mayúsculas. Al llamarse también al unir fragmentos
     (``normalize_styled_caps_in_epg``), corrige la guía publicada sin reconstruir canales.
+    También cambia «SportsCenter» por «Sportscenter» en las sinopsis (2027-01-01).
     """
     vocabulary = epg_plain_vocabulary(root)
     changed = 0
@@ -6358,6 +6368,13 @@ def normalize_caps_in_epg_root(root: ET.Element) -> int:
                 fixed = normalize_styled_caps(fixed)
             if fixed != element.text:
                 element.text = fixed
+                changed += 1
+        for description in programme.findall("desc"):
+            if not description.text:
+                continue
+            fixed = normalize_sportscenter_text(description.text)
+            if fixed != description.text:
+                description.text = fixed
                 changed += 1
     return changed
 
@@ -6422,6 +6439,7 @@ def normalize_epg_description(value: object) -> str:
     text = re.sub(r"\s+", " ", text).strip(" \t\r\n-–—")
     if not text:
         return ""
+    text = normalize_sportscenter_text(text)
     folded = _fold_epg_description(text).casefold()
     if re.fullmatch(r"(?:https?://|www\.)\S+", folded):
         return ""
@@ -8018,19 +8036,60 @@ def load_original_movie_titles() -> dict[str, str]:
     return mapping
 
 
-def apply_original_movie_titles(root: ET.Element) -> int:
-    """Cambia el <title> de las películas que están en el mapa de títulos originales."""
+# Ampliación del mapa (2027-01-01): los títulos originales se aplican solo en canales de
+# películas y series. El grupo sale del layout que lee la app.
+ORIGINAL_TITLE_GROUPS = frozenset({"Cine", "Series", "Películas", "Peliculas"})
+
+
+def original_title_channel_ids(path: Path = CHANNEL_EDITOR_LAYOUT_PATH) -> set[str]:
+    """tvg-id de los canales de Cine/Series del layout publicado."""
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    ids: set[str] = set()
+    for row in payload.get("channels", []):
+        if not isinstance(row, dict):
+            continue
+        group = str(row.get("group") or "")
+        if group in ORIGINAL_TITLE_GROUPS and row.get("tvgId"):
+            ids.add(str(row["tvgId"]))
+    return ids
+
+
+def apply_original_movie_titles(
+    root: ET.Element, allowed_channels: set[str] | None = None
+) -> int:
+    """Cambia el <title> de películas y series según el mapa, solo en canales Cine/Series.
+
+    El valor del mapa se muestra con el formato de título de la EPG («Xxx Xxx Xxx»), igual
+    que cualquier otro título; la búsqueda de la clave no distingue mayúsculas ni tildes.
+    """
     mapping = load_original_movie_titles()
     changed = 0
     if not mapping:
         return changed
+    allowed = set(original_title_channel_ids()) if allowed_channels is None else set(allowed_channels)
+    if not allowed:
+        return changed
+    aliases = {
+        str(channel.get("id")): str(channel.get("data-app-alias-of"))
+        for channel in root.findall("channel")
+        if channel.get("id") and channel.get("data-app-alias-of")
+    }
     for programme in root.findall("programme"):
+        channel_id = str(programme.get("channel") or "")
+        if channel_id not in allowed and aliases.get(channel_id) not in allowed:
+            continue
         element = programme.find("title")
         if element is None or not element.text:
             continue
         original = mapping.get(epg_title_key(element.text))
-        if original and original != element.text:
-            element.text = original
+        if not original:
+            continue
+        shown = normalize_epg_title(original)
+        if shown and shown != element.text:
+            element.text = shown
             changed += 1
     return changed
 

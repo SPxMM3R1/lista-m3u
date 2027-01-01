@@ -1,5 +1,6 @@
 {
   "fecha": "2027-01-01",
+  "vigencia": "Histórico de la carga inicial (22 entradas, aplicada en cualquier canal). Desde el 2027-01-01 rige contracts/titulos-originales-ampliados-20270101.json: 327 entradas, solo en canales de Cine y Series.",
   "pedido": "«Quiero que si canal X da parque jurasico, diga Jurrasic Park».",
   "alcance": "Títulos de películas en cualquier canal de la EPG; no cambia nombres de canales, horas ni sinopsis.",
   "mecanismo": "build_epg y normalize_styled_caps_in_epg (unión de fragmentos) aplican data/titulos-originales.json al <title> final, después de normalize_epg_title. La clave es epg_title_key del título localizado.",
@@ -8,6 +9,17 @@
     "Pares ya verificados por mi.tv: El vengador del futuro → Total Recall; El conjuro → The Conjuring; El viaje más largo → The Longest Ride; El hombre del norte → The Northman; La furia de la montaña → Dante's Peak; Guerra mundial Z → World War Z."
   ],
   "limites": "El mapa es curado; no traduce cualquier película. Los títulos que no están en el mapa conservan el texto de su fuente. Para generalizarlo hace falta poblar el mapa desde una base de títulos originales (TMDB o mi.tv) y revisar las ambigüedades.",
-  "pruebas": ["tests/test_titulos_originales.py", "tests/test_epg_title_caps.py"],
-  "archivos": ["data/titulos-originales.json", "update_m3u.py", "tests/test_titulos_originales.py", "docs/epg.md", "docs/decisiones-por-canal.md", "docs/bitacora/2027-01.md", "ESTADO.md"]
+  "pruebas": [
+    "tests/test_titulos_originales.py",
+    "tests/test_epg_title_caps.py"
+  ],
+  "archivos": [
+    "data/titulos-originales.json",
+    "update_m3u.py",
+    "tests/test_titulos_originales.py",
+    "docs/epg.md",
+    "docs/decisiones-por-canal.md",
+    "docs/bitacora/2027-01.md",
+    "ESTADO.md"
+  ]
 }

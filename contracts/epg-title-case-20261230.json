@@ -10,7 +10,7 @@
       "Códigos y números: F1, F360, F90, P1, T13, Moto2, Moto3, 3x3, 5min, 70th, 20:30, porcentajes.",
       "Números romanos en sagas: II, III, IV, VI… (Rocky II, Parque Jurásico III).",
       "Abreviaturas con punto: A.C., P.P., EE. UU., U.S.A.",
-      "Marcas y grafías propias, con mayúscula interna o inicial estilizada: TyC, MotoGP, SportsCenter, McCartney's, O'Connor, 2Cellos, iTunes, iPhone, iPad, eSports, eSkootr, iConcerts.",
+      "Marcas y grafías propias, con mayúscula interna o inicial estilizada: TyC, MotoGP, McCartney's, O'Connor, 2Cellos, iTunes, iPhone, iPad, eSports, eSkootr, iConcerts.",
       "Siglas cortas en mayúsculas no listadas dentro de títulos mixtos (PL, LP, WDC, RCDE, BYU, SC…)."
     ],
     "se_corrige": [
@@ -20,7 +20,8 @@
       "Siglas conocidas escritas en forma mixta: «Csi» → «CSI»; «Adn Mecánico» → «ADN Mecánico»; «A3d» → «A3D».",
       "Grafía de marcas cuando llega todo en mayúsculas o todo en minúsculas: «ITUNES»/«itunes» → «iTunes»; «IPHONE» → «iPhone»."
     ],
-    "idempotencia": "normalize_epg_title(normalize_epg_title(x)) = normalize_epg_title(x); una segunda pasada de normalize_styled_caps_in_epg sobre la guía completa no cambia nada."
+    "idempotencia": "normalize_epg_title(normalize_epg_title(x)) = normalize_epg_title(x); una segunda pasada de normalize_styled_caps_in_epg sobre la guía completa no cambia nada.",
+    "excepcion_sportscenter": "Desde el 2027-01-01 «SportsCenter» no se conserva: se muestra «Sportscenter» en <title>, <sub-title> y <desc> de toda la EPG (ver contracts/titulos-originales-ampliados-20270101.json)."
   },
   "implementacion": {
     "update_m3u.py": [
@@ -43,21 +44,75 @@
     "subtitulos_unicos": 1325,
     "subtitulos_unicos_cambiados": 783,
     "bloques_con_subtitulo_cambiado": 1225,
-    "titulos_todo_mayuscula_antes": ["A3CINE", "A3D", "CSI", "ESPN F360", "ESPN F90", "F9", "FBI", "NFL", "T34", "X"],
-    "titulos_todo_mayuscula_despues": ["A3CINE", "A3D", "CSI", "ESPN F360", "ESPN F90", "F9", "FBI", "NFL", "OVNI", "T34", "X"],
+    "titulos_todo_mayuscula_antes": [
+      "A3CINE",
+      "A3D",
+      "CSI",
+      "ESPN F360",
+      "ESPN F90",
+      "F9",
+      "FBI",
+      "NFL",
+      "T34",
+      "X"
+    ],
+    "titulos_todo_mayuscula_despues": [
+      "A3CINE",
+      "A3D",
+      "CSI",
+      "ESPN F360",
+      "ESPN F90",
+      "F9",
+      "FBI",
+      "NFL",
+      "OVNI",
+      "T34",
+      "X"
+    ],
     "residuos_en_minuscula": "Solo quedan marcas (iConcerts, iTunes, eSkootr, eSports) y fragmentos tras apóstrofo (don't, ma'am, I'm, we're, L'pool). Ninguna palabra común queda con inicial minúscula.",
     "idempotencia": true
   },
   "ejemplos_reales": [
-    {"antes": "Adn Mecánico", "despues": "ADN Mecánico", "bloques": 16},
-    {"antes": "El juego del crimen", "despues": "El Juego Del Crimen", "bloques": 2},
-    {"antes": "Alajuelense vs. Cartaginés", "despues": "Alajuelense Vs. Cartaginés", "bloques": 1},
-    {"antes": "Cine en La Red: Una navidad con vestido de cola", "despues": "Cine En La Red: Una Navidad Con Vestido De Cola", "bloques": 1},
-    {"antes": "Problemas y Soluciones", "despues": "Problemas Y Soluciones"},
-    {"antes": "Mundial F1 - GP de Barcelona. Catalunya: Carrera", "despues": "Mundial F1 - GP De Barcelona. Catalunya: Carrera"},
-    {"antes": "Campeonato mundial de MotoGP", "despues": "Campeonato Mundial De MotoGP"},
-    {"antes": "Lenny Kravitz - Live at The Itunes Festival", "despues": "Lenny Kravitz - Live At The iTunes Festival"},
-    {"antes": "24 horas al día", "despues": "24 Horas Al Día"}
+    {
+      "antes": "Adn Mecánico",
+      "despues": "ADN Mecánico",
+      "bloques": 16
+    },
+    {
+      "antes": "El juego del crimen",
+      "despues": "El Juego Del Crimen",
+      "bloques": 2
+    },
+    {
+      "antes": "Alajuelense vs. Cartaginés",
+      "despues": "Alajuelense Vs. Cartaginés",
+      "bloques": 1
+    },
+    {
+      "antes": "Cine en La Red: Una navidad con vestido de cola",
+      "despues": "Cine En La Red: Una Navidad Con Vestido De Cola",
+      "bloques": 1
+    },
+    {
+      "antes": "Problemas y Soluciones",
+      "despues": "Problemas Y Soluciones"
+    },
+    {
+      "antes": "Mundial F1 - GP de Barcelona. Catalunya: Carrera",
+      "despues": "Mundial F1 - GP De Barcelona. Catalunya: Carrera"
+    },
+    {
+      "antes": "Campeonato mundial de MotoGP",
+      "despues": "Campeonato Mundial De MotoGP"
+    },
+    {
+      "antes": "Lenny Kravitz - Live at The Itunes Festival",
+      "despues": "Lenny Kravitz - Live At The iTunes Festival"
+    },
+    {
+      "antes": "24 horas al día",
+      "despues": "24 Horas Al Día"
+    }
   ],
   "pruebas": {
     "enfocadas": "tests.test_epg_title_caps: 17 pruebas OK; además test_epg_shift, test_espn2_epg, test_targeted_update, test_tvn_epg, test_split_epg y test_docs_size: 117 pruebas OK (1 omitida).",
