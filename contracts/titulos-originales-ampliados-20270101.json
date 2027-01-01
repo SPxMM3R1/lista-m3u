@@ -63,7 +63,10 @@
       "tests/test_titulos_originales.py",
       "tests/test_epg_title_caps.py"
     ],
-    "acciones": "Suite completa de Python y Node en GitHub Actions con workflow temporal on: push, borrado antes del merge (ver PR)."
+    "enfocadas": "tests.test_titulos_originales: 5 pruebas OK; tests.test_epg_title_caps: 19 pruebas OK.",
+    "python": "Suite completa en Actions (run 53210037782): 784 pruebas, 0 fallos, 30 omitidas.",
+    "node": "node --test tests/*.mjs: 73 pruebas, 0 fallos.",
+    "acciones": "Workflow temporal on: push en la rama work/titulos-originales-ampliados-20270101, retirado antes del merge."
   },
   "publicacion": "Tras el merge se ejecuta update-epg.yml; el job update arma epg.xml/epg-2.xml. Se verifica en el release datos: títulos originales solo en Cine/Series, ausencia de SportsCenter en title/sub-title/desc y data-generated-at nuevo.",
   "archivos": [
@@ -78,5 +81,13 @@
     "contracts/titulos-originales-20270101.json",
     "contracts/epg-title-case-20261230.json",
     "ESTADO.md"
-  ]
+  ],
+  "verificacion": {
+    "run": "53210037782 (pruebas y publicación temporal desde la rama; luego el PR se fusiona con el mismo contenido).",
+    "publicada": "epg.xml del release datos: 4.556.317 bytes, 8.960 programas, 116 entradas de canal (5 alias de app); data-generated-at 2027-01-01T22:34:28+00:00. epg-pending.json: DWEnglish.de y 1437.",
+    "sportscenter": "Títulos: 53 bloques «Sportscenter», 0 «SportsCenter». Subtítulos: 0. Sinopsis: 80 apariciones «Sportscenter» y 24 «Sports Center» (esta forma con espacio se conserva), 0 «SportsCenter».",
+    "mapa": "435 bloques de 299 títulos localizados distintos en 22 canales de Cine/Series pasaron a 284 títulos originales distintos; 0 cambios de título por el mapa fuera de Cine/Series.",
+    "fuera_de_alcance": "50 bloques fuera de Cine/Series cambiaron solo «SportsCenter» → «Sportscenter»; 0 cambios de título ajenos al mapa o a Sportscenter. En TVN y Cartoon Network se conservaron localizados los títulos con clave del mapa: Día De La Independencia, Rascacielos: Rescate En Las Alturas, Sing: ¡Ven Y Canta!, El Laboratorio De Dexter y Sing Ven Y Canta!.",
+    "descripciones": "32 bloques con <desc> corregidos; todas las diferencias se explican por Sportscenter. Subtítulos sin cambios."
+  }
 }
