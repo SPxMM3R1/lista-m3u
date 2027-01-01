@@ -471,3 +471,11 @@
 - Siguen con más de un feed activo HBO (Latinoamérica/Chile), Discovery Channel (Latinoamérica/Chile) y Love Nature (base/4K): conservan la coletilla. ESPN mantiene todos sus feeds por la excepción explícita del usuario.
 - Registro: `contracts/renombres-feeds-20270101.json`. Pruebas: `tests/test_renombres_feeds_20270101.py` y `tests/test_alcatel_lista1.py`.
 
+
+## Títulos originales de películas en toda la EPG (2027-01-01)
+
+- Pedido del usuario: «Quiero que si canal X da parque jurasico, diga Jurrasic Park».
+- Se agrega `data/titulos-originales.json` y tanto `build_epg` como la unión de fragmentos (`normalize_styled_caps_in_epg`) lo aplican al `<title>` final de cualquier canal, después de `normalize_epg_title`. La clave normalizada es `epg_title_key`; no se tocan `<sub-title>` ni `<desc>`.
+- Carga inicial: variantes localizadas de la saga Jurassic Park y pares ya verificados por mi.tv (`El vengador del futuro` → Total Recall, `El conjuro` → The Conjuring, `El viaje más largo` → The Longest Ride, `El hombre del norte` → The Northman, `La furia de la montaña` → Dante's Peak, `Guerra mundial Z` → World War Z).
+- No es un traductor general: los títulos fuera del mapa conservan el texto de su fuente. Para cubrir cualquier película hay que poblar el mapa desde una base de títulos originales (TMDB o mi.tv) y revisar ambigüedades.
+- Registro: `contracts/titulos-originales-20270101.json`; prueba: `tests/test_titulos_originales.py`.
