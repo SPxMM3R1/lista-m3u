@@ -1128,8 +1128,9 @@ MITV_CHANNELS: dict[str, str] = {}
 # Título original de mi.tv (2026-12-30): en las películas, el primer
 # <span class="sub-title"> trae el título original («El vengador del futuro» →
 # «Total Recall»). Solo se usa en las claves listadas: Space, Atrescine,
-# Cinecanal, Golden, Golden Edge y HBO Xtreme. Los canales con series que
-# mi.tv localiza (Star Channel, Universal TV, TNT Series, AXN) quedan fuera.
+# Cinecanal, Golden, Golden Edge, Golden Premiere (co) y HBO Xtreme. Los canales
+# con series que mi.tv localiza (Star Channel, Universal TV, TNT Series, AXN)
+# quedan fuera.
 MITV_ORIGINAL_TITLE_KEYS: set[str] = {
     "cl/space-hd",
     "ar/a3cine",
@@ -1137,6 +1138,7 @@ MITV_ORIGINAL_TITLE_KEYS: set[str] = {
     "cl/golden",
     "cl/golden-edge",
     "cl/max-prime",
+    "co/golden-premier-hd",
 }
 CLARO_GUIDE_ID_PREFIX = "claro:"
 

@@ -479,3 +479,12 @@
 - Carga inicial: variantes localizadas de la saga Jurassic Park y pares ya verificados por mi.tv (`El vengador del futuro` → Total Recall, `El conjuro` → The Conjuring, `El viaje más largo` → The Longest Ride, `El hombre del norte` → The Northman, `La furia de la montaña` → Dante's Peak, `Guerra mundial Z` → World War Z).
 - No es un traductor general: los títulos fuera del mapa conservan el texto de su fuente. Para cubrir cualquier película hay que poblar el mapa desde una base de títulos originales (TMDB o mi.tv) y revisar ambigüedades.
 - Registro: `contracts/titulos-originales-20270101.json`; prueba: `tests/test_titulos_originales.py`.
+
+## Golden Premiere: mi.tv co/golden-premier-hd con horas de 12 h (2027-01-01)
+
+- Pedido del usuario: «Golden Premiere quedó sin EPG».
+- La guía publicada no tenía programas para `PublicDirect.2abd3aff445429e27097a124` (fila 69 de Lista 1). GatoTV `golden_premier` traía 15 filas el 29-12, 15 el 30-12 y 13 el 31-12, pero 0 el 01-01, 02-01 y 03-01; la ficha sin fecha tampoco tiene horarios. EPGShare MX1/CL1/PA1/SV1 solo tenía 10 bloques de `Canal.Golden.Premier.*`, todos con inicio el 31-12; CO1, AR1, UY1 y PT1 no lo traen.
+- mi.tv `co/golden-premier-hd` publica 15, 15, 13 y 13 bloques del 01-01 al 04-01. Sus 10 inicios del 31-12 coinciden en UTC con EPGShare (07:02, 08:46, 10:32, 12:22, 14:05, 15:29, 17:39, 19:29, 21:18 y 23:00) y con GatoTV, con títulos equivalentes («Almas gemelas»/Equals, «Los días que no estuve», «Rampart», «La gran explosión»/Big Bang, «El rastreador»/Rastro mortal, «Jobs», «Walt, el soñador»/Walt antes de Mickey, «El gran pequeño», «Qué voy a hacer con mi marido», «Educando a mamá»). El bloque previo de GatoTV de las 05:28 UTC calza con mi.tv («Asaltantes eróticos»/Poon Raider).
+- La ficha co usa horas de 12 h (`5:28am`, `12:22pm`, `12:35am`). `epg_sources/mitv.py` acepta 12 h y 24 h y conserva el cruce de medianoche; las claves que ya venían en 24 h no cambian.
+- Cambio: `PublicDirect.2abd3aff445429e27097a124` pasa a `mitv` / `mitv:co/golden-premier-hd`, con título original de películas (`co/golden-premier-hd` en `MITV_ORIGINAL_TITLE_KEYS`) y respaldo EPGShare MX1 `Canal.Golden.Premier.mx`. Se retira GatoTV como fuente del canal. `epg-l2-map.json` no se toca; los canales de Lista 2 no cambian.
+- Registro: `contracts/golden-premiere-epg-20270101.json`; pruebas: `tests/test_mitv_epg.py`.

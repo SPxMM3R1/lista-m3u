@@ -1,0 +1,88 @@
+{
+  "fecha": "2027-01-01",
+  "pedido": "«Golden Premiere quedó sin EPG».",
+  "canal": {
+    "nombre": "Golden Premiere",
+    "tvg_id": "PublicDirect.2abd3aff445429e27097a124",
+    "fila": "Lista 1 n.º 69 (activo)"
+  },
+  "causa_raiz": "La guía publicada no tenía programas de Golden Premiere: GatoTV golden_premier publicaba 15 filas el 29-12, 15 el 30-12 y 13 el 31-12, pero 0 desde el 01-01; EPGShare MX1/CL1/PA1/SV1 solo traía 10 bloques con inicio el 31-12 de Canal.Golden.Premier.*.",
+  "evidencia": {
+    "gatotv_filas": {
+      "2026-12-29": 15,
+      "2026-12-30": 15,
+      "2026-12-31": 13,
+      "2027-01-01": 0,
+      "2027-01-02": 0,
+      "2027-01-03": 0,
+      "ficha_sin_fecha": 0
+    },
+    "epgshare": {
+      "mx1": "Canal.Golden.Premier.mx: 10 bloques, inicios 2026-12-31 01:02–17:00 -0600",
+      "cl1": "Canal.Golden.Premier.cl: 10 bloques con inicio el 31-12",
+      "pa1": "Canal.Golden.Premier.pa: 10 bloques con inicio el 31-12",
+      "sv1": "Canal.Golden.Premier.sv: 10 bloques con inicio el 31-12",
+      "co1_ar1_uy1_pt1": "sin Golden Premier"
+    },
+    "mi_tv": {
+      "clave": "co/golden-premier-hd",
+      "bloques_por_dia": {
+        "2027-01-01": 15,
+        "2027-01-02": 15,
+        "2027-01-03": 13,
+        "2027-01-04": 13
+      },
+      "formato_hora": "12 h (5:28am, 12:22pm, 12:35am)"
+    },
+    "comparacion_31_12": {
+      "inicios_utc_comunes_con_epgshare": [
+        "07:02",
+        "08:46",
+        "10:32",
+        "12:22",
+        "14:05",
+        "15:29",
+        "17:39",
+        "19:29",
+        "21:18",
+        "23:00"
+      ],
+      "bloque_previo_gatotv": "05:28 UTC: mi.tv Poon Raider (subtítulo Poon Rider); GatoTV Asaltantes eróticos",
+      "titulos_equivalentes": [
+        "Almas gemelas / Equals",
+        "Los días que no estuve",
+        "Rampart",
+        "La gran explosión / Big Bang: la explosión creadora",
+        "El rastreador / Rastro mortal",
+        "Jobs",
+        "Walt, el soñador / Walt antes de Mickey",
+        "El gran pequeño",
+        "Qué voy a hacer con mi marido",
+        "Educando a mamá"
+      ]
+    }
+  },
+  "fuente_elegida": {
+    "principal": "mitv / mitv:co/golden-premier-hd (título original de películas)",
+    "respaldo": "mx1 / Canal.Golden.Premier.mx",
+    "descartados": [
+      "gatotv / golden_premier (sin parrilla futura desde el 01-01)",
+      "EPGShare CL1/PA1/SV1 (solo 10 bloques del 31-12)"
+    ]
+  },
+  "cambios": {
+    "epg_sources/mitv.py": "El lector de horas acepta 12 h y 24 h; convierte am/pm y conserva el cruce de medianoche.",
+    "update_m3u.py": "co/golden-premier-hd entra en MITV_ORIGINAL_TITLE_KEYS.",
+    "epg-overrides.json": "PublicDirect.2abd3aff445429e27097a124 pasa a mitv:co/golden-premier-hd con respaldo mx1: Canal.Golden.Premier.mx; se retira GatoTV.",
+    "tests/test_mitv_epg.py": "Prueban 11:28am/12:22pm/12:35am, el título original en 12 h y la cadena de Golden Premiere.",
+    "ESTADO.md": "Golden Premiere se suma a los canales de mi.tv con título original.",
+    "docs/epg.md": "Regla y evidencia de la fuente nueva.",
+    "docs/decisiones-por-canal.md": "Decisión y comparación de parrillas.",
+    "docs/bitacora/2027-01.md": "Hito operativo de la recuperación."
+  },
+  "publicacion": "Al unir: ejecutar la EPG dirigida para PublicDirect.2abd3aff445429e27097a124 y verificar sus programas en el epg.xml del release datos.",
+  "pruebas": [
+    "tests/test_mitv_epg.py (focalizado)",
+    "suite completa Python y Node en Actions"
+  ]
+}
