@@ -51,7 +51,7 @@ class TitulosOriginalesTest(unittest.TestCase):
         self.assertEqual(0, runner.apply_original_movie_titles(root))
 
     def test_union_de_fragmentos_tambien_aplica_el_mapa(self):
-        data = b'<tv><programme channel="x"><title>Parque Jur\u00e1sico</title></programme></tv>'
+        data = '<tv><programme channel="x"><title>Parque Jurásico</title></programme></tv>'.encode("utf-8")
         out = runner.normalize_styled_caps_in_epg(data).decode("utf-8")
         self.assertIn("Jurassic Park", out)
         self.assertNotIn("Parque Jur", out)
