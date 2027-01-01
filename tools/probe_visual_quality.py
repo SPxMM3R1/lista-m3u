@@ -1,4 +1,4 @@
-"""Calidad visual estimada de una señal en vivo (2026-12-10; motion blur 2026-12-27).
+"""Calidad visual estimada de una señal en vivo (2026-12-10; motion blur 2026-12-27; blur reforzado 2027-01-01).
 
 No hay referencia (no existe el máster), así que no se puede VMAF/SSIM absoluto. Se miden
 artefactos sin referencia sobre 5 s decodificados:
@@ -10,10 +10,11 @@ artefactos sin referencia sobre 5 s decodificados:
   movimiento de ``vmafmotion`` por cuadro (se descarta el 5 % más alto para cortes de escena).
   Si el ffmpeg no trae ``vmafmotion``, el probe sigue con bloqueo/desenfoque y sin este campo.
 
-El puntaje 0–100 combina 50% bpp, 25% bloqueo y 25% desenfoque, y resta hasta
-``MOTION_BLUR_MAX_PENALTY`` (15 puntos visuales) según ``motion_blur``. Es una estimación: el
-contenido (movimiento, textura) cambia los valores absolutos, por eso el ranking solo lo usa
-cuando existe y cae al criterio resolución/bitrate cuando no.
+El puntaje 0–100 combina 50% bpp, 25% bloqueo y 25% desenfoque. Desde 2027-01-01 el
+desenfoque estático pesa más (``BLUR_STEP`` = 12, antes 8) y la resta por ``motion_blur`` llega
+hasta ``MOTION_BLUR_MAX_PENALTY`` (25 puntos visuales, antes 15). Es una estimación: el contenido
+(movimiento, textura) cambia los valores absolutos, por eso el ranking solo lo usa cuando existe
+y cae al criterio resolución/bitrate cuando no.
 """
 from __future__ import annotations
 
@@ -32,11 +33,11 @@ BPP_TARGET = 0.10
 BLOCK_FLOOR = 1.5
 BLOCK_STEP = 20.0
 BLUR_FLOOR = 4.0
-BLUR_STEP = 8.0
-# Motion blur (2026-12-27): más alto = peor; resta hasta 15 puntos del score visual.
+BLUR_STEP = 12.0  # 2027-01-01: más penalización al desenfoque (antes 8).
+# Motion blur (2026-12-27; más penalización 2027-01-01): más alto = peor; resta hasta 25 puntos.
 MOTION_REF = 8.0
 MOTION_BLUR_SPAN = 6.0
-MOTION_BLUR_MAX_PENALTY = 15.0
+MOTION_BLUR_MAX_PENALTY = 25.0
 NUMBER = re.compile(r"^lavfi\.(block|blur)=([0-9.]+)$")
 VALUE_LINE = re.compile(r"^lavfi\.(block|blur|vmafmotion\.score)=([0-9.]+)$")
 FRAME_LINE = re.compile(r"^frame:(\d+)\b")

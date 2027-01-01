@@ -10,7 +10,9 @@ por calidad. Se acordó que ordene la medición diaria (`backup-quality.yml`), n
   vivo (`tools/probe_stability.py`; sin medir = 65; sin audio confirmado = 0 puntos totales, con
   estabilidad máx. 40; 2026-12-28, más peso a lo reciente) y
   calidad = 25% alto + 25% Mbps + 50% probe visual (bpp/bloqueo/desenfoque) cuando existe;
-  sin probe visual, 40% alto + 60% Mbps; lo que no abre va al final. La calidad se promedia en
+  sin probe visual, 40% alto + 60% Mbps; lo que no abre va al final. Un video HEVC/H.265
+  multiplica la calidad por 1,05 (tope 100; 2027-01-01) y el desenfoque penaliza más
+  (`tools/probe_visual_quality.py`). La calidad se promedia en
   las últimas 4 mediciones buenas por fecha (`calidad` en cada medición), con más peso a lo
   reciente (50 % promedio de los últimos 2 días + 50 % ventana de 4) y un empujón al último día
   si cae 15+ puntos (2026-12-30; ver abajo),
@@ -217,6 +219,9 @@ TV_MIN_WATCH, TV_FULL_WATCH = 5 * 60, 60 * 60
 TV_CUT_PENALTY = 10
 SPANISH_LANGS = {"spa", "es", "esp", "spanish", "español", "espanol", "cas", "lat"}
 GOOD_KBPS = ((1080, 6000), (720, 4000), (1, 2500))
+# HEVC/H.265 (2027-01-01): multiplicador del puntaje de calidad, con tope 100.
+HEVC_CODECS = {"hevc", "h265", "h.265"}
+HEVC_QUALITY_MULTIPLIER = 1.05
 ESPN_MAX_WIDTH, ESPN_MAX_HEIGHT, ESPN_MIN_FPS = 1280, 720, 59
 AC3_BONUS, AC3_HOST_BONUS = 5, 10
 AC3_HOST_SHARE, AC3_HOST_MIN = 0.8, 3
@@ -344,6 +349,11 @@ def _quality_points_base(value: dict) -> float:
     return height_points * 0.4 + bitrate * 0.6
 
 
+def is_hevc(value: dict) -> bool:
+    """¿El video medido es HEVC/H.265? (`video_codec` viene de `probe_bitrate`)."""
+    return str((value or {}).get("video_codec") or "").strip().casefold() in HEVC_CODECS
+
+
 def _quality_days(value: dict) -> list[float]:
     """Días de calidad ya ajustados por la regla de entrelazado (sin tocar el JSON guardado)."""
     averaged = value.get("calidad") or {}
@@ -383,21 +393,26 @@ def quality_points(quality: dict | None) -> float:
 
     `calidad.puntaje` sigue siendo el promedio simple guardado para mostrar; para ordenar se
     recalcula desde los días con `_recent_quality`. Sin historial (mediciones viejas o de
-    prueba) se usa la fórmula del día.
+    prueba) se usa la fórmula del día. Si el video es HEVC/H.265, el resultado se multiplica
+    por `HEVC_QUALITY_MULTIPLIER` y se limita a 100.
     """
     value = effective(quality)
     if not value:
         return 0.0
     days = _quality_days(value)
     if days:
-        return _recent_quality(days)
-    averaged = (value.get("calidad") or {}).get("puntaje")
-    if isinstance(averaged, (int, float)):
-        points = float(averaged)
-        if (value.get("calidad") or {}).get("v") != QUALITY_VERSION:
-            points = max(0.0, points - _legacy_interlaced_gap(value))
-        return points
-    return _quality_points_base(value)
+        points = _recent_quality(days)
+    else:
+        averaged = (value.get("calidad") or {}).get("puntaje")
+        if isinstance(averaged, (int, float)):
+            points = float(averaged)
+            if (value.get("calidad") or {}).get("v") != QUALITY_VERSION:
+                points = max(0.0, points - _legacy_interlaced_gap(value))
+        else:
+            points = _quality_points_base(value)
+    if is_hevc(value):
+        points = min(100.0, points * HEVC_QUALITY_MULTIPLIER)
+    return points
 
 
 def quality_uncertainty(quality: dict | None) -> float:

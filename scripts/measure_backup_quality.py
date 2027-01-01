@@ -6,7 +6,8 @@ dibuja una barra por señal cuyo alto es su bitrate. Este script mide el princip
 ``tools/probe_bitrate.probe`` (variante HLS mayor) y guarda en backups.json:
 
 - ``principal_quality`` en cada canal y ``quality`` en cada copia:
-  ``{"height", "width", "fps", "kbps", "ok"}`` (``ok`` = abrió y se pudo medir);
+  ``{"height", "width", "fps", "kbps", "video_codec", "ok"}`` (``ok`` = abrió y se pudo medir;
+  ``video_codec`` es el códec de video que devuelve ``probe_bitrate``, p. ej. ``h264`` o ``hevc``);
 - ``quality_measured``: fecha y hora UTC de la medición.
 
 Desde 2026-12-07 también guarda el audio (``audio``: códec de la primera pista; ``audio_channels``:
@@ -152,6 +153,12 @@ def audio_fields(result: dict) -> dict:
     return fields
 
 
+def video_codec_field(result: dict) -> dict:
+    """Códec de video de la variante medida, si `probe_bitrate` lo informó."""
+    codec = str(result.get("video_codec") or "").strip().lower()
+    return {"video_codec": codec} if codec else {}
+
+
 def summary(result: dict) -> dict:
     """Lo que lee la app: alto, ancho, fps, kbps y si abrió."""
     # Cuadros reales medidos (paquetes de video por segundo); si no, lo que declara ffprobe.
@@ -163,6 +170,7 @@ def summary(result: dict) -> dict:
             "kbps": int(result.get("kbps") or 0),
             "ok": bool(result.get("ok") and result.get("height")),
             "interlaced": bool(result.get("interlaced")),
+            **video_codec_field(result),
             **audio_fields(result),
         }
     fps = 0.0
@@ -182,6 +190,7 @@ def summary(result: dict) -> dict:
         "kbps": int(result.get("kbps") or 0),
         "ok": ok,
         "interlaced": bool(result.get("interlaced")),
+        **video_codec_field(result),
         **audio_fields(result),
     }
 
@@ -439,7 +448,8 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str, *,
     fields = backups.setdefault("fields", {})
     fields["principal_quality / backups[].quality"] = (
         "Medición de la señal (variante HLS mayor): height, width, fps (cuadros; en entrelazado, "
-        "los campos declarados se dividen por 2), kbps, ok (abrió y se "
+        "los campos declarados se dividen por 2), kbps, video_codec (códec de video de la "
+        "variante medida; HEVC/H.265 multiplica la calidad por 1,05 en el ranking), ok (abrió y se "
         "midió), audio (códec de la primera pista; vacío = sin pista tras revisar la variante y la "
         "maestra), audio_channels (canales de la primera pista), audio_51 (alguna pista de audio "
         "con 6+ canales; false si no hay pistas; desde 2026-12-28 mira todas las pistas y da el "
@@ -461,8 +471,9 @@ def apply(backups: dict, results: dict[str, dict], measured_at: str, *,
         "de evidencia (incertidumbre de las muestras); si la diferencia es chica se revisa cara a "
         "cara en la misma corrida. Sin audio confirmado = 0 puntos totales (estabilidad máx. 40); si no abre, al "
         "final; +5 con AC3 y +10 en un servidor donde casi todo trae AC3; +5 si alguna pista de "
-        "audio es 5.1 (6+ canales, audio_51, en cualquier idioma). ESPN: solo ≤1280×720 "
-        "progresivo ≥59 fps."
+        "audio es 5.1 (6+ canales, audio_51, en cualquier idioma). El video HEVC/H.265 multiplica "
+        "la calidad por 1,05 (tope 100) y el desenfoque/motion blur penalizan más que antes. "
+        "ESPN: solo ≤1280×720 progresivo ≥59 fps."
     )
     fields["papelera"] = (
         "Copias que no abrieron 7 días seguidos o ESPN fuera de regla (papelera_desde = fecha, "

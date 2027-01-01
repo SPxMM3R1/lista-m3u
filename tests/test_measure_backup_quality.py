@@ -34,6 +34,22 @@ class MeasureBackupQualityTest(unittest.TestCase):
             {"ok": True, "height": 1080, "width": 1920, "fps": "60000/1001", "fps_measured": 29.97, "kbps": 3000}
         )["fps"])
 
+    def test_summary_stores_video_codec(self):
+        # 2027-01-01: el ranking necesita el códec para el multiplicador HEVC/H.265.
+        summary = measure.summary(
+            {"ok": True, "height": 1080, "width": 1920, "fps": "30000/1001", "kbps": 3000,
+             "video_codec": "HEVC"}
+        )
+        self.assertEqual("hevc", summary["video_codec"])
+        measured = measure.summary(
+            {"ok": True, "height": 1080, "width": 1920, "fps_measured": 29.97, "kbps": 3000,
+             "video_codec": "hevc"}
+        )
+        self.assertEqual("hevc", measured["video_codec"])
+        self.assertNotIn("video_codec", measure.summary(
+            {"ok": True, "height": 1080, "width": 1920, "fps": "30000/1001", "kbps": 3000}
+        ))
+
     def test_summary_normalizes_declared_fields_for_interlaced(self):
         # 2026-12-28: sin fps_measured, un entrelazado declara campos; se guarda en cuadros.
         def fps(**values):

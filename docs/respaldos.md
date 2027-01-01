@@ -42,10 +42,12 @@
   88 % de esos puntos: 1080i = 88, 720i = 70,4, 480i = 44) + 25% puntos de Mbps contra
   lo que ese alto necesita (6 Mbps en 1080, 4 en 720, 2,5 abajo, tope 100) + 50% probe visual; sin
   probe visual, 40% alto + 60% Mbps. El probe visual (5 s decodificados) combina 50% bpp, 25%
-  bloqueo (`blockdetect`) y 25% desenfoque (`blurdetect`), menos hasta 15 puntos por **motion
+  bloqueo (`blockdetect`) y 25% desenfoque (`blurdetect`), menos hasta 25 puntos por **motion
   blur** (`motion_blur`, 0–100: exceso de blur en cuadros con movimiento `vmafmotion`, descartando
-  el 5 % de cortes; 2026-12-27); es una estimación sin referencia, no VMAF
-  absoluto. La calidad que ordena usa las últimas 4 mediciones buenas (una por fecha; auditoría
+  el 5 % de cortes; 2026-12-27; penalización subida a 25 el 2027-01-01, antes 15; el desenfoque
+  estático también pesa más: `BLUR_STEP` 12, antes 8); es una estimación sin referencia, no VMAF
+  absoluto. Un video **HEVC/H.265** multiplica el puntaje de calidad por 1,05 (tope 100;
+  2027-01-01); las mediciones sin `video_codec` no reciben el multiplicador. La calidad que ordena usa las últimas 4 mediciones buenas (una por fecha; auditoría
   2026-12-11), con más peso a lo reciente (2026-12-30): 50 % del promedio de los últimos 2 días
   + 50 % del promedio de los 4. Si el último día cae 15 puntos o más respecto del promedio
   anterior, se le da otro 50 % al último valor (caída fuerte se nota en la misma corrida). El
@@ -288,3 +290,15 @@ simulación previa a la primera corrida, 7 canales cambiaban y 8 diferencias chi
   ninguna apertura) pierde 25 puntos; el tiempo hasta la imagen de la TV reemplaza al de GitHub.
 - Rotar la llave: nuevo par RSA 3072, la pública en `data/tv-reports-public.pem` y `TvReportCrypto.PUBLIC_KEY` (app),
   la privada en el secreto; el resumen viejo se borra.
+
+## HEVC/H.265 y penalización del blur (2027-01-01)
+
+- **HEVC/H.265:** `tools/probe_bitrate.py` ya devuelve `video_codec`; `scripts/measure_backup_quality.py`
+  lo guarda en cada medición (`video_codec`). `scripts/backup_ranking.py` multiplica por
+  `HEVC_QUALITY_MULTIPLIER` = 1,05 el puntaje de calidad (tope 100) cuando el códec es
+  `hevc`/`h265`/`h.265`, incluidas las fechas guardadas en `calidad.dias`; el promedio mostrado
+  (`calidad.puntaje`) no cambia y las mediciones sin `video_codec` no reciben el multiplicador.
+- **Blur:** `tools/probe_visual_quality.py` sube `BLUR_STEP` de 8 a 12 y
+  `MOTION_BLUR_MAX_PENALTY` de 15 a 25 puntos. Aplica a las mediciones nuevas: la próxima corrida
+  de `backup-quality` vuelve a medir las señales. Pruebas: `tests/test_visual_quality.py`,
+  `tests/test_backup_ranking.py` y `tests/test_measure_backup_quality.py`.
