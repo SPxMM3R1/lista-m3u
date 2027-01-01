@@ -20,8 +20,11 @@ jobs:
         with:
           ref: work/calidad-ac3-20270101
           fetch-depth: 0
-      - name: Descargar catalogo publicado
-        run: gh release download datos --pattern channel-catalog.m3u --output channel-catalog.m3u --clobber
+      - name: Descargar catalogo y guias publicadas
+        run: |
+          gh release download datos --pattern channel-catalog.m3u --dir . --clobber
+          gh release download datos --pattern epg.xml --dir . --clobber
+          gh release download datos --pattern epg-2.xml --dir . --clobber
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
@@ -53,5 +56,13 @@ jobs:
             git commit -m "fix(respaldos): revierte prioridad AC3 temporal [skip ci]"
             git push origin HEAD:work/calidad-ac3-20270101
           fi
+      - name: Guardar catalogo actualizado
+        uses: actions/upload-artifact@v7
+        with:
+          name: channel-catalog-revert
+          path: channel-catalog.m3u
+          if-no-files-found: error
+          retention-days: 7
+
 
 
