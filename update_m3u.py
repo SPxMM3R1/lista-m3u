@@ -128,6 +128,7 @@ HEALTH_TIMESTAMP_REFRESH = timedelta(hours=24)
 RESOLVER_CATALOG_PATH = Path(__file__).with_name("resolver-catalog.json")
 EPG_PENDING_PATH = Path(__file__).with_name("epg-pending.json")
 EPG_L2_MAP_PATH = Path(__file__).with_name("epg-l2-map.json")
+ORIGINAL_MOVIE_TITLES_PATH = Path(__file__).with_name("data") / "titulos-originales.json"
 # Alcance del mantenimiento de canales. Con ``main`` la validacion, renovacion,
 # reparacion, salud y logos corren solo sobre la lista principal; Lista 2 se
 # conserva como se publico y el catalogo igual recibe la reconciliacion
@@ -6391,7 +6392,9 @@ def normalize_styled_caps_in_epg(data: bytes) -> bytes:
     se reemplazan al quedarse sin futuro, así el cambio se ve de inmediato en epg.xml."""
     root = ET.fromstring(data)
     events = promote_event_subtitles(root)
-    if not normalize_caps_in_epg_root(root) and not events:
+    caps = normalize_caps_in_epg_root(root)
+    titles = apply_original_movie_titles(root)
+    if not caps and not events and not titles:
         return data
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
@@ -7987,6 +7990,49 @@ def epg_title_key(title: str) -> str:
     return " ".join(words)
 
 
+_ORIGINAL_MOVIE_TITLES: dict[str, str] | None = None
+
+
+def load_original_movie_titles() -> dict[str, str]:
+    """Mapa título localizado → título original desde data/titulos-originales.json."""
+    global _ORIGINAL_MOVIE_TITLES
+    if _ORIGINAL_MOVIE_TITLES is not None:
+        return _ORIGINAL_MOVIE_TITLES
+    payload = json.loads(ORIGINAL_MOVIE_TITLES_PATH.read_text(encoding="utf-8"))
+    titles = payload.get("titulos") if isinstance(payload, dict) else None
+    if not isinstance(titles, dict):
+        raise ValueError("titulos-originales.json: falta el objeto 'titulos'.")
+    mapping: dict[str, str] = {}
+    for localized, original in titles.items():
+        key = epg_title_key(str(localized))
+        value = str(original).strip()
+        if not key or not value:
+            continue
+        previous = mapping.get(key)
+        if previous is not None and previous != value:
+            raise ValueError(f"titulos-originales.json: clave duplicada para {localized!r}")
+        mapping[key] = value
+    _ORIGINAL_MOVIE_TITLES = mapping
+    return mapping
+
+
+def apply_original_movie_titles(root: ET.Element) -> int:
+    """Cambia el <title> de las películas que están en el mapa de títulos originales."""
+    mapping = load_original_movie_titles()
+    changed = 0
+    if not mapping:
+        return changed
+    for programme in root.findall("programme"):
+        element = programme.find("title")
+        if element is None or not element.text:
+            continue
+        original = mapping.get(epg_title_key(element.text))
+        if original and original != element.text:
+            element.text = original
+            changed += 1
+    return changed
+
+
 def epg_titles_match(left: str, right: str) -> bool:
     a, b = epg_title_key(left), epg_title_key(right)
     if not a or not b:
@@ -8411,6 +8457,7 @@ def build_epg(
             if element is not None and element.text:
                 element.text = normalize_epg_title(element.text)
     normalize_caps_in_epg_root(root)
+    apply_original_movie_titles(root)
 
     description_status = sanitize_xmltv_descriptions(root)
     root.set("data-description-policy", "verified-source-only")
