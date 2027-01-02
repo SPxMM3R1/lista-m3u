@@ -7,10 +7,10 @@ horas dan la vuelta a medianoche: cuando una hora es menor que la anterior, pasa
 siguiente. La página solo trae el inicio; el fin es el inicio del programa siguiente. Los
 programas salen con canal ``mitv:<país>/<canal>``.
 
-Space (2026-12-30) usa además el título original de las películas: mi.tv lo trae en el
-primer ``<span class="sub-title">`` (p. ej. «Total Recall» para «El vengador del futuro»)
-y las películas llevan el icono ``class="peli"`` en el ``<h2>``. Los subtítulos de episodio
-(«Episodio 45») no se usan. Solo se aplica a las claves de ``MITV_ORIGINAL_TITLE_KEYS``.
+La ficha de películas lleva el icono ``class="peli"`` en el ``<h2>`` y el título
+original en el primer ``<span class="sub-title">``; ese subtítulo original se
+usa solo cuando ``prefer_original=True`` (opción de pruebas puras). La guía
+publicada volvió al título localizado el 2027-01-01 a pedido del usuario.
 """
 
 from __future__ import annotations
@@ -24,7 +24,6 @@ from update_m3u import (
     BROWSER_USER_AGENT,
     MITV_CHANNELS,
     MITV_ID_PREFIX,
-    MITV_ORIGINAL_TITLE_KEYS,
     Channel,
     fetch_bytes,
     xmltv_format_chile,
@@ -122,7 +121,7 @@ def fetch_mitv_epg(
                 items = mitv_programmes(
                     body.decode("utf-8", errors="replace"),
                     day,
-                    prefer_original=key in MITV_ORIGINAL_TITLE_KEYS,
+                    prefer_original=False,
                 )
                 if not items:
                     raise ValueError("página sin programas")

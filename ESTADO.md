@@ -25,10 +25,10 @@ commits y `docs/archivo/`). Cómo trabajar: `AGENTS.md`; reglas: `REGLAS.md`. Ap
 
 ## Guía (EPG)
 
-- Lista 1: todos los no-trial con EPG; 29 con una sola fuente (issue `epg-fuentes-caidas`). EPG dirigida: solo canales pedidos. Títulos «Xxx Xxx Xxx»; original solo Cine/Series; Sportscenter, nunca SportsCenter.
+- Lista 1: todos los no-trial con EPG; 29 con una sola fuente (issue `epg-fuentes-caidas`). EPG dirigida: solo canales pedidos. Títulos «Xxx Xxx Xxx»; sin título original (revertido); Sportscenter, nunca SportsCenter.
 - Red Bull TV Español y World: guía de 16–24 h, exigencia 12 h; World usa el feed 1723.
 - Autentic History: WhaleTV+ con respaldo Samsung GB.
-- Atrescine, Space, Cinecanal, Golden, Golden Edge, Golden Premiere y HBO Xtreme: mi.tv con original.
+- Atrescine, Space, Cinecanal, Golden, Golden Edge, Golden Premiere y HBO Xtreme: mi.tv (título localizado).
 - DHE: Claro Colombia `claro:colombia:778928`, EPGShare respaldo.
 - TNT: cine (SV1/AR1), series (PA1).
 - HBO Family: Claro Colombia 792165 (CO1/UY1 respaldo).

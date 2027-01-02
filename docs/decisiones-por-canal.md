@@ -489,3 +489,9 @@
 - La ficha co usa horas de 12 h (`5:28am`, `12:22pm`, `12:35am`). `epg_sources/mitv.py` acepta 12 h y 24 h y conserva el cruce de medianoche; las claves que ya venían en 24 h no cambian.
 - Cambio: `PublicDirect.2abd3aff445429e27097a124` pasa a `mitv` / `mitv:co/golden-premier-hd`, con título original de películas (`co/golden-premier-hd` en `MITV_ORIGINAL_TITLE_KEYS`) y respaldo EPGShare MX1 `Canal.Golden.Premier.mx`. Se retira GatoTV como fuente del canal. `epg-l2-map.json` no se toca; los canales de Lista 2 no cambian.
 - Registro: `contracts/golden-premiere-epg-20270101.json`; pruebas: `tests/test_mitv_epg.py`.
+
+## Títulos originales desactivados (2027-01-01)
+
+- Pedido del usuario: «Deshace el nombre original de las películas».
+- Se borraron `data/titulos-originales.json` y `tests/test_titulos_originales.py`, se vació `MITV_ORIGINAL_TITLE_KEYS`, se quitaron las llamadas a `apply_original_movie_titles` al construir y al unir fragmentos, y `fetch_mitv_epg` volvió al título localizado (`prefer_original=False`). Los canales mi.tv y el resto de la guía conservan sus fuentes y horarios; solo vuelven los títulos localizados. No reactivar sin pedido nuevo.
+- Se mantienen «Xxx Xxx Xxx» y «Sportscenter». Los contratos de títulos originales y las entradas anteriores de este documento quedan como histórico.

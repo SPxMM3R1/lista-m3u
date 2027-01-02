@@ -128,7 +128,6 @@ HEALTH_TIMESTAMP_REFRESH = timedelta(hours=24)
 RESOLVER_CATALOG_PATH = Path(__file__).with_name("resolver-catalog.json")
 EPG_PENDING_PATH = Path(__file__).with_name("epg-pending.json")
 EPG_L2_MAP_PATH = Path(__file__).with_name("epg-l2-map.json")
-ORIGINAL_MOVIE_TITLES_PATH = Path(__file__).with_name("data") / "titulos-originales.json"
 # Alcance del mantenimiento de canales. Con ``main`` la validacion, renovacion,
 # reparacion, salud y logos corren solo sobre la lista principal; Lista 2 se
 # conserva como se publico y el catalogo igual recibe la reconciliacion
@@ -1125,21 +1124,11 @@ GATOTV_CHANNELS: dict[str, str] = {}
 MITV_PART = "mitv"
 MITV_ID_PREFIX = "mitv:"
 MITV_CHANNELS: dict[str, str] = {}
-# Título original de mi.tv (2026-12-30): en las películas, el primer
-# <span class="sub-title"> trae el título original («El vengador del futuro» →
-# «Total Recall»). Solo se usa en las claves listadas: Space, Atrescine,
-# Cinecanal, Golden, Golden Edge, Golden Premiere (co) y HBO Xtreme. Los canales
-# con series que mi.tv localiza (Star Channel, Universal TV, TNT Series, AXN)
-# quedan fuera.
-MITV_ORIGINAL_TITLE_KEYS: set[str] = {
-    "cl/space-hd",
-    "ar/a3cine",
-    "cl/cinecanal",
-    "cl/golden",
-    "cl/golden-edge",
-    "cl/max-prime",
-    "co/golden-premier-hd",
-}
+# Título original de mi.tv: desactivado a pedido del usuario (2027-01-01,
+# «Deshace el nombre original de las películas»). Las guías mi.tv vuelven al
+# título localizado; el lector conserva la opción de subtítulo original solo
+# para pruebas puras de parseo.
+MITV_ORIGINAL_TITLE_KEYS: set[str] = set()
 CLARO_GUIDE_ID_PREFIX = "claro:"
 
 
@@ -6412,8 +6401,7 @@ def normalize_styled_caps_in_epg(data: bytes) -> bytes:
     root = ET.fromstring(data)
     events = promote_event_subtitles(root)
     caps = normalize_caps_in_epg_root(root)
-    titles = apply_original_movie_titles(root)
-    if not caps and not events and not titles:
+    if not caps and not events:
         return data
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
@@ -8010,90 +7998,6 @@ def epg_title_key(title: str) -> str:
     return " ".join(words)
 
 
-_ORIGINAL_MOVIE_TITLES: dict[str, str] | None = None
-
-
-def load_original_movie_titles() -> dict[str, str]:
-    """Mapa título localizado → título original desde data/titulos-originales.json."""
-    global _ORIGINAL_MOVIE_TITLES
-    if _ORIGINAL_MOVIE_TITLES is not None:
-        return _ORIGINAL_MOVIE_TITLES
-    payload = json.loads(ORIGINAL_MOVIE_TITLES_PATH.read_text(encoding="utf-8"))
-    titles = payload.get("titulos") if isinstance(payload, dict) else None
-    if not isinstance(titles, dict):
-        raise ValueError("titulos-originales.json: falta el objeto 'titulos'.")
-    mapping: dict[str, str] = {}
-    for localized, original in titles.items():
-        key = epg_title_key(str(localized))
-        value = str(original).strip()
-        if not key or not value:
-            continue
-        previous = mapping.get(key)
-        if previous is not None and previous != value:
-            raise ValueError(f"titulos-originales.json: clave duplicada para {localized!r}")
-        mapping[key] = value
-    _ORIGINAL_MOVIE_TITLES = mapping
-    return mapping
-
-
-# Ampliación del mapa (2027-01-01): los títulos originales se aplican solo en canales de
-# películas y series. El grupo sale del layout que lee la app.
-ORIGINAL_TITLE_GROUPS = frozenset({"Cine", "Series", "Películas", "Peliculas"})
-
-
-def original_title_channel_ids(path: Path = CHANNEL_EDITOR_LAYOUT_PATH) -> set[str]:
-    """tvg-id de los canales de Cine/Series del layout publicado."""
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return set()
-    ids: set[str] = set()
-    for row in payload.get("channels", []):
-        if not isinstance(row, dict):
-            continue
-        group = str(row.get("group") or "")
-        if group in ORIGINAL_TITLE_GROUPS and row.get("tvgId"):
-            ids.add(str(row["tvgId"]))
-    return ids
-
-
-def apply_original_movie_titles(
-    root: ET.Element, allowed_channels: set[str] | None = None
-) -> int:
-    """Cambia el <title> de películas y series según el mapa, solo en canales Cine/Series.
-
-    El valor del mapa se muestra con el formato de título de la EPG («Xxx Xxx Xxx»), igual
-    que cualquier otro título; la búsqueda de la clave no distingue mayúsculas ni tildes.
-    """
-    mapping = load_original_movie_titles()
-    changed = 0
-    if not mapping:
-        return changed
-    allowed = set(original_title_channel_ids()) if allowed_channels is None else set(allowed_channels)
-    if not allowed:
-        return changed
-    aliases = {
-        str(channel.get("id")): str(channel.get("data-app-alias-of"))
-        for channel in root.findall("channel")
-        if channel.get("id") and channel.get("data-app-alias-of")
-    }
-    for programme in root.findall("programme"):
-        channel_id = str(programme.get("channel") or "")
-        if channel_id not in allowed and aliases.get(channel_id) not in allowed:
-            continue
-        element = programme.find("title")
-        if element is None or not element.text:
-            continue
-        original = mapping.get(epg_title_key(element.text))
-        if not original:
-            continue
-        shown = normalize_epg_title(original)
-        if shown and shown != element.text:
-            element.text = shown
-            changed += 1
-    return changed
-
-
 def epg_titles_match(left: str, right: str) -> bool:
     a, b = epg_title_key(left), epg_title_key(right)
     if not a or not b:
@@ -8518,7 +8422,6 @@ def build_epg(
             if element is not None and element.text:
                 element.text = normalize_epg_title(element.text)
     normalize_caps_in_epg_root(root)
-    apply_original_movie_titles(root)
 
     description_status = sanitize_xmltv_descriptions(root)
     root.set("data-description-policy", "verified-source-only")

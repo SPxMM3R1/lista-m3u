@@ -2,8 +2,8 @@
 
 Pedido del usuario: «https://mi.tv/ar/canales/a3cine Usa esa». mi.tv y GatoTV traen la misma
 parrilla de A3Cine; mi.tv manda y GatoTV queda de respaldo.
-Para Space (2026-12-30) se usa mi.tv cl/space-hd y, en películas, el título original que
-trae su primer subtítulo («El vengador del futuro» → «Total Recall»).
+Para Space (2026-12-30) se usa mi.tv cl/space-hd con el título localizado; el subtítulo
+original («Total Recall») quedó desactivado el 2027-01-01 a pedido del usuario.
 """
 from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
@@ -153,7 +153,7 @@ class MitvProgrammesTest(unittest.TestCase):
         self.assertNotIn("Celedonio", text)
         self.assertTrue(any(key.startswith("ar/a3cine:") for key in errors))
 
-    def test_space_fetch_uses_original_movie_titles(self):
+    def test_space_fetch_uses_localized_movie_titles(self):
         page = "<ul>" + "".join([
             _movie_item(
                 "22:29", "El vengador del futuro", "Total Recall", "C.Ficción / 1990",
@@ -180,8 +180,8 @@ class MitvProgrammesTest(unittest.TestCase):
                 patch.object(mitv, "fetch_bytes", fake_fetch):
             document, errors = fetch_mitv_epg([channel], now)
         titles = [p.findtext("title") for p in ET.fromstring(document).findall("programme")]
-        self.assertEqual(["Total Recall", "Hollywood One on One"], titles)
-        self.assertNotIn("El vengador del futuro", titles)
+        self.assertEqual(["El vengador del futuro", "Hollywood One on One"], titles)
+        self.assertNotIn("Total Recall", titles)
 
 
 class AtrescineOverrideTest(unittest.TestCase):
@@ -197,7 +197,7 @@ class AtrescineOverrideTest(unittest.TestCase):
                              set(update_m3u.EPG_OVERRIDE_PRIMARY_IDS)):
             update_m3u.apply_epg_overrides()
             self.assertEqual("ar/a3cine", update_m3u.MITV_CHANNELS[ATRESCINE])
-            self.assertIn("ar/a3cine", update_m3u.MITV_ORIGINAL_TITLE_KEYS)
+            self.assertEqual(set(), update_m3u.MITV_ORIGINAL_TITLE_KEYS)
             self.assertEqual("a3cine", update_m3u.GATOTV_CHANNELS[ATRESCINE])
             chain = update_m3u.epg_source_chain(ATRESCINE)
             self.assertEqual(("mitv", "mitv:ar/a3cine"), chain[0])
@@ -207,7 +207,7 @@ class AtrescineOverrideTest(unittest.TestCase):
 
 
 class SpaceMitvOverrideTest(unittest.TestCase):
-    def test_movie_channels_use_mitv_with_original_titles_and_backups(self):
+    def test_movie_channels_use_mitv_with_localized_titles_and_backups(self):
         with patch.dict(update_m3u.MITV_CHANNELS), patch.dict(update_m3u.GATOTV_CHANNELS), \
                 patch.dict(update_m3u.CLARO_GUIDE_CHANNELS), \
                 patch.dict(update_m3u.CLARO_GUIDE_BACKUP_CHANNELS), \
@@ -223,11 +223,7 @@ class SpaceMitvOverrideTest(unittest.TestCase):
             self.assertEqual("cl/golden", update_m3u.MITV_CHANNELS[GOLDEN])
             self.assertEqual("cl/golden-edge", update_m3u.MITV_CHANNELS[GOLDEN_EDGE])
             self.assertEqual("cl/max-prime", update_m3u.MITV_CHANNELS[HBO_XTREME])
-            for key in ("cl/space-hd", "ar/a3cine", "cl/cinecanal", "cl/golden",
-                        "cl/golden-edge", "cl/max-prime"):
-                self.assertIn(key, update_m3u.MITV_ORIGINAL_TITLE_KEYS)
-            for key in ("cl/hbo", "cl/fox", "cl/fx", "cl/max-up", "cl/dhe", "cl/tnt"):
-                self.assertNotIn(key, update_m3u.MITV_ORIGINAL_TITLE_KEYS)
+            self.assertEqual(set(), update_m3u.MITV_ORIGINAL_TITLE_KEYS)
             space_chain = update_m3u.epg_source_chain(SPACE)
             self.assertEqual(("mitv", "mitv:cl/space-hd"), space_chain[0])
             self.assertEqual(("co1", "Space.co"), space_chain[1])
@@ -263,7 +259,7 @@ class GoldenPremiereMitvOverrideTest(unittest.TestCase):
                              set(update_m3u.EPG_OVERRIDE_PRIMARY_IDS)):
             update_m3u.apply_epg_overrides()
             self.assertEqual("co/golden-premier-hd", update_m3u.MITV_CHANNELS[GOLDEN_PREMIERE])
-            self.assertIn("co/golden-premier-hd", update_m3u.MITV_ORIGINAL_TITLE_KEYS)
+            self.assertEqual(set(), update_m3u.MITV_ORIGINAL_TITLE_KEYS)
             chain = update_m3u.epg_source_chain(GOLDEN_PREMIERE)
             self.assertEqual(("mitv", "mitv:co/golden-premier-hd"), chain[0])
             self.assertIn(("mx1", "Canal.Golden.Premier.mx"), chain)

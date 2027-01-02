@@ -225,7 +225,7 @@ class EpgRootNormalizationTest(unittest.TestCase):
         output = update_m3u.normalize_styled_caps_in_epg(data)
         root = ET.fromstring(output)
         self.assertEqual(
-            ["Total Recall", "ADN Mecánico"],
+            ["El Vengador Del Futuro", "ADN Mecánico"],
             [programme.findtext("title") for programme in root.findall("programme")],
         )
 
